@@ -51,8 +51,29 @@ const previous = existsSync(manifestPath) ? JSON.parse(readFileSync(manifestPath
 const manifest = {};
 const building = new Set();
 const replaceReference = (text, source, url) => {
+  const escaped = source.replace(/[.*+?^$(){\}|[\]\\]/g, '\\const replaceReference = (text, source, url) => {
   const escaped = source.replace(/[.*+?^$(){\}|[\]\\]/g, '\\$&');
   return text.replace(new RegExp('(?<![\\w/.-])/?' + escaped + '(?:\\?[^\\s\\x22\\x27<>)]*)?', 'g'), url);
+};
+');
+  return text.replace(new RegExp('(?<![\\w/.-])/?' + escaped + '(?:\\?[^\\s\\x22\\x27<>)]*)?', 'g'), url);
+};
+const escapeRegex = value => value.replace(/[.*+?^$(){}|[\]\\]/g, '\\const replaceReference = (text, source, url) => {
+  const escaped = source.replace(/[.*+?^$(){\}|[\]\\]/g, '\\$&');
+  return text.replace(new RegExp('(?<![\\w/.-])/?' + escaped + '(?:\\?[^\\s\\x22\\x27<>)]*)?', 'g'), url);
+};
+');
+const replaceHashedCacheAssetReference = (text, source, url) => {
+  const filename = source.split('/').at(-1);
+  const extension = extname(filename);
+  const basename = filename.slice(0, -extension.length).replace(/\.[a-f0-9]{12}$/, '');
+  const pattern = new RegExp(
+    '(?<![\\w/.-])/?cache-assets/' + escapeRegex(basename)
+      + '(?:\\.[a-f0-9]{12})?' + escapeRegex(extension)
+      + '(?:\\?[^\\s\\x22\\x27<>)]*)?',
+    'g'
+  );
+  return text.replace(pattern, url);
 };
 function fingerprint(source) {
   if (manifest[source]) return manifest[source].url;
@@ -84,6 +105,8 @@ for (const path of walk(frontend).filter(path => path.endsWith('.html'))) {
     const url = manifest[source].url;
     if (previous[source]) text = text.replaceAll(previous[source].url, url);
     text = replaceReference(text, source, url);
+    // Repair any older fingerprint for this asset, not only the previous manifest URL.
+    text = replaceHashedCacheAssetReference(text, source, url);
     // The hash already versions this URL; remove old ?v= cache-key variants.
     text = replaceReference(text, url.slice(1), url);
   }
