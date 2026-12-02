@@ -90,6 +90,19 @@ test('every generated resource reference resolves and dependency fingerprints ar
       assert.ok(readFileSync(join(root, 'frontend', match[0])).length > 0, page + ': ' + match[0]);
     }
   }
+  const languageRuntimeUrl = manifest['site-language.js'].url;
+  for (const page of walk(join(root, 'frontend')).filter(path => path.endsWith('.html'))) {
+    const source = readFileSync(page, 'utf8');
+    for (const match of source.matchAll(/\/cache-assets\/site-language\.[a-f0-9]{12}\.js/g)) {
+      assert.equal(match[0], languageRuntimeUrl, page + ': stale language runtime ' + match[0]);
+    }
+  }
+  const languageRuntime = read('frontend' + languageRuntimeUrl);
+  for (const language of ['tr', 'en', 'fr', 'de', 'ru', 'vi', 'zh', 'ja']) {
+    const catalogUrl = manifest['locales/' + language + '.json'].url;
+    assert.ok(languageRuntime.includes(catalogUrl), 'Language runtime has a stale ' + language + ' catalog URL');
+    assert.ok(read('frontend' + catalogUrl).length > 0, 'Missing ' + language + ' catalog: ' + catalogUrl);
+  }
   const core = manifest['updates-core.99daf4ea6088.js'].url;
   assert.ok(read('frontend' + core).includes(manifest['updates-archive.07c744021db2.js'].url));
   assert.ok(read('frontend' + manifest['fonts.css'].url).includes(manifest['fonts/GeistMono-Variable.woff2'].url));
@@ -182,6 +195,13 @@ test('source/dependency changes rotate URLs and retain old hashed copies for cac
       mkdirSync(dirname(destination), { recursive: true });
       cpSync(join(root, path), destination, { recursive: true });
     }
+    const staleLanguageUrl = '/cache-assets/site-language.f49b9e11186e.js';
+    for (const page of ['index.html', 'about.html']) {
+      const pagePath = join(fixture, 'frontend', page);
+      const html = readFileSync(pagePath, 'utf8');
+      assert.ok(html.includes(manifest['site-language.js'].url), page + ' fixture lacks the current runtime URL');
+      writeFileSync(pagePath, html.replaceAll(manifest['site-language.js'].url, staleLanguageUrl));
+    }
     const archive = join(fixture, 'frontend/updates-archive.07c744021db2.js');
     writeFileSync(archive, readFileSync(archive, 'utf8') + '\n// simulated content update\n');
     const font = join(fixture, 'frontend/fonts/GeistMono-Variable.woff2');
@@ -195,6 +215,11 @@ test('source/dependency changes rotate URLs and retain old hashed copies for cac
     const html = readFileSync(join(fixture, 'frontend/index.html'), 'utf8');
     assert.ok(html.includes(updated['fonts.css'].url));
     assert.ok(!html.includes(manifest['fonts.css'].url));
+    assert.ok(html.includes(updated['site-language.js'].url));
+    assert.ok(!html.includes(staleLanguageUrl), 'Build left a stale language runtime reference in index.html');
+    const aboutHtml = readFileSync(join(fixture, 'frontend/about.html'), 'utf8');
+    assert.ok(aboutHtml.includes(updated['site-language.js'].url));
+    assert.ok(!aboutHtml.includes(staleLanguageUrl), 'Build left a stale language runtime reference in about.html');
     execFileSync(process.execPath, [join(fixture, 'scripts/build-cache-assets.mjs'), '--check'], { cwd: fixture, stdio: 'pipe' });
     writeFileSync(join(fixture, 'frontend/cache-assets/unverified.js'), 'not fingerprinted');
     assert.throws(() => execFileSync(process.execPath, [join(fixture, 'scripts/build-cache-assets.mjs')], { cwd: fixture, stdio: 'pipe' }), /Unsafe file in the immutable output directory/);
