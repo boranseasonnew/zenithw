@@ -50,19 +50,11 @@ function write(path, bytes) {
 const previous = existsSync(manifestPath) ? JSON.parse(readFileSync(manifestPath, 'utf8')) : {};
 const manifest = {};
 const building = new Set();
+const escapeRegex = value => value.replace(/[.*+?^$(){}|[\]\\]/g, '\\$&');
 const replaceReference = (text, source, url) => {
-  const escaped = source.replace(/[.*+?^$(){\}|[\]\\]/g, '\\const replaceReference = (text, source, url) => {
-  const escaped = source.replace(/[.*+?^$(){\}|[\]\\]/g, '\\$&');
+  const escaped = escapeRegex(source);
   return text.replace(new RegExp('(?<![\\w/.-])/?' + escaped + '(?:\\?[^\\s\\x22\\x27<>)]*)?', 'g'), url);
 };
-');
-  return text.replace(new RegExp('(?<![\\w/.-])/?' + escaped + '(?:\\?[^\\s\\x22\\x27<>)]*)?', 'g'), url);
-};
-const escapeRegex = value => value.replace(/[.*+?^$(){}|[\]\\]/g, '\\const replaceReference = (text, source, url) => {
-  const escaped = source.replace(/[.*+?^$(){\}|[\]\\]/g, '\\$&');
-  return text.replace(new RegExp('(?<![\\w/.-])/?' + escaped + '(?:\\?[^\\s\\x22\\x27<>)]*)?', 'g'), url);
-};
-');
 const replaceHashedCacheAssetReference = (text, source, url) => {
   const filename = source.split('/').at(-1);
   const extension = extname(filename);
