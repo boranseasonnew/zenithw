@@ -41,7 +41,10 @@ export function toggleBulkMode(){
     const urlInput=document.getElementById('urlInput');
     const showHint=!state.BULK_MODE&&isVimeo(urlInput.value.trim());
     vimeoHint.hidden=!showHint;
-    if(showHint)urlInput.setAttribute('aria-describedby','vimeoAuthHint');
+    if(showHint){
+      vimeoHint.textContent=t('vimeoAuthHint');
+      urlInput.setAttribute('aria-describedby','vimeoAuthHint');
+    }
     else urlInput.removeAttribute('aria-describedby');
   }
   if(state.BULK_MODE){
@@ -117,7 +120,10 @@ export function onInput(){
   if(vimeoHint){
     const showHint=!state.BULK_MODE&&isVimeo(v.trim());
     vimeoHint.hidden=!showHint;
-    if(showHint)urlInput.setAttribute('aria-describedby','vimeoAuthHint');
+    if(showHint){
+      vimeoHint.textContent=t('vimeoAuthHint');
+      urlInput.setAttribute('aria-describedby','vimeoAuthHint');
+    }
     else urlInput.removeAttribute('aria-describedby');
   }
   document.getElementById('urlClear').classList.toggle('vis',v.length>0);

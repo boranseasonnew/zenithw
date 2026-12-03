@@ -14,16 +14,27 @@ test('Vimeo detection accepts Vimeo hosts and rejects lookalikes',()=>{
 });
 
 test('URL input shows the hint only for Vimeo and hides it for other platforms',()=>{
-  const hint={hidden:true};
+  const hint={hidden:true,textContent:''};
   const input={value:'',describedBy:'',setAttribute(name,value){if(name==='aria-describedby')this.describedBy=value;},removeAttribute(name){if(name==='aria-describedby')this.describedBy='';}};
   const emptyElement={classList:{toggle(){},remove(){},add(){}},innerHTML:'',offsetWidth:0};
   const state={infoController:null,infoSequence:0,videoInfo:{},lastRadarUrl:'',BULK_MODE:false};
+  let language='en';
+  const translations={
+    tr:'Kimlik doğrulama gerektirdiği için bazı Vimeo videoları indirilemeyebilir.',
+    en:'Some Vimeo videos may not be downloadable because they require authentication.',
+    de:'Einige Vimeo-Videos lassen sich möglicherweise nicht herunterladen, weil sie eine Anmeldung erfordern.',
+    fr:'Certaines vidéos Vimeo ne peuvent pas être téléchargées, car elles nécessitent une authentification.',
+    ru:'Некоторые видео Vimeo может не получиться скачать, поскольку для этого требуется авторизация.',
+    vi:'Một số video trên Vimeo có thể không tải xuống được vì cần xác thực.',
+    zh:'部分 Vimeo 视频可能需要身份验证，因此无法下载。',
+    ja:'認証が必要なため、ダウンロードできない Vimeo 動画もあります。',
+  };
   const context={
     ...state,URL,window:{matchMedia:()=>({matches:false})},document:{
       getElementById:id=>id==='urlInput'?input:id==='vimeoAuthHint'?hint:id==='radarRing'?emptyElement:emptyElement,
       body:{classList:{toggle(){}}},activeElement:null,
     },
-    hideQR(){},fireRadar(){},isValidUrl:url=>/^https?:\/\//.test(url),
+    hideQR(){},fireRadar(){},isValidUrl:url=>/^https?:\/\//.test(url),t:key=>translations[language],
   };
   vm.createContext(context);
   vm.runInContext(moduleSource('input'),context);
@@ -35,16 +46,50 @@ test('URL input shows the hint only for Vimeo and hides it for other platforms',
     ['',true],
   ]){
     input.value=url;
+    language='en';
     context.onInput();
     assert.equal(hint.hidden,expected,url||'empty URL');
     assert.equal(input.describedBy,expected?'':'vimeoAuthHint');
   }
+  input.value='https://vimeo.com/123';
+  language='tr';
+  context.onInput();
+  assert.equal(hint.textContent,translations.tr,'the hint follows the selected language');
 });
 
 test('YouTube host detection remains unchanged',()=>{
   assert.equal(isYT('https://www.youtube.com/watch?v=123'),true);
   assert.equal(isYT('https://youtu.be/123'),true);
   assert.equal(isYT('https://notyoutube.com/watch?v=123'),false);
+});
+
+test('language switching refreshes an already visible Vimeo hint in all eight languages',()=>{
+  const expected={
+    tr:'Kimlik doğrulama gerektirdiği için bazı Vimeo videoları indirilemeyebilir.',
+    en:'Some Vimeo videos may not be downloadable because they require authentication.',
+    de:'Einige Vimeo-Videos lassen sich möglicherweise nicht herunterladen, weil sie eine Anmeldung erfordern.',
+    fr:'Certaines vidéos Vimeo ne peuvent pas être téléchargées, car elles nécessitent une authentification.',
+    ru:'Некоторые видео Vimeo может не получиться скачать, поскольку для этого требуется авторизация.',
+    vi:'Một số video trên Vimeo có thể không tải xuống được vì cần xác thực.',
+    zh:'部分 Vimeo 视频可能需要身份验证，因此无法下载。',
+    ja:'認証が必要なため、ダウンロードできない Vimeo 動画もあります。',
+  };
+  const hint={hidden:false,textContent:'English placeholder',tagName:'P'};
+  const context={
+    LANG:'en',window:{},document:{
+      documentElement:{lang:'en'},body:{classList:{contains:()=>false}},title:'',
+      getElementById:id=>id==='vimeoAuthHint'?hint:null,querySelectorAll:()=>[],
+    },
+    _updateConvBtn(){},renderRemuxSignal(){},renderConvPreflight(){},renderDownloadPlan(){},
+    toolErrorCode:null,
+  };
+  vm.createContext(context);
+  vm.runInContext(moduleSource('language'),context);
+  for(const [language,translation] of Object.entries(expected)){
+    context.LANG=language;
+    context.applyLang();
+    assert.equal(hint.textContent,translation,language);
+  }
 });
 
 test('metadata flow sends Vimeo and normal platform URLs to the backend',async()=>{

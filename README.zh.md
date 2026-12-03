@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://zenithw.space"><img src="assets/web-v17.2.svg" width="116" height="24" alt="ZenithW Web v17.2"></a>
+  <a href="https://zenithw.space"><img src="assets/web-v17.3.svg" width="116" height="24" alt="ZenithW Web v17.3"></a>
   <a href="https://github.com/boranseasonnew/zenithw/releases/latest"><img src="assets/windows-v5.0.0.svg" width="142" height="24" alt="ZenithW Windows v5.0.0"></a>
 </p>
 
@@ -54,13 +54,10 @@ docker compose up -d --build
 
 在浏览器中打开 `http://localhost:8080`：
 
-## 网页版 17.2 更新
-
-- **公共网页应用已停用 Vimeo：**由于部分 Vimeo 链接需要 cookies，且与 yt-dlp 的兼容性不稳定，因此移除了网页端支持。
-- **修正翻译：**AVI 等格式名称以及 Rumble 等平台名称不再被错误翻译。
-- **修复设置快捷链接：**下载面板中的链接现在会直接打开相关的视频设置，而不是“外观”选项卡。
-- **本地化 SEO 元数据：**页面标题和分享预览现在会根据网站语言显示对应内容。
-- **移除应用推广弹窗：**用户输入链接时不再受到弹窗干扰。
+## 网页版 17.3 更新
+- **重新启用 Vimeo 支持：**链接重新进入常规网页下载流程并由 yt-dlp 处理。身份验证或访问限制可能导致部分视频无法下载；不保证持续可用。
+- **修复语言切换：**网页版不再查找旧翻译文件。
+- **更新服务器安全：**Amazon EC2 服务器已更新并应用安全更新。
 
 Windows 和 Android 继续使用各自独立的版本编号；此处版本号仅指网页版。
 ## 项目

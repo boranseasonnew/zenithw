@@ -1,7 +1,7 @@
-const LATEST_UPDATE = {
+const UPDATE_V17_2 = {
   "ver": "v17.2",
-  "latest": true,
-  "dateTr": "24 kas\u0131m 2026",
+  "latest": false,
+  "dateTr": "24 kasım 2026",
   "dateEn": "November 24, 2026",
   "cover": null,
   "titleTr": "Vimeo, daha açık indirme durumu ve güncel altyapı",
@@ -36,6 +36,43 @@ const LATEST_UPDATE = {
   ],
   "outroTr": "Geri bildiriminiz için teşekkürler. Bu sürüm, desteklenen platform adlarını ve arayüz ipuçlarını daha tutarlı hale getirmeye yönelik diğer düzeltmeleri de içeriyor.",
   "outroEn": "Thanks for the feedback. This release also includes related refinements to keep supported-platform names and interface guidance consistent."
+};
+const LATEST_UPDATE = {
+  "ver": "v17.3",
+  "latest": true,
+  "dateTr": "3 aralık 2026",
+  "dateEn": "December 3, 2026",
+  "cover": null,
+  "titleTr": "Vimeo web desteği geri döndü",
+  "titleEn": "Vimeo web support returns",
+  "introTr": [
+    "Vimeo bağlantıları web sürümünde yeniden indirme akışına gönderiliyor ve yt-dlp ile işleniyor. Kimlik doğrulaması isteyen veya başka erişim kısıtları bulunan videolar indirilemeyebilir; bu nedenle her Vimeo bağlantısının bugün ya da gelecekte sürekli çalışacağını garanti etmiyoruz. Bu sürüm ayrıca eski çeviri dosyalarını arayan dil değiştirme akışını düzeltiyor ve Amazon EC2 sunucusuna güvenlik güncellemeleri uyguluyor."
+  ],
+  "introEn": [
+    "Vimeo links are once again sent through the web download flow and processed with yt-dlp. Videos that require authentication or have other access restrictions may still fail, so we cannot guarantee that every Vimeo link will work now or continuously in the future. This release also fixes language switching that searched for outdated translation files and applies security updates to the Amazon EC2 server."
+  ],
+  "sections": [
+    {
+      "hTr": "Vimeo web akışı yeniden etkin",
+      "hEn": "Vimeo web downloads re-enabled",
+      "pTr": "Vimeo bağlantıları artık diğer desteklenen platformlar gibi backend'e gönderiliyor ve yt-dlp üzerinden deneniyor. Bazı videolar kimlik doğrulaması gerektirebilir veya Vimeo tarafından kısıtlanabilir. Bu yüzden desteğin her video için ya da kesintisiz biçimde çalışacağını garanti etmiyoruz.",
+      "pEn": "Vimeo links are now sent to the backend like links from other supported platforms and handled through yt-dlp. Some videos may require authentication or be restricted by Vimeo, so availability is not guaranteed for every video or without interruption."
+    },
+    {
+      "hTr": "Dil değiştirme sorunu giderildi",
+      "hEn": "Language switching fixed",
+      "pTr": "Dil değiştirme akışı artık mevcut diller için eski çeviri dosyası yollarını aramıyor. Dosya referansları güncellendi; dil seçimi mevcut çeviri kaynaklarıyla çalışıyor.",
+      "pEn": "Language switching no longer looks for outdated translation-file paths for the available languages. The file references have been updated so language selection uses the current translation resources."
+    },
+    {
+      "hTr": "Sunucu ve güvenlik güncellemeleri",
+      "hEn": "Server and security updates",
+      "pTr": "Amazon EC2 üzerindeki sunucu güncellendi ve güvenlik güncellemeleri uygulandı.",
+      "pEn": "The server on Amazon EC2 was updated and security updates were applied."
+    }
+  ],
+  "outroTr": "Bu sürümde Vimeo akışı, dil değiştirme ve sunucu güvenliğiyle ilgili bu üç güncelleme yer alıyor.",
+  "outroEn": "This release contains these three updates to Vimeo downloads, language switching and server security."
 };
 const UPDATE_V17_1 = {
   "ver": "v17.1",
@@ -642,8 +679,8 @@ sections:[
 outroTr:'Kısacası v14.1, yönetilen bir platformun rahatlığından kendi sunucumuzun kontrolüne geçiş sürümü. Daha fazla görünürlük ve özgürlük kazandık; karşılığında bakım, maliyet ve erişilebilirlik sorumluluğunu da üstlendik.',
 outroEn:'In short, v14.1 moves ZenithW from the convenience of a managed platform to the control of its own server. We gained visibility and freedom while taking on maintenance, cost, and availability responsibilities.'
 };
-const UPDATE_VERSIONS=['v17.2', 'v17.1', 'v17.0', 'v16.1', 'v16.0', 'v15.9', 'v15.8', 'v15.7', 'v15.6', 'v15.5', 'v15.4', 'v15.3', 'v15.2', 'v15.1', 'v15.0', 'v14.4', 'v14.3', 'v14.2', 'v14.1', 'v14.0', 'v13.8', 'v13.7', 'v13.6', 'v13.5', 'v13.4', 'v13.3', 'v13.2', 'v13.1', 'v13.0', 'v12.9', 'v12.8', 'v12.7', 'v12.6', 'v12.5', 'v12.4', 'v12.3', 'v12.2', 'v12.1', 'v12.0', 'v11.7', 'v11.6', 'v11.5', 'v11.4', 'v11.3', 'v11.2', 'v11.1', 'v11.0', 'v10.9', 'v10.8', 'v10.7', 'v10.6', 'v10.5', 'v10.4', 'v10.3', 'v10.2', 'v10.1', 'v10.0', 'v9.0', 'v8.1', 'v8.0', 'v7.3', 'v7.2', 'v7.1', 'v7.0', 'v6.1', 'v6.0', 'v5.6', 'v5.5', 'v5.4', 'v5.3', 'v5.2', 'v5.1', 'v5.0', 'v4.0'];
-const CURRENT_RELEASES=[LATEST_UPDATE,UPDATE_V17_1,UPDATE_V17_0,UPDATE_V16_1,UPDATE_V16_0,UPDATE_V15_9,UPDATE_V15_8,UPDATE_V15_7,UPDATE_V15_6,UPDATE_V15_5,UPDATE_V15_4,UPDATE_V15_3,UPDATE_V15_2,UPDATE_V15_1,UPDATE_V15_0,UPDATE_V14_4,UPDATE_V14_3,UPDATE_V14_2,UPDATE_V14_1];
+const UPDATE_VERSIONS=['v17.3', 'v17.2', 'v17.1', 'v17.0', 'v16.1', 'v16.0', 'v15.9', 'v15.8', 'v15.7', 'v15.6', 'v15.5', 'v15.4', 'v15.3', 'v15.2', 'v15.1', 'v15.0', 'v14.4', 'v14.3', 'v14.2', 'v14.1', 'v14.0', 'v13.8', 'v13.7', 'v13.6', 'v13.5', 'v13.4', 'v13.3', 'v13.2', 'v13.1', 'v13.0', 'v12.9', 'v12.8', 'v12.7', 'v12.6', 'v12.5', 'v12.4', 'v12.3', 'v12.2', 'v12.1', 'v12.0', 'v11.7', 'v11.6', 'v11.5', 'v11.4', 'v11.3', 'v11.2', 'v11.1', 'v11.0', 'v10.9', 'v10.8', 'v10.7', 'v10.6', 'v10.5', 'v10.4', 'v10.3', 'v10.2', 'v10.1', 'v10.0', 'v9.0', 'v8.1', 'v8.0', 'v7.3', 'v7.2', 'v7.1', 'v7.0', 'v6.1', 'v6.0', 'v5.6', 'v5.5', 'v5.4', 'v5.3', 'v5.2', 'v5.1', 'v5.0', 'v4.0'];
+const CURRENT_RELEASES=[LATEST_UPDATE,UPDATE_V17_2,UPDATE_V17_1,UPDATE_V17_0,UPDATE_V16_1,UPDATE_V16_0,UPDATE_V15_9,UPDATE_V15_8,UPDATE_V15_7,UPDATE_V15_6,UPDATE_V15_5,UPDATE_V15_4,UPDATE_V15_3,UPDATE_V15_2,UPDATE_V15_1,UPDATE_V15_0,UPDATE_V14_4,UPDATE_V14_3,UPDATE_V14_2,UPDATE_V14_1];
 let UPDATES=[...CURRENT_RELEASES];
 let archivePromise=null;
 let archiveLoaded=false;

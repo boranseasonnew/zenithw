@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://zenithw.space"><img src="assets/web-v17.2.svg" width="116" height="24" alt="ZenithW Web v17.2"></a>
+  <a href="https://zenithw.space"><img src="assets/web-v17.3.svg" width="116" height="24" alt="ZenithW Web v17.3"></a>
   <a href="https://github.com/boranseasonnew/zenithw/releases/latest"><img src="assets/windows-v5.0.0.svg" width="142" height="24" alt="ZenithW Windows v5.0.0"></a>
 </p>
 
@@ -54,13 +54,10 @@ docker compose up -d --build
 
 ブラウザで `http://localhost:8080` を開きます：
 
-## Web 17.2の新機能
-
-- **公開Web版でVimeoを無効化：**一部のVimeoリンクではCookieが必要で、yt-dlpとの互換性も安定しないため、Web版の対応を終了しました。
-- **翻訳を修正：**AVIなどの形式名やRumbleなどのプラットフォーム名が誤って翻訳されなくなりました。
-- **設定リンクを修正：**ダウンロードパネルのリンクから「外観」タブではなく、該当する動画設定を直接開けるようになりました。
-- **SEOメタデータを各言語に対応：**ページタイトルと共有プレビューに、それぞれのサイト言語が正しく反映されます。
-- **アプリ紹介ポップアップを削除：**リンク入力中に表示されなくなりました。
+## Web 17.3 の更新内容
+- **Vimeo 対応を再開：**リンクを通常のウェブダウンロード処理に戻し、yt-dlp で処理します。認証やアクセス制限で取得できない動画があり、継続稼働は保証できません。
+- **言語切り替えを修正：**古い翻訳ファイルを探さないようにしました。
+- **サーバーのセキュリティを更新：**Amazon EC2 サーバーを更新し、セキュリティ更新を適用しました。
 
 WindowsとAndroidはそれぞれ独自のバージョン番号を維持します。この番号はWeb版のバージョンです。
 ## プロジェクト

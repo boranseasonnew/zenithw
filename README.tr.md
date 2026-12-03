@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://zenithw.space"><img src="assets/web-v17.2.svg" width="116" height="24" alt="ZenithW Web v17.2"></a>
+  <a href="https://zenithw.space"><img src="assets/web-v17.3.svg" width="116" height="24" alt="ZenithW Web v17.3"></a>
   <a href="https://github.com/boranseasonnew/zenithw/releases/latest"><img src="assets/windows-v5.0.0.svg" width="142" height="24" alt="ZenithW Windows v5.0.0"></a>
 </p>
 
@@ -54,13 +54,10 @@ docker compose up -d --build
 
 Tarayıcında `http://localhost:8080` adresini aç:
 
-## Web 17.2 ile neler değişti?
-
-- **Vimeo web sürümünden kaldırıldı:** Bazı Vimeo bağlantılarının çerez gerektirmesi ve yt-dlp uyumluluğunun tutarsız olması nedeniyle herkese açık web uygulamasında Vimeo desteği devre dışı bırakıldı.
-- **Çeviri düzeltmeleri:** AVI gibi biçim adları ve Rumble gibi platform isimleri artık yanlış çevrilmiyor.
-- **Ayarlar kısayolu düzeltildi:** İndirme panelindeki bağlantı artık Görünüm yerine ilgili Video ayarlarını açıyor.
-- **Yerelleştirilmiş SEO metaverileri:** Sayfa başlıkları ve sosyal önizlemeler her dil için doğru dili kullanıyor.
-- **Uygulama tanıtım penceresi kaldırıldı:** Kullanıcı bağlantı girerken artık araya girmiyor.
+## Web 17.3 ile neler değişti?
+- **Vimeo desteği yeniden etkin:** bağlantılar normal web indirme akışı ve yt-dlp üzerinden işleniyor. Kimlik doğrulaması veya başka erişim kısıtları olan videolar indirilemeyebilir; kesintisiz çalışma garantisi yoktur.
+- **Dil değiştirme sorunu giderildi:** web uygulaması artık eski çeviri dosyalarını aramıyor.
+- **Sunucu güvenliği güncellendi:** Amazon EC2 sunucusu güncellendi ve güvenlik güncellemeleri uygulandı.
 
 Windows ve Android kendi bağımsız sürüm numaralarını korur; bu sürüm etiketi web sürümünü belirtir.
 ## Proje

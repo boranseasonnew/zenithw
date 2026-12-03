@@ -1,97 +1,94 @@
 <!DOCTYPE html>
 <html lang="ja" data-static-language="ja" data-localized-route="/updates">
 <head>
-<link rel="stylesheet" href="/cache-assets/site-language.750ddfc30c31.css">
-<script src="/cache-assets/site-language.37199acd1109.js"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title id="pgTitle">v17.2 — Vimeo の案内、明確なダウンロード状況、ツールの更新 — ZenithW</title>
-<meta name="description" id="pgDesc" content="v17.2 — Vimeo の案内、明確なダウンロード状況、ツールの更新 — ZenithW. Vimeo のリンクでは、ダウンロードを試みる前に現在の制限をウェブ版で説明するようになりました。また、yt-dlp を最新の安定版に更新し、最近のユーザー意見を反映した画面上の改善もまとめています。">
+<title id="pgTitle">v17.3 — Vimeo のウェブ対応を再開 — ZenithW</title>
+<meta name="description" id="pgDesc" content="v17.3 — Vimeo のウェブ対応を再開 — ZenithW. Vimeo のリンクをウェブ版のダウンロード処理へ再び送信し、yt-dlp で処理するようにしました。認証が必要な動画や、ほかのアクセス制限がある動画はダウンロードできない場合があります。すべての Vimeo リンクが現在または今後も継続して動作する保証はありません。また、古い翻訳ファイルを探していた言語切り替えの問題を修正し、Amazon EC2 サーバーにセキュリ">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#101012">
 <link rel="icon" href="/favicon.ico">
 <link href="/cache-assets/fonts.4ed1cddfa4da.css" rel="stylesheet">
 <link rel="stylesheet" href="/cache-assets/updates.2590c4fa45bd.css">
 <link rel="stylesheet" href="/cache-assets/site-shell.8774e697ef53.css">
-<script src="/version.js?v=17.2" defer></script>
+<script src="/version.js?v=17.3" defer></script>
 <!-- generated SEO metadata -->
 <link rel="canonical" href="https://zenithw.space/ja/updates">
 <link rel="alternate" hreflang="tr" href="https://zenithw.space/updates">
 <link rel="alternate" hreflang="en" href="https://zenithw.space/en/updates">
-<link rel="alternate" hreflang="de" href="https://zenithw.space/de/updates">
 <link rel="alternate" hreflang="fr" href="https://zenithw.space/fr/updates">
+<link rel="alternate" hreflang="de" href="https://zenithw.space/de/updates">
 <link rel="alternate" hreflang="ru" href="https://zenithw.space/ru/updates">
 <link rel="alternate" hreflang="vi" href="https://zenithw.space/vi/updates">
 <link rel="alternate" hreflang="zh-CN" href="https://zenithw.space/zh/updates">
 <link rel="alternate" hreflang="ja" href="https://zenithw.space/ja/updates">
 <link rel="alternate" hreflang="x-default" href="https://zenithw.space/updates">
 <meta property="og:type" content="website">
-<meta property="og:title" content="v17.2 — Vimeo の案内、明確なダウンロード状況、ツールの更新 — ZenithW">
-<meta property="og:description" content="v17.2 — Vimeo の案内、明確なダウンロード状況、ツールの更新 — ZenithW. Vimeo のリンクでは、ダウンロードを試みる前に現在の制限をウェブ版で説明するようになりました。また、yt-dlp を最新の安定版に更新し、最近のユーザー意見を反映した画面上の改善もまとめています。">
+<meta property="og:title" content="v17.3 — Vimeo のウェブ対応を再開 — ZenithW">
+<meta property="og:description" content="v17.3 — Vimeo のウェブ対応を再開 — ZenithW. Vimeo のリンクをウェブ版のダウンロード処理へ再び送信し、yt-dlp で処理するようにしました。認証が必要な動画や、ほかのアクセス制限がある動画はダウンロードできない場合があります。すべての Vimeo リンクが現在または今後も継続して動作する保証はありません。また、古い翻訳ファイルを探していた言語切り替えの問題を修正し、Amazon EC2 サーバーにセキュリ">
 <meta property="og:url" content="https://zenithw.space/ja/updates">
 <meta property="og:site_name" content="ZenithW">
 <meta property="og:locale" content="ja_JP">
 <meta property="og:image" content="https://zenithw.space/zenithw.png">
 <meta property="og:image:alt" content="ZenithW">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="v17.2 — Vimeo の案内、明確なダウンロード状況、ツールの更新 — ZenithW">
-<meta name="twitter:description" content="v17.2 — Vimeo の案内、明確なダウンロード状況、ツールの更新 — ZenithW. Vimeo のリンクでは、ダウンロードを試みる前に現在の制限をウェブ版で説明するようになりました。また、yt-dlp を最新の安定版に更新し、最近のユーザー意見を反映した画面上の改善もまとめています。">
+<meta name="twitter:title" content="v17.3 — Vimeo のウェブ対応を再開 — ZenithW">
+<meta name="twitter:description" content="v17.3 — Vimeo のウェブ対応を再開 — ZenithW. Vimeo のリンクをウェブ版のダウンロード処理へ再び送信し、yt-dlp で処理するようにしました。認証が必要な動画や、ほかのアクセス制限がある動画はダウンロードできない場合があります。すべての Vimeo リンクが現在または今後も継続して動作する保証はありません。また、古い翻訳ファイルを探していた言語切り替えの問題を修正し、Amazon EC2 サーバーにセキュリ">
 <meta name="twitter:image" content="https://zenithw.space/zenithw.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://zenithw.space/#organization","name":"ZenithW","url":"https://zenithw.space/","logo":"https://zenithw.space/zenithw.png","sameAs":["https://github.com/boranseasonnew/zenithw","https://www.instagram.com/zenithwonline/","https://t.me/zenithwon"]},{"@type":"WebSite","@id":"https://zenithw.space/#website","name":"ZenithW","url":"https://zenithw.space/","inLanguage":["tr","en","de","fr","ru","vi","zh-CN","ja"],"publisher":{"@id":"https://zenithw.space/#organization"}},{"@type":"WebPage","@id":"https://zenithw.space/ja/updates#webpage","name":"v17.2 — Vimeo の案内、明確なダウンロード状況、ツールの更新 — ZenithW","description":"v17.2 — Vimeo の案内、明確なダウンロード状況、ツールの更新 — ZenithW. Vimeo のリンクでは、ダウンロードを試みる前に現在の制限をウェブ版で説明するようになりました。また、yt-dlp を最新の安定版に更新し、最近のユーザー意見を反映した画面上の改善もまとめています。","url":"https://zenithw.space/ja/updates","inLanguage":"ja","isPartOf":{"@id":"https://zenithw.space/#website"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://zenithw.space/ja/"},{"@type":"ListItem","position":2,"name":"アップデート","item":"https://zenithw.space/ja/updates"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://zenithw.space/#organization","name":"ZenithW","url":"https://zenithw.space/","logo":"https://zenithw.space/zenithw.png","sameAs":["https://github.com/boranseasonnew/zenithw","https://www.instagram.com/zenithwonline/","https://t.me/zenithwon"]},{"@type":"WebSite","@id":"https://zenithw.space/#website","name":"ZenithW","url":"https://zenithw.space/","inLanguage":["tr","en","fr","de","ru","vi","zh-CN","ja"],"publisher":{"@id":"https://zenithw.space/#organization"}},{"@type":"WebPage","@id":"https://zenithw.space/ja/updates#webpage","name":"v17.3 — Vimeo のウェブ対応を再開 — ZenithW","description":"v17.3 — Vimeo のウェブ対応を再開 — ZenithW. Vimeo のリンクをウェブ版のダウンロード処理へ再び送信し、yt-dlp で処理するようにしました。認証が必要な動画や、ほかのアクセス制限がある動画はダウンロードできない場合があります。すべての Vimeo リンクが現在または今後も継続して動作する保証はありません。また、古い翻訳ファイルを探していた言語切り替えの問題を修正し、Amazon EC2 サーバーにセキュリ","url":"https://zenithw.space/ja/updates","inLanguage":"ja","isPartOf":{"@id":"https://zenithw.space/#website"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://zenithw.space/ja/"},{"@type":"ListItem","position":2,"name":"アップデート","item":"https://zenithw.space/ja/updates"}]}]}</script>
 <!-- end generated SEO metadata -->
 </head>
 <body class="updates-page">
-<a class="upd-skip" id="updSkip" href="#releaseArticle" data-l10n="{&quot;text:0&quot;:&quot;Güncelleme notlarına geç&quot;}">リリースノートにスキップ</a>
+<a class="upd-skip" id="updSkip" href="#releaseArticle">リリースノートにスキップ</a>
 <main class="upd-shell">
-  <nav class="upd-site-header" aria-label="ページナビゲーション" data-l10n="{&quot;aria-label&quot;:&quot;Sayfa navigasyonu&quot;}">
-    <a href="/ja/" class="upd-brand" aria-label="ZenithW ホームページ" data-l10n="{&quot;aria-label&quot;:&quot;ZenithW ana sayfa&quot;}"><img src="/zenithw.png" alt="" width="34" height="34">ZenithW</a>
+  <nav class="upd-site-header" aria-label="ページナビゲーション">
+    <a href="/ja/" class="upd-brand" aria-label="ZenithW ホームページ"><img src="/zenithw.png" alt="" width="34" height="34">ZenithW</a>
     <div class="upd-header-actions">
-      <a href="/ja/" class="upd-home-link" aria-label="ホームページ" data-l10n="{&quot;aria-label&quot;:&quot;Ana sayfa&quot;}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg><span id="pgBack" data-l10n="{&quot;text:0&quot;:&quot;ana sayfa&quot;}">ホーム</span></a>
+      <a href="/ja/" class="upd-home-link" aria-label="ホームページ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg><span id="pgBack">ホーム</span></a>
     </div>
   </nav>
 
   <header class="upd-page-intro">
-    <span class="upd-eyebrow" id="updEyebrow" data-l10n="{&quot;text:0&quot;:&quot;ZENITHW / SÜRÜM NOTLARI&quot;}">ZENITHW / リリースノート</span>
-    <h1 id="updPageTitle" data-l10n="{&quot;text:0&quot;:&quot;Güncellemeler&quot;}">アップデート</h1>
-    <p id="updPageLead" data-l10n="{&quot;text:0&quot;:&quot;Yeni özellikler, düzeltmeler ve küçük iyileştirmeler. Her sürümde neyin değiştiğini burada açıkça anlatıyoruz.&quot;}">新機能、修正、思慮深い改善。各リリースで何が変更されたのかを明確に記録します。</p>
+    <span class="upd-eyebrow" id="updEyebrow">ZENITHW / リリースノート</span>
+    <h1 id="updPageTitle">アップデート</h1>
+    <p id="updPageLead">新機能、修正、思慮深い改善。各リリースで何が変更されたのかを明確に記録します。</p>
   </header>
 
     <div class="upd-reading-layout">
     <aside class="upd-contents">
-      <p class="upd-contents-heading" id="updArchiveHeading" data-l10n="{&quot;text:0&quot;:&quot;Son sürümler&quot;}">最近のバージョン</p>
-      <nav class="upd-recent" id="updRecent" aria-label="最近のバージョン" data-l10n="{&quot;aria-label&quot;:&quot;Son sürümler&quot;}"><a href="/ja/updates" aria-current="page"><span>v17.2</span><span class="upd-archive-title" data-l10n="{&quot;text:0&quot;:&quot;Vimeo, daha açık indirme durumu ve güncel altyapı&quot;}">Vimeo の案内、明確なダウンロード状況、ツールの更新</span></a><a href="/ja/updates"><span>v17.1</span><span class="upd-archive-title" data-l10n="{&quot;text:0&quot;:&quot;Yeni araçlar, daha iyi medya kontrolü&quot;}">新しいツールと、より細かなメディア操作</span></a><a href="/ja/updates/v17.0/"><span>v17.0</span><span class="upd-archive-title" data-l10n="{&quot;text:0&quot;:&quot;Daha akıcı medya araçları, daha sağlam bir ZenithW&quot;}">メディア操作をもっとスムーズに、ZenithWをもっと堅実に</span></a><a href="/ja/updates/v16.1/"><span>v16.1</span><span class="upd-archive-title" data-l10n="{&quot;text:0&quot;:&quot;Zenith Type: ritmini bul&quot;}">Zenith Type：自分のリズムを見つけよう</span></a><a href="/ja/updates/v16.0/"><span>v16.0</span><span class="upd-archive-title" data-l10n="{&quot;text:0&quot;:&quot;Sesini ayır. ZenithW ile devam et.&quot;}">音を分けて、ZenithWで次のステップへ。</span></a><a href="/ja/updates/v15.9/"><span>v15.9</span><span class="upd-archive-title" data-l10n="{&quot;text:0&quot;:&quot;Yeni indirmeler. Daha net bir ZenithW.&quot;}">新しいダウンロード。もっと分かりやすい ZenithW。</span></a><a href="/ja/updates/v15.8/"><span>v15.8</span><span class="upd-archive-title" data-l10n="{&quot;text:0&quot;:&quot;İndirmeler tek bir yerde&quot;}">ダウンロードをひとつの場所に</span></a><a href="/ja/updates/v15.7/"><span>v15.7</span><span class="upd-archive-title" data-l10n="{&quot;text:0&quot;:&quot;Daha anlaşılır uyarılar&quot;}">分かりやすいお知らせ</span></a></nav>
+      <p class="upd-contents-heading" id="updArchiveHeading">最近のバージョン</p>
+      <nav class="upd-recent" id="updRecent" aria-label="最近のバージョン"><a href="/ja/updates" aria-current="page"><span>v17.3</span><span class="upd-archive-title">Vimeo のウェブ対応を再開</span></a><a href="/ja/updates/v17.2/"><span>v17.2</span><span class="upd-archive-title">Vimeo の案内、明確なダウンロード状況、ツールの更新</span></a><a href="/ja/updates"><span>v17.1</span><span class="upd-archive-title">新しいツールと、より細かなメディア操作</span></a><a href="/ja/updates/v17.0/"><span>v17.0</span><span class="upd-archive-title">メディア操作をもっとスムーズに、ZenithWをもっと堅実に</span></a><a href="/ja/updates/v16.1/"><span>v16.1</span><span class="upd-archive-title">Zenith Type：自分のリズムを見つけよう</span></a><a href="/ja/updates/v16.0/"><span>v16.0</span><span class="upd-archive-title">音を分けて、ZenithWで次のステップへ。</span></a><a href="/ja/updates/v15.9/"><span>v15.9</span><span class="upd-archive-title">新しいダウンロード。もっと分かりやすい ZenithW。</span></a><a href="/ja/updates/v15.8/"><span>v15.8</span><span class="upd-archive-title">ダウンロードをひとつの場所に</span></a></nav>
       <div class="upd-contents-divider"></div>
-      <p class="upd-contents-heading" id="updContentsHeading" data-l10n="{&quot;text:0&quot;:&quot;Bu sürümde&quot;}">このリリースでは</p>
-      <nav id="updContents" aria-label="リリースセクション" data-l10n="{&quot;aria-label&quot;:&quot;Güncelleme bölümleri&quot;}"><a href="#release-section-1" data-l10n="{&quot;text:1&quot;:&quot;Vimeo durumunu baştan öğren&quot;}"><span aria-hidden="true">01</span>Vimeo の制限を事前に確認</a><a href="#release-section-2" data-l10n="{&quot;text:1&quot;:&quot;yt-dlp stable sürüme güncellendi&quot;}"><span aria-hidden="true">02</span>yt-dlp を最新の安定版に更新</a><a href="#release-section-3" data-l10n="{&quot;text:1&quot;:&quot;Ana sayfa geri bildirimleri&quot;}"><span aria-hidden="true">03</span>フィードバックを反映したホーム画面の改善</a></nav>
-      <p class="upd-read-hint" id="updReadHint" data-l10n="{&quot;text:0&quot;:&quot;Kaydır, yenilikleri keşfet&quot;}">スクロールして何が変更されたかを確認してください</p>
+      <p class="upd-contents-heading" id="updContentsHeading">このリリースでは</p>
+      <nav id="updContents" aria-label="リリースセクション"><a href="#release-section-1"><span aria-hidden="true">01</span>Vimeo のウェブダウンロードを再開</a><a href="#release-section-2"><span aria-hidden="true">02</span>言語切り替えを修正</a><a href="#release-section-3"><span aria-hidden="true">03</span>サーバーとセキュリティの更新</a></nav>
+      <p class="upd-read-hint" id="updReadHint">スクロールして何が変更されたかを確認してください</p>
     </aside>
     <article class="upd-article" aria-labelledby="updPostTitle">
   <section class="upd-hero" id="releaseArticle" tabindex="-1">
       <div class="upd-top-row">
-        <span class="upd-ver-badge" id="updBadge">v17.2</span>
-        <span class="upd-top-date" id="updDate">24 kasım 2026</span>
-        <div class="upd-pick"><select id="verPicker" aria-label="Sürüm seç" onchange="jumpTo(this.value)"><option value="v17.2" selected>v17.2</option><option value="v17.1">v17.1</option><option value="v17.0">v17.0</option><option value="v16.1">v16.1</option><option value="v16.0">v16.0</option><option value="v15.9">v15.9</option><option value="v15.8">v15.8</option><option value="v15.7">v15.7</option><option value="v15.6">v15.6</option><option value="v15.5">v15.5</option><option value="v15.4">v15.4</option><option value="v15.3">v15.3</option><option value="v15.2">v15.2</option><option value="v15.1">v15.1</option><option value="v15.0">v15.0</option><option value="v14.4">v14.4</option><option value="v14.3">v14.3</option><option value="v14.2">v14.2</option><option value="v14.1">v14.1</option><option value="v14.0">v14.0</option><option value="v13.8">v13.8</option><option value="v13.7">v13.7</option><option value="v13.6">v13.6</option><option value="v13.5">v13.5</option><option value="v13.4">v13.4</option><option value="v13.3">v13.3</option><option value="v13.2">v13.2</option><option value="v13.1">v13.1</option><option value="v13.0">v13.0</option><option value="v12.9">v12.9</option><option value="v12.8">v12.8</option><option value="v12.7">v12.7</option><option value="v12.6">v12.6</option><option value="v12.5">v12.5</option><option value="v12.4">v12.4</option><option value="v12.3">v12.3</option><option value="v12.2">v12.2</option><option value="v12.1">v12.1</option><option value="v12.0">v12.0</option><option value="v11.7">v11.7</option><option value="v11.6">v11.6</option><option value="v11.5">v11.5</option><option value="v11.4">v11.4</option><option value="v11.3">v11.3</option><option value="v11.2">v11.2</option><option value="v11.1">v11.1</option><option value="v11.0">v11.0</option><option value="v10.9">v10.9</option><option value="v10.8">v10.8</option><option value="v10.7">v10.7</option><option value="v10.6">v10.6</option><option value="v10.5">v10.5</option><option value="v10.4">v10.4</option><option value="v10.3">v10.3</option><option value="v10.2">v10.2</option><option value="v10.1">v10.1</option><option value="v10.0">v10.0</option><option value="v9.0">v9.0</option><option value="v8.1">v8.1</option><option value="v8.0">v8.0</option><option value="v7.3">v7.3</option><option value="v7.2">v7.2</option><option value="v7.1">v7.1</option><option value="v7.0">v7.0</option><option value="v6.1">v6.1</option><option value="v6.0">v6.0</option><option value="v5.6">v5.6</option><option value="v5.5">v5.5</option><option value="v5.4">v5.4</option><option value="v5.3">v5.3</option><option value="v5.2">v5.2</option><option value="v5.1">v5.1</option><option value="v5.0">v5.0</option><option value="v4.0">v4.0</option></select></div>
+        <span class="upd-ver-badge" id="updBadge">v17.3</span>
+        <span class="upd-top-date" id="updDate">3 aralık 2026</span>
+        <div class="upd-pick"><select id="verPicker" aria-label="Sürüm seç" onchange="jumpTo(this.value)"><option value="v17.3" selected>v17.3</option><option value="v17.2">v17.2</option><option value="v17.1">v17.1</option><option value="v17.0">v17.0</option><option value="v16.1">v16.1</option><option value="v16.0">v16.0</option><option value="v15.9">v15.9</option><option value="v15.8">v15.8</option><option value="v15.7">v15.7</option><option value="v15.6">v15.6</option><option value="v15.5">v15.5</option><option value="v15.4">v15.4</option><option value="v15.3">v15.3</option><option value="v15.2">v15.2</option><option value="v15.1">v15.1</option><option value="v15.0">v15.0</option><option value="v14.4">v14.4</option><option value="v14.3">v14.3</option><option value="v14.2">v14.2</option><option value="v14.1">v14.1</option><option value="v14.0">v14.0</option><option value="v13.8">v13.8</option><option value="v13.7">v13.7</option><option value="v13.6">v13.6</option><option value="v13.5">v13.5</option><option value="v13.4">v13.4</option><option value="v13.3">v13.3</option><option value="v13.2">v13.2</option><option value="v13.1">v13.1</option><option value="v13.0">v13.0</option><option value="v12.9">v12.9</option><option value="v12.8">v12.8</option><option value="v12.7">v12.7</option><option value="v12.6">v12.6</option><option value="v12.5">v12.5</option><option value="v12.4">v12.4</option><option value="v12.3">v12.3</option><option value="v12.2">v12.2</option><option value="v12.1">v12.1</option><option value="v12.0">v12.0</option><option value="v11.7">v11.7</option><option value="v11.6">v11.6</option><option value="v11.5">v11.5</option><option value="v11.4">v11.4</option><option value="v11.3">v11.3</option><option value="v11.2">v11.2</option><option value="v11.1">v11.1</option><option value="v11.0">v11.0</option><option value="v10.9">v10.9</option><option value="v10.8">v10.8</option><option value="v10.7">v10.7</option><option value="v10.6">v10.6</option><option value="v10.5">v10.5</option><option value="v10.4">v10.4</option><option value="v10.3">v10.3</option><option value="v10.2">v10.2</option><option value="v10.1">v10.1</option><option value="v10.0">v10.0</option><option value="v9.0">v9.0</option><option value="v8.1">v8.1</option><option value="v8.0">v8.0</option><option value="v7.3">v7.3</option><option value="v7.2">v7.2</option><option value="v7.1">v7.1</option><option value="v7.0">v7.0</option><option value="v6.1">v6.1</option><option value="v6.0">v6.0</option><option value="v5.6">v5.6</option><option value="v5.5">v5.5</option><option value="v5.4">v5.4</option><option value="v5.3">v5.3</option><option value="v5.2">v5.2</option><option value="v5.1">v5.1</option><option value="v5.0">v5.0</option><option value="v4.0">v4.0</option></select></div>
       </div>
-      <h2 class="upd-post-title" id="updPostTitle" data-l10n="{&quot;text:0&quot;:&quot;Vimeo, daha açık indirme durumu ve güncel altyapı&quot;}">Vimeo の案内、明確なダウンロード状況、ツールの更新</h2>
+      <h2 class="upd-post-title" id="updPostTitle">Vimeo のウェブ対応を再開</h2>
       <figure class="upd-cover" id="updCover" hidden><img id="updCoverImg" alt="" loading="eager" decoding="async"></figure>
       <div class="upd-anma" id="updAnma"></div>
   </section>
 
 
-      <div class="upd-intro" id="updIntro"><p data-l10n="{&quot;text:0&quot;:&quot;Vimeo bağlantıları için web sürümü artık indirme denemesi başlatmadan önce durumu açıkça anlatıyor. Bu sürüm ayrıca yt-dlp bağımlılığını güncel stable sürüme taşıyor ve son kullanıcı geri bildirimlerinden gelen arayüz iyileştirmelerini bir araya getiriyor.&quot;}">Vimeo のリンクでは、ダウンロードを試みる前に現在の制限をウェブ版で説明するようになりました。また、yt-dlp を最新の安定版に更新し、最近のユーザー意見を反映した画面上の改善もまとめています。</p>
-<p data-l10n="{&quot;text:0&quot;:&quot;Bu web sürümü yeniliğidir. Vimeo erişiminin değişeceği veya her bağlantının indirilebileceği anlamına gelmez. Windows ve Android uygulamalarındaki gömülü tarayıcıda Vimeo oturumu açma yöntemi denenmemiştir; çalışacağı garanti edilmez. Oturum çerezleri cihazda kalır ve Vimeo’ya kimlik doğrulaması için gönderilir.&quot;}">これはウェブ版の更新です。Vimeo へのアクセスが変わったことや、すべてのリンクをダウンロードできることを意味するものではありません。Windows または Android アプリの内蔵ブラウザーで Vimeo にログインする方法は未テストで、動作を保証できません。セッション Cookie は端末内に保存され、認証のため Vimeo に送信されます。</p></div>
-      <div id="updSections"><section class="upd-section" id="release-section-1"><h3 data-l10n="{&quot;text:0&quot;:&quot;Vimeo durumunu baştan öğren&quot;}">Vimeo の制限を事前に確認</h3><p data-l10n="{&quot;text:0&quot;:&quot;Geçerli bir Vimeo adresinde Continue düğmesine basıldığında indirme penceresi yerine açıklama açılır; web servisine analiz isteği gönderilmez. Açıklama, Windows ve Android uygulama bağlantılarını da içerir. Ekip, yt-dlp stable güncellemelerini takip edip Vimeo desteğini yeniden değerlendirecek.&quot;}">有効な Vimeo URL で「続行」を押すと、ダウンロード画面の代わりに案内を表示し、ウェブサービスへ解析リクエストを送りません。案内には Windows と Android アプリへのリンクもあります。yt-dlp の安定版更新を追い、Vimeo の対応状況を改めて確認します。</p></section>
-<section class="upd-section" id="release-section-2"><h3 data-l10n="{&quot;text:0&quot;:&quot;yt-dlp stable sürüme güncellendi&quot;}">yt-dlp を最新の安定版に更新</h3><p data-l10n="{&quot;text:0&quot;:&quot;Backend bağımlılık kilidi yt-dlp 2026.11.23 sürümüne yükseltildi. Bu, bağımlılık güncellemesidir; Vimeo bağlantılarının artık çalıştığı iddiası değildir. Yeni sürüm, backend paketleri güncellendiğinde etkinleşir.&quot;}">バックエンドの依存関係ロックを yt-dlp 2026.11.23 に更新しました。これは依存関係の更新であり、Vimeo のリンクが動作するようになったという意味ではありません。バックエンドのパッケージ更新後に新しいバージョンが有効になります。</p></section>
-<section class="upd-section" id="release-section-3"><h3 data-l10n="{&quot;text:0&quot;:&quot;Ana sayfa geri bildirimleri&quot;}">フィードバックを反映したホーム画面の改善</h3><p data-l10n="{&quot;text:0&quot;:&quot;Ana sayfada kendiliğinden açılan uygulama tanıtım penceresi kaldırıldı. Vimeo açıklaması yalnızca kullanıcı bağlantıyı göndermeyi seçtiğinde görünür. İngilizce ana sayfanın paylaşım başlığı ve önizleme bilgileri de İngilizce varsayılanlarla eşitlendi.&quot;}">ホーム画面で自動表示されていたアプリ案内を削除しました。Vimeo の案内はリンク送信を選んだ後にのみ表示されます。英語ホーム画面のタイトルとプレビュー用メタデータも英語に統一しました。</p></section></div>
-      <div class="upd-outro" id="updOutro" data-l10n="{&quot;text:0&quot;:&quot;Geri bildiriminiz için teşekkürler. Bu sürüm, desteklenen platform adlarını ve arayüz ipuçlarını daha tutarlı hale getirmeye yönelik diğer düzeltmeleri de içeriyor.&quot;}">フィードバックをありがとうございます。このリリースには、対応プラットフォーム名と画面上の案内をより一貫させる改善も含まれています。</div>
-      <div class="upd-signoff" id="updSignoff" data-l10n="{&quot;text:0&quot;:&quot;ZenithW · sürüm notları&quot;}">ZenithW · リリースノート</div>
-      <nav class="upd-nav-row" id="updNavRow" aria-label="リリースナビゲーション" data-l10n="{&quot;aria-label&quot;:&quot;Sürüm gezinmesi&quot;}"><span aria-hidden="true"></span><a class="upd-nav-link next" href="/ja/updates/v17.1/"><span class="upd-nav-label" data-l10n="{&quot;text:0&quot;:&quot;eski sürüm&quot;}">年上の</span>v17.1 →</a></nav>
+      <div class="upd-intro" id="updIntro"><p>Vimeo のリンクをウェブ版のダウンロード処理へ再び送信し、yt-dlp で処理するようにしました。認証が必要な動画や、ほかのアクセス制限がある動画はダウンロードできない場合があります。すべての Vimeo リンクが現在または今後も継続して動作する保証はありません。また、古い翻訳ファイルを探していた言語切り替えの問題を修正し、Amazon EC2 サーバーにセキュリティ更新を適用しました。</p></div>
+      <div id="updSections"><section class="upd-section" id="release-section-1"><h3>Vimeo のウェブダウンロードを再開</h3><p>Vimeo のリンクは、ほかの対応プラットフォームと同様にバックエンドへ送信し、yt-dlp で処理します。認証が必要な動画や Vimeo 側で制限されている動画は取得できない場合があります。すべての動画での対応や継続的な稼働は保証できません。</p></section>
+<section class="upd-section" id="release-section-2"><h3>言語切り替えを修正</h3><p>言語の切り替えで、利用可能な言語の古い翻訳ファイルパスを探さないよう修正しました。参照先を更新し、現在の翻訳リソースを使うようにしました。</p></section>
+<section class="upd-section" id="release-section-3"><h3>サーバーとセキュリティの更新</h3><p>Amazon EC2 上のサーバーを更新し、セキュリティ更新を適用しました。</p></section></div>
+      <div class="upd-outro" id="updOutro">このリリースでは、Vimeo のダウンロード、言語切り替え、サーバーセキュリティに関する3つの更新を行いました。</div>
+      <div class="upd-signoff" id="updSignoff">ZenithW · リリースノート</div>
+      <nav class="upd-nav-row" id="updNavRow" aria-label="リリースナビゲーション"><span aria-hidden="true"></span><a class="upd-nav-link next" href="/ja/updates/v17.2/"><span class="upd-nav-label">年上の</span>v17.2 →</a></nav>
     </article>
   </div>
 </main>
 
 <div id="siteBottomNav" data-active="updates"></div>
-<script src="/cache-assets/updates-core.04fd7899492c.js" defer></script>
-<script src="/site-shell.js?v=17.2-tools" defer></script>
+<script src="/cache-assets/updates-core.1e21e7e99e48.js"></script>
+<script src="/site-shell.js?v=14.3"></script>
 </body>
 </html>

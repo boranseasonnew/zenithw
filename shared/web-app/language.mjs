@@ -9,7 +9,7 @@ import {state} from './state.mjs';
 export const TX={
   tr:{
     homeDocumentTitle:'Ücretsiz Video İndirici: TikTok, Instagram | ZenithW',
-    vimeoAuthHint:'Some Vimeo videos may not be downloadable because they require authentication.',
+    vimeoAuthHint:'Kimlik doğrulama gerektirdiği için bazı Vimeo videoları indirilemeyebilir.',
     youtubeAppCloseLabel:'Kapat',
     placeholder:'video bağlantısını buraya bırak',bulkPlaceholder:'linkleri her satıra bir tane olacak şekilde yapıştır... (Enter ile indir, Shift+Enter ile yeni satır)',modeAutoTxt:'otomatik',modeAudioTxt:'ses',modeMuteTxt:'sessiz',bulkToggleTxt:'çoklu indirme',paste:'yapıştır',continueBtn:'devam et',homeStatusTxt:'hizmet aktif',homeActivityTitle:'son aktiviteler',homeActivityAllTxt:'tümünü gör',homeActivityEmpty:'henüz bu tarayıcıda bir indirme yok',
     vcDl:'indir',dlBtn:'indir',dlCancel:'iptal',dlAnalysisKicker:'hazır',dlAnalysisTitle:'İndirmeye hazır',dlAnalysisDesc:'Bağlantı analiz edildi. Kalite ve ses tercihlerini Ayarlar’dan değiştirebilirsin.',dlThumbActionTxt:'kapak görseli',dlSettingsTxt:'ayarlar',dlPlanLabel:'indirme planı',dlPlanVideo:'video planı',dlPlanAudio:'ses planı',dlPlanFallback:'Kaynakta yoksa en yakın güvenli seçenek kullanılır.',dlPlanAdaptive:'YouTube: boşken 1080p, yoğunlukta 720p.',dlQualityVerified:'Kalite doğrulandı',dlProgressTitle:'İndirmen hazırlanıyor',
@@ -154,6 +154,7 @@ export const TX={
     updBadge:'LATEST',
   },
   fr:{
+    vimeoAuthHint:"Certaines vidéos Vimeo ne peuvent pas être téléchargées, car elles nécessitent une authentification.",
     youtubeAppCloseLabel:'Fermer',
     placeholder:'déposez un lien média ici',bulkPlaceholder:'collez les liens, un par ligne... (Entrée pour télécharger, Maj+Entrée pour une nouvelle ligne)',modeAutoTxt:'automatique',modeAudioTxt:'audio',modeMuteTxt:'muet',bulkToggleTxt:'lot',paste:'coller',continueBtn:'continuer',homeStatusTxt:'service actif',homeActivityTitle:'activité récente',homeActivityAllTxt:'tout voir',homeActivityEmpty:'aucun téléchargement dans ce navigateur pour le moment',
     vcDl:'télécharger',dlBtn:'télécharger',dlCancel:'annuler',dlAnalysisKicker:'prêt',dlAnalysisTitle:'Prêt à télécharger',dlAnalysisDesc:'Le lien a été analysé. Vous pouvez modifier la qualité et le son dans les paramètres.',dlThumbActionTxt:'image de couverture',dlSettingsTxt:'paramètres',dlPlanLabel:'plan de téléchargement',dlPlanVideo:'plan vidéo',dlPlanAudio:'plan audio',dlPlanFallback:'Si la source ne le propose pas, l’option sûre la plus proche est utilisée.',dlPlanAdaptive:'YouTube : jusqu’à 1080p au repos, 720p en charge.',dlQualityVerified:'Qualité vérifiée',dlProgressTitle:'Préparation du téléchargement',
@@ -226,6 +227,7 @@ export const TX={
     updBadge:'RÉCENT',
   },
   de:{
+    vimeoAuthHint:"Einige Vimeo-Videos lassen sich möglicherweise nicht herunterladen, weil sie eine Anmeldung erfordern.",
     youtubeAppCloseLabel:'Schließen',
     placeholder:'medienlink hier ablegen',bulkPlaceholder:'links einfügen, einen pro Zeile... (Enter zum Herunterladen, Umschalt+Enter für neue Zeile)',modeAutoTxt:'automatisch',modeAudioTxt:'audio',modeMuteTxt:'stumm',bulkToggleTxt:'stapel',paste:'einfügen',continueBtn:'weiter',homeStatusTxt:'dienst aktiv',homeActivityTitle:'letzte aktivitäten',homeActivityAllTxt:'alle ansehen',homeActivityEmpty:'noch keine downloads in diesem browser',
     vcDl:'herunterladen',dlBtn:'herunterladen',dlCancel:'abbrechen',dlAnalysisKicker:'bereit',dlAnalysisTitle:'Bereit zum Herunterladen',dlAnalysisDesc:'Der Link wurde analysiert. Qualität und Audio lassen sich in den Einstellungen anpassen.',dlThumbActionTxt:'Vorschaubild',dlSettingsTxt:'Einstellungen',dlPlanLabel:'download-plan',dlPlanVideo:'video-plan',dlPlanAudio:'audio-plan',dlPlanFallback:'Wenn die Quelle es nicht anbietet, wird die nächstbeste sichere Option verwendet.',dlPlanAdaptive:'YouTube: bis 1080p bei Leerlauf, 720p bei Auslastung.',dlQualityVerified:'Qualität bestätigt',dlProgressTitle:'Download wird vorbereitet',
@@ -296,7 +298,11 @@ export const TX={
     bulkNeedLink:'mindestens einen link eingeben',bulkMaxLinks:'maximal 10 links gleichzeitig',bulkSuccessWord:'erfolgreich',bulkFailWord:'fehlgeschlagen',
     langComingSoon:'diese sprache kommt bald 🚧',
     updBadge:'NEU',
-  }
+  },
+  ru:{vimeoAuthHint:'Некоторые видео Vimeo может не получиться скачать, поскольку для этого требуется авторизация.'},
+  vi:{vimeoAuthHint:'Một số video trên Vimeo có thể không tải xuống được vì cần xác thực.'},
+  zh:{vimeoAuthHint:'部分 Vimeo 视频可能需要身份验证，因此无法下载。'},
+  ja:{vimeoAuthHint:'認証が必要なため、ダウンロードできない Vimeo 動画もあります。'}
 };
 
 
@@ -323,6 +329,8 @@ export function applyLang(){
   // All elements with matching IDs
   const ids=Object.keys(TX.tr);
   ids.forEach(k=>{const el=document.getElementById(k);if(el){if(el.tagName==='INPUT')el.placeholder=t(k);else el.innerHTML=t(k);}});
+  const vimeoHint=document.getElementById('vimeoAuthHint');
+  if(vimeoHint)vimeoHint.textContent=t('vimeoAuthHint');
   // Any input/textarea explicitly tagged for placeholder translation (key may differ from element id)
   document.querySelectorAll('[data-i18n-ph]').forEach(el=>{el.placeholder=t(el.getAttribute('data-i18n-ph'));});
   // "diğer" (more) popup menu items — not covered by the id-matching loop above

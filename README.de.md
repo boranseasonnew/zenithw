@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://zenithw.space"><img src="assets/web-v17.2.svg" width="116" height="24" alt="ZenithW Web v17.2"></a>
+  <a href="https://zenithw.space"><img src="assets/web-v17.3.svg" width="116" height="24" alt="ZenithW Web v17.3"></a>
   <a href="https://github.com/boranseasonnew/zenithw/releases/latest"><img src="assets/windows-v5.0.0.svg" width="142" height="24" alt="ZenithW Windows v5.0.0"></a>
 </p>
 
@@ -54,13 +54,10 @@ docker compose up -d --build
 
 Öffne `http://localhost:8080` im Browser:
 
-## Neu in Web 17.2
-
-- **Vimeo in der öffentlichen Web-App deaktiviert:** Die Unterstützung wurde entfernt, da einige Vimeo-Links Cookies benötigen und die Kompatibilität mit yt-dlp uneinheitlich ist.
-- **Übersetzungen korrigiert:** Formatnamen wie AVI und Plattformnamen wie Rumble werden nicht mehr falsch übersetzt.
-- **Einstellungslink korrigiert:** Der Link im Downloadbereich öffnet jetzt direkt die passenden Video-Einstellungen statt des Tabs „Darstellung“.
-- **Lokalisierte SEO-Metadaten:** Seitentitel und Social-Media-Vorschauen verwenden jetzt die passende Sprache der jeweiligen Website-Version.
-- **App-Werbe-Popup entfernt:** Es unterbricht Nutzer nicht mehr bei der Eingabe eines Links.
+## Neu in Web 17.3
+- **Vimeo-Unterstützung wieder aktiviert:** Links laufen wieder über den normalen Web-Downloadablauf und yt-dlp. Anmeldung oder Zugriffsbeschränkungen können Downloads verhindern; ein dauerhafter Betrieb ist nicht garantiert.
+- **Sprachwechsel korrigiert:** Die Web-App sucht nicht mehr nach veralteten Übersetzungsdateien.
+- **Serversicherheit aktualisiert:** Der Amazon-EC2-Server wurde aktualisiert und mit Sicherheitsupdates versehen.
 
 Windows und Android behalten ihre eigenen Versionsnummern; diese Versionsangabe bezieht sich auf das Web.
 ## Projekt

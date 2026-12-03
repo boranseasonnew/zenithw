@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://zenithw.space"><img src="assets/web-v17.2.svg" width="116" height="24" alt="ZenithW Web v17.2"></a>
+  <a href="https://zenithw.space"><img src="assets/web-v17.3.svg" width="116" height="24" alt="ZenithW Web v17.3"></a>
   <a href="https://github.com/boranseasonnew/zenithw/releases/latest"><img src="assets/windows-v5.0.0.svg" width="142" height="24" alt="ZenithW Windows v5.0.0"></a>
 </p>
 
@@ -54,13 +54,10 @@ docker compose up -d --build
 
 Mở `http://localhost:8080` trong trình duyệt:
 
-## Có gì mới trong web 17.2
-
-- **Đã tắt Vimeo trên ứng dụng web công khai:** tính năng hỗ trợ được gỡ bỏ vì một số liên kết Vimeo yêu cầu cookie và khả năng tương thích với yt-dlp không ổn định.
-- **Sửa lỗi dịch thuật:** tên định dạng như AVI và tên nền tảng như Rumble không còn bị dịch sai.
-- **Sửa liên kết Cài đặt:** liên kết trong bảng tải xuống giờ mở đúng phần cài đặt Video thay vì tab Giao diện.
-- **Bản địa hóa siêu dữ liệu SEO:** tiêu đề trang và bản xem trước khi chia sẻ giờ sử dụng đúng ngôn ngữ của từng phiên bản trang web.
-- **Đã xóa cửa sổ quảng bá ứng dụng:** cửa sổ này không còn làm gián đoạn người dùng khi nhập liên kết.
+## Có gì mới trong web 17.3
+- **Khôi phục hỗ trợ Vimeo:** liên kết dùng lại quy trình tải web với yt-dlp. Yêu cầu đăng nhập hoặc hạn chế truy cập có thể khiến một số video không tải được; không đảm bảo hoạt động liên tục.
+- **Đã sửa lỗi chuyển ngôn ngữ:** ứng dụng không còn tìm tệp dịch cũ.
+- **Đã cập nhật bảo mật máy chủ:** máy chủ Amazon EC2 được cập nhật và áp dụng bản vá bảo mật.
 
 Windows và Android giữ số phiên bản riêng; số phiên bản này chỉ áp dụng cho web.
 ## Dự án
