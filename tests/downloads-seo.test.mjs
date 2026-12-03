@@ -47,7 +47,7 @@ test('home share metadata defaults to English and platform and format names rema
   const prefix=lang==='tr'?'':lang+'/';
   const home=read(`frontend/${prefix}index.html`),converter=read(`frontend/${prefix}convert.html`);
   assert.match(home,/<span class="services-tag">rutube<\/span>/,lang+' Rutube brand');
-  assert.match(home,/<span class="services-tag vimeo-unavailable">vimeo<\/span>/,lang+' red Vimeo status');
+  assert.match(home,/<span class="services-tag">vimeo<\/span>/,lang+' Vimeo platform label');
   assert.doesNotMatch(home,/humidity/,lang+' must not translate a platform name');
   assert.match(converter,/<option value="avi">AVI<\/option>/,lang+' AVI format name');
   assert.match(home,/href="\/settings#video"/,'quality settings shortcut');
@@ -194,16 +194,21 @@ test('focused search metadata is translated and consistent with social previews 
  }
 });
 
-test('homepage application copy has Vimeo guidance and a localized tab title in every interface language',()=>{
+test('homepage Vimeo hint is compact and translated in every interface language',()=>{
  const app=read('shared/web-app/language.mjs');
- const vimeoTitle='Vimeo downloads need a signed-in session';
- const vimeoBody="Our tests show that yt-dlp currently needs a signed-in Vimeo session to access this link. ZenithW's website cannot use Vimeo login cookies, so web downloads may fail. The Windows and Android apps include an embedded browser. If you sign in to Vimeo there, yt-dlp may be able to use cookies saved on your device. They stay on your device and are sent directly to Vimeo for authentication, not uploaded to ZenithW. We have not tested this flow, so it may not work. We will keep tracking yt-dlp updates.";
- assert.ok(app.includes(`vimeoAppTitle:'${vimeoTitle}'`));
- assert.ok(app.includes(`vimeoAppBody:"${vimeoBody}"`));
+ const vimeoHint='Some Vimeo videos may not be downloadable because they require authentication.';
+ assert.ok(app.includes(`vimeoAuthHint:'${vimeoHint}'`));
+ const homepage=read('frontend/index.html');
+ assert.ok(homepage.includes('id="vimeoAuthHint"'));
+ assert.ok(!homepage.includes('vimeoUnavailableOverlay'));
+ assert.ok(!homepage.includes('vimeoAppTitle'));
  assert.ok(app.includes("document.title=title"));
  for(const lang of languages){
-  assert.ok(catalogs[lang][vimeoTitle],`Missing Vimeo title translation: ${lang}`);
-  assert.ok(catalogs[lang][vimeoBody],`Missing Vimeo body translation: ${lang}`);
+  assert.ok(catalogs[lang][vimeoHint],`Missing Vimeo hint translation: ${lang}`);
+  const localizedHome=read(lang==='tr'?'frontend/index.html':`frontend/${lang}/index.html`);
+  assert.ok(localizedHome.includes('id="vimeoAuthHint"'),`Missing Vimeo hint markup: ${lang}`);
+  assert.ok(!localizedHome.includes('vimeoUnavailableOverlay'),`Vimeo blocker remains on localized home: ${lang}`);
+  assert.ok(!localizedHome.includes('vimeo-unavailable'),`Vimeo is still marked unavailable on localized home: ${lang}`);
   assert.ok(catalogs[lang]['Ücretsiz Video İndirici: TikTok, Instagram | ZenithW'],`Missing homepage title translation: ${lang}`);
  }
 });

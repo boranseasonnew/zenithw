@@ -94,8 +94,7 @@ try{
  assert.deepEqual(errors,[]);
  const base='http://127.0.0.1:8769';
  const youtubeTitle='YouTube downloads are unavailable on the web.';
-const vimeoTitle='Vimeo downloads need a signed-in session';
-const vimeoBody="Our tests show that yt-dlp currently needs a signed-in Vimeo session to access this link. ZenithW's website cannot use Vimeo login cookies, so web downloads may fail. The Windows and Android apps include an embedded browser. If you sign in to Vimeo there, yt-dlp may be able to use cookies saved on your device. They stay on your device and are sent directly to Vimeo for authentication, not uploaded to ZenithW. We have not tested this flow, so it may not work. We will keep tracking yt-dlp updates.";
+const vimeoHint='Some Vimeo videos may not be downloadable because they require authentication.';
  async function assertPopupFits(card){
   const metrics=await card.evaluate(el=>{
    const {top,left,bottom,right}=el.getBoundingClientRect();
@@ -115,21 +114,22 @@ const vimeoBody="Our tests show that yt-dlp currently needs a signed-in Vimeo se
    await page.evaluate(async theme=>{await ZWLanguage.ready;setTheme(theme);},theme);
    assert.equal(await page.title(),catalog['Ücretsiz Video İndirici: TikTok, Instagram | ZenithW']);
    const infoCountBeforeVimeo=infoRequestCount;
-   await page.locator('#urlInput').fill('https://vimeo.com/123456789');
-   assert.equal(await page.locator('#vimeoUnavailableOverlay').getAttribute('aria-hidden'),'true','Typing a Vimeo URL must not open the notice before Continue');
-   await page.locator('#urlInput').press('Enter');
-   const vimeoDialog=page.locator('#vimeoUnavailableOverlay');
-   await vimeoDialog.waitFor({state:'visible'});
-   assert.equal(await page.locator('#vimeoAppTitle').textContent(),catalog[vimeoTitle]);
-   assert.equal(await page.locator('#vimeoAppBody').textContent(),catalog[vimeoBody]);
-   assert.ok(await page.locator('.vimeo-app-logo').evaluate(img=>img.complete&&img.naturalWidth>0),'The Vimeo logo should load locally');
-   assert.equal(await page.locator('#dlOverlay').getAttribute('aria-hidden'),'true');
-   assert.equal(infoRequestCount,infoCountBeforeVimeo,'Vimeo must be blocked before a backend metadata request');
-   for(const [id,platform] of [['vimeoAppDesktop','windows'],['vimeoAppAndroid','android']])assert.equal(new URL(await page.locator('#'+id).getAttribute('href'),base).hash,'#'+platform);
-   await page.keyboard.press('Escape');
-   await page.waitForFunction(()=>document.activeElement.id==='urlInput');
    const input=page.locator('#urlInput');
+   await input.fill('https://vimeo.com/123456789');
+   const vimeoHintElement=page.locator('#vimeoAuthHint');
+   assert.equal(await vimeoHintElement.isVisible(),true,'A Vimeo URL should show the informational hint');
+   assert.equal(await vimeoHintElement.textContent(),catalog[vimeoHint]);
+   assert.equal(await page.evaluate(()=>isVimeo('https://player.vimeo.com/video/123456789')),true);
+   assert.equal(await page.evaluate(()=>isVimeo('https://notvimeo.com/123456789')),false);
+   await input.press('Enter');
+   await page.waitForFunction(()=>document.querySelector('#dlVTitle')?.textContent==='Current result');
+   assert.equal(infoRequestCount,infoCountBeforeVimeo+1,'Vimeo must be sent to the backend metadata endpoint');
+   assert.equal(await page.locator('#dlOverlay').getAttribute('aria-hidden'),'false');
+   await page.keyboard.press('Escape');
+   await input.fill('https://notvimeo.com/123456789');
+   assert.equal(await vimeoHintElement.isVisible(),false,'A non-Vimeo URL must hide the hint');
    await input.fill('https://youtu.be/example');
+   assert.equal(await vimeoHintElement.isVisible(),false,'YouTube must not show the Vimeo hint');
    await input.press('Enter');
    const dialog=page.getByRole('dialog',{name:title,exact:true});
    await dialog.waitFor();

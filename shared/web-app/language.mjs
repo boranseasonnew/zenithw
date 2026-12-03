@@ -9,8 +9,7 @@ import {state} from './state.mjs';
 export const TX={
   tr:{
     homeDocumentTitle:'Ücretsiz Video İndirici: TikTok, Instagram | ZenithW',
-    vimeoAppTitle:'Vimeo indirmek için giriş gerekiyor',
-    vimeoAppBody:'Testlerimizde yt-dlp, bu Vimeo bağlantısına erişmek için oturum açılmış bir hesap gerektiğini bildirdi. ZenithW web sitesi Vimeo giriş çerezlerini kullanmaz; bu nedenle web üzerinden indirme başarısız olabilir. Windows ve Android uygulamalarında gömülü tarayıcı bulunur. Vimeo\'ya oradan giriş yaparsanız yt-dlp cihazınızda saklanan çerezleri kullanabilir. Çerezler cihazınızda kalır ve kimlik doğrulama için doğrudan Vimeo\'ya gönderilir; ZenithW\'ye yüklenmez. Bu yöntemi test etmedik, bu nedenle çalışacağını garanti edemeyiz. yt-dlp güncellemelerini takip etmeyi sürdüreceğiz.',
+    vimeoAuthHint:'Some Vimeo videos may not be downloadable because they require authentication.',
     youtubeAppCloseLabel:'Kapat',
     placeholder:'video bağlantısını buraya bırak',bulkPlaceholder:'linkleri her satıra bir tane olacak şekilde yapıştır... (Enter ile indir, Shift+Enter ile yeni satır)',modeAutoTxt:'otomatik',modeAudioTxt:'ses',modeMuteTxt:'sessiz',bulkToggleTxt:'çoklu indirme',paste:'yapıştır',continueBtn:'devam et',homeStatusTxt:'hizmet aktif',homeActivityTitle:'son aktiviteler',homeActivityAllTxt:'tümünü gör',homeActivityEmpty:'henüz bu tarayıcıda bir indirme yok',
     vcDl:'indir',dlBtn:'indir',dlCancel:'iptal',dlAnalysisKicker:'hazır',dlAnalysisTitle:'İndirmeye hazır',dlAnalysisDesc:'Bağlantı analiz edildi. Kalite ve ses tercihlerini Ayarlar’dan değiştirebilirsin.',dlThumbActionTxt:'kapak görseli',dlSettingsTxt:'ayarlar',dlPlanLabel:'indirme planı',dlPlanVideo:'video planı',dlPlanAudio:'ses planı',dlPlanFallback:'Kaynakta yoksa en yakın güvenli seçenek kullanılır.',dlPlanAdaptive:'YouTube: boşken 1080p, yoğunlukta 720p.',dlQualityVerified:'Kalite doğrulandı',dlProgressTitle:'İndirmen hazırlanıyor',
@@ -82,8 +81,7 @@ export const TX={
   },
   en:{
     homeDocumentTitle:'Free Video Downloader: TikTok, Instagram | ZenithW',
-    vimeoAppTitle:'Vimeo downloads need a signed-in session',
-    vimeoAppBody:"Our tests show that yt-dlp currently needs a signed-in Vimeo session to access this link. ZenithW's website cannot use Vimeo login cookies, so web downloads may fail. The Windows and Android apps include an embedded browser. If you sign in to Vimeo there, yt-dlp may be able to use cookies saved on your device. They stay on your device and are sent directly to Vimeo for authentication, not uploaded to ZenithW. We have not tested this flow, so it may not work. We will keep tracking yt-dlp updates.",
+    vimeoAuthHint:'Some Vimeo videos may not be downloadable because they require authentication.',
     youtubeAppCloseLabel:'Close',
     placeholder:'drop a media link here',bulkPlaceholder:'paste links, one per line... (Enter to download, Shift+Enter for a new line)',modeAutoTxt:'automatic',modeAudioTxt:'audio',modeMuteTxt:'mute',bulkToggleTxt:'bulk',paste:'paste',continueBtn:'continue',homeStatusTxt:'service active',homeActivityTitle:'recent activity',homeActivityAllTxt:'view all',homeActivityEmpty:'no downloads in this browser yet',
     vcDl:'download',dlBtn:'download',dlCancel:'cancel',dlAnalysisKicker:'ready',dlAnalysisTitle:'Ready to download',dlAnalysisDesc:'The link has been analyzed. You can adjust quality and audio preferences in Settings.',dlThumbActionTxt:'cover image',dlSettingsTxt:'settings',dlPlanLabel:'download plan',dlPlanVideo:'video plan',dlPlanAudio:'audio plan',dlPlanFallback:'If the source does not offer it, the nearest safe option is used.',dlPlanAdaptive:'YouTube: up to 1080p when idle, 720p when busy.',dlQualityVerified:'Quality verified',dlProgressTitle:'Preparing your download',

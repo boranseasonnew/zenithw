@@ -148,6 +148,9 @@ body.modal-open{position:fixed;right:0;left:0;width:100%;height:100%;}
 
 /* URL FIELD WRAPPER — gives positioning context for cat + help btn */
 .url-field-wrap{position:relative;overflow:visible;}
+.vimeo-auth-hint{margin:8px 0 0;padding:6px 9px;border:1px solid rgba(217,164,50,.24);border-radius:7px;background:rgba(191,139,25,.13);color:#f3cf73;font-size:11px;line-height:1.45;}
+.vimeo-auth-hint[hidden]{display:none;}
+.light .vimeo-auth-hint{background:rgba(255,214,102,.28);border-color:rgba(153,102,0,.2);color:#684900;}
 .url-help-btn{display:none;} /* help btn hidden — cat replaced it */
 
 /* GITHUB OCTOCAT MASCOT PEEKING OVER URL BOX */

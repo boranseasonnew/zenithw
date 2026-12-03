@@ -36,6 +36,14 @@ export function toggleBulkMode(){
   const goBtn=document.querySelector('.url-go-btn');
   form.classList.toggle('bulk-mode',state.BULK_MODE);
   toggle.classList.toggle('active',state.BULK_MODE);
+  const vimeoHint=document.getElementById('vimeoAuthHint');
+  if(vimeoHint){
+    const urlInput=document.getElementById('urlInput');
+    const showHint=!state.BULK_MODE&&isVimeo(urlInput.value.trim());
+    vimeoHint.hidden=!showHint;
+    if(showHint)urlInput.setAttribute('aria-describedby','vimeoAuthHint');
+    else urlInput.removeAttribute('aria-describedby');
+  }
   if(state.BULK_MODE){
     goBtn.onclick=fetchBulkVideos;
     goBtn.innerHTML='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 3v13M5 16l7 5 7-5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -97,25 +105,21 @@ export function handleYoutubeAppRequired(payload){
 }
 
 
-export function shouldRouteVimeoToApps(url){return isVimeo(url);}
-
-
-export function showVimeoUnavailable(){openOverlay('vimeoUnavailableOverlay');}
-
-
-export function handleVimeoUnavailable(payload){
-  if(payload&&payload.error_code==='vimeo_login_required'){showVimeoUnavailable();return true;}
-  return false;
-}
-
-
 export function isValidUrl(u){try{const p=new URL(u);return p.protocol==='http:'||p.protocol==='https:';}catch(e){return false;}}
 
 
 export function onInput(){
   if(state.infoController){state.infoController.abort();state.infoController=null;}
   state.infoSequence++;
-  const v=document.getElementById('urlInput').value;
+  const urlInput=document.getElementById('urlInput');
+  const v=urlInput.value;
+  const vimeoHint=document.getElementById('vimeoAuthHint');
+  if(vimeoHint){
+    const showHint=!state.BULK_MODE&&isVimeo(v.trim());
+    vimeoHint.hidden=!showHint;
+    if(showHint)urlInput.setAttribute('aria-describedby','vimeoAuthHint');
+    else urlInput.removeAttribute('aria-describedby');
+  }
   document.getElementById('urlClear').classList.toggle('vis',v.length>0);
   document.getElementById('errorWrap').classList.remove('show');
   document.getElementById('playlistCard').classList.remove('show');
