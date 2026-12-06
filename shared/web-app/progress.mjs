@@ -4,6 +4,7 @@ import {t} from './language.mjs';
 import {S, activeDownloadProfile, getPlatformName, profileNameKey} from './settings.mjs';
 import {state} from './state.mjs';
 import {openOverlay, safeThumbHtml} from './ui.mjs';
+import {formatMediaDuration} from './duration.mjs';
 
 
 // ── DL MODAL ─────────────────────────────────────────
@@ -11,10 +12,10 @@ export function openDlModal(){
   if(!state.videoInfo.url)return;
   const th=document.getElementById('dlThumb');th.innerHTML=safeThumbHtml(state.videoInfo.thumbnail);
   document.getElementById('dlVTitle').textContent=state.videoInfo.title||'video';
-  const m=Math.floor((state.videoInfo.duration||0)/60),s=String((state.videoInfo.duration||0)%60).padStart(2,'0');
-  document.getElementById('dlVMeta').textContent=(state.videoInfo.uploader||'')+(state.videoInfo.duration?' · '+m+':'+s:'');
+  const duration=formatMediaDuration(state.videoInfo.duration);
+  document.getElementById('dlVMeta').textContent=(state.videoInfo.uploader||'')+(duration?' · '+duration:'');
   const durationBadge=document.getElementById('dlDurationBadge');
-  if(durationBadge){durationBadge.textContent=state.videoInfo.duration?m+':'+s:'';durationBadge.hidden=!state.videoInfo.duration;}
+  if(durationBadge){durationBadge.textContent=duration;durationBadge.hidden=!duration;}
   const progressTitle=document.getElementById('dlProgressTitle');
   if(progressTitle)progressTitle.textContent=t('dlProgressTitle');
   document.getElementById('dlAnalysisTitle').textContent=t('dlAnalysisTitle');
