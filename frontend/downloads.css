@@ -27,7 +27,7 @@
 .status-rejected{color:#ffb4ba;background:#55252a;border-color:#a94750}
 
 /* Rejected is a visible publication state; keep the red badge aligned with WinGet's compact row. */
-.channel-details.uptodown-rejected > summary > .status.status-rejected{color:#E1EBE5;background:#A12828;border-color:rgba(231,88,104,.65)}
+.channel-details.uptodown-rejected > summary > .status.status-rejected{color:#E1EBE5;background:#8C2B2B;border-color:rgba(231,88,104,.65)}
 
 /* Keep the F-Droid and Uptodown source names on the same soft-white text tone. */
 .channel-group a[href*="gitlab.com/fdroid"] .channel-brand > span,.channel-group .channel-details.uptodown-rejected .channel-brand > span{color:#E1EBE5}
