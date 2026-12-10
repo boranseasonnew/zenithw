@@ -1,0 +1,11 @@
+[Unit]
+Description=Run ZenithW synthetic monitoring every 15 minutes
+
+[Timer]
+OnCalendar=*:0/15
+Persistent=true
+AccuracySec=30s
+Unit=zenithw-synthetic-monitor.service
+
+[Install]
+WantedBy=timers.target

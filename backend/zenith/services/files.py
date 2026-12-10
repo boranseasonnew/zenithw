@@ -313,6 +313,7 @@ class FileStore:
                         "owner_ip": owner_ip,
                         "expected_bytes": actual_bytes,
                         "transferred_bytes": 0,
+                        "cleanup_complete": False,
                         "expires_at": expires_at,
                     }
                     return token
@@ -493,6 +494,10 @@ class FileStore:
                     try:
                         self._force_cleanup(path)
                     finally:
+                        with self._prepared_files_lock:
+                            state = self._transfer_states.get(token)
+                            if state:
+                                state["cleanup_complete"] = not os.path.exists(path)
                         self.release_transfer_path_lease(path)
                         self.runtime.jobs.release_transfer_slot(owner_ip)
 
@@ -522,6 +527,7 @@ class FileStore:
                 "state": state["state"],
                 "expected_bytes": state["expected_bytes"],
                 "transferred_bytes": state["transferred_bytes"],
+                "cleanup_complete": bool(state.get("cleanup_complete", False)),
             }
         response = jsonify(payload)
         response.headers["Cache-Control"] = "no-store, max-age=0"

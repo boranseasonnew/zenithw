@@ -1,0 +1,30 @@
+[Unit]
+Description=ZenithW synthetic monitoring worker
+After=network-online.target zenithw-backend.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=ubuntu
+Group=ubuntu
+WorkingDirectory=/home/ubuntu/zenithw/backend
+EnvironmentFile=/etc/zenithw-monitoring.env
+ExecStart=/home/ubuntu/zenithw/backend/.venv/bin/python /home/ubuntu/zenithw/backend/scripts/zenithw_synthetic_monitor.py
+TimeoutStartSec=8min
+UMask=0077
+PrivateTmp=true
+PrivateDevices=true
+ProtectSystem=full
+ProtectHome=read-only
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+CapabilityBoundingSet=
+AmbientCapabilities=
+ReadWritePaths=/run/zenithw-monitoring
+RuntimeDirectory=zenithw-monitoring
+RuntimeDirectoryMode=0750
+NoNewPrivileges=true

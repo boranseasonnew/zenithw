@@ -6,6 +6,7 @@ import json
 import os
 from pathlib import Path
 import socket
+import secrets
 import subprocess
 import sys
 import tempfile
@@ -16,7 +17,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 for key in ("YOUTUBE_COOKIES", "COOKIES", "YOUTUBE_COOKIE", "YOUTUBE_POT_PROVIDER_URL"):
     os.environ.pop(key, None)
 os.environ.update(
-    SECRET_KEY="factory-test-secret-long-value", ORIGIN_SECRET="factory-test-origin-long-value",
+    SECRET_KEY=secrets.token_urlsafe(32), ORIGIN_SECRET=secrets.token_urlsafe(32),
     ENABLE_ORIGIN_LOCK="0", FLASK_ENV="development", MAINTENANCE_MODE="0",
 )
 from zenith.factory import create_app
@@ -128,15 +129,17 @@ def isolation_scenario(directory):
         assert first._threads == workers
         first.close()
         assert all(not worker.is_alive() for worker in workers)
-        with patch.dict(os.environ, {"ENABLE_ORIGIN_LOCK": "1", "FLASK_ENV": "production"}):
+        protected_secret = os.environ["ORIGIN_SECRET"]
+        with patch.dict(os.environ, {"ENABLE_ORIGIN_LOCK": "1", "FLASK_ENV": "production",
+                                     "ORIGIN_SECRET": protected_secret}):
             protected, protected_runtime = app_at(Path(directory) / "protected")
             try:
                 client = protected.test_client()
                 assert client.get("/health").status_code == 204
                 assert client.post("/info", json={}).status_code == 404
-                response = client.post("/info", json={}, headers={"X-Origin-Verify": "factory-test-origin-long-value"})
+                response = client.post("/info", json={}, headers={"X-Origin-Verify": protected_secret})
                 assert response.status_code == 400, response.get_json()
-                assert client.get("/debug-headers", headers={"X-Origin-Verify": "factory-test-origin-long-value"}).status_code == 404
+                assert client.get("/debug-headers", headers={"X-Origin-Verify": protected_secret}).status_code == 404
                 assert not protected_runtime.security.concurrent_ip_counts
             finally:
                 protected_runtime.close()
@@ -163,12 +166,19 @@ def conversion_at(directory, download_dir):
         path = payload["download_url"]
         status = client.get(path + "/status")
         assert status.status_code == 200, status.get_json()
+        token = path.rsplit("/", 1)[-1]
+        prepared_path = runtime.files._prepared_files[token]["path"]
         foreign = client.get(path, environ_overrides={"REMOTE_ADDR": "203.0.113.8"})
         assert foreign.status_code == 404
         downloaded = client.get(path, buffered=True)
         assert downloaded.status_code == 200
         assert downloaded.data[:4] == b"\x1aE\xdf\xa3", "Expected a real Matroska container"
         downloaded.close()
+        assert not os.path.exists(prepared_path), "Delivered file must be removed on close"
+        cleanup_status = client.get(path + "/status")
+        assert cleanup_status.status_code == 200, cleanup_status.get_json()
+        assert cleanup_status.get_json()["cleanup_complete"] is True
+        assert client.get(path).status_code == 410, "Prepared transfer token must be one-time"
         assert not runtime.files._active_transfer_paths
         assert not runtime.files._spool_reservations
         assert runtime.jobs.active_transfers_count == 0

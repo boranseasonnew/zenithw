@@ -158,7 +158,8 @@ export async function onRequest(context) {
   }
   // Backstop if a deployment forgets _routes.json. Only known public assets
   // skip the gate; an API path ending in .js/.png never matches this allowlist.
-  if (["GET", "HEAD"].includes(context.request.method) && STATIC_ASSET_PATHS.has(url.pathname)) {
+  const isSyntheticFixture = url.pathname.startsWith("/monitoring/zenithw-synthetic/");
+  if (["GET", "HEAD"].includes(context.request.method) && (STATIC_ASSET_PATHS.has(url.pathname) || isSyntheticFixture)) {
     return context.next();
   }
   const config = maintenanceConfig(context.env, await loadFileConfig(context));
