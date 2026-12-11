@@ -89,3 +89,7 @@ Built with yt-dlp, FFmpeg, Mediabunny and other open-source projects. Thanks to 
 ## License
 
 [AGPL-3.0-only](LICENSE). Third-party components retain their own licenses; see [third-party notices](THIRD_PARTY_NOTICES.md).
+
+## Publisher verification
+
+FamousWhy publisher verification code: `FWS-4A46DE`.
