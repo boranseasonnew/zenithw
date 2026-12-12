@@ -92,8 +92,8 @@
     "sha256": "7d54ccf59f6c8b2b6fe447d42e9f32795ec11fe48af9ec2aaf511e9f3f088933"
   },
   "downloads.css": {
-    "url": "/cache-assets/downloads.7d60ecbcd7fa.css",
-    "sha256": "7d60ecbcd7fad5acc7d441b9b37dd37058facae963bde1200a6885b1d82e5c4b"
+    "url": "/cache-assets/downloads.2f59151a38c8.css",
+    "sha256": "2f59151a38c8bcfb3d62fd070484b4dabc8a729361ce11b9e6892c64ff6c491e"
   },
   "site-community.css": {
     "url": "/cache-assets/site-community.3f344770a2cb.css",
@@ -216,8 +216,8 @@
     "sha256": "9179d506460104b93eedae7b06519c70a9271fc2c468a488d729f101e5b2cba9"
   },
   "app.d4596317c4a7.js": {
-    "url": "/cache-assets/app.df3f016bec35.js",
-    "sha256": "df3f016bec354fe70d6fc37cea2cc73cbc4f32cc4a4d5d1a775ef2aab6e90b7c"
+    "url": "/cache-assets/app.24c56774c7ab.js",
+    "sha256": "24c56774c7ab8913a34893336615a84c0ee84b3127ff45e5976751922249bea1"
   },
   "style.487d49f0164d.css": {
     "url": "/cache-assets/style.820d404a18bc.css",
@@ -236,8 +236,8 @@
     "sha256": "2590c4fa45bd82967a2d176fdd60be4adab73f9b0513ad86542e25d364606a05"
   },
   "info.6c44eb6f52e7.css": {
-    "url": "/cache-assets/info.51fddf091785.css",
-    "sha256": "51fddf09178523110141e08e331fe6da692ba7291e9399a384f04b0973588476"
+    "url": "/cache-assets/info.a3b35ab08f44.css",
+    "sha256": "a3b35ab08f44fd60e799a684e286da168c615d9a876e824a873a6408e5ee19a9"
   },
   "info-page.412ae0f21fba.js": {
     "url": "/cache-assets/info-page.91c864ca5131.js",
@@ -251,9 +251,29 @@
     "url": "/cache-assets/GeistMono-Variable.afaacc4c5fbb.woff2",
     "sha256": "afaacc4c5fbba89d2ebf7a02dc4070208540874592a5504d57175782fe893101"
   },
+  "fonts/CormorantGaramond-cyrillic-ext.woff2": {
+    "url": "/cache-assets/CormorantGaramond-cyrillic-ext.b8bd6dfe05ff.woff2",
+    "sha256": "b8bd6dfe05ff16e034b894e35b9bb9762cb01adcfe66380b4e96108a605e9899"
+  },
+  "fonts/CormorantGaramond-cyrillic.woff2": {
+    "url": "/cache-assets/CormorantGaramond-cyrillic.03fb7ccdc1c1.woff2",
+    "sha256": "03fb7ccdc1c107f53f74d5acec17e35dec23313ea3a869f1ba9068358ec0c9cd"
+  },
+  "fonts/CormorantGaramond-vietnamese.woff2": {
+    "url": "/cache-assets/CormorantGaramond-vietnamese.4577043b9e26.woff2",
+    "sha256": "4577043b9e26b5ccf25eab6dff14e81afd449e7286175a13669b79e7d62ced81"
+  },
+  "fonts/CormorantGaramond-latin-ext.woff2": {
+    "url": "/cache-assets/CormorantGaramond-latin-ext.8079a8977629.woff2",
+    "sha256": "8079a8977629eab1d480bb6735602f2657ef144ad796f26f4eecd25d9bd29909"
+  },
+  "fonts/CormorantGaramond-latin.woff2": {
+    "url": "/cache-assets/CormorantGaramond-latin.4c5ee9643c3f.woff2",
+    "sha256": "4c5ee9643c3f8acca409d1c7bab532e2172c0c105725cd8432e888ddc746f09c"
+  },
   "fonts.css": {
-    "url": "/cache-assets/fonts.4ed1cddfa4da.css",
-    "sha256": "4ed1cddfa4da9bc3b5df15681c417d333898bca233baffe5c0a98551235710a4"
+    "url": "/cache-assets/fonts.3a124c10a8b3.css",
+    "sha256": "3a124c10a8b3a1f55f9843190c61207fb0c156b1c134dedd0d3bed5fe1b60aaf"
   },
   "guides.css": {
     "url": "/cache-assets/guides.8e81aba3443d.css",

@@ -72,6 +72,21 @@
 /fonts.css
   Cache-Control: public, max-age=3600, must-revalidate
 
+/fonts/CormorantGaramond-cyrillic-ext.woff2
+  Cache-Control: public, max-age=86400, s-maxage=604800, must-revalidate
+
+/fonts/CormorantGaramond-cyrillic.woff2
+  Cache-Control: public, max-age=86400, s-maxage=604800, must-revalidate
+
+/fonts/CormorantGaramond-latin-ext.woff2
+  Cache-Control: public, max-age=86400, s-maxage=604800, must-revalidate
+
+/fonts/CormorantGaramond-latin.woff2
+  Cache-Control: public, max-age=86400, s-maxage=604800, must-revalidate
+
+/fonts/CormorantGaramond-vietnamese.woff2
+  Cache-Control: public, max-age=86400, s-maxage=604800, must-revalidate
+
 /fonts/GeistMono-Variable.woff2
   Cache-Control: public, max-age=86400, s-maxage=604800, must-revalidate
 

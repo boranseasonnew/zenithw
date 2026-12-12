@@ -23,15 +23,18 @@ const sources = [
   'local-media.js', 'image-convert.js', 'image-convert.css', 'workspace-choices.js', 'premium-workspaces.css', 'downloads.js', 'android-tutorial.js', 'downloads.css', 'site-community.css', ...['microsoft-store','f-droid','uptodown','telegram'].map(brand=>'brands/'+brand+'.svg'), ...['f-droid-icon.svg','uptodown-icon.svg','windows.svg','android.svg','github.svg','microsoft-store-icon.svg','winget.png','credits.json'].map(file=>'brands/'+file),
   'site-language.js', 'site-language.css', 'site-shell.css', 'desktop-promo.css', 'brands/youtube.png', 'brands/vimeo.svg',
   'support-copy.json', 'support-sponsor.css', 'support-sponsor.js',
-  ...['tr','en','fr','de','ru','vi','zh','ja'].map(lang=>'locales/'+lang+'.json'),
+  ...['tr','en','fr','de','ru','vi','zh','ja','id','hi','pt-BR','az'].map(lang=>'locales/'+lang+'.json'),
   'app.d4596317c4a7.js', 'style.487d49f0164d.css',
   'updates-core.99daf4ea6088.js', 'updates-archive.07c744021db2.js',
   'updates.4afebabda436.css', 'info.6c44eb6f52e7.css',
   'info-page.412ae0f21fba.js', 'compare.a0575b77ab4c.css',
-  'fonts.css', 'fonts/GeistMono-Variable.woff2', 'guides.css',
+  'fonts.css', 'fonts/GeistMono-Variable.woff2',
+  'fonts/CormorantGaramond-cyrillic-ext.woff2', 'fonts/CormorantGaramond-cyrillic.woff2',
+  'fonts/CormorantGaramond-vietnamese.woff2', 'fonts/CormorantGaramond-latin-ext.woff2',
+  'fonts/CormorantGaramond-latin.woff2', 'guides.css',
   'pc-app.css', 'pc-app.js', 'app-pages.js', 'desktop-preview/quick-options.png', 'desktop-preview/workspace.png',
   'desktop-preview/settings.png', 'desktop-preview/setup.png',
-];
+].filter(source => !source.startsWith('locales/') || existsSync(join(frontend, source)));
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 const walk = directory => readdirSync(directory, { withFileTypes: true }).flatMap(entry => {
   const path = join(directory, entry.name);
@@ -137,7 +140,8 @@ if (fingerprintCorrections.size) {
 
 // Retain each locale's current and two previous catalog fingerprints. A
 // checked-in history keeps the selection deterministic in local and CI builds.
-const localeLanguages = ['tr', 'en', 'fr', 'de', 'ru', 'vi', 'zh', 'ja'];
+const localeLanguages = ['tr', 'en', 'fr', 'de', 'ru', 'vi', 'zh', 'ja', 'id', 'hi', 'pt-BR', 'az']
+  .filter(language => existsSync(join(frontend, 'locales', language + '.json')));
 const previousRetention = existsSync(retentionPath) ? JSON.parse(readFileSync(retentionPath, 'utf8')) : {};
 const localeRetention = {};
 const retainedLocaleAssets = new Set();
@@ -155,7 +159,7 @@ write(retentionPath, JSON.stringify(localeRetention, null, 2) + '\n');
 const staleLocaleAssets = new Set();
 for (const path of walk(output)) {
   const url = '/' + relative(frontend, path).replaceAll('\\', '/');
-  if (!/^\/cache-assets\/(tr|en|fr|de|ru|vi|zh|ja)\.[a-f0-9]{12}\.json$/.test(url) || retainedLocaleAssets.has(url)) continue;
+  if (!/^\/cache-assets\/(tr|en|fr|de|ru|vi|zh|ja|id|hi|pt-BR|az)\.[a-f0-9]{12}\.json$/.test(url) || retainedLocaleAssets.has(url)) continue;
   staleLocaleAssets.add(path);
   changed.push(relative(repository, path).replaceAll('\\', '/'));
   if (!check) rmSync(path);

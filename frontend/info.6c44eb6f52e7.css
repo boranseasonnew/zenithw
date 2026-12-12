@@ -1064,3 +1064,95 @@ body.info-page::before {
 @media(max-width:900px){.about-page .about-shell{width:min(calc(100% - 32px),760px);padding-top:24px;}.about-layout{display:block;}.about-section-nav{position:static;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin-bottom:32px;padding:14px;}.about-section-nav h2{grid-column:1/-1;margin:0 0 8px;}.about-language{grid-column:1/-1;}.about-page .about-story-section{grid-template-columns:105px minmax(0,1fr);column-gap:20px;}}
 @media(max-width:600px){.about-page .about-shell{width:min(calc(100% - 28px),560px);}.about-section-nav a{min-height:42px;padding:4px 5px;}.about-section-nav a b{font-size:10px;}.about-page .info-hero h1{font-size:clamp(31px,9vw,40px);}.about-page .info-lead{font-size:14px;}.about-page .about-story-section{display:block;}.about-page .info-section{padding:27px 0;}.about-page .info-section h2{font-size:19px;}.about-page .info-section p,.about-page .info-section li{font-size:13px;}.credit-intro,.credit-section-head{grid-template-columns:1fr;gap:13px;}.credit-intro{padding:20px;}.credit-intro p{font-size:14px;}.credit-section h2{font-size:23px;}.credit-section-head p{font-size:13px;}.credit-people-grid,.credit-tool-grid,.credit-license-grid{grid-template-columns:1fr;}.credit-tool{min-height:0;}.credit-story{gap:27px;}}
 @media(prefers-reduced-motion:reduce){.about-page .about-section-nav a{transition:none;}}
+
+/* About suite typography — Cormorant Garamond Light (300) scoped strictly to .about-page and subpages. */
+.about-page {
+  --font: var(--font-serif, "Cormorant Garamond", Georgia, "Times New Roman", serif);
+  font-family: var(--font);
+  font-weight: 300;
+}
+.about-page .about-section-nav h2 {
+  font-weight: 400;
+  font-size: 21px;
+  letter-spacing: -.01em;
+}
+.about-page .about-section-nav a b {
+  font-size: 15px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.about-page .info-hero h1 {
+  font-size: clamp(38px, 4.8vw, 58px);
+  font-weight: 300;
+  line-height: 1.08;
+  letter-spacing: -.015em;
+}
+.about-page .info-lead {
+  font-size: 20px;
+  font-weight: 300;
+  line-height: 1.65;
+}
+.about-page .info-meta {
+  font-size: 14px;
+  font-weight: 300;
+}
+.about-page .info-section h2,
+.about-page .credit-section h2 {
+  font-size: 28px;
+  font-weight: 400;
+  line-height: 1.24;
+  letter-spacing: -.01em;
+}
+.about-page .info-section h3,
+.about-page .credit-tool h3 {
+  font-size: 21px;
+  font-weight: 400;
+  letter-spacing: -.01em;
+}
+.about-page .info-section p,
+.about-page .info-section li,
+.about-page .credit-intro p,
+.about-page .credit-section-head p {
+  font-size: 18px;
+  font-weight: 300;
+  line-height: 1.72;
+}
+.about-page .mini-card p,
+.about-page .credit-tool p,
+.about-page .credit-license-grid p,
+.about-page .credit-footnote,
+.about-page .privacy-answer-card p,
+.about-page .privacy-answer-card a {
+  font-size: 16px;
+  font-weight: 300;
+  line-height: 1.65;
+}
+.about-page .privacy-answer-card strong,
+.about-page .credit-license-grid strong,
+.about-page .credit-person strong,
+.about-page .signal-copy strong {
+  font-size: 18px;
+  font-weight: 400;
+}
+.about-page .signal-copy small,
+.about-page .credit-person div span,
+.about-page .project-value {
+  font-size: 15px;
+  font-weight: 300;
+}
+.about-page .info-button {
+  font-size: 15px;
+  font-weight: 400;
+  letter-spacing: .01em;
+}
+.about-page .info-footer a {
+  font-size: 15px;
+  font-weight: 300;
+}
+@media(max-width:600px){
+  .about-page .about-section-nav a b{font-size:13px;}
+  .about-page .info-hero h1{font-size:clamp(34px,9.5vw,44px);}
+  .about-page .info-lead{font-size:18px;}
+  .about-page .info-section h2,.about-page .credit-section h2{font-size:24px;}
+  .about-page .info-section p,.about-page .info-section li,.about-page .credit-intro p,.about-page .credit-section-head p{font-size:16px;}
+}
