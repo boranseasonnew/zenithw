@@ -1,6 +1,6 @@
 {
   "productName": "ZenithW Desktop",
-  "version": "5.0.0",
+  "version": "5.1.0",
   "architecture": "x64",
   "price": "Free",
   "categorySuggestion": "Photo & video",
@@ -10,21 +10,17 @@
   "license": "AGPL-3.0-only; third-party components retain their upstream licenses",
   "listings": {
     "tr-TR": {
-      "shortDescription": "Video ve ses bağlantılarını Windows'ta sade bir arayüzle indir.",
-      "description": "ZenithW, desteklenen kaynaklardan video ve ses indirmek ve dosyalarını Windows üzerinde düzenlemek için ücretsiz, açık kaynaklı bir medya çalışma alanıdır. Format ve kalite seçebilir, indirmeleri kuyruğa alabilir, altyazı ve metadata ayarlarını düzenleyebilirsin. Tek seferde 50 bağlantıya kadar toplu ekleme, 100 işe kadar kuyruk ve oynatma listesinden ayrı öğe seçimi desteklenir. İndirme devam ederken yeni bağlantı hazırlayabilirsin. İlerleme gerçek aktarılan baytlara dayanır; son işleme ve kaydetme ayrı aşamalar olarak gösterilir. Uygun formatlarda kapak 3000×3000 kare olarak hazırlanır; doğrulama başarısızsa özgün medya korunur. İşlemler cihazında yt-dlp ve FFmpeg ile yürütülür. Reklam veya zorunlu ZenithW hesabı yoktur; medya dosyaların ZenithW sunucusuna yüklenmez. Çerez, proxy, playlist ve SponsorBlock seçenekleri isteğe bağlıdır. Ayarlar ve en fazla 300 geçmiş kaydı yerel olarak saklanır; geçmişi temizleyebilirsin. Uygulama güncellemeleri Microsoft Store üzerinden dağıtılır. Yalnızca indirme ve kullanma hakkına sahip olduğun içerikler için kullan. Kaynakların erişim koşulları ve cihazına göre format desteği ve bekleme süresi değişebilir.",
+      "shortDescription": "Windows için video ve ses indir, dönüştür ve düzenle.",
+      "description": "ZenithW, desteklenen kaynaklardan video ve ses indirmek ve yerel medyanı düzenlemek için ücretsiz, açık kaynaklı bir çalışma alanıdır. Premium indirme penceresi, anlaşılır geçmiş görünümü ve Pumpkin, Christmas, Witcher, kedi ve köpek dâhil temalarla arayüzünü kişiselleştir. Remux ve dönüştürme araçlarıyla medyayı yeniden paketle veya başka formata çevir. Image Separator ile görselleri ayır, 3000×3000 dâhil istediğin boyuta getir ve çıktı formatını seç. Çoklu bağlantı, kuyruk, altyazı, metadata ve playlist seçenekleri vardır. İşlemler cihazında gerçekleşir; medya ZenithW sunucularına yüklenmez, hesap veya reklam yoktur. Yalnızca indirme ve kullanma hakkına sahip olduğun içerikler için kullan.",
       "features": [
-        "Video ve ses için format ve kalite seçimi",
-        "50 bağlantıya kadar toplu ekleme, 100 işe kadar kuyruk",
-        "Oynatma listesinden ayrı öğe seçimi",
-        "Gerçek bayt tabanlı ilerleme ve ayrı son işleme aşamaları",
-        "Desteklenen formatlarda 3000×3000 kare kapak",
-        "Altyazı, metadata ve isteğe bağlı SponsorBlock",
-        "İsteğe bağlı çerez oturumu ve proxy",
-        "Sağ üstte ayarlar/kitaplık menüsü ve Hakkında",
-        "Microsoft Store üzerinden uygulama güncellemeleri",
-        "Türkçe, İngilizce, Almanca ve Rusça arayüz"
+        "İndirme ve medya dönüştürme",
+        "Premium indirme penceresi ve gelişmiş geçmiş",
+        "Remux ve medya dönüştürme",
+        "Image Separator: görsel boyutunu ve formatını seç",
+        "Pumpkin, Christmas, Witcher, kedi ve köpek temaları",
+        "Toplu bağlantılar, kuyruk, altyazı, metadata ve playlist"
       ],
-      "releaseNotes": "5.0.0 ile Windows uygulaması Rust altyapısı ve Microsoft Edge WebView2’ye geçti. Bağlantı alanı, indirme kontrolleri ve arayüz geçişleri yenilendi. Ayarlarda Beyaz, Siyah, Mor Neon veya Windows görünümünü izleyen Sistem temasını seçebilirsin. İndirme kuyruğu, oynatma listesi seçimi, yerel ayarlar ve geçmiş kullanılabilir.",
+      "releaseNotes": "5.1.0: Premium indirme penceresi, geliştirilmiş indirme geçmişi ve yeni Pumpkin, Christmas, Witcher, kedi ve köpek temaları. Remux, dönüştürme ve Image Separator ile görsel boyut/format araçları eklendi. Arayüz 12 dilde kullanılabilir.",
       "keywords": [
         "video",
         "ses",
@@ -34,21 +30,17 @@
       ]
     },
     "en-US": {
-      "shortDescription": "Download video and audio links with a simple Windows interface.",
-      "description": "ZenithW is a free, open-source Windows media workspace for downloading video and audio from supported sources and organizing local files. Choose formats and quality, queue downloads, and configure subtitles and metadata. Add up to 50 links per batch, manage a queue of up to 100 jobs, and select individual playlist entries. Prepare another link while a download is running. Progress is based on actual transferred bytes; post-processing and saving appear as separate stages. Supported formats receive 3000×3000 square artwork; original media is retained if verification fails. Processing runs on your device with yt-dlp and FFmpeg. No advertising or mandatory ZenithW account; your media is not uploaded to ZenithW servers. Cookies, proxies, playlists and SponsorBlock are optional. Preferences and up to 300 history entries are stored locally; history can be cleared. Application updates are distributed through Microsoft Store. Only use content you have the right to download and use. Format support and waiting time depend on your device and the source access conditions.",
+      "shortDescription": "Download, convert, and organize video and audio on Windows.",
+      "description": "ZenithW is a free, open-source workspace for downloading video and audio from supported sources and organizing local media. Personalize the interface with a premium download dialog, clearer history, and Pumpkin, Christmas, Witcher, cat, and dog themes. Remux or convert media to another format. Image Separator lets you separate images, resize them to the dimensions you choose, including 3000×3000, and select an output format. Batch links, a queue, subtitles, metadata, and playlist options are available. Processing runs on your device; media is not uploaded to ZenithW servers. No account or ads are required. Only use content you have the right to download and use.",
       "features": [
-        "Video and audio format and quality selection",
-        "Batch input for up to 50 URLs, queue for up to 100 jobs",
-        "Individual playlist entry selection",
-        "Byte-based progress and separate post-processing stages",
-        "3000×3000 square artwork in supported formats",
-        "Subtitles, metadata and optional SponsorBlock",
-        "Optional cookie sessions and proxy",
-        "Top-right settings/library menu and About",
-        "Application updates through Microsoft Store",
-        "Turkish, English, German and Russian interface"
+        "Download and media conversion",
+        "Premium download dialog and clearer history",
+        "Remux and convert media",
+        "Image Separator: resize images and choose output format",
+        "Pumpkin, Christmas, Witcher, cat and dog themes",
+        "Batch links, queues, subtitles, metadata and playlists"
       ],
-      "releaseNotes": "Version 5.0.0 moves the Windows app to a Rust backend and Microsoft Edge WebView2. The link field, download controls, and interface transitions have been updated. In Settings, choose White, Black, Neon Purple, or System to follow your Windows appearance. The download queue, playlist selection, local preferences, and history are available.",
+      "releaseNotes": "5.1.0 adds a premium download dialog, clearer download history, and Pumpkin, Christmas, Witcher, cat, and dog themes. Remux, conversion, and Image Separator image sizing and format tools are included. The interface is available in 12 languages.",
       "keywords": [
         "video",
         "audio",
@@ -58,21 +50,17 @@
       ]
     },
     "de-DE": {
-      "shortDescription": "Video- und Audiolinks mit einer einfachen Windows-Oberfläche herunterladen.",
-      "description": "ZenithW ist eine kostenlose, quelloffene Windows-Medienumgebung zum Herunterladen von Video und Audio aus unterstützten Quellen und zur Organisation lokaler Dateien. Wählen Sie Format und Qualität, verwalten Sie Downloads und stellen Sie Untertitel und Metadaten ein. Bis zu 50 Links pro Stapel, eine Warteschlange mit 100 Aufträgen und die Auswahl einzelner Playlist-Einträge werden unterstützt. Weitere Links lassen sich während eines Downloads vorbereiten. Der Fortschritt basiert auf übertragenen Bytes; Nachbearbeitung und Speichern sind getrennte Phasen. Unterstützte Formate erhalten quadratische Cover mit 3000×3000 Pixeln; bei fehlgeschlagener Prüfung bleibt das Original erhalten. Die Verarbeitung erfolgt lokal mit yt-dlp und FFmpeg. Keine Werbung oder verpflichtendes ZenithW-Konto; keine Medienübertragung an ZenithW-Server. Cookies, Proxy und SponsorBlock sind optional. Einstellungen und bis zu 300 Verlaufseinträge bleiben lokal gespeichert; der Verlauf kann gelöscht werden. App-Updates erfolgen über den Microsoft Store. Verwenden Sie nur Inhalte, die Sie herunterladen und nutzen dürfen. Formatunterstützung und Wartezeiten hängen von Gerät und Zugangsbedingungen der Quelle ab.",
+      "shortDescription": "Video und Audio unter Windows herunterladen und organisieren.",
+      "description": "ZenithW ist ein kostenloser Open-Source-Arbeitsbereich zum Herunterladen von Video und Audio aus unterstützten Quellen und zum Organisieren lokaler Medien. Gestalte die Oberfläche mit einem hochwertigen Downloadfenster, einer übersichtlicheren Chronik sowie Pumpkin-, Weihnachts-, Witcher-, Katzen- und Hundethemen. Medien lassen sich remuxen oder in ein anderes Format konvertieren. Image Separator trennt Bilder, skaliert sie auf gewünschte Maße, auch 3000×3000, und wählt das Ausgabeformat. Stapellinks, Warteschlange, Untertitel, Metadaten und Playlistoptionen sind verfügbar. Die Verarbeitung erfolgt lokal; Medien werden nicht zu ZenithW hochgeladen. Kein Konto und keine Werbung erforderlich. Nur Inhalte verwenden, zu deren Download und Nutzung du berechtigt bist.",
       "features": [
-        "Format- und Qualitätsauswahl für Video und Audio",
-        "Bis zu 50 Links je Stapel und 100 Aufträge in der Warteschlange",
-        "Einzelne Playlist-Einträge auswählen",
-        "Bytebasierter Fortschritt und getrennte Nachbearbeitung",
-        "Quadratische Cover mit 3000×3000 in unterstützten Formaten",
-        "Untertitel, Metadaten und optionales SponsorBlock",
-        "Optionale Cookie-Sitzung und Proxy",
-        "Menü für Einstellungen/Bibliothek oben rechts und Über die App",
-        "App-Updates über den Microsoft Store",
-        "Türkische, englische, deutsche und russische Oberfläche"
+        "Download und Medienkonvertierung",
+        "Hochwertiges Downloadfenster und bessere Chronik",
+        "Remux und Medienkonvertierung",
+        "Image Separator: Bilder skalieren und Ausgabeformat wählen",
+        "Pumpkin-, Weihnachts-, Witcher-, Katzen- und Hundethemen",
+        "Stapel-Links, Warteschlange, Untertitel, Metadaten und Playlists"
       ],
-      "releaseNotes": "Version 5.0.0 stellt die Windows-App auf ein Rust-Backend und Microsoft Edge WebView2 um. Das Linkfeld, die Download-Steuerung und die Übergänge der Oberfläche wurden überarbeitet. In den Einstellungen stehen Weiß, Schwarz, Neonviolett und System zur Auswahl. Der Systemmodus übernimmt das Windows-Erscheinungsbild. Download-Warteschlange, Playlist-Auswahl, lokale Einstellungen und Verlauf stehen zur Verfügung.",
+      "releaseNotes": "5.1.0 bietet ein hochwertiges Downloadfenster, eine übersichtlichere Chronik sowie Pumpkin-, Weihnachts-, Witcher-, Katzen- und Hundethemen. Neu sind Remux, Konvertierung und Image Separator für Bildgröße und Ausgabeformat. Die Oberfläche unterstützt 12 Sprachen.",
       "keywords": [
         "Video",
         "Audio",
@@ -82,21 +70,17 @@
       ]
     },
     "ru-RU": {
-      "shortDescription": "Скачивайте видео и аудио по ссылкам через простой интерфейс Windows.",
-      "description": "ZenithW — бесплатная медиаплатформа для Windows с открытым кодом: скачивайте видео и аудио из поддерживаемых источников и управляйте локальными файлами. Выбирайте формат и качество, очередь, субтитры и метаданные. Поддерживаются до 50 ссылок за одно добавление, очередь из 100 задач и выбор отдельных элементов плейлиста. Следующую ссылку можно подготовить во время загрузки. Прогресс основан на переданных байтах; обработка и сохранение показаны отдельно. В поддерживаемых форматах встраивается квадратная обложка 3000×3000; при ошибке проверки сохраняется оригинал. Обработка выполняется на устройстве с yt-dlp и FFmpeg. Нет рекламы и обязательного аккаунта ZenithW; медиа не отправляются на серверы ZenithW. Cookies, прокси и SponsorBlock необязательны. Настройки и до 300 записей истории хранятся локально; историю можно очистить. Обновления приложения распространяются через Microsoft Store. Используйте только контент, который вы вправе скачивать. Поддержка форматов и ожидание зависят от устройства и условий доступа источника.",
+      "shortDescription": "Скачивайте и упорядочивайте видео и аудио в Windows.",
+      "description": "ZenithW — бесплатная программа с открытым исходным кодом для загрузки видео и аудио из поддерживаемых источников и управления локальными файлами. Настройте интерфейс с помощью нового окна загрузки, более понятной истории и тем Pumpkin, Christmas, Witcher, «Кошка» и «Собака». Перепаковывайте или конвертируйте медиа в другой формат. Image Separator разделяет изображения, изменяет их размер, в том числе до 3000×3000, и позволяет выбрать формат вывода. Доступны очередь, пакетные ссылки, субтитры, метаданные и выбор элементов плейлиста. Обработка выполняется на устройстве; файлы не отправляются на серверы ZenithW. Аккаунт и реклама не нужны. Используйте только контент, который разрешено скачивать и использовать.",
       "features": [
-        "Выбор формата и качества видео и аудио",
-        "До 50 ссылок за добавление и 100 задач в очереди",
-        "Выбор отдельных элементов плейлиста",
-        "Прогресс по байтам и отдельные этапы обработки",
-        "Квадратная обложка 3000×3000 в поддерживаемых форматах",
-        "Субтитры, метаданные и необязательный SponsorBlock",
-        "Необязательные cookies и прокси",
-        "Настройки/библиотека справа вверху и О программе",
-        "Обновления приложения через Microsoft Store",
-        "Турецкий, английский, немецкий и русский интерфейс"
+        "Загрузка и конвертация медиа",
+        "Новое окно загрузки и улучшенная история",
+        "Remux и конвертация медиа",
+        "Image Separator: изменение размера и формата изображений",
+        "Темы Pumpkin, Christmas, Witcher, «Кошка» и «Собака»",
+        "Пакетные ссылки, очередь, субтитры, метаданные и плейлисты"
       ],
-      "releaseNotes": "В версии 5.0.0 приложение для Windows перешло на Rust и Microsoft Edge WebView2. Обновлены поле ссылки, управление загрузками и переходы интерфейса. В настройках можно выбрать белую, чёрную, неоново-фиолетовую или системную тему. Системная тема следует оформлению Windows. Доступны очередь загрузок, выбор элементов плейлиста, локальные настройки и история.",
+      "releaseNotes": "5.1.0: новое окно загрузки, улучшенная история и темы Pumpkin, Christmas, Witcher, «Кошка» и «Собака». Добавлены remux, конвертация и Image Separator для изменения размера и формата изображений. Интерфейс доступен на 12 языках.",
       "keywords": [
         "видео",
         "аудио",
@@ -104,6 +88,150 @@
         "скачивание",
         "субтитры"
       ]
+    },
+    "fr-FR": {
+      "features": [
+        "Téléchargement et conversion de médias",
+        "Fenêtre de téléchargement soignée et historique amélioré",
+        "Remux et conversion des médias",
+        "Image Separator : redimensionner les images et choisir le format",
+        "Thèmes Pumpkin, Christmas, Witcher, chat et chien",
+        "Liens groupés, file d’attente, sous-titres, métadonnées et playlists"
+      ],
+      "keywords": [
+        "video",
+        "audio",
+        "media"
+      ],
+      "shortDescription": "Téléchargez et organisez vidéo et audio sur Windows.",
+      "description": "ZenithW est un espace de travail gratuit et open source pour télécharger des vidéos et de l’audio depuis les sources prises en charge et organiser vos médias locaux. Personnalisez l’interface avec une fenêtre de téléchargement soignée, un historique plus clair et les thèmes Pumpkin, Christmas, Witcher, chat et chien. Remuxez ou convertissez vos médias. Image Separator sépare les images, les redimensionne aux dimensions souhaitées, y compris 3000×3000, et permet de choisir le format de sortie. Liens groupés, file d’attente, sous-titres, métadonnées et playlists sont pris en charge. Le traitement reste sur votre appareil; aucun compte ni publicité.",
+      "releaseNotes": "La version 5.1.0 ajoute une fenêtre de téléchargement soignée, un historique amélioré et les thèmes Pumpkin, Christmas, Witcher, chat et chien. Remux, conversion et Image Separator ajoutent le redimensionnement et le choix du format d’image. Interface en 12 langues."
+    },
+    "ja-JP": {
+      "features": [
+        "メディアのダウンロードと変換",
+        "上質なダウンロード画面と見やすい履歴",
+        "メディアのリマックスと変換",
+        "Image Separator：画像サイズと形式の選択",
+        "Pumpkin、Christmas、Witcher、猫、犬のテーマ",
+        "複数リンク、キュー、字幕、メタデータ、プレイリスト"
+      ],
+      "keywords": [
+        "video",
+        "audio",
+        "media"
+      ],
+      "shortDescription": "Windowsで動画や音声をダウンロードして整理。",
+      "description": "ZenithWは、対応ソースから動画や音声をダウンロードし、ローカルメディアを整理する無料のオープンソースワークスペースです。上質なダウンロード画面、見やすい履歴、Pumpkin、Christmas、Witcher、猫、犬のテーマで画面をカスタマイズできます。メディアのリマックスや形式変換に対応。Image Separatorで画像を分離し、3000×3000など希望のサイズに変更して出力形式を選べます。複数リンク、キュー、字幕、メタデータ、プレイリスト選択も利用できます。処理は端末内で行われ、メディアはZenithWサーバーへ送信されません。アカウントや広告は不要です。ダウンロードと使用が許可されたコンテンツのみご利用ください。",
+      "releaseNotes": "5.1.0では、上質なダウンロード画面、見やすい履歴、Pumpkin、Christmas、Witcher、猫、犬のテーマを追加。Remux、変換、Image Separatorで画像サイズと出力形式を選べます。インターフェースは12言語に対応。"
+    },
+    "vi-VN": {
+      "features": [
+        "Tải xuống và chuyển đổi nội dung",
+        "Hộp thoại tải xuống cao cấp, lịch sử rõ ràng",
+        "Remux và chuyển đổi nội dung",
+        "Image Separator: đổi kích thước và định dạng ảnh",
+        "Chủ đề Pumpkin, Christmas, Witcher, mèo và chó",
+        "Nhiều liên kết, hàng đợi, phụ đề, siêu dữ liệu và playlist"
+      ],
+      "keywords": [
+        "video",
+        "audio",
+        "media"
+      ],
+      "shortDescription": "Tải xuống và sắp xếp video, âm thanh trên Windows.",
+      "description": "ZenithW là không gian làm việc miễn phí, mã nguồn mở để tải video và âm thanh từ nguồn được hỗ trợ và sắp xếp nội dung trên thiết bị. Cá nhân hóa giao diện với hộp thoại tải xuống cao cấp, lịch sử rõ ràng hơn và các chủ đề Pumpkin, Christmas, Witcher, mèo và chó. Remux hoặc chuyển đổi nội dung sang định dạng khác. Image Separator tách ảnh, đổi kích thước theo yêu cầu, kể cả 3000×3000, và chọn định dạng xuất. Hỗ trợ hàng đợi, nhiều liên kết, phụ đề, siêu dữ liệu và danh sách phát. Tác vụ chạy trên thiết bị; không tải nội dung lên máy chủ ZenithW. Không cần tài khoản hoặc quảng cáo. Chỉ sử dụng nội dung bạn có quyền tải xuống và sử dụng.",
+      "releaseNotes": "Bản 5.1.0 bổ sung hộp thoại tải xuống cao cấp, lịch sử rõ ràng hơn và chủ đề Pumpkin, Christmas, Witcher, mèo và chó. Có thêm remux, chuyển đổi và Image Separator để đổi kích thước, định dạng ảnh. Giao diện hỗ trợ 12 ngôn ngữ."
+    },
+    "zh-CN": {
+      "features": [
+        "下载和转换媒体",
+        "精致下载窗口和更清晰的历史记录",
+        "媒体重新封装和转换",
+        "Image Separator：调整图片大小并选择格式",
+        "Pumpkin、Christmas、Witcher、猫和狗主题",
+        "批量链接、队列、字幕、元数据和播放列表"
+      ],
+      "keywords": [
+        "video",
+        "audio",
+        "media"
+      ],
+      "shortDescription": "在 Windows 上下载并整理视频和音频。",
+      "description": "ZenithW 是一款免费开源工作区，可从支持的来源下载视频和音频，并整理本地媒体。使用精致的下载窗口、更清晰的历史记录，以及 Pumpkin、Christmas、Witcher、猫和狗主题个性化界面。可重新封装或转换媒体格式。Image Separator 可分离图片、调整到所需尺寸（包括 3000×3000）并选择输出格式。支持批量链接、队列、字幕、元数据和播放列表选择。处理在本机完成，媒体不会上传到 ZenithW 服务器。无需账户，也没有广告。仅下载和使用你有权处理的内容。",
+      "releaseNotes": "5.1.0 新增精致下载窗口、更清晰的下载历史，以及 Pumpkin、Christmas、Witcher、猫和狗主题。加入 remux、格式转换和 Image Separator 图片尺寸及格式工具。界面支持 12 种语言。"
+    },
+    "es-ES": {
+      "features": [
+        "Descarga y conversión de medios",
+        "Ventana de descarga cuidada e historial más claro",
+        "Remux y conversión de medios",
+        "Image Separator: cambiar tamaño y formato de imagen",
+        "Temas Pumpkin, Christmas, Witcher, gato y perro",
+        "Enlaces por lotes, cola, subtítulos, metadatos y listas"
+      ],
+      "keywords": [
+        "video",
+        "audio",
+        "media"
+      ],
+      "shortDescription": "Descarga y organiza vídeo y audio en Windows.",
+      "description": "ZenithW es un espacio de trabajo gratuito y de código abierto para descargar vídeo y audio de fuentes compatibles y organizar archivos locales. Personaliza la interfaz con una ventana de descarga cuidada, un historial más claro y los temas Pumpkin, Christmas, Witcher, gato y perro. Reempaqueta o convierte archivos a otro formato. Image Separator separa imágenes, las cambia al tamaño que elijas, incluido 3000×3000, y permite seleccionar el formato de salida. Incluye cola, enlaces por lotes, subtítulos, metadatos y opciones de listas de reproducción. El procesamiento se realiza en tu dispositivo; los archivos no se suben a los servidores de ZenithW. Sin cuenta ni anuncios. Usa solo contenido que tengas derecho a descargar y utilizar.",
+      "releaseNotes": "La versión 5.1.0 añade una ventana de descarga cuidada, un historial más claro y los temas Pumpkin, Christmas, Witcher, gato y perro. Incluye remux, conversión e Image Separator para cambiar tamaño y formato de imagen. Interfaz en 12 idiomas."
+    },
+    "az-Latn-AZ": {
+      "features": [
+        "Yükləmə və media çevirmə",
+        "Premium yükləmə pəncərəsi və aydın tarixçə",
+        "Remux və media çevirmə",
+        "Image Separator: şəkil ölçüsü və format seçimi",
+        "Pumpkin, Christmas, Witcher, pişik və it mövzuları",
+        "Toplu keçidlər, növbə, altyazı, metadata və pleylist"
+      ],
+      "keywords": [
+        "video",
+        "audio",
+        "media"
+      ],
+      "shortDescription": "Windows-da video və audio yükləyin və təşkil edin.",
+      "description": "ZenithW dəstəklənən mənbələrdən video və audio yükləmək və yerli medianı təşkil etmək üçün pulsuz, açıq mənbəli iş mühitidir. Premium yükləmə pəncərəsi, daha aydın tarixçə və Pumpkin, Christmas, Witcher, pişik və it mövzuları ilə interfeysi fərdiləşdirin. Medianı remux edin və ya başqa formata çevirin. Image Separator şəkilləri ayırır, 3000×3000 daxil istədiyiniz ölçüyə gətirir və çıxış formatını seçməyə imkan verir. Növbə, toplu linklər, altyazılar, metadata və pleylist seçimləri mövcuddur. Emal cihazınızda aparılır; fayllar ZenithW serverlərinə yüklənmir. Hesab və reklam yoxdur. Yalnız endirməyə və istifadəyə hüququnuz olan məzmundan istifadə edin.",
+      "releaseNotes": "5.1.0 premium yükləmə pəncərəsi, daha aydın tarixçə və Pumpkin, Christmas, Witcher, pişik və it mövzularını əlavə edir. Remux, çevirmə və Image Separator şəkil ölçüsü və formatını dəyişir. İnterfeys 12 dildədir."
+    },
+    "hi-IN": {
+      "features": [
+        "डाउनलोड और मीडिया कन्वर्ज़न",
+        "प्रीमियम डाउनलोड विंडो और बेहतर इतिहास",
+        "Remux और मीडिया कन्वर्ज़न",
+        "Image Separator: चित्र का आकार और फ़ॉर्मैट चुनें",
+        "Pumpkin, Christmas, Witcher, बिल्ली और कुत्ते की थीम",
+        "बैच लिंक, कतार, उपशीर्षक, मेटाडेटा और प्लेलिस्ट"
+      ],
+      "keywords": [
+        "video",
+        "audio",
+        "media"
+      ],
+      "shortDescription": "Windows पर वीडियो और ऑडियो डाउनलोड और व्यवस्थित करें।",
+      "description": "ZenithW समर्थित स्रोतों से वीडियो और ऑडियो डाउनलोड करने और स्थानीय मीडिया व्यवस्थित करने के लिए मुफ़्त, ओपन-सोर्स कार्यक्षेत्र है। प्रीमियम डाउनलोड विंडो, बेहतर इतिहास और Pumpkin, Christmas, Witcher, बिल्ली और कुत्ते की थीम से इंटरफ़ेस को वैयक्तिकृत करें। मीडिया को रीमक्स करें या दूसरे फ़ॉर्मैट में बदलें। Image Separator चित्र अलग करता है, 3000×3000 सहित इच्छित आकार देता है और आउटपुट फ़ॉर्मैट चुनने देता है। कतार, बैच लिंक, उपशीर्षक, मेटाडेटा और प्लेलिस्ट विकल्प उपलब्ध हैं। प्रोसेसिंग आपके डिवाइस पर होती है; मीडिया ZenithW सर्वर पर अपलोड नहीं होता। खाते या विज्ञापन की आवश्यकता नहीं। केवल वही सामग्री उपयोग करें जिसे डाउनलोड और इस्तेमाल करने का अधिकार हो।",
+      "releaseNotes": "5.1.0 में प्रीमियम डाउनलोड विंडो, बेहतर इतिहास और Pumpkin, Christmas, Witcher, बिल्ली और कुत्ते की थीम शामिल हैं। Remux, कन्वर्ज़न और Image Separator से चित्र का आकार और फ़ॉर्मैट बदलें। इंटरफ़ेस 12 भाषाओं में उपलब्ध है।"
+    },
+    "pt-BR": {
+      "features": [
+        "Download e conversão de mídia",
+        "Janela de download refinada e histórico mais claro",
+        "Remux e conversão de mídia",
+        "Image Separator: redimensione imagens e escolha o formato",
+        "Temas Pumpkin, Christmas, Witcher, gato e cachorro",
+        "Links em lote, fila, legendas, metadados e playlists"
+      ],
+      "keywords": [
+        "video",
+        "audio",
+        "media"
+      ],
+      "shortDescription": "Baixe e organize vídeos e áudios no Windows.",
+      "description": "ZenithW é um espaço de trabalho gratuito e de código aberto para baixar vídeos e áudios de fontes compatíveis e organizar mídias locais. Personalize a interface com uma janela de download refinada, histórico mais claro e temas Pumpkin, Christmas, Witcher, gato e cachorro. Remuxe ou converta mídias para outro formato. Image Separator separa imagens, redimensiona conforme necessário, inclusive para 3000×3000, e permite escolher o formato de saída. Há fila, links em lote, legendas, metadados e opções de playlists. O processamento acontece no dispositivo; as mídias não são enviadas aos servidores da ZenithW. Sem conta obrigatória ou anúncios. Use somente conteúdo que você tenha direito de baixar e utilizar.",
+      "releaseNotes": "A versão 5.1.0 traz uma janela de download refinada, histórico mais claro e temas Pumpkin, Christmas, Witcher, gato e cachorro. Inclui remux, conversão e Image Separator para tamanho e formato de imagem. Interface em 12 idiomas."
     }
   }
 }

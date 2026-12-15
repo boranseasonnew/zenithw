@@ -48,7 +48,7 @@ Paketleyici Windows SDK’daki MakeAppx aracını kullanır. **DRAFT** dosyası 
 - `assets/StoreLogo-300.png`, `assets/StoreLogo-150.png`: mağaza logoları.
 - `build/appx/`: uygulama kutucukları ve paket logoları.
 
-Fiyatı **Free / Ücretsiz**, cihazı **PC**, dilleri **tr-TR, en-US, de-DE, ru-RU** seç. Açıklamada mevcut özellikleri kullan; tüm kaynaklarda sürekli indirme garantisi verme. Gizlilik URL'si: https://github.com/boranseasonnew/zenithw/blob/main/desktop/store/privacy.md . Destek: https://github.com/boranseasonnew/zenithw/issues . Web sitesi: https://zenithw.space/pc-app .
+Fiyatı **Free / Ücretsiz**, cihazı **PC**, dilleri **tr-TR, en-US, de-DE, ru-RU, fr-FR, ja-JP, vi-VN, zh-CN, es-ES, az-Latn-AZ, hi-IN, pt-BR** seç. Açıklamada mevcut özellikleri kullan; tüm kaynaklarda sürekli indirme garantisi verme. Gizlilik URL'si: https://github.com/boranseasonnew/zenithw/blob/main/desktop/store/privacy.md . Destek: https://github.com/boranseasonnew/zenithw/issues . Web sitesi: https://zenithw.space/pc-app .
 
 Paket, yerel yt-dlp, FFmpeg, FFprobe, aria2 ve Deno araçlarını çalıştırmak için `runFullTrust` iznini bildirir. Masaüstü arayüzü Windows WebView2 Runtime’ı kullanır. yt-dlp’nin güncellenebilir kopyası kullanıcı verisi klasöründedir. İsteğe bağlı motor güncellemesi resmî yt-dlp GitHub yayınlarından gelir. Uygulamanın güncelleme düğmesi Microsoft Store’un indirmeler ve güncellemeler sayfasını açar. Son 300 indirme kaydı cihazda saklanır.
 

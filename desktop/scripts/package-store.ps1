@@ -87,6 +87,14 @@ try {
     <Resource Language="en-US" />
     <Resource Language="de-DE" />
     <Resource Language="ru-RU" />
+    <Resource Language="fr-FR" />
+    <Resource Language="ja-JP" />
+    <Resource Language="vi-VN" />
+    <Resource Language="zh-CN" />
+    <Resource Language="es-ES" />
+    <Resource Language="az-Latn-AZ" />
+    <Resource Language="hi-IN" />
+    <Resource Language="pt-BR" />
   </Resources>
   <Applications>
     <Application Id="ZenithW" Executable="Zenith.exe" EntryPoint="Windows.FullTrustApplication">
