@@ -17,12 +17,12 @@
     "installer": {
       "url": "https://github.com/boranseasonnew/zenithw/releases/download/v5.1.0/Zenith-5.1.0-Windows-x64.msi",
       "name": "Zenith-5.1.0-Windows-x64.msi",
-      "bytes": 0
+      "bytes": 148344832
     },
     "installerArm64": {
       "url": "https://github.com/boranseasonnew/zenithw/releases/download/v5.1.0/Zenith-5.1.0-Windows-arm64-Setup.exe",
       "name": "Zenith-5.1.0-Windows-arm64-Setup.exe",
-      "bytes": 0
+      "bytes": 114405630
     },
     "checksums": "https://github.com/boranseasonnew/zenithw/releases/download/v5.1.0/SHA256SUMS.txt",
     "stores": {
@@ -80,3 +80,4 @@
     "requirements": "Linux x86_64 · Ubuntu 22.04+ · Debian 12+ · Fedora 39+ · Arch/Manjaro"
   }
 }
+
