@@ -6,7 +6,7 @@
   let copy;
   function applyCopy() {
     if (!copy) return;
-    const language = (window.ZWLanguage?.current || document.documentElement.lang).split('-')[0];
+    const language = window.ZWLanguage?.current || document.documentElement.lang;
     const text = copy[language] || copy.en;
     copyNodes.forEach(node => {
       const value = text[node.dataset.supportCopy];

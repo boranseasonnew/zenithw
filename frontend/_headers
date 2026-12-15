@@ -114,16 +114,28 @@
 /local-media.js
   Cache-Control: public, max-age=3600, must-revalidate
 
+/locales/az.json
+  Cache-Control: public, max-age=3600, must-revalidate
+
 /locales/de.json
   Cache-Control: public, max-age=3600, must-revalidate
 
 /locales/en.json
   Cache-Control: public, max-age=3600, must-revalidate
 
+/locales/es.json
+  Cache-Control: public, max-age=3600, must-revalidate
+
 /locales/fr.json
   Cache-Control: public, max-age=3600, must-revalidate
 
+/locales/hi.json
+  Cache-Control: public, max-age=3600, must-revalidate
+
 /locales/ja.json
+  Cache-Control: public, max-age=3600, must-revalidate
+
+/locales/pt-BR.json
   Cache-Control: public, max-age=3600, must-revalidate
 
 /locales/ru.json

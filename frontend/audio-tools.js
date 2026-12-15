@@ -996,7 +996,11 @@ var repeatLabels = {
   ru: "\u041F\u043E\u0432\u0442\u043E\u0440\u044F\u0442\u044C \u0432\u043E\u0441\u043F\u0440\u043E\u0438\u0437\u0432\u0435\u0434\u0435\u043D\u0438\u0435",
   vi: "Ph\xE1t l\u1EB7p l\u1EA1i",
   zh: "\u5FAA\u73AF\u64AD\u653E",
-  ja: "\u30EA\u30D4\u30FC\u30C8\u518D\u751F"
+  ja: "\u30EA\u30D4\u30FC\u30C8\u518D\u751F",
+  es: "Repetir",
+  az: "T\u0259krarla",
+  hi: "\u0926\u094B\u0939\u0930\u093E\u090F\u0901",
+  "pt-BR": "Repetir"
 };
 var audioLocale = document.documentElement.dataset.staticLanguage || document.documentElement.lang?.slice(0, 2) || "en";
 strings.repeat = repeatLabels[audioLocale] ?? ENGLISH.repeat;

@@ -1,42 +1,58 @@
 {
   "tr": [
+    "/cache-assets/tr.c5fad4975a0c.json",
     "/cache-assets/tr.ad5a15b3649a.json",
-    "/cache-assets/tr.28b533c72efa.json",
-    "/cache-assets/tr.8ce19b2b6906.json"
+    "/cache-assets/tr.28b533c72efa.json"
   ],
   "en": [
+    "/cache-assets/en.8a731fce9c49.json",
     "/cache-assets/en.fbf0567ff60a.json",
-    "/cache-assets/en.bca735ac97e2.json",
-    "/cache-assets/en.f6f0b2c287da.json"
+    "/cache-assets/en.bca735ac97e2.json"
   ],
   "fr": [
+    "/cache-assets/fr.0a891c290592.json",
     "/cache-assets/fr.ca071f171c06.json",
-    "/cache-assets/fr.78a324d82bca.json",
-    "/cache-assets/fr.33becddd1762.json"
+    "/cache-assets/fr.78a324d82bca.json"
   ],
   "de": [
+    "/cache-assets/de.36282f68a879.json",
     "/cache-assets/de.16949e53f838.json",
-    "/cache-assets/de.aeab829384b9.json",
-    "/cache-assets/de.ad23a8ad67bb.json"
+    "/cache-assets/de.aeab829384b9.json"
   ],
   "ru": [
+    "/cache-assets/ru.2d1d425e91a1.json",
     "/cache-assets/ru.208d6a3518dd.json",
-    "/cache-assets/ru.e906b037ba08.json",
-    "/cache-assets/ru.1fc7f0e34615.json"
+    "/cache-assets/ru.e906b037ba08.json"
   ],
   "vi": [
+    "/cache-assets/vi.f63e1d41baa7.json",
     "/cache-assets/vi.4d5e67fce45b.json",
-    "/cache-assets/vi.b4736835fcd7.json",
-    "/cache-assets/vi.64eeafa675d5.json"
+    "/cache-assets/vi.b4736835fcd7.json"
   ],
   "zh": [
+    "/cache-assets/zh.1e831ee88a4f.json",
     "/cache-assets/zh.95d378936bc2.json",
-    "/cache-assets/zh.5993af3f5042.json",
-    "/cache-assets/zh.7c14a3811834.json"
+    "/cache-assets/zh.5993af3f5042.json"
   ],
   "ja": [
+    "/cache-assets/ja.6283df59eabe.json",
     "/cache-assets/ja.df448989cd63.json",
-    "/cache-assets/ja.700730106e3f.json",
-    "/cache-assets/ja.2e8be2b59f78.json"
+    "/cache-assets/ja.700730106e3f.json"
+  ],
+  "es": [
+    "/cache-assets/es.03b2e2b3e550.json",
+    "/cache-assets/es.6ca44fadfee9.json"
+  ],
+  "hi": [
+    "/cache-assets/hi.0f3cea72c297.json",
+    "/cache-assets/hi.36489d1a38b6.json"
+  ],
+  "pt-BR": [
+    "/cache-assets/pt-BR.b7b89eed902e.json",
+    "/cache-assets/pt-BR.0a0d6cdda7a0.json"
+  ],
+  "az": [
+    "/cache-assets/az.f1562b2bfc2e.json",
+    "/cache-assets/az.917a3d549d51.json"
   ]
 }

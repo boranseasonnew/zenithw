@@ -20,6 +20,12 @@
   Object.assign(labels.vi,{"tools": "công cụ", "vocal": "tách giọng hát", "typing": "Zenith Type", "imageConvert": "chuyển đổi hình ảnh"});
   Object.assign(labels.zh,{"tools": "工具", "vocal": "人声分离", "typing": "Zenith Type", "imageConvert": "图片转换"});
   Object.assign(labels.ja,{"tools": "ツール", "vocal": "ボーカル分離", "typing": "Zenith Type", "imageConvert": "画像変換"});
+  // Short labels keep the compact navigation readable on phones.
+  const compactLabels = {
+    es: {updates:'Novedades', tools:'Herramientas'},
+    'pt-BR': {updates:'Novidades', settings:'Ajustes', support:'Apoiar'},
+    az: {updates:'Yeniliklər', settings:'Ayarlar', support:'Dəstək'}
+  };
   function currentLang(){
     if(window.ZWLanguage)return ZWLanguage.current;
     try{const saved=localStorage.getItem('zw_lang');if(labels[saved])return saved;}catch(e){}
@@ -78,7 +84,7 @@
   function applyShellLanguage(){
     const lang=currentLang(),copy=window.ZWLanguage?ZWLanguage.copy(labels,lang):(labels[lang]||labels.en);
     const map={bbTools:'tools',bbSave:'home',bbRemux:'remux',bbSettings:'settings',bbSupport:'support',bbUpdates:'updates',bbHistoryMobile:'history',bbConvertMobile:'convert',bbAboutMobile:'about',moreItemHistory:'history',moreItemConvert:'convert',moreItemAbout:'about'};
-    Object.entries(map).forEach(([id,key])=>{const el=document.getElementById(id);if(el)el.textContent=copy[key];});
+    Object.entries(map).forEach(([id,key])=>{const el=document.getElementById(id);if(el)el.textContent=compactLabels[lang]?.[key] || copy[key];});
     const toolsPanel=document.getElementById('siteToolsMenu');if(toolsPanel)toolsPanel.setAttribute('aria-label',copy.tools);
     document.querySelectorAll('[data-tool-label]').forEach(link=>{
       link.querySelector('span').textContent=copy[link.dataset.toolLabel];

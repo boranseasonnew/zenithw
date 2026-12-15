@@ -8,11 +8,11 @@ FRONTEND=ROOT/'frontend'
 CONFIG=json.loads((ROOT/'shared/site-config.json').read_text(encoding='utf-8'))
 ORIGIN=CONFIG['origin']
 SEO_METADATA=json.loads((ROOT/'shared/seo-metadata.json').read_text(encoding='utf-8'))
-LANGUAGES=['tr','en','de','fr','ru','vi','zh','ja']
+LANGUAGES=['tr','en','de','fr','ru','vi','zh','ja','es','az','hi','pt-BR']
 CATALOGS={lang:json.loads((FRONTEND/f'locales/{lang}.json').read_text(encoding='utf-8')) for lang in LANGUAGES}
 SUPPORT_COPY=json.loads((FRONTEND/'support-copy.json').read_text(encoding='utf-8'))
 HTML_LANG=lambda lang:'zh-CN' if lang=='zh' else lang
-LOCALES={'tr':'tr_TR','en':'en_US','de':'de_DE','fr':'fr_FR','ru':'ru_RU','vi':'vi_VN','zh':'zh_CN','ja':'ja_JP'}
+LOCALES={'tr':'tr_TR','en':'en_US','de':'de_DE','fr':'fr_FR','ru':'ru_RU','vi':'vi_VN','zh':'zh_CN','ja':'ja_JP','es':'es_ES','az':'az_AZ','hi':'hi_IN','pt-BR':'pt_BR'}
 VOID={'area','base','br','col','embed','hr','img','input','link','meta','param','source','track','wbr'}
 BLOCKED={'script','style','svg','code','pre'}
 def write(path,content):
@@ -30,7 +30,7 @@ def translate(value,lang):
     return value if result is None else value[:len(value)-len(value.lstrip())]+result+value[len(value.rstrip()):]
 def markup_key(value):
     value=re.sub(r'\sdata-l10n="[^"]*"','',value)
-    value=re.sub(r'href="/(?:en/|de/|fr/|ru/|vi/|zh/|ja/)?downloads#(android|windows)"',lambda m:'href="/'+('app' if m[1]=='android' else 'pc-app')+'"',value)
+    value=re.sub(r'href="/(?:en/|de/|fr/|ru/|vi/|zh/|ja/|es/|az/|hi/|pt-BR/)?downloads#(android|windows)"',lambda m:'href="/'+('app' if m[1]=='android' else 'pc-app')+'"',value)
     value=re.sub(r'(href="/(?:app|pc-app))\.html(?=")',r'\1',value)
     return html.unescape(value).strip()
 MARKUP_CATALOGS={lang:{markup_key(key):(key,value) for key,value in catalog.items() if '<a ' in key and key==key.strip()} for lang,catalog in CATALOGS.items()}
@@ -180,7 +180,7 @@ def navigation(source,lang):
         # Asset URLs must be rooted on pages below a language prefix.
         if attr in ['src','poster'] or (attr=='href' and re.search(r'\.(?:css|js|png|svg|ico|woff2?)(?:\?|$)',value)):
             return attr+'="'+('/'+value.lstrip('/') if value else value)+'"'
-        parsed=urlsplit('/'+value.lstrip('/'));path=re.sub(r'^/(?:en|de|fr|ru|vi|zh|ja)(?=/|$)','',parsed.path) or '/'
+        parsed=urlsplit('/'+value.lstrip('/'));path=re.sub(r'^/(?:en|de|fr|ru|vi|zh|ja|es|az|hi|pt-BR)(?=/|$)','',parsed.path) or '/'
         path=re.sub(r'\.html$','',path)
         if path=='/media-tools':path='/audio-separator'
         if path in ['/app','/pc-app']:
@@ -222,10 +222,10 @@ for path in FRONTEND.rglob('*.html'):
     match=re.search(r'rel="canonical"\s+href="([^"]+)"',source)
     if not match or match[1]!=ORIGIN+route:continue
     url=match[1];entry=f'  <url><loc>{html.escape(url)}</loc>'
-    base_route=re.sub(r'^/(?:en|de|fr|ru|vi|zh|ja)(?=/)', '', route)
+    base_route=re.sub(r'^/(?:en|de|fr|ru|vi|zh|ja|es|az|hi|pt-BR)(?=/)', '', route)
     modified=CONFIG.get('contentLastModified',{}).get(base_route,dates.get(url))
     if modified:entry+='<lastmod>'+modified+'</lastmod>'
     for lang,destination in re.findall(r'<link rel="alternate" hreflang="([^"]+)" href="([^"]+)"',source):entry+=f'<xhtml:link rel="alternate" hreflang="{lang}" href="{html.escape(destination,quote=True)}"/>'
     entries[url]=entry+'</url>'
 write(FRONTEND/'sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'+'\n'.join(entries[k] for k in sorted(entries))+'\n</urlset>\n')
-print(f'Static language output: {len(routes)} routes × 8 languages, {len(entries)} self-canonical sitemap URLs. Legal content retains its existing canonical.')
+print(f'Static language output: {len(routes)} routes × {len(LANGUAGES)} languages, {len(entries)} self-canonical sitemap URLs. Legal content retains its existing canonical.')

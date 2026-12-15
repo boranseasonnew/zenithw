@@ -7,7 +7,7 @@
 <meta name="description" id="pgDesc" content="ZenithW sürüm geçmişi ve güncelleme notları — yeni özellikler, hata düzeltmeleri ve iyileştirmeler.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://zenithw.space/updates">
-<meta name="theme-color" content="#101012">
+<meta name="theme-color" content="#080806">
 <link rel="icon" href="/favicon.ico">
 <link href="/fonts.css?v=1" rel="stylesheet">
 <link rel="stylesheet" href="/updates.4afebabda436.css?v=15.9">
@@ -17,47 +17,37 @@
 <body class="updates-page">
 <a class="upd-skip" id="updSkip" href="#releaseArticle">Güncelleme notlarına geç</a>
 <main class="upd-shell">
-  <nav class="upd-site-header" aria-label="Sayfa navigasyonu">
-    <a href="/" class="upd-brand" aria-label="ZenithW ana sayfa"><img src="/zenithw.png" alt="" width="34" height="34">ZenithW</a>
-    <div class="upd-header-actions">
-      <a href="/" class="upd-home-link" aria-label="Ana sayfa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg><span id="pgBack">ana sayfa</span></a>
-    </div>
-  </nav>
-
   <header class="upd-page-intro">
-    <span class="upd-eyebrow" id="updEyebrow">ZENITHW / SÜRÜM NOTLARI</span>
     <h1 id="updPageTitle">Güncellemeler</h1>
-    <p id="updPageLead">Yeni özellikler, düzeltmeler ve küçük iyileştirmeler. Her sürümde neyin değiştiğini burada açıkça anlatıyoruz.</p>
+    <a href="/" class="upd-home-link" aria-label="Ana sayfa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg><span id="pgBack">ana sayfa</span></a>
   </header>
 
     <div class="upd-reading-layout">
-    <aside class="upd-contents">
-      <p class="upd-contents-heading" id="updArchiveHeading">Son sürümler</p>
-      <nav class="upd-recent" id="updRecent" aria-label="Son sürümler"></nav>
-      <div class="upd-contents-divider"></div>
-      <p class="upd-contents-heading" id="updContentsHeading">Bu sürümde</p>
-      <nav id="updContents" aria-label="Güncelleme bölümleri"></nav>
-      <p class="upd-read-hint" id="updReadHint">Kaydır, yenilikleri keşfet</p>
-    </aside>
     <article class="upd-article" aria-labelledby="updPostTitle">
-  <section class="upd-hero" id="releaseArticle" tabindex="-1">
-      <div class="upd-top-row">
-        <span class="upd-ver-badge" id="updBadge">v15.1</span>
-        <span class="upd-top-date" id="updDate">5 ekim 2026</span>
-        <div class="upd-pick"><select id="verPicker" aria-label="Sürüm seç" onchange="jumpTo(this.value)"></select></div>
-      </div>
-      <h2 class="upd-post-title" id="updPostTitle"></h2>
-      <figure class="upd-cover" id="updCover" hidden><img id="updCoverImg" alt="" loading="eager" decoding="async"></figure>
-      <div class="upd-anma" id="updAnma"></div>
-  </section>
-
-
+      <section class="upd-hero" id="releaseArticle" tabindex="-1">
+        <div class="upd-top-row">
+          <span class="upd-ver-badge" id="updBadge">v15.1</span>
+          <span class="upd-top-date" id="updDate">5 ekim 2026</span>
+          <div class="upd-pick"><select id="verPicker" aria-label="Sürüm seç" onchange="jumpTo(this.value)"></select></div>
+        </div>
+        <h2 class="upd-post-title" id="updPostTitle"></h2>
+        <figure class="upd-cover" id="updCover" hidden><img id="updCoverImg" alt="" loading="eager" decoding="async"></figure>
+        <div class="upd-anma" id="updAnma"></div>
+      </section>
       <div class="upd-intro" id="updIntro"></div>
       <div id="updSections"></div>
       <div class="upd-outro" id="updOutro"></div>
       <div class="upd-signoff" id="updSignoff">ZenithW · sürüm notları</div>
       <nav class="upd-nav-row" id="updNavRow" aria-label="Sürüm gezinmesi"></nav>
     </article>
+    <aside class="upd-contents">
+      <p class="upd-contents-heading" id="updContentsHeading">Bu sürümde</p>
+      <nav id="updContents" aria-label="Güncelleme bölümleri"></nav>
+      <details class="upd-archive">
+        <summary class="upd-contents-heading" id="updArchiveHeading">Son sürümler</summary>
+        <nav class="upd-recent" id="updRecent" aria-label="Son sürümler"></nav>
+      </details>
+    </aside>
   </div>
 </main>
 

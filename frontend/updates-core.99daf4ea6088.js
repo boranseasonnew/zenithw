@@ -717,10 +717,7 @@ const TX={
 }
 
 let CUR_LANG='tr';
-const PAGE_COPY={
-  tr:{eyebrow:'ZENITHW / SÜRÜM NOTLARI',title:'Güncellemeler',lead:'Yeni özellikler, düzeltmeler ve küçük iyileştirmeler. Her sürümde neyin değiştiğini burada açıkça anlatıyoruz.'},
-  en:{eyebrow:'ZENITHW / RELEASE NOTES',title:'Updates',lead:'New features, fixes, and thoughtful improvements. A clear record of what changed in each release.'}
-};
+const PAGE_COPY={tr:{title:'Güncellemeler'},en:{title:'Updates'}};
 
 async function jumpTo(ver){
   if(!UPDATE_VERSIONS.includes(ver))return;
@@ -731,7 +728,7 @@ async function jumpTo(ver){
 async function render(){
   const t=window.ZWLanguage?ZWLanguage.copy(TX,CUR_LANG):TX[CUR_LANG];
   const hashCandidate=decodeURIComponent((location.hash||'').replace('#',''));
-  const hash=UPDATE_VERSIONS.includes(hashCandidate)?hashCandidate:(location.pathname.replace(/^\/(en|de|fr|ru|vi|zh|ja)(?=\/)/,'').match(/^\/updates\/(v[0-9.]+)\/?$/)?.[1]||'');
+  const hash=UPDATE_VERSIONS.includes(hashCandidate)?hashCandidate:(location.pathname.replace(/^\/(en|de|fr|ru|vi|zh|ja|es|az|hi|pt-BR)(?=\/)/,'').match(/^\/updates\/(v[0-9.]+)\/?$/)?.[1]||'');
   if(hash&&hash!==LATEST_UPDATE.ver&&UPDATE_VERSIONS.includes(hash)&&findIndex(hash)===-1){
     try{await loadUpdateArchive();}catch(e){console.error('update archive load failed',e);}
   }
@@ -791,14 +788,11 @@ function setLegalLang(l){
   document.getElementById('pgDesc').setAttribute('content',t.desc);
   document.getElementById('pgBack').textContent=t.back;
   document.querySelector('.upd-home-link').setAttribute('aria-label',t.back);
-  document.getElementById('updEyebrow').textContent=header.eyebrow;
   document.getElementById('updPageTitle').textContent=header.title;
-  document.getElementById('updPageLead').textContent=header.lead;
   document.getElementById('updArchiveHeading').textContent=releaseText('Son sürümler','Recent releases');
   document.getElementById('updRecent').setAttribute('aria-label',releaseText('Son sürümler','Recent releases'));
   document.getElementById('updContentsHeading').textContent=t.contents;
   document.getElementById('updContents').setAttribute('aria-label',t.contentsNav);
-  document.getElementById('updReadHint').textContent=t.readHint;
   document.getElementById('updSkip').textContent=t.skip;
   document.getElementById('verPicker').setAttribute('aria-label',t.selectLabel);
   document.getElementById('updNavRow').setAttribute('aria-label',t.navLabel);
