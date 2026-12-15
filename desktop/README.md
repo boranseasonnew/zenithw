@@ -33,6 +33,8 @@ Bağlantı alanının altındaki **Medya araçları** düğmesinden yerel dosyal
 
 ## Kurulum paketleri
 
+Arch Linux x86_64 için [ZenithW kurulum tarifi](packaging/arch/) GitHub'da bulunur. Tarif, resmi DEB dosyasını doğrular ve `makepkg` ile kurulabilir bir paket hazırlar.
+
 [Desktop installers](../.github/workflows/desktop-installers.yml) iş akışı elle veya sürüm etiketiyle çalışır. Çıktıları ve SHA-256 özetlerini GitHub Actions içinde saklar. Otomatik yayın yapmaz.
 
 | Platform | Hedef | Gereksinimler |
