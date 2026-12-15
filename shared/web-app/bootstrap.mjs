@@ -16,11 +16,17 @@ export function initializeApplication(){
   applyLang(); // LAST — after all functions are defined
   renderHomeActivity();
   if(document.body.classList.contains('settings-page')){
-    let hashTab='';try{hashTab=decodeURIComponent(location.hash.slice(1));}catch{hashTab=location.hash.slice(1);}
-    const tab=hashTab.toLowerCase();
-    const button=Array.from(document.querySelectorAll('.st-nav-btn')).find(candidate=>candidate.dataset.page===tab);
-    if(window.matchMedia('(max-width:900px)').matches)showMobileSettingsHome();
-    if(button){document.body.classList.remove('mobile-settings-index');button.click();}
+    const openLinkedSettingsTab=()=>{
+      let tab;
+      try { tab=decodeURIComponent(location.hash.slice(1)).toLowerCase(); }
+      catch { return; }
+      const button=Array.from(document.querySelectorAll('.st-nav-btn')).find(candidate=>candidate.dataset.page===tab);
+      if(button)button.click();
+    };
+    const hasTab=!!location.hash;
+    if(!hasTab&&window.matchMedia('(max-width:900px)').matches)showMobileSettingsHome();
+    openLinkedSettingsTab();
+    window.addEventListener('hashchange',openLinkedSettingsTab);
   }
   if(typeof resetCatTimer==='function')resetCatTimer();
   // Bazı mobil tarayıcılar (özellikle iOS Safari) sayfayı geri/ileri
