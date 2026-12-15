@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="vi" data-static-language="vi" data-localized-route="/downloads"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Tải ứng dụng tải video cho Android và Windows | ZenithW</title><meta name="description" content="Tải APK Android có chữ ký, bộ cài Windows hoặc bản di động. Lưu video và âm thanh bằng ZenithW miễn phí, mã nguồn mở và không quảng cáo."><meta name="robots" content="index, follow"><meta name="theme-color" content="#0d0e10"><link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="/cache-assets/downloads.0121ee22fbf9.css"><script src="/cache-assets/site-language.74284fe10c33.js"></script><script src="/cache-assets/downloads.04d2f8ba0020.js" defer></script>
+<html lang="vi" data-static-language="vi" data-localized-route="/downloads"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Tải ứng dụng tải video cho Android và Windows | ZenithW</title><meta name="description" content="Tải APK Android có chữ ký, bộ cài Windows hoặc bản di động. Lưu video và âm thanh bằng ZenithW miễn phí, mã nguồn mở và không quảng cáo."><meta name="robots" content="index, follow"><meta name="theme-color" content="#0d0e10"><link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="/cache-assets/downloads.0587495e03a0.css"><script src="/cache-assets/site-language.0fa18c45664f.js"></script><script src="/cache-assets/downloads.04d2f8ba0020.js" defer></script>
 <link rel="stylesheet" href="/cache-assets/site-language.f73bf177ce4e.css">
 <!-- generated SEO metadata -->
 <link rel="canonical" href="https://zenithw.space/vi/downloads">
@@ -34,6 +34,20 @@
   <div class="linux-channels">
     <a class="download-secondary" href="https://broadcasts.cloudsmith.com/zenithw/linux" target="_blank" rel="noopener noreferrer" data-l10n="{&quot;text:0&quot;:&quot;Cloudsmith packages&quot;}">Kho gói Cloudsmith</a>
     <p  data-l10n="{&quot;text:0&quot;:&quot;Cloudsmith targets&quot;}">Kho Cloudsmith cung cấp gói x86_64 cho Debian 13 (DEB) và Fedora 43 (RPM).</p>
+    <details class="channel-details">
+      <summary><span  data-l10n="{&quot;text:0&quot;:&quot;Install from Cloudsmith&quot;}">Cài đặt từ kho Cloudsmith</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="m9 5 7 7-7 7"/></svg></summary>
+      <div class="channel-content">
+        <p  data-l10n="{&quot;text:0&quot;:&quot;Run the commands for your distribution&quot;}">Chạy lần lượt các lệnh phù hợp với bản phân phối của bạn. Trên Fedora, hãy bật RPM Fusion Free trước để có FFmpeg.</p>
+        <h3>Debian 13 · APT</h3>
+        <pre class="install-command"><code>curl -fsSL https://dl.cloudsmith.io/public/zenithw/linux/cfg/setup/bash.deb.sh | sudo bash
+sudo apt update
+sudo apt install zenith</code></pre>
+        <h3>Fedora 43 · DNF</h3>
+        <pre class="install-command"><code>sudo dnf install -y https://mirrors.rpmfusion.org/free/fedora/rpmfusion-free-release-43.noarch.rpm
+curl -fsSL https://dl.cloudsmith.io/public/zenithw/linux/cfg/setup/bash.rpm.sh | sudo bash
+sudo dnf install zenith</code></pre>
+      </div>
+    </details>
     <details class="channel-details">
       <summary><span  data-l10n="{&quot;text:0&quot;:&quot;Install on Arch Linux&quot;}">Cài đặt trên Arch Linux</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="m9 5 7 7-7 7"/></svg></summary>
       <div class="channel-content">

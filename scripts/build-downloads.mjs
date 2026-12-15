@@ -66,10 +66,22 @@ const otherApks=`<details class="file-picker"><summary>${icon('device')}<span ${
 const uptodown=`<details class="channel-details uptodown-rejected"><summary>${rowHeading('Uptodown','uptodown-icon.svg',config.android.stores.uptodown.status)}</summary><div class="channel-content">${text('p','Uptodown declined to list ZenithW, citing concerns that the app may be used to download copyrighted or other third-party-protected content.')}${text('p','That description does not reflect what ZenithW is. ZenithW is an open-source media workspace, not a piracy service. Downloading is one part of the project, alongside media conversion, remuxing, audio separation, GIF creation and other media tools. ZenithW does not distribute copyrighted media.')}${text('p','We disagree with this characterization, but we respect Uptodown’s decision and will not appeal it. The Android release remains available directly from GitHub.')}${external(config.android.release,'Download Android from GitHub Releases')}</div></details>`;
 const android=`<section class="platform" id="android" aria-labelledby="android-title">${heading('Android','android','android.svg')}<div class="primary-download"><a class="download-primary" href="${escape(config.android.apks[0].url)}">${icon('download')}<span ${label('Download for Android')}>${t('Download for Android')}</span></a><p>APK · ${escape(config.android.apks[0].abi)} · ${size(config.android.apks[0].bytes)}</p>${otherApks}</div><div class="channel-group">${text('p','Alternative download sources','class="channel-label"')}${storeRow('F-Droid',config.android.stores.fdroid,'f-droid-icon.svg')}${uptodown}${github(config.android)}</div></section>`;
 const archCommand = "git clone --depth 1 --filter=blob:none --sparse https://github.com/boranseasonnew/zenithw.git\ncd zenithw\ngit sparse-checkout set desktop/packaging/arch\ncd desktop/packaging/arch\nmakepkg -si";
+const cloudsmithAptCommand = "curl -fsSL https://dl.cloudsmith.io/public/zenithw/linux/cfg/setup/bash.deb.sh | sudo bash\nsudo apt update\nsudo apt install zenith";
+const cloudsmithDnfCommand = "sudo dnf install -y https://mirrors.rpmfusion.org/free/fedora/rpmfusion-free-release-43.noarch.rpm\ncurl -fsSL https://dl.cloudsmith.io/public/zenithw/linux/cfg/setup/bash.rpm.sh | sudo bash\nsudo dnf install zenith";
 const linuxDistributionLinks = `
   <div class="linux-channels">
     ${external(config.linux.cloudsmith,'Cloudsmith packages','download-secondary')}
     ${text('p','Cloudsmith targets')}
+    <details class="channel-details">
+      <summary>${text('span','Install from Cloudsmith')}${icon('chevron')}</summary>
+      <div class="channel-content">
+        ${text('p','Run the commands for your distribution')}
+        <h3>Debian 13 · APT</h3>
+        <pre class="install-command"><code>${escape(cloudsmithAptCommand)}</code></pre>
+        <h3>Fedora 43 · DNF</h3>
+        <pre class="install-command"><code>${escape(cloudsmithDnfCommand)}</code></pre>
+      </div>
+    </details>
     <details class="channel-details">
       <summary>${text('span','Install on Arch Linux')}${icon('chevron')}</summary>
       <div class="channel-content">
