@@ -8,7 +8,7 @@ import {openOverlay, toast} from './ui.mjs';
 
 
 // ── SETTINGS ─────────────────────────────────────────
-export const DEFAULT_SETTINGS={quality:'1080',codec:'h264',vfmt:'mp4',afmt:'mp3',audioQ:'256',downloadProfile:'custom',youtubeAdaptiveQuality:true,metadata:true,sponsorblock:false,subtitles:false,theme:'dark',appearanceVersion:2,fnfTemplate:'{title}.{ext}',filenameStyle:'basic',accent:'amber',reduceMotion:false,reduceTransparency:false,keepQueueClosed:false,subtitleLang:'tr',saveMethod:'ask'};
+export const DEFAULT_SETTINGS={quality:'1080',codec:'h264',vfmt:'mp4',afmt:'mp3',audioQ:'256',downloadProfile:'custom',youtubeAdaptiveQuality:true,metadata:true,sponsorblock:false,subtitles:false,theme:'dark',appearanceVersion:2,fnfTemplate:'{title}.{ext}',filenameStyle:'basic',accent:'default',reduceMotion:false,reduceTransparency:false,keepQueueClosed:false,subtitleLang:'tr',saveMethod:'ask'};
 
 
 export const S={...DEFAULT_SETTINGS};
@@ -55,7 +55,7 @@ export function cleanSettings(raw){
   const clean={};
   if(!raw||typeof raw!=='object'||Array.isArray(raw))return clean;
   Object.keys(DEFAULT_SETTINGS).forEach(key=>{const value=raw[key],sample=DEFAULT_SETTINGS[key];if(typeof value===typeof sample)clean[key]=value;});
-  if(clean.appearanceVersion!==2){clean.theme='dark';clean.accent='amber';clean.appearanceVersion=2;}
+  if(clean.appearanceVersion!==2){clean.theme='dark';clean.accent='default';clean.appearanceVersion=2;}
   if(clean.fnfTemplate)clean.fnfTemplate=clean.fnfTemplate.slice(0,180);
   if(clean.saveMethod&&!['ask','download','share','copy'].includes(clean.saveMethod))clean.saveMethod='ask';
   return clean;
@@ -132,7 +132,7 @@ export function setAccent(acc){
 
 
 export function syncBrowserThemeColor(isLight){
-  const dark={default:'#07090d',purple:'#0b0410',gray:'#080808',pink:'#0f0509',cobalt:'#040a16'};
+  const dark={default:'#17161b',purple:'#0b0410',gray:'#080808',pink:'#0f0509',cobalt:'#040a16'};
   const light={default:'#eef6fb',purple:'#f7f1fb',gray:'#f3f3f3',pink:'#fff2f7',cobalt:'#eef4ff'};
   const palette=isLight?light:dark;
   const color=S.accent==='amber'?(isLight?'#faf6ed':'#080806'):palette[S.accent]||palette.default;

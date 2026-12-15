@@ -17,7 +17,7 @@ const server=createServer(async(req,res)=>{
 await new Promise(r=>server.listen(8770,'127.0.0.1',r));
 const browser=await chromium.launch({headless:true,...(process.env.BROWSER_EXECUTABLE?{executablePath:process.env.BROWSER_EXECUTABLE}:{})});
 try{
- const copies={tr:'araçlar',en:'tools',de:'werkzeuge',fr:'outils',ru:'инструменты',vi:'công cụ',zh:'工具',ja:'ツール'};
+ const copies={tr:'araçlar',en:'tools',de:'werkzeuge',fr:'outils',ru:'инструменты',vi:'công cụ',zh:'工具',ja:'ツール',es:'Herramientas',az:'Alətlər',hi:'टूल','pt-BR':'Ferramentas'};
  for(const width of [1365,390]){
   const page=await browser.newPage({viewport:{width,height:844}}),errors=[];
   page.on('pageerror',error=>errors.push(error.message));
@@ -35,7 +35,7 @@ try{
    assert.ok(await page.evaluate(()=>document.documentElement.scrollHeight<=innerHeight+1),'Home fits '+language+' '+width);
    await page.locator('#toolsNavButton').click();
    assert.equal(await page.locator('#siteToolsMenu').isVisible(),true);
-   assert.equal(await page.locator('#siteToolsMenu a').count(),4);
+   assert.equal(await page.locator('#siteToolsMenu a').count(),5);
    for(const link of await page.locator('#siteToolsMenu a').all())assert.equal(await link.evaluate(async el=>(await fetch(el.href)).status),200);
    await page.keyboard.press('Escape');
    assert.equal(await page.locator('#siteToolsMenu').isVisible(),false);
@@ -47,5 +47,5 @@ try{
  await fallback.goto('http://127.0.0.1:8770/');
  await fallback.locator('#toolsNavButton').click();assert.equal(await fallback.locator('#siteToolsMenu').isVisible(),true);
  await fallback.keyboard.press('Escape');assert.equal(await fallback.locator('#siteToolsMenu').isVisible(),false);
- console.log('PASS: tools navigation, four working links, eight languages, desktop/mobile no-scroll home, Escape and legacy fallback.');
+ console.log('PASS: tools navigation, five working links, twelve languages, desktop/mobile no-scroll home, Escape and legacy fallback.');
 }finally{await browser.close();await new Promise(r=>server.close(r));}

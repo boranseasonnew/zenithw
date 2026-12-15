@@ -33,6 +33,10 @@
     return labels[browser]?browser:'tr';
   }
   const icon={
+    vocal:'<path d="M3 9v6m4-10v14m5-17v20m5-17v14m4-10v6"/>',
+    typing:'<rect x="2" y="5" width="20" height="14" rx="3"/><path d="M6 10h2m3 0h2m3 0h2M7 14h10"/>',
+    imageConvert:'<rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="9" cy="9" r="2"/><path d="m4 18 6-5 3 2 4-5 4 5"/>',
+
     tools:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
     home:'<path d="M12 3v13M5 16l7 5 7-5" stroke-linecap="round" stroke-linejoin="round"/>',
     history:'<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>',
@@ -55,15 +59,19 @@
       host.innerHTML=`<nav class="bottom-bar info-bottom-bar" aria-label="ZenithW bilgi sayfaları">${infoItems.map(([name,href])=>`<a class="bar-btn ${active===name?'active':''}" href="${href}" aria-current="${active===name?'page':'false'}">${svg(name)}<span data-info-label="${name}"></span></a>`).join('')}</nav>`;
     }else{host.innerHTML=`
       <nav class="bottom-bar" aria-label="ZenithW">
+        <a class="zw-brand" href="/">Zenith<span>W</span></a>
         <a class="bar-btn ${active==='home'?'active':''}" href="/" aria-current="${active==='home'?'page':'false'}">${svg('home')}<span id="bbSave"></span></a>
-        <button class="bar-btn ${['remux','convert','audio-separator','typing'].includes(active)?'active':''}" type="button" id="toolsNavButton" popovertarget="siteToolsMenu" aria-controls="siteToolsMenu">${svg('tools')}<span id="bbTools"></span></button>
+        <button class="bar-btn ${['remux','convert','audio-separator','image-convert','typing'].includes(active)?'active':''}" type="button" id="toolsNavButton" popovertarget="siteToolsMenu" aria-controls="siteToolsMenu">${svg('tools')}<span id="bbTools"></span></button>
         <a class="bar-btn ${active==='settings'?'active':''}" href="/settings.html" aria-current="${active==='settings'?'page':'false'}">${svg('settings')}<span id="bbSettings"></span></a>
         <a class="bar-btn ${active==='support'?'active':''}" href="/support.html" aria-current="${active==='support'?'page':'false'}">${svg('support')}<span id="bbSupport"></span></a>
         <a class="bar-btn ${active==='updates'?'active':''}" href="/updates" aria-current="${active==='updates'?'page':'false'}">${svg('updates')}<span id="bbUpdates"></span></a>
         <a class="bar-btn mobile-extra ${active==='history'?'active':''}" href="/history.html" aria-current="${active==='history'?'page':'false'}">${svg('history')}<span id="bbHistoryMobile"></span></a>
         <a class="bar-btn mobile-extra ${active==='about'?'active':''}" href="/about" aria-current="${active==='about'?'page':'false'}">${svg('about')}<span id="bbAboutMobile"></span></a>
+        <button class="bar-btn" type="button" id="moreBtn" aria-controls="morePopup" aria-expanded="false">${svg('more')}<span id="bbMore"></span></button>
       </nav>
       <div class="more-popup" id="morePopup">
+        <a class="more-item" href="/support.html">${svg('support')}<span id="moreSupport"></span></a>
+        <a class="more-item" href="/updates">${svg('updates')}<span id="moreUpdates"></span></a>
         <a class="more-item ${active==='history'?'active':''}" href="/history.html">${svg('history')}<span id="moreItemHistory"></span></a>
         <a class="more-item ${active==='about'?'active':''}" href="/about">${svg('about')}<span id="moreItemAbout"></span></a>
       </div>`;}
@@ -72,7 +80,11 @@
     const panel=document.createElement('div');panel.id='siteToolsMenu';panel.className='tools-popover';panel.setAttribute('popover','auto');
     panel.innerHTML='<nav class="tools-list">'+[['vocal','/audio-separator'],['typing','/typing'],['remux','/remux'],['convert','/convert'],['imageConvert','/image-convert']].map(([key,path])=>'<a data-tool-label="'+key+'" data-tool-path="'+path+'" href="'+path+'"><span></span><b aria-hidden="true">↗</b></a>').join('')+'</nav>';
     host.appendChild(panel);
+    panel.querySelectorAll('[data-tool-label]').forEach(link=>{
+      link.insertAdjacentHTML('afterbegin',svg(link.dataset.toolLabel));
+    });
     const button=document.getElementById('toolsNavButton');
+
     if(!('showPopover' in panel)){
       panel.removeAttribute('popover');button.removeAttribute('popovertarget');
       panel.hidden=true;button.addEventListener('click',()=>{panel.hidden=!panel.hidden;button.setAttribute('aria-expanded',String(!panel.hidden));});
@@ -84,6 +96,7 @@
   function applyShellLanguage(){
     const lang=currentLang(),copy=window.ZWLanguage?ZWLanguage.copy(labels,lang):(labels[lang]||labels.en);
     const map={bbTools:'tools',bbSave:'home',bbRemux:'remux',bbSettings:'settings',bbSupport:'support',bbUpdates:'updates',bbHistoryMobile:'history',bbConvertMobile:'convert',bbAboutMobile:'about',moreItemHistory:'history',moreItemConvert:'convert',moreItemAbout:'about'};
+    Object.assign(map,{bbMore:'more',moreSupport:'support',moreUpdates:'updates'});
     Object.entries(map).forEach(([id,key])=>{const el=document.getElementById(id);if(el)el.textContent=compactLabels[lang]?.[key] || copy[key];});
     const toolsPanel=document.getElementById('siteToolsMenu');if(toolsPanel)toolsPanel.setAttribute('aria-label',copy.tools);
     document.querySelectorAll('[data-tool-label]').forEach(link=>{
@@ -129,7 +142,6 @@
       if(labelText&&label)label.textContent=labelText;
     });
     document.querySelectorAll('.about-section-nav').forEach(nav=>nav.setAttribute('aria-label',window.ZWLanguage?ZWLanguage.translate('About sections'):(lang==='tr'?'Hakkında bölümleri':lang==='fr'?'Sections à propos':lang==='de'?'Über-uns-Bereiche':'About sections')));
-    if(window.matchMedia('(max-width:900px)').matches){requestAnimationFrame(()=>document.querySelector('.bottom-bar .bar-btn.active')?.scrollIntoView({behavior:'auto',block:'nearest',inline:'center'}));}
     updateTimeGreeting();
   }
   // 110 Turkish greetings: 60 common, 30 rare, 15 epic and 5 legendary.
@@ -198,7 +210,27 @@
     const willOpen=!popup.classList.contains('open');
     popup.classList.toggle('open',willOpen);button.classList.toggle('menu-open',willOpen);button.setAttribute('aria-expanded',String(willOpen));
   }
+  document.addEventListener('keydown',event=>{
+    if(event.key==='Escape' && document.getElementById('morePopup')?.classList.contains('open')){
+      toggleMoreMenu();
+      document.getElementById('moreBtn').focus();
+    }
+  });
+  if(host){
+    const bar=host.querySelector('.bottom-bar');
+    const updateBar=()=>bar.classList.toggle('compact',window.scrollY>36);
+    window.addEventListener('scroll',updateBar,{passive:true});
+    updateBar();
+    const wave=document.querySelector('.home-ambient svg');
+    if(wave){
+      const motion=matchMedia('(pointer:fine) and (prefers-reduced-motion:no-preference)');
+      document.addEventListener('pointermove',event=>{
+        if(motion.matches)wave.style.transform='translateY('+((event.clientY/innerHeight-.5)*30)+'px)';
+      },{passive:true});
+    }
+  }
   window.toggleMoreMenu=toggleMoreMenu;
+
   window.applyShellLanguage=applyShellLanguage;
   window.updateTimeGreeting=updateTimeGreeting;
   document.getElementById('moreBtn')?.addEventListener('click',toggleMoreMenu);

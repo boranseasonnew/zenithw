@@ -4,7 +4,7 @@ const $ = id => document.getElementById(id);
 const $$ = selector => [...document.querySelectorAll(selector)];
 const STORE = 'zenith-type:v1';
 const themes = ['dark','purple','light','kitty','pumpkin','witcher','ocean','rose'];
-const defaults = {theme:'dark',duration:30,language:window.TypeI18n?.language||'tr',difficulty:'normal',effect:'glow',sound:false,zen:true,motion:false,name:'Sen',training:'weak',custom:'',ranked:true,autoSubmitVersion:2,smooth:true};
+const defaults = {theme:'dark',duration:30,language:(window.TypeI18n?.language||'tr')==='tr'?'tr':'en',difficulty:'normal',effect:'glow',sound:false,zen:true,motion:false,name:'Sen',training:'weak',custom:'',ranked:true,autoSubmitVersion:2,smooth:true};
 const wordLists = {
  tr: {
   easy:'bir bu ve o sen ben biz ile için var yok çok az iyi gün ay yıl su yol el göz ev ses söz gel git al ver aç yaz oku bak dur kal bul koş sağ sol üst alt ilk son yeni eski renk mor kuş kar yaz kış dal taş kum can ruh düş gece masa kedi kitap ışık oyun umut deniz güneş dünya zaman güzel küçük büyük sakin ritim odak'.split(' '),

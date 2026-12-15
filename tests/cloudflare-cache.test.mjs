@@ -12,7 +12,7 @@ import { STATIC_ASSET_PATHS } from '../shared/pages-cache-assets.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const read = file => readFileSync(join(root, file), 'utf8');
-const layoutSources = new Set(['workspace-layout.css', 'workspace-layout.js', 'media-lab.js']);
+const layoutSources = new Set(['workspace-layout.css', 'workspace-layout.js', 'media-lab.js', 'lavender.css', 'archivo-latin-ext-standard-normal.woff2', 'archivo-latin-standard-normal.woff2', 'archivo-vietnamese-standard-normal.woff2']);
 const tourSources = new Set(['tour.webp', 'tour.webm', 'tour.mp4', 'product-tour.js', 'product-tour.css']);
 const sourceDirectory = source => layoutSources.has(source) ? 'assets/workspaces/' :
   tourSources.has(source) ? 'assets/tour/' : 'frontend/';

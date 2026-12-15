@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="https://zenithw.space"><img src="assets/web-v18.0.svg" width="116" height="24" alt="ZenithW Web v18.0"></a>
+  <a href="https://zenithw.space"><img src="assets/web-v18.1.svg" width="116" height="24" alt="ZenithW Web v18.1"></a>
   <a href="https://zenithw.space/en/downloads#windows"><img src="assets/windows-v5.1.0.svg" width="142" height="24" alt="ZenithW Windows v5.1.0"></a>
   <a href="https://zenithw.space/en/downloads#linux"><img src="assets/linux-v5.1.0.svg" width="120" height="24" alt="ZenithW Linux v5.1.0"></a>
   <a href="https://zenithw.space/en/downloads#android"><img src="https://img.shields.io/badge/Android-v3.1.2-eac994" height="24" alt="Android v3.1.2"></a>
@@ -62,6 +62,12 @@ docker compose up -d --build
 ```
 
 Open `http://localhost:8080` in your browser:
+
+## What’s new in web 18.1
+
+The menu is at the top on desktop and at the bottom on phones. History and settings are one tap away. On phones, open More for support and updates. Open Tools to separate vocals with AI or convert images, video and audio. Remux puts the file and output settings side by side on wide screens.
+
+[A new look for ZenithW · 18.1](https://zenithw.space/en/updates)
 
 ## What’s new in web 18.0
 

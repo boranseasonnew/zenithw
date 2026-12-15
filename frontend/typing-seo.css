@@ -7,3 +7,7 @@
 .typing-help nav{display:flex;flex-wrap:wrap;gap:10px}
 .typing-help a{text-decoration:underline;text-underline-offset:3px}
 body.running .typing-intro,body.running .typing-help{visibility:hidden}
+
+/* Reserve space for the companion and its speech bubble below the test. */
+@media(max-width:1000px){.typing-help{margin-top:144px}}
+.typing-intro h1{overflow-wrap:anywhere}

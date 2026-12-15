@@ -1,3 +1,4 @@
+import {notes as notes181} from './v181-release-copy.mjs';
 import { writeFileWithRetry as writeFileSync } from '../shared/build-files.mjs';
 import { readFileSync, mkdirSync } from 'node:fs';
 import vm from 'node:vm';
@@ -12,7 +13,7 @@ const rows=[...v16Rows,...v161Rows,...v17Rows,...v172Rows,...v173Rows];
 const langs=['tr','en','de','fr','ru','vi','zh','ja'];
 for(let i=0;i<langs.length;i++){const p=new URL('../frontend/locales/'+langs[i]+'.json',import.meta.url),catalog=JSON.parse(readFileSync(p,'utf8'));for(const row of rows){if(row.length!==8)throw Error('Incomplete release translation');catalog[row[0]]=row[i];catalog[row[1]]=row[i];}writeFileSync(p,JSON.stringify(catalog,null,2)+'\n','utf8');}
 
-for (const notes of [notes174, notes180]) {
+for (const notes of [notes174, notes180, notes181]) {
   for (const [language, copy] of Object.entries(notes)) {
     const path = new URL('../frontend/locales/' + language + '.json', import.meta.url);
     const catalog = JSON.parse(readFileSync(path, 'utf8'));

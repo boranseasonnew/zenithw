@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="https://zenithw.space"><img src="assets/web-v18.0.svg" width="116" height="24" alt="ZenithW Web v18.0"></a>
+  <a href="https://zenithw.space"><img src="assets/web-v18.1.svg" width="116" height="24" alt="ZenithW Web v18.1"></a>
   <a href="https://zenithw.space/downloads#windows"><img src="assets/windows-v5.1.0.svg" width="142" height="24" alt="ZenithW Windows v5.1.0"></a>
   <a href="https://zenithw.space/downloads#linux"><img src="assets/linux-v5.1.0.svg" width="120" height="24" alt="ZenithW Linux v5.1.0"></a>
   <a href="https://zenithw.space/downloads#android"><img src="https://img.shields.io/badge/Android-v3.1.2-eac994" height="24" alt="Android v3.1.2"></a>
@@ -64,6 +64,12 @@ docker compose up -d --build
 ```
 
 Tarayıcında `http://localhost:8080` adresini aç:
+
+## Web 18.1 ile neler değişti?
+
+Bilgisayarda menü üstte, telefonda altta. Geçmiş ve ayarlar tek dokunuş uzağınızda. Telefonda destek ve güncellemeleri Diğer menüsünde bulabilirsiniz. Araçlar menüsünden yapay zekâyla vokal ayırabilir, görsel, video ve ses dosyalarını dönüştürebilirsiniz. Remux’ta dosya ve çıktı ayarları geniş ekranlarda yan yana.
+
+[ZenithW’nin yeni görünümü · 18.1](https://zenithw.space/updates)
 
 ## Web 18.0 ile neler değişti?
 

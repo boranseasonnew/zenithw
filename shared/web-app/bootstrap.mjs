@@ -12,7 +12,7 @@ export function initializeApplication(){
   try{const sl=localStorage.getItem('zw_lang');if(sl)state.LANG=sl;else state.LANG=detectLang();}catch(e){state.LANG=detectLang();}
   applyStUI();
   setTheme(S.theme||'dark');
-  setAccent(S.accent||'amber');
+  setAccent(S.accent||'default');
   applyLang(); // LAST — after all functions are defined
   renderHomeActivity();
   if(document.body.classList.contains('settings-page')){

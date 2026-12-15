@@ -12,7 +12,7 @@ const root=fileURLToPath(new URL('../',import.meta.url));
 const read=path=>readFileSync(join(root,path),'utf8');
 const config=JSON.parse(read('shared/site-config.json'));
 const routes=JSON.parse(read('shared/localized-routes.json'));
-const languages=['tr','en','de','fr','ru','vi','zh','ja'];
+const languages=['tr','en','de','fr','ru','vi','zh','ja','es','az','hi','pt-BR'];
 const catalogs=Object.fromEntries(languages.map(lang=>[lang,JSON.parse(read(`frontend/locales/${lang}.json`))]));
 const languagePath=(route,lang)=>lang==='tr'?route:'/'+lang+(route==='/'?'/':route);
 const fileFor=route=>'frontend/'+(route.endsWith('/')?route.slice(1)+'index.html':route.slice(1)+'.html');
@@ -26,7 +26,7 @@ test('all generated localized pages have self-canonicals, complete reciprocal hr
   const canonicals=[...html.matchAll(/<link rel="canonical" href="([^"]+)"/g)];
   assert.equal(canonicals.length,1,localized);assert.equal(canonicals[0][1],expected);
   const alternatives=[...html.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)"/g)];
-  assert.equal(alternatives.length,9,localized);
+  assert.equal(alternatives.length,languages.length+1,localized);
   for(const other of languages)assert.ok(alternatives.some(([,code,url])=>code===(other==='zh'?'zh-CN':other)&&url===config.origin+languagePath(route,other)),localized+' '+other);
   assert.ok(alternatives.some(([,code,url])=>code==='x-default'&&url===config.origin+route));
   assert.equal([...html.matchAll(/<h1\b/g)].length,1,localized+' H1');

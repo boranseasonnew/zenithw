@@ -34,9 +34,7 @@
     video.poster = '/tour.webp';
     if (initialized) return;
     initialized = true;
-    if (!motion.matches && !navigator.connection?.saveData) {
-      video.play().catch(() => {}); // Native controls remain available.
-    }
+    // Keep the tour idle until the visitor presses play.
   }
   motion.addEventListener('change', () => {
     if (motion.matches) video.pause();

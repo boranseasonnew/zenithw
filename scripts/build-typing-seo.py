@@ -1,4 +1,4 @@
-"""Build Type's two real UI languages without loading its interactive runtime."""
+"""Build Type's UI languages without loading its interactive runtime."""
 from pathlib import Path
 from html.parser import HTMLParser
 import html
@@ -73,10 +73,17 @@ def write(path, source):
 source = (FRONTEND / 'typing.html').read_text(encoding='utf-8')
 source = re.sub(r'\s*<!-- generated typing intro -->[\s\S]*?<!-- end generated typing intro -->', '', source)
 source = re.sub(r'\s*<!-- generated typing help -->[\s\S]*?<!-- end generated typing help -->', '', source)
-for language in ['tr', 'en']:
+LANGUAGES = [key for key in COPY if key != 'updated']
+NAMES = dict(tr='Türkçe', en='English', de='Deutsch', fr='Français', ru='Русский', vi='Tiếng Việt', zh='中文', ja='日本語', es='Español', az='Azərbaycanca', hi='हिन्दी')
+NAMES['pt-BR'] = 'Português'
+links = ' · '.join(f'<a href="{COPY[k]["path"]}" lang="{k}" hreflang="{k}">{NAMES[k]}</a>' for k in LANGUAGES)
+base = ENGLISH
+for language in LANGUAGES:
+    terms = {} if language in ('tr', 'en') else json.loads((ROOT / 'shared/typing-locales' / (language + '.json')).read_text(encoding='utf-8'))
+    ENGLISH = {k: v.replace(v.strip(), terms.get(v.strip(), v.strip())) for k, v in base.items()}
     copy = COPY[language]
     output = source
-    if language == 'en':
+    if language != 'tr':
         parser = EnglishHTML(output)
         parser.feed(output)
         output = parser.result()
@@ -89,31 +96,30 @@ for language in ['tr', 'en']:
     head = re.sub(r'\s*<!-- generated typing SEO -->[\s\S]*?<!-- end generated typing SEO -->', '', head)
     head = re.sub(r'\s*<link\b[^>]*rel="(?:canonical|alternate)"[^>]*>', '', head)
     canonical = ORIGIN + copy['path']
-    alternates = '\n'.join('<link rel="alternate" hreflang="' + code + '" href="' + ORIGIN + COPY[code]['path'] + '">' for code in ['tr', 'en'])
+    alternates = '\n'.join('<link rel="alternate" hreflang="' + code + '" href="' + ORIGIN + COPY[code]['path'] + '">' for code in LANGUAGES)
     graph = {'@context': 'https://schema.org', '@type': 'WebApplication', 'name': 'Zenith Type', 'url': canonical,
              'description': copy['description'], 'inLanguage': language, 'applicationCategory': 'EducationalApplication',
              'operatingSystem': 'Web browser', 'isAccessibleForFree': True}
     metadata = '\n<!-- generated typing SEO -->\n<link rel="stylesheet" href="/typing-seo.css">\n<link rel="canonical" href="' + canonical + '">\n' + alternates
     metadata += '\n<link rel="alternate" hreflang="x-default" href="' + ORIGIN + COPY['en']['path'] + '">'
-    for key, value in [('og:type', 'website'), ('og:title', copy['title']), ('og:description', copy['description']), ('og:url', canonical), ('og:locale', 'tr_TR' if language == 'tr' else 'en_US'), ('og:image', ORIGIN + '/zenithw.png')]:
+    for key, value in [('og:type', 'website'), ('og:title', copy['title']), ('og:description', copy['description']), ('og:url', canonical), ('og:locale', dict(zip('tr en de fr ru vi zh ja es az hi pt-BR'.split(), 'tr_TR en_US de_DE fr_FR ru_RU vi_VN zh_CN ja_JP es_ES az_AZ hi_IN pt_BR'.split()))[language]), ('og:image', ORIGIN + '/zenithw.png')]:
         metadata += '\n<meta property="' + key + '" content="' + html.escape(value, quote=True) + '">'
     metadata += '\n<script type="application/ld+json">' + json.dumps(graph, ensure_ascii=False).replace('<', '\\u003c') + '</script>\n<!-- end generated typing SEO -->\n'
+    metadata = metadata.replace('<!-- end generated typing SEO -->', '<script type="application/json" id="type-translations">' + json.dumps(terms, ensure_ascii=False).replace('<', '\\u003c') + '</script>\n<!-- end generated typing SEO -->')
     output = head.rstrip() + metadata + output[end:]
     intro = '\n<!-- generated typing intro --><div class="typing-intro chrome"><h1>' + html.escape(copy['heading']) + '</h1><p>' + html.escape(copy['lead']) + '</p></div><!-- end generated typing intro -->'
     output = re.sub(r'(<section id="typing-page"[^>]*>)', lambda match: match[1] + intro, output, count=1)
-    help_block = '\n<!-- generated typing help --><details class="typing-help chrome"><summary>' + html.escape(copy['help']) + '</summary><p>' + html.escape(copy['steps']) + '</p><h2>' + html.escape(copy['measurement']) + '</h2><p>' + html.escape(copy['formula']) + '</p><p>' + html.escape(copy['practice']) + '</p><nav aria-label="' + ('Sayfa dili' if language == 'tr' else 'Page language') + '"><a href="/typing" lang="tr" hreflang="tr">Türkçe</a> · <a href="/en/typing" lang="en" hreflang="en">English</a> · <a href="' + ('/' if language == 'tr' else '/en/') + '">' + html.escape(copy['home']) + '</a></nav></details><!-- end generated typing help -->\n'
+    help_block = '\n<!-- generated typing help --><details class="typing-help chrome"><summary>' + html.escape(copy['help']) + '</summary><p>' + html.escape(copy['steps']) + '</p><h2>' + html.escape(copy['measurement']) + '</h2><p>' + html.escape(copy['formula']) + '</p><p>' + html.escape(copy['practice']) + '</p><nav aria-label="' + ('Sayfa dili' if language == 'tr' else 'Page language') + '">' + links + ' · <a href="' + ('/' if language == 'tr' else '/' + language + '/') + '">' + html.escape(copy['home']) + '</a></nav></details><!-- end generated typing help -->\n'
     output = output.replace('\n</section>\n<section class="rank-page"', help_block + '</section>\n<section class="rank-page"', 1)
-    write(FRONTEND / ('typing.html' if language == 'tr' else 'en/typing.html'), output)
+    write(FRONTEND / ('typing.html' if language == 'tr' else language + '/typing.html'), output)
 
-# The general site builder owns the other eight-language routes. Keep Type's two
-# actual languages in that same sitemap without advertising untranslated copies.
 sitemap = (FRONTEND / 'sitemap.xml').read_text(encoding='utf-8')
 entries = re.findall(r'  <url>.*?</url>', sitemap)
-entries = [entry for entry in entries if not any('<loc>' + ORIGIN + COPY[lang]['path'] + '</loc>' in entry for lang in ['tr', 'en'])]
-for lang in ['tr', 'en']:
+entries = [entry for entry in entries if not any('<loc>' + ORIGIN + COPY[lang]['path'] + '</loc>' in entry for lang in LANGUAGES)]
+for lang in LANGUAGES:
     entry = '  <url><loc>' + ORIGIN + COPY[lang]['path'] + '</loc><lastmod>' + COPY['updated'] + '</lastmod>'
-    for code, path in [('tr', COPY['tr']['path']), ('en', COPY['en']['path']), ('x-default', COPY['en']['path'])]:
+    for code, path in [(key, COPY[key]['path']) for key in LANGUAGES] + [ ('x-default', COPY['en']['path'])]:
         entry += '<xhtml:link rel="alternate" hreflang="' + code + '" href="' + ORIGIN + path + '"/>'
     entries.append(entry + '</url>')
 write(FRONTEND / 'sitemap.xml', sitemap[:sitemap.index('  <url>')] + '\n'.join(sorted(entries)) + '\n</urlset>\n')
-print('Type SEO generated: /typing and /en/typing, static text, reciprocal alternates and sitemap entries.')
+print('Type SEO generated: localized routes, static text, reciprocal alternates and sitemap entries.')

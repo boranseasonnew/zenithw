@@ -38,8 +38,45 @@ const UPDATE_V17_2 = {
   "outroEn": "Thanks for the feedback. This release also includes related refinements to keep supported-platform names and interface guidance consistent."
 };
 const LATEST_UPDATE = {
-  "ver": "v18.0",
+  "ver": "v18.1",
   "latest": true,
+  "dateTr": "16 Aralık 2026",
+  "dateEn": "December 16, 2026",
+  "cover": null,
+  "titleTr": "ZenithW’nin yeni görünümü",
+  "titleEn": "A new look for ZenithW",
+  "introTr": [
+    "Özür dileriz. Tasarımı son dönemde çok sık değiştirdik. Alıştığınız bir düğmeyi her güncellemede yeniden aramanın yorucu olduğunu biliyoruz. Umarız bu, uzun süre kullanacağımız kararlı tasarım olur."
+  ],
+  "introEn": [
+    "We’re sorry. We’ve changed the design too often lately. We know it’s frustrating to have to find a familiar button again after each update. We hope this is a design we can settle on for a long time."
+  ],
+  "sections": [
+    {
+      "hTr": "Menü nerede?",
+      "hEn": "Where’s the menu?",
+      "pTr": "Bilgisayarda menü üstte, telefonda altta. Geçmiş ve ayarlar tek dokunuş uzağınızda. Telefonda destek ve güncellemeleri Diğer menüsünde bulabilirsiniz.",
+      "pEn": "The menu is at the top on desktop and at the bottom on phones. History and settings are one tap away. On phones, open More for support and updates."
+    },
+    {
+      "hTr": "Dosyalarınız için yenilenen araçlar",
+      "hEn": "Updated tools for your files",
+      "pTr": "Araçlar menüsünden yapay zekâyla vokal ayırabilir, görsel, video ve ses dosyalarını dönüştürebilirsiniz. Remux’ta dosya ve çıktı ayarları geniş ekranlarda yan yana.",
+      "pEn": "Open Tools to separate vocals with AI or convert images, video and audio. Remux puts the file and output settings side by side on wide screens."
+    },
+    {
+      "hTr": "Bir hata mı gördünüz?",
+      "hEn": "Found a bug?",
+      "pTr": "Lütfen bize yazmaktan çekinmeyin. E-postalarınızı okuyoruz. Hangi sayfada, hangi cihazda ve ne yaparken sorun yaşadığınızı yazmanız hatayı bulmamıza yardımcı olur.",
+      "pEn": "Please let us know. We read your emails. Tell us which page and device you were using and what you did just before the problem appeared."
+    }
+  ],
+  "outroTr": "Sabrınız ve geri bildirimleriniz için teşekkür ederiz.",
+  "outroEn": "Thank you for your patience and feedback."
+};
+const UPDATE_V18_0 = {
+  "ver": "v18.0",
+  "latest": false,
   "dateTr": "16 Aralık 2026",
   "dateEn": "December 16, 2026",
   "cover": null,
@@ -762,8 +799,8 @@ sections:[
 outroTr:'Kısacası v14.1, yönetilen bir platformun rahatlığından kendi sunucumuzun kontrolüne geçiş sürümü. Daha fazla görünürlük ve özgürlük kazandık; karşılığında bakım, maliyet ve erişilebilirlik sorumluluğunu da üstlendik.',
 outroEn:'In short, v14.1 moves ZenithW from the convenience of a managed platform to the control of its own server. We gained visibility and freedom while taking on maintenance, cost, and availability responsibilities.'
 };
-const UPDATE_VERSIONS=['v18.0', 'v17.4', 'v17.3', 'v17.2', 'v17.1', 'v17.0', 'v16.1', 'v16.0', 'v15.9', 'v15.8', 'v15.7', 'v15.6', 'v15.5', 'v15.4', 'v15.3', 'v15.2', 'v15.1', 'v15.0', 'v14.4', 'v14.3', 'v14.2', 'v14.1', 'v14.0', 'v13.8', 'v13.7', 'v13.6', 'v13.5', 'v13.4', 'v13.3', 'v13.2', 'v13.1', 'v13.0', 'v12.9', 'v12.8', 'v12.7', 'v12.6', 'v12.5', 'v12.4', 'v12.3', 'v12.2', 'v12.1', 'v12.0', 'v11.7', 'v11.6', 'v11.5', 'v11.4', 'v11.3', 'v11.2', 'v11.1', 'v11.0', 'v10.9', 'v10.8', 'v10.7', 'v10.6', 'v10.5', 'v10.4', 'v10.3', 'v10.2', 'v10.1', 'v10.0', 'v9.0', 'v8.1', 'v8.0', 'v7.3', 'v7.2', 'v7.1', 'v7.0', 'v6.1', 'v6.0', 'v5.6', 'v5.5', 'v5.4', 'v5.3', 'v5.2', 'v5.1', 'v5.0', 'v4.0'];
-const CURRENT_RELEASES=[LATEST_UPDATE,UPDATE_V17_4,UPDATE_V17_3,UPDATE_V17_2,UPDATE_V17_1,UPDATE_V17_0,UPDATE_V16_1,UPDATE_V16_0,UPDATE_V15_9,UPDATE_V15_8,UPDATE_V15_7,UPDATE_V15_6,UPDATE_V15_5,UPDATE_V15_4,UPDATE_V15_3,UPDATE_V15_2,UPDATE_V15_1,UPDATE_V15_0,UPDATE_V14_4,UPDATE_V14_3,UPDATE_V14_2,UPDATE_V14_1];
+const UPDATE_VERSIONS=['v18.1', 'v18.0', 'v17.4', 'v17.3', 'v17.2', 'v17.1', 'v17.0', 'v16.1', 'v16.0', 'v15.9', 'v15.8', 'v15.7', 'v15.6', 'v15.5', 'v15.4', 'v15.3', 'v15.2', 'v15.1', 'v15.0', 'v14.4', 'v14.3', 'v14.2', 'v14.1', 'v14.0', 'v13.8', 'v13.7', 'v13.6', 'v13.5', 'v13.4', 'v13.3', 'v13.2', 'v13.1', 'v13.0', 'v12.9', 'v12.8', 'v12.7', 'v12.6', 'v12.5', 'v12.4', 'v12.3', 'v12.2', 'v12.1', 'v12.0', 'v11.7', 'v11.6', 'v11.5', 'v11.4', 'v11.3', 'v11.2', 'v11.1', 'v11.0', 'v10.9', 'v10.8', 'v10.7', 'v10.6', 'v10.5', 'v10.4', 'v10.3', 'v10.2', 'v10.1', 'v10.0', 'v9.0', 'v8.1', 'v8.0', 'v7.3', 'v7.2', 'v7.1', 'v7.0', 'v6.1', 'v6.0', 'v5.6', 'v5.5', 'v5.4', 'v5.3', 'v5.2', 'v5.1', 'v5.0', 'v4.0'];
+const CURRENT_RELEASES=[LATEST_UPDATE,UPDATE_V18_0,UPDATE_V17_4,UPDATE_V17_3,UPDATE_V17_2,UPDATE_V17_1,UPDATE_V17_0,UPDATE_V16_1,UPDATE_V16_0,UPDATE_V15_9,UPDATE_V15_8,UPDATE_V15_7,UPDATE_V15_6,UPDATE_V15_5,UPDATE_V15_4,UPDATE_V15_3,UPDATE_V15_2,UPDATE_V15_1,UPDATE_V15_0,UPDATE_V14_4,UPDATE_V14_3,UPDATE_V14_2,UPDATE_V14_1];
 let UPDATES=[...CURRENT_RELEASES];
 let archivePromise=null;
 let archiveLoaded=false;

@@ -25,6 +25,7 @@
   const layer = card?.querySelector('.sponsor-particles');
   if (!button || !stage || !layer) return;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const motionOff = () => reduced.matches || document.documentElement.classList.contains('zw-reduce-motion');
   const fine = matchMedia('(any-pointer: fine)');
   const eyes = [...stage.querySelectorAll('.friend-eye')];
   const pupils = eyes.map(eye => eye.querySelector('.friend-pupil'));
@@ -34,6 +35,12 @@
   let hovering = false, focusing = false, visible = true;
 
   function centerEyes() {
+    if (frame) cancelAnimationFrame(frame);
+    frame = 0;
+    characters.forEach(character => {
+      character.style.removeProperty('--lean');
+      character.style.removeProperty('--stretch');
+    });
     pupils.forEach(pupil => {
       pupil.style.setProperty('--look-x', '0px');
       pupil.style.setProperty('--look-y', '0px');
@@ -41,7 +48,7 @@
   }
   function updateEyes() {
     frame = 0;
-    if (reduced.matches || !visible || document.hidden) return;
+    if (motionOff() || !visible || document.hidden) return;
     // Read every eye first, then write transforms: no layout work per pointer event.
     const offsets = eyes.map(eye => {
       const rect = eye.getBoundingClientRect();
@@ -51,13 +58,24 @@
       const reach = Math.min(3, distance / 60);
       return [dx / distance * reach, dy / distance * reach];
     });
+    // Lean from the feet independently of the jump transform.
+    const poses = characters.map((character, index) => {
+      const rect = character.getBoundingClientRect();
+      const x = (pointer.x - rect.left - rect.width / 2) / 230;
+      const y = (rect.top + rect.height / 2 - pointer.y) / 180;
+      return [Math.tanh(x) * [13, 10, 16][index], 1 + Math.tanh(y) * .105];
+    });
+    characters.forEach((character, index) => {
+      character.style.setProperty('--lean', poses[index][0].toFixed(2) + 'deg');
+      character.style.setProperty('--stretch', poses[index][1].toFixed(3));
+    });
     pupils.forEach((pupil, index) => {
       pupil.style.setProperty('--look-x', `${offsets[index][0].toFixed(2)}px`);
       pupil.style.setProperty('--look-y', `${offsets[index][1].toFixed(2)}px`);
     });
   }
   document.addEventListener('pointermove', event => {
-    if (event.pointerType === 'touch' || !fine.matches || reduced.matches || !visible || document.hidden) return;
+    if (event.pointerType === 'touch' || !fine.matches || motionOff() || !visible || document.hidden) return;
     pointer = { x: event.clientX, y: event.clientY };
     if (!frame) frame = requestAnimationFrame(updateEyes);
   }, { passive: true });
@@ -67,7 +85,7 @@
   }
 
   function burst(count = 7, point) {
-    if (reduced.matches || document.hidden || !visible) return;
+    if (motionOff() || document.hidden || !visible) return;
     const cardRect = card.getBoundingClientRect();
     const buttonRect = button.getBoundingClientRect();
     const centerX = (point?.x ?? buttonRect.left + buttonRect.width / 2) - cardRect.left;
@@ -88,7 +106,7 @@
     }
   }
   function jump() {
-    if (reduced.matches || !visible || document.hidden) return;
+    if (motionOff() || !visible || document.hidden) return;
     characters.forEach((character, index) => {
       if (typeof character.animate !== 'function') return;
       character.getAnimations().forEach(animation => animation.cancel());

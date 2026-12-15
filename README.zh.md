@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="https://zenithw.space"><img src="assets/web-v18.0.svg" width="116" height="24" alt="ZenithW Web v18.0"></a>
+  <a href="https://zenithw.space"><img src="assets/web-v18.1.svg" width="116" height="24" alt="ZenithW Web v18.1"></a>
   <a href="https://zenithw.space/zh/downloads#windows"><img src="assets/windows-v5.1.0.svg" width="142" height="24" alt="ZenithW Windows v5.1.0"></a>
   <a href="https://zenithw.space/zh/downloads#linux"><img src="assets/linux-v5.1.0.svg" width="120" height="24" alt="ZenithW Linux v5.1.0"></a>
   <a href="https://zenithw.space/zh/downloads#android"><img src="https://img.shields.io/badge/Android-v3.1.2-eac994" height="24" alt="Android v3.1.2"></a>
@@ -64,6 +64,12 @@ docker compose up -d --build
 ```
 
 在浏览器中打开 `http://localhost:8080`：
+
+## 网页版 18.1 更新
+
+电脑上的菜单在顶部，手机上的在底部。历史记录和设置可直接打开。在手机上点按「更多」查看支持和更新。 在工具菜单中可使用 AI 分离人声，或转换图片、视频和音频。在宽屏上，Remux 并排显示文件和输出设置。
+
+[ZenithW 新界面 · 18.1](https://zenithw.space/zh/updates)
 
 ## 网页版 18.0 更新
 

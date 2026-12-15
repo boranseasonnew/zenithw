@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="https://zenithw.space"><img src="assets/web-v18.0.svg" width="116" height="24" alt="ZenithW Web v18.0"></a>
+  <a href="https://zenithw.space"><img src="assets/web-v18.1.svg" width="116" height="24" alt="ZenithW Web v18.1"></a>
   <a href="https://zenithw.space/ru/downloads#windows"><img src="assets/windows-v5.1.0.svg" width="142" height="24" alt="ZenithW Windows v5.1.0"></a>
   <a href="https://zenithw.space/ru/downloads#linux"><img src="assets/linux-v5.1.0.svg" width="120" height="24" alt="ZenithW Linux v5.1.0"></a>
   <a href="https://zenithw.space/ru/downloads#android"><img src="https://img.shields.io/badge/Android-v3.1.2-eac994" height="24" alt="Android v3.1.2"></a>
@@ -64,6 +64,12 @@ docker compose up -d --build
 ```
 
 Откройте `http://localhost:8080` в браузере:
+
+## Что нового в веб-версии 18.1
+
+На компьютере меню сверху, на телефоне — снизу. История и настройки доступны сразу. Поддержка и обновления на телефоне находятся в меню «Ещё». В меню инструментов можно отделить вокал с помощью ИИ и конвертировать изображения, видео и аудио. На широких экранах Remux показывает файл и настройки вывода рядом.
+
+[Новый облик ZenithW · 18.1](https://zenithw.space/ru/updates)
 
 ## Что нового в веб-версии 18.0
 

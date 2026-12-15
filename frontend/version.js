@@ -3,7 +3,7 @@
 // version.js?v=... sorgusunu da aynı sürüme yükselt; böylece CDN ve tarayıcılar
 // yeni içeriği hemen yeniden doğrular.
 const ZW_VERSION = {
-  ver: 'v18.0',
+  ver: 'v18.1',
   desktop: { ver: 'v5.1.0', repo: 'https://github.com/boranseasonnew/zenithw', asset: 'Zenith-5.1.0-Windows-x64-Setup.exe' },
   dateTr: '16 Aralık 2026',
   dateEn: 'December 16, 2026',

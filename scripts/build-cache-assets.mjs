@@ -17,7 +17,7 @@ execFileSync(process.platform === 'win32' ? 'python' : 'python3',
 // Only generated, content-hashed copies receive immutable response headers.
 // Only publish fingerprinted tour assets. No extra Pages header rules are needed.
 const tourAssets = new Set(['tour.webp', 'tour.webm', 'tour.mp4', 'product-tour.js', 'product-tour.css']);
-const layoutAssets = new Set(['workspace-layout.css', 'workspace-layout.js', 'media-lab.js']);
+const layoutAssets = new Set(['workspace-layout.css', 'workspace-layout.js', 'media-lab.js', 'lavender.css', 'archivo-latin-ext-standard-normal.woff2', 'archivo-latin-standard-normal.woff2', 'archivo-vietnamese-standard-normal.woff2']);
 const sources = [
   ...tourAssets, ...layoutAssets,
   'typing-i18n.js', 'typing-badges.js', 'typing-config.js', 'typing-online.js',
@@ -124,6 +124,10 @@ if (!check && (process.env.CF_PAGES === '1' || process.argv.includes('--refresh-
 sources.forEach(fingerprint);
 for (const path of walk(frontend).filter(path => path.endsWith('.html'))) {
   let text = readFileSync(path, 'utf8');
+  // Last stylesheet on hand-written and generated pages alike.
+  if (!text.includes('data-zenith-theme')) {
+    text = text.replace('</head>', '<link data-zenith-theme rel="stylesheet" href="/lavender.css">\n</head>');
+  }
   if (snapshot && path.endsWith('about.html')) {
     text = text.replace(/id="tour-repository"(?: data-stars="\d+" data-checked="\d+")?/, snapshot);
   }

@@ -153,3 +153,18 @@ body.tool-page.support-page {
   .support-page .sponsor-button { border-color: LinkText; color: LinkText; }
   .support-page .sponsor-button::before, .support-page .sponsor-friends, .support-page .sponsor-particles { display: none; }
 }
+
+/* Curiosity is anchored at the feet. Jumps use the independent transform. */
+.support-page .sponsor-character { transform-origin:50% 96%; }
+.support-page .friend-pill { width:56px; height:58px; left:104px; bottom:9px; }
+.support-page .friend-pill:before { border-radius:13px; }
+.support-page .friend-pill .friend-face { top:16px; }
+.support-page .friend-pill .friend-mouth { bottom:13px; }
+@media (prefers-reduced-motion:no-preference) {
+  .support-page .sponsor-character {
+    rotate:var(--lean,0deg); scale:1 var(--stretch,1);
+    transition:rotate .38s cubic-bezier(.2,.85,.3,1.35),scale .32s ease-out;
+  }
+  .support-page .friend-circle { transition-duration:.26s; }
+  .support-page .friend-pill { transition-duration:.46s; }
+}

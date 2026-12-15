@@ -1,3 +1,4 @@
+import {notes as v181Copy} from '../scripts/v181-release-copy.mjs';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { test } from 'node:test';
@@ -31,20 +32,21 @@ test('restored Turkish content is stored as valid UTF-8 text', () => {
   assert.match(read('credit.html'), /Emeği geçenler ve lisanslar/);
 });
 
-test('web 18.0 is the latest release and preserves v17.2, v17.1 and v17.0 as archives', () => {
+test('web 18.1 is the latest release and preserves v17.2, v17.1 and v17.0 as archives', () => {
   const languages=['tr','en','de','fr','ru','vi','zh','ja','es','az','hi','pt-BR'];
   for(const [index,language] of languages.entries()){
     const prefix=language==='tr'?'':language+'/';
     const latest=read(prefix+'updates.html');
-    assert.match(latest,/id="updBadge"[^>]*>v18\.0</);
+    assert.match(latest,/id="updBadge"[^>]*>v18\.1</);
     const previous=read(prefix+'updates/v17.4/index.html');
-    for(const value of v180Copy[language]) assert.ok(latest.includes(value),language+' '+value);
+    for(const value of v180Copy[language]) assert.ok(read(prefix+'updates/v18.0/index.html').includes(value), language+' archive '+value);
+    for(const value of v181Copy[language]) assert.ok(latest.includes(value),language+' '+value);
     for(const value of v174Copy[language]) assert.ok(previous.includes(value),language+' '+value);
-    assert.match(latest,/<option value="v18\.0" selected>/);
+    assert.match(latest,/<option value="v18\.1" selected>/);
     assert.match(latest,new RegExp('href="/'+prefix+'updates/v17\\.0/"'));
     assert.match(latest,/updates-core\.[a-f0-9]{12}\.js/);
     assert.match(latest,new RegExp('data-static-language="'+language+'"'));
-    assert.match(latest,/version\.js\?v=18\.0/);
+    assert.match(latest,/version\.js\?v=18\.1/);
     const localizedV170=read(prefix+'updates/v17.0/index.html');
     assert.match(localizedV170,new RegExp('rel="canonical" href="https://zenithw\\.space/'+prefix+'updates/v17\\.0/"'));
     const archived=read(prefix+'updates/v17.1/index.html');
@@ -56,24 +58,24 @@ test('web 18.0 is the latest release and preserves v17.2, v17.1 and v17.0 as arc
     const older=read(prefix+'updates/v16.1/index.html');
     assert.match(older,/id="updBadge"[^>]*>v16\.1</);
     assert.match(older,new RegExp('rel="canonical" href="https://zenithw\\.space/'+prefix+'updates/v16\\.1/"'));
-    assert.match(read(prefix+'index.html'),/version\.js\?v=18\.0-desktop5\.1\.0/);
+    assert.match(read(prefix+'index.html'),/version\.js\?v=18\.1-desktop5\.1\.0/);
   }
   const archivedV170=read('updates/v17.0/index.html');
   assert.match(archivedV170,/id="updBadge"[^>]*>v17\.0</);
   assert.match(archivedV170,/rel="canonical" href="https:\/\/zenithw\.space\/updates\/v17\.0\//);
-  assert.match(read('updates/v17.2/index.html'),/version\.js\?v=18\.0"\s+defer>/);
-  assert.match(read('updates/v17.4/index.html'),/version\.js\?v=18\.0"\s+defer>/);
+  assert.match(read('updates/v17.2/index.html'),/version\.js\?v=18\.1"\s+defer>/);
+  assert.match(read('updates/v17.4/index.html'),/version\.js\?v=18\.1"\s+defer>/);
   assert.match(read('site-language.js'),/updates\/v17\.1\//);
   const sitemap=read('sitemap.xml');
   for(const language of languages){
     const prefix=language==='tr'?'':language+'/';
     assert.ok(sitemap.includes('https://zenithw.space/'+prefix+'updates/v17.1/'),language+' sitemap');
   }
-  assert.match(read('version.js'),/ver: 'v18\.0'/);
+  assert.match(read('version.js'),/ver: 'v18\.1'/);
   for(const file of ['README.md','README.tr.md','README.de.md','README.fr.md','README.ru.md','README.vi.md','README.zh.md','README.ja.md','README.az.md','README.hi.md','README.es.md','README.pt-BR.md']){
     const readme=readFileSync(new URL('../'+file,import.meta.url),'utf8');
-    assert.match(readme,/assets\/web-v18\.0\.svg/,file);
-    assert.match(readme,/18\.0/,file);
+    assert.match(readme,/assets\/web-v18\.1\.svg/,file);
+    assert.match(readme,/18\.1/,file);
   }
   const versionSource=read('version.js');
   const webVersion=/ver:\s*'v([0-9.]+)'/.exec(versionSource)[1];

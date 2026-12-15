@@ -10,8 +10,8 @@ const origin='https://zenithw.space';
 test('Type has static localized content, self-canonicals and reciprocal sitemap alternates',()=>{
  const sitemap=read('frontend/sitemap.xml');
  let referenceIds;
- for(const lang of ['tr','en']){
-  const html=read('frontend/'+(lang==='tr'?'typing.html':'en/typing.html'));
+ for(const lang of Object.keys(copy).filter(key=>key!=='updated')){
+  const html=read('frontend/'+(lang==='tr'?'typing.html':lang+'/typing.html'));
   const decoded=html.replaceAll('&#x27;',"'").replaceAll('&amp;','&');
   const path=copy[lang].path;
   assert.match(html,new RegExp('<html lang="'+lang+'"[^>]*data-typing-language="'+lang+'"'));
@@ -21,7 +21,7 @@ test('Type has static localized content, self-canonicals and reciprocal sitemap 
   assert.ok(decoded.includes(copy[lang].steps));
   assert.ok(decoded.includes(copy[lang].formula));
   assert.doesNotMatch(html,/<meta name="robots"[^>]*noindex/);
-  for(const other of ['tr','en'])assert.ok(html.includes('hreflang="'+other+'" href="'+origin+copy[other].path+'"'));
+  for(const other of Object.keys(copy).filter(key=>key!=='updated'))assert.ok(html.includes('hreflang="'+other+'" href="'+origin+copy[other].path+'"'));
   assert.equal([...sitemap.matchAll(new RegExp('<loc>'+origin+path+'</loc>','g'))].length,1);
   const entry=sitemap.split('<url>').find(entry=>entry.includes('<loc>'+origin+path+'</loc>'));
   assert.ok(entry.includes('<lastmod>'+copy.updated+'</lastmod>'));

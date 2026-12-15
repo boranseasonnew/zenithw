@@ -159,7 +159,7 @@ html[data-palette=amber] {--wave-rest:#61594c;--wave-voice:#bdc8ee;--wave-music:
 html[data-palette].light {
   --wave-rest:#b5ada0;--wave-voice:#994a12;--wave-music:#006958;--wave-cursor:#17130e;
 }
-html[data-palette]:not(.zw-amber):not(.light) body:is(.history-page,.convert-page,.remux-page,.image-convert-page,.audio-tools-page,.about-page,.dmca-page) {
+html[data-palette=purple]:not(.light) body:is(.history-page,.convert-page,.remux-page,.image-convert-page,.audio-tools-page,.about-page,.dmca-page) {
   --bg:#030405;--surface:#101114;--surface2:#18191c;--border:#27292c;--border2:#42454b;
   --text:#f4f5f7;--text2:#ced0d4;--text3:#aaaeb6;--chip-bg:#18191c;--chip-hover:#222328;
   --accent:var(--wave-voice);--btn-bg:var(--accent);--btn-color:#08090c;
@@ -244,27 +244,3 @@ html.light body:is(.convert-page,.remux-page,.image-convert-page) .tool-page-mai
 html.zw-amber:not(.light) body:is(.convert-page,.remux-page) {--accent:#a7d7cd;--btn-bg:var(--accent);--accent-rgb:167,215,205}
 html.zw-amber:not(.light) body.audio-tools-page {--accent:#bdc8ee;--btn-bg:var(--accent);--accent-rgb:189,200,238}
 html.zw-amber:not(.light) body.history-page {--accent:#d6c0df;--btn-bg:var(--accent);--accent-rgb:214,192,223}
-html[data-palette] body:is(.tool-page,.audio-tools-page,.dmca-page,.about-page) :is(h1,h2,.drop-title,.upd-title) {
-  font-family:system-ui,"Segoe UI",sans-serif!important;
-  font-weight:600; letter-spacing:-.025em;
-}
-html[data-palette] body:is(.convert-page,.remux-page,.history-page,.audio-tools-page) main h1 {
-  font-size:clamp(1.8rem,3.2vw,2.75rem);
-}
-html[data-palette] body.audio-tools-page main .intro h1 {font-family:Georgia,"Times New Roman",serif!important;font-weight:400}
-html[data-palette] body.about-page {
-  --font:system-ui,"Segoe UI",sans-serif;
-  font-family:var(--font);font-weight:400;
-}
-html[data-palette] .about-page :is(.about-section-nav h2,.about-section-index,.info-kicker,.credit-eyebrow,.credit-number) { display:none!important }
-html[data-palette] .about-page .info-hero h1 {font:500 clamp(2rem,4vw,3rem)/1.2 Georgia,serif!important}
-html[data-palette] .about-page :is(.info-section p,.info-section li,.info-lead,.info-button,.info-meta,.about-section-nav a b,.credit-intro p,.credit-section-head p) {
-  font-family:var(--font)!important;
-  font-weight:400;letter-spacing:normal;
-}
-html[data-palette] .about-page :is(.info-section p,.info-section li,.info-lead) {font-size:1rem;line-height:1.72;max-width:68ch}
-html[data-palette] .about-page .info-section h2 {font-size:1.22rem;line-height:1.4;margin-bottom:.75rem}
-html[data-palette] .about-page .info-meta {font-size:.83rem}
-html[data-palette] .about-page .about-section-nav a b {font-size:.9rem}
-html[data-palette] .about-page[data-about-page="about"] .about-story-section:first-child h2 {display:none}
-html[data-palette] .about-page[data-about-page="about"] .about-story-section:first-child {padding-top:0;border:0}

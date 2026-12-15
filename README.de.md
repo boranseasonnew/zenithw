@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="https://zenithw.space"><img src="assets/web-v18.0.svg" width="116" height="24" alt="ZenithW Web v18.0"></a>
+  <a href="https://zenithw.space"><img src="assets/web-v18.1.svg" width="116" height="24" alt="ZenithW Web v18.1"></a>
   <a href="https://zenithw.space/de/downloads#windows"><img src="assets/windows-v5.1.0.svg" width="142" height="24" alt="ZenithW Windows v5.1.0"></a>
   <a href="https://zenithw.space/de/downloads#linux"><img src="assets/linux-v5.1.0.svg" width="120" height="24" alt="ZenithW Linux v5.1.0"></a>
   <a href="https://zenithw.space/de/downloads#android"><img src="https://img.shields.io/badge/Android-v3.1.2-eac994" height="24" alt="Android v3.1.2"></a>
@@ -64,6 +64,12 @@ docker compose up -d --build
 ```
 
 Öffne `http://localhost:8080` im Browser:
+
+## Neu in Web 18.1
+
+Am Computer ist das Menü oben, am Handy unten. Verlauf und Einstellungen sind direkt erreichbar. Hilfe und Updates stehen auf dem Handy unter Mehr. Unter Werkzeuge lassen sich Stimmen mit KI trennen und Bilder, Videos und Audiodateien umwandeln. Remux zeigt Datei und Ausgabeoptionen auf breiten Bildschirmen nebeneinander.
+
+[Ein neuer Look für ZenithW · 18.1](https://zenithw.space/de/updates)
 
 ## Neu in Web 18.0
 

@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="https://zenithw.space"><img src="assets/web-v18.0.svg" width="116" height="24" alt="ZenithW Web v18.0"></a>
+  <a href="https://zenithw.space"><img src="assets/web-v18.1.svg" width="116" height="24" alt="ZenithW Web v18.1"></a>
   <a href="https://zenithw.space/vi/downloads#windows"><img src="assets/windows-v5.1.0.svg" width="142" height="24" alt="ZenithW Windows v5.1.0"></a>
   <a href="https://zenithw.space/vi/downloads#linux"><img src="assets/linux-v5.1.0.svg" width="120" height="24" alt="ZenithW Linux v5.1.0"></a>
   <a href="https://zenithw.space/vi/downloads#android"><img src="https://img.shields.io/badge/Android-v3.1.2-eac994" height="24" alt="Android v3.1.2"></a>
@@ -64,6 +64,12 @@ docker compose up -d --build
 ```
 
 Mở `http://localhost:8080` trong trình duyệt:
+
+## Có gì mới trong web 18.1
+
+Menu ở trên cùng trên máy tính và dưới cùng trên điện thoại. Bạn có thể mở ngay lịch sử và cài đặt. Trên điện thoại, vào Thêm để xem hỗ trợ và cập nhật. Mở Công cụ để tách giọng hát bằng AI hoặc chuyển đổi ảnh, video và âm thanh. Trên màn hình rộng, Remux đặt tệp và cài đặt đầu ra cạnh nhau.
+
+[Diện mạo mới của ZenithW · 18.1](https://zenithw.space/vi/updates)
 
 ## Có gì mới trong web 18.0
 

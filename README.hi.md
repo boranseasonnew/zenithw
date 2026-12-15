@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="https://zenithw.space/hi/"><img src="assets/web-v18.0.svg" width="116" height="24" alt="ZenithW Web v18.0"></a>
+  <a href="https://zenithw.space/hi/"><img src="assets/web-v18.1.svg" width="116" height="24" alt="ZenithW Web v18.1"></a>
   <a href="https://zenithw.space/hi/downloads#windows"><img src="assets/windows-v5.1.0.svg" width="142" height="24" alt="ZenithW Windows v5.1.0"></a>
   <a href="https://zenithw.space/hi/downloads#linux"><img src="assets/linux-v5.1.0.svg" width="120" height="24" alt="ZenithW Linux v5.1.0"></a>
   <a href="https://zenithw.space/hi/downloads#android"><img src="https://img.shields.io/badge/Android-v3.1.2-eac994" height="24" alt="Android v3.1.2"></a>
@@ -62,6 +62,12 @@ docker compose up -d --build
 ```
 
 अपने ब्राउज़र में `http://localhost:8080` खोलें।
+
+## वेब संस्करण 18.1 में नया क्या है?
+
+कंप्यूटर पर मेन्यू ऊपर और फ़ोन पर नीचे है। इतिहास और सेटिंग एक टैप में खुलते हैं। फ़ोन पर सहायता और अपडेट के लिए अधिक खोलें। टूल मेन्यू में एआई से आवाज़ अलग करें या चित्र, वीडियो और ऑडियो बदलें। बड़ी स्क्रीन पर Remux में फ़ाइल और आउटपुट सेटिंग साथ दिखती हैं।
+
+[ZenithW का नया रूप · 18.1](https://zenithw.space/hi/updates)
 
 ## वेब संस्करण 18.0 में नया क्या है?
 

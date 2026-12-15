@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="https://zenithw.space/az/"><img src="assets/web-v18.0.svg" width="116" height="24" alt="ZenithW Web v18.0"></a>
+  <a href="https://zenithw.space/az/"><img src="assets/web-v18.1.svg" width="116" height="24" alt="ZenithW Web v18.1"></a>
   <a href="https://zenithw.space/az/downloads#windows"><img src="assets/windows-v5.1.0.svg" width="142" height="24" alt="ZenithW Windows v5.1.0"></a>
   <a href="https://zenithw.space/az/downloads#linux"><img src="assets/linux-v5.1.0.svg" width="120" height="24" alt="ZenithW Linux v5.1.0"></a>
   <a href="https://zenithw.space/az/downloads#android"><img src="https://img.shields.io/badge/Android-v3.1.2-eac994" height="24" alt="Android v3.1.2"></a>
@@ -62,6 +62,12 @@ docker compose up -d --build
 ```
 
 Brauzerində `http://localhost:8080` ünvanını aç.
+
+## Veb versiyası 18.1-də nə yenidir?
+
+Menyu kompüterdə yuxarıda, telefonda aşağıdadır. Tarixçə və ayarlar bir toxunuş uzaqdadır. Telefonda dəstək və yeniliklər üçün Digər menyusunu açın. Alətlər menyusunda süni intellektlə vokalı ayıra, şəkil, video və səs fayllarını çevirə bilərsiniz. Geniş ekranda Remux faylı və çıxış ayarlarını yanaşı göstərir.
+
+[ZenithW-nin yeni görünüşü · 18.1](https://zenithw.space/az/updates)
 
 ## Veb versiyası 18.0-də nə yenidir?
 

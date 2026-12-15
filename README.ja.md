@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="https://zenithw.space"><img src="assets/web-v18.0.svg" width="116" height="24" alt="ZenithW Web v18.0"></a>
+  <a href="https://zenithw.space"><img src="assets/web-v18.1.svg" width="116" height="24" alt="ZenithW Web v18.1"></a>
   <a href="https://zenithw.space/ja/downloads#windows"><img src="assets/windows-v5.1.0.svg" width="142" height="24" alt="ZenithW Windows v5.1.0"></a>
   <a href="https://zenithw.space/ja/downloads#linux"><img src="assets/linux-v5.1.0.svg" width="120" height="24" alt="ZenithW Linux v5.1.0"></a>
   <a href="https://zenithw.space/ja/downloads#android"><img src="https://img.shields.io/badge/Android-v3.1.2-eac994" height="24" alt="Android v3.1.2"></a>
@@ -64,6 +64,12 @@ docker compose up -d --build
 ```
 
 ブラウザで `http://localhost:8080` を開きます：
+
+## Web 18.1 の更新内容
+
+メニューはパソコンでは上部、スマホでは下部にあります。履歴と設定にはすぐにアクセスできます。スマホでは「その他」からサポートと更新情報を開けます。 ツールから AI によるボーカル分離や画像・動画・音声の変換ができます。広い画面では Remux のファイルと出力設定が横に並びます。
+
+[ZenithW の新しいデザイン · 18.1](https://zenithw.space/ja/updates)
 
 ## Web 18.0 の更新内容
 
