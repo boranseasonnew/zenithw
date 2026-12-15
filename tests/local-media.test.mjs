@@ -18,6 +18,18 @@ test('local media copies tracks, rejects incompatible codecs and malformed input
   try {
     execFileSync('ffmpeg', ['-v','error','-f','lavfi','-i','testsrc2=size=160x90:rate=15','-f','lavfi','-i','sine=frequency=440:sample_rate=44100','-t','2','-c:v','libx264','-c:a','aac',join(dir,'source.mp4')]);
     const file = new Blob([await readFile(join(dir,'source.mp4'))]);
+    const limit = 64 * 1024 * 1024;
+    await self.onmessage({data:{file,limit,task:'inspect'}});
+    assert.equal(response.type,'info');
+    const video = response.streams.find(s=>s.kind==='video');
+    const audioTrack = response.streams.find(s=>s.kind==='audio');
+    assert.deepEqual([video.width,video.height,Math.round(video.fps),video.codec],[160,90,15,'avc']);
+    assert.deepEqual([audioTrack.channels,audioTrack.hz],[1,44100]);
+    assert.ok(response.bitrate>0 && response.duration>=2);
+    await self.onmessage({data:{file,limit,task:'encode',format:'mp4',targetBytes:1}});
+    assert.equal(response.code,'size');
+    await self.onmessage({data:{file,limit,task:'encode',format:'webm',targetBytes:file.size}});
+    assert.equal(response.code,'size');
     const copied = await run(file, 'mp4');
     assert.equal(copied.type, 'done', JSON.stringify(copied));
     assert.ok(copied.blob.size > 0);

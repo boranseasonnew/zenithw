@@ -20,8 +20,8 @@
     "sha256": "b625896b66ceb91cd5fefc51f9a115a64282cc917e95b0e0a54b8cb349df32f2"
   },
   "workspace-layout.css": {
-    "url": "/cache-assets/workspace-layout.2c0fb629be3f.css",
-    "sha256": "2c0fb629be3f60bb5727c252f5a22d4c1a3cc14226b02f925f30f0f9712b8b5b"
+    "url": "/cache-assets/workspace-layout.21854e115b0a.css",
+    "sha256": "21854e115b0a890c3035390ced8a8d13cccd7764b78ae44364c4d76d54557d04"
   },
   "local-media.js": {
     "url": "/cache-assets/local-media.8f06bcc335a0.js",
@@ -30,6 +30,10 @@
   "workspace-layout.js": {
     "url": "/cache-assets/workspace-layout.8d36059a09d1.js",
     "sha256": "8d36059a09d1f27a90db634b9afa6eba67d766ba3a7e04f7be1d4ead6978a9bf"
+  },
+  "media-lab.js": {
+    "url": "/cache-assets/media-lab.531243728701.js",
+    "sha256": "5312437287015bc787bc4705841b6b2ac00ee1053f7c55d3452050f196803be9"
   },
   "typing-i18n.js": {
     "url": "/cache-assets/typing-i18n.575ac3fa80da.js",
@@ -84,8 +88,8 @@
     "sha256": "f8da11af7c3ca888a6541e33974a4494f05191ecdcbd9d3f6f58d338ea9c39f2"
   },
   "audio-tools.js": {
-    "url": "/cache-assets/audio-tools.d3706b9c6581.js",
-    "sha256": "d3706b9c65814b0fa1bf742360f9b4643bc5b5c3dba761fd55061f7918d0d763"
+    "url": "/cache-assets/audio-tools.1519ded5429d.js",
+    "sha256": "1519ded5429d7de28e24df221d0802ba73bcb42534c59831f433359755fdf388"
   },
   "audio-tools.css": {
     "url": "/cache-assets/audio-tools.bbad38c31757.css",
@@ -260,8 +264,8 @@
     "sha256": "3a124c10a8b3a1f55f9843190c61207fb0c156b1c134dedd0d3bed5fe1b60aaf"
   },
   "site-language.css": {
-    "url": "/cache-assets/site-language.f73bf177ce4e.css",
-    "sha256": "f73bf177ce4e2df2f3cba31d37c1a280b5cfde342b4db4e50bd1506a5d7adbdf"
+    "url": "/cache-assets/site-language.029cee8bfcb0.css",
+    "sha256": "029cee8bfcb02a7fa9714ee326717c2218930f28bbcdd71ccec667e1a8f7f8c6"
   },
   "site-shell.css": {
     "url": "/cache-assets/site-shell.8774e697ef53.css",

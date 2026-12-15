@@ -779,7 +779,18 @@ function mountStudio(root2, overrides = {}, options = {}) {
       canvas.width = 1200;
       canvas.height = 144;
       canvas.setAttribute("aria-label", `${t[name]} ${t.waveform}`);
-      const peaks = await waveformPeaksAsync(value[name].channels, 400, signal);
+      const peaks = await waveformPeaksAsync(value[name].channels, 1600, signal);
+      const zoom = el("button", "1\xD7", "wave-zoom");
+      zoom.type = "button";
+      let scale = 1, start = 0;
+      zoom.onclick = () => {
+        scale = scale === 4 ? 1 : scale * 2;
+        zoom.textContent = scale + "\xD7";
+        lastPixel = -1;
+        draw();
+      };
+      zoom.setAttribute("aria-label", t.waveform + " \xB7 1\xD7 / 2\xD7 / 4\xD7");
+      metaRow.append(zoom);
       const ctx = canvas.getContext("2d"), layers = [document.createElement("canvas"), document.createElement("canvas")];
       const isVoc = name === "vocals";
       const palette = getComputedStyle(document.documentElement);
@@ -787,11 +798,11 @@ function mountStudio(root2, overrides = {}, options = {}) {
       const colors = [color("--wave-rest", "#575551"), color(isVoc ? "--wave-voice" : "--wave-music", isVoc ? "#edb579" : "#92c9bd")];
       const cursor = color("--wave-cursor", "#fffaf0");
       for (const [index, layer] of layers.entries()) {
-        layer.width = 1200;
+        layer.width = 4800;
         layer.height = 144;
         const c = layer.getContext("2d");
         c.fillStyle = colors[index];
-        const barW = 2.2, count = peaks.length, step = 1200 / count;
+        const barW = 2.2, count = peaks.length, step = 4800 / count;
         for (let i = 0; i < count; i++) {
           const h = Math.max(3, Math.min(1, peaks[i]) * 132);
           const x = i * step, y = 72 - h / 2;
@@ -815,7 +826,7 @@ function mountStudio(root2, overrides = {}, options = {}) {
         if (!result || busy || destroyed) return;
         const rect = canvas.getBoundingClientRect();
         const frac = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
-        const targetSec = frac * value[name].duration;
+        const targetSec = (start + frac / scale) * value[name].duration;
         ensurePlayer().seek(targetSec).then(() => {
           cancelAnimationFrame(frame);
           tick();
@@ -852,7 +863,20 @@ function mountStudio(root2, overrides = {}, options = {}) {
         }
       };
       waveformWrap.append(canvas, seek);
-      centerArea.append(metaRow, waveformWrap);
+      const level = el("input", void 0, "stem-level");
+      level.type = "range";
+      level.min = "0";
+      level.max = "100";
+      level.value = "100";
+      level.setAttribute("aria-label", volumeInput.getAttribute("aria-label"));
+      level.oninput = () => {
+        volumeInput.value = String(Number(level.value) / 100);
+        volumeInput.dispatchEvent(new Event("input"));
+      };
+      volumeInput.addEventListener("input", () => {
+        level.value = String(Math.round(Number(volumeInput.value) * 100));
+      });
+      centerArea.append(metaRow, waveformWrap, level);
       const actionsArea = el("div", void 0, "stem-actions");
       const save = el("button", void 0, "stem-download-btn");
       save.append(icon("download"));
@@ -872,16 +896,21 @@ function mountStudio(root2, overrides = {}, options = {}) {
       const draw = () => {
         const seconds = player?.currentTime ?? 0;
         const fraction = seconds / value[name].duration;
-        const pixel = Math.min(1198, Math.floor(1200 * fraction));
+        const previousStart = start;
+        if (scale === 1 || fraction < start || fraction >= start + 1 / scale || lastPixel === -1) {
+          start = Math.min(1 - 1 / scale, Math.floor(fraction * scale) / scale);
+        }
+        if (previousStart !== start) lastPixel = -1;
+        const pixel = Math.min(1198, Math.floor(1200 * (fraction - start) * scale));
         if (pixel !== lastPixel) {
           lastPixel = pixel;
           ctx.clearRect(0, 0, 1200, 144);
-          ctx.drawImage(layers[0], 0, 0);
+          ctx.drawImage(layers[0], start * 4800, 0, 4800 / scale, 144, 0, 0, 1200, 144);
           ctx.save();
           ctx.beginPath();
-          ctx.rect(0, 0, 1200 * fraction, 144);
+          ctx.rect(0, 0, pixel, 144);
           ctx.clip();
-          ctx.drawImage(layers[1], 0, 0);
+          ctx.drawImage(layers[1], start * 4800, 0, 4800 / scale, 144, 0, 0, 1200, 144);
           ctx.restore();
           ctx.save();
           ctx.shadowColor = cursor;

@@ -17,7 +17,7 @@ execFileSync(process.platform === 'win32' ? 'python' : 'python3',
 // Only generated, content-hashed copies receive immutable response headers.
 // Only publish fingerprinted tour assets. No extra Pages header rules are needed.
 const tourAssets = new Set(['tour.webp', 'tour.webm', 'tour.mp4', 'product-tour.js', 'product-tour.css']);
-const layoutAssets = new Set(['workspace-layout.css', 'workspace-layout.js']);
+const layoutAssets = new Set(['workspace-layout.css', 'workspace-layout.js', 'media-lab.js']);
 const sources = [
   ...tourAssets, ...layoutAssets,
   'typing-i18n.js', 'typing-badges.js', 'typing-config.js', 'typing-online.js',
