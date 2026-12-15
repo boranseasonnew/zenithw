@@ -1,4 +1,4 @@
-name: Publish verified 5.1.0 installers
+name: Expand 5.1.0 release notes
 on:
   push:
     branches: [codex/stage-510-installers]
@@ -16,15 +16,49 @@ jobs:
           GH_REPO: boranseasonnew/zenithw
         run: |
           set -eu
-          gh api repos/$GH_REPO/releases/482843709 | jq -e '.draft and .tag_name=="v5.1.0" and .target_commitish=="codex/desktop-5.1.0"'
-          gh api repos/$GH_REPO/releases/482843709 --jq '.assets[] | [.name,.digest,.state] | @tsv' | sort > actual
-          cat > expected <<'EOF'
-          SHA256SUMS.txt	sha256:983f19aa9529a3e344f671f7b24098b42c4babd5817baf4792a0db8f009dfdcc	uploaded
-          Zenith-5.1.0-Linux-x64.deb	sha256:59f03e63cbd653570cfa64392ab8df52a241258a47b55e91c2f5c15c9294c026	uploaded
-          Zenith-5.1.0-Linux-x64.rpm	sha256:5cf1860a1d9b07bdc542fc3fc3053ab34d6348ffd1b167a94cfab3ced6c662d6	uploaded
-          Zenith-5.1.0-Windows-arm64-Setup.exe	sha256:bbca1288144de3bd268866eebfdf627a63a69ac21a83404aa2df0a93493a03b5	uploaded
-          Zenith-5.1.0-Windows-x64-Setup.exe	sha256:30b7db152d36f5aa0e7b6d5735919d1e25f44b396abf181bfceefa2804e90f2d	uploaded
-          Zenith-5.1.0-Windows-x64.msi	sha256:b06625ef4bc6ad0bd474812fe851d05acc221acc538e9302d6b62131732912d6	uploaded
+          gh api repos/$GH_REPO/releases/482843709 | jq -e '.draft == false and .tag_name=="v5.1.0"'
+          cat > notes.md <<'EOF'
+          ## ZenithW Desktop 5.1.0
+          
+          This update brings ZenithW to Linux, adds native Windows ARM64 setup, and gives the desktop app a fresh look from the moment you paste a link to the moment you open the finished file.
+          
+          ### A clearer download experience
+          
+          The redesigned download dialog brings the media preview and format choices together. Check the item you’re about to save, pick the quality you want, and follow the download as it moves through the queue. The updated Downloads view makes it easier to tell when a file is still transferring and when ZenithW is finishing the media processing.
+          
+          History has a refreshed layout too. When you return to an earlier download, the new visual hierarchy makes titles and file details easier to scan.
+          
+          ### Ten new looks, including five illustrated themes
+          
+          **Mist** pairs a soft charcoal background with a subtle lavender gradient. **Aurora**, **Ocean**, **Sakura**, and **Sunset** offer four more palettes for everyday use.
+          
+          Five special themes carry their illustrations into the download dialog and library.
+          
+          - **Pumpkin** brings a warm orange glow to a dark Halloween scene.
+          - **Christmas** pairs evergreen tones with festive red details and a little Santa hat.
+          - **Witcher** features a witch gliding on a broom against a violet sky.
+          - **Cat** combines a plum background with soft peach highlights and a feline companion.
+          - **Dog** uses warm browns and golden accents for a cozy companion theme.
+          
+          ### Remux, Convert, and Image Separator
+          
+          Use **Remux** when your player needs a different container and the existing audio and video streams are compatible. Moving those streams into a new container avoids re-encoding. Choose **Convert** when the media itself needs to be re-encoded for playback on another device.
+          
+          **Image Separator** lets you set custom dimensions and choose the output format. For example, you can prepare a 3000 × 3000 cover image without leaving ZenithW.
+          
+          ### Available in 12 languages
+          
+          The desktop interface supports Turkish, English, German, Russian, French, Japanese, Vietnamese, Simplified Chinese, Spanish, Azerbaijani, Hindi, and Brazilian Portuguese.
+          
+          ### Choose your installer
+          
+          | Platform | File |
+          | --- | --- |
+          | Windows x64 | MSI or x64 Setup.exe |
+          | Windows on ARM | ARM64 Setup.exe |
+          | Debian and Ubuntu x86_64 | DEB |
+          | Fedora x86_64 | RPM |
+          
+          On Linux, install GTK 3, WebKitGTK 4.1, FFmpeg, and aria2 through your distribution’s package manager. For download verification, compare the SHA-256 digest of your installer with the matching entry in **SHA256SUMS.txt**.
           EOF
-          diff -u <(sort expected) actual
-          gh api -X PATCH repos/$GH_REPO/releases/482843709 -F draft=false -f make_latest=true --jq .html_url
+          gh release edit v5.1.0 --notes-file notes.md
