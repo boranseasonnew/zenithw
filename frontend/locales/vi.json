@@ -3934,5 +3934,22 @@
   "この説明はZenithWの実態を表していません。ZenithWは海賊版サービスではなく、オープンソースのメディアワークスペースです。ダウンロードは機能の一つにすぎず、メディア変換、リマックス、音声分離、GIF作成などのツールも備えています。ZenithWは著作権で保護されたメディアを配布しません。": "Mô tả đó không phản ánh đúng bản chất của ZenithW. ZenithW không phải dịch vụ vi phạm bản quyền mà là một không gian làm việc đa phương tiện mã nguồn mở. Tải xuống chỉ là một trong nhiều tính năng, bên cạnh chuyển đổi phương tiện, remux, tách âm thanh, tạo GIF và các công cụ khác. ZenithW không phân phối nội dung có bản quyền.",
   "この評価には同意しませんが、Uptodownの判断を尊重し、異議申し立ては行いません。Android版は引き続きGitHubから直接入手できます。": "Chúng tôi không đồng tình với cách mô tả này, nhưng tôn trọng quyết định của Uptodown và sẽ không kháng nghị. Bản Android vẫn có thể tải trực tiếp từ GitHub.",
   "GitHub ReleasesからAndroid版をダウンロード": "Tải Android từ GitHub Releases",
-  "Bu tarayıcı bu çıkış biçimini desteklemiyor。": "Trình duyệt không hỗ trợ định dạng đầu ra này."
+  "Bu tarayıcı bu çıkış biçimini desteklemiyor。": "Trình duyệt không hỗ trợ định dạng đầu ra này.",
+  "Cloudsmith packages": "Kho gói Cloudsmith",
+  "Cloudsmith paket deposu": "Kho gói Cloudsmith",
+  "Cloudsmith targets": "Kho Cloudsmith cung cấp gói RPM cho Fedora 43 x86_64.",
+  "Cloudsmith’te Debian 12 (DEB) ve Fedora 43 (RPM) için x86_64 paketleri var.": "Cloudsmith cung cấp gói x86_64 cho Debian 12 (DEB) và Fedora 43 (RPM).",
+  "Open Cloudsmith repository": "Mở kho Cloudsmith",
+  "Cloudsmith deposunu aç": "Mở kho Cloudsmith",
+  "Install on Arch Linux": "Cài đặt trên Arch Linux",
+  "Arch Linux’ta kurulum": "Cài đặt trên Arch Linux",
+  "Arch recipe instructions": "Cài Git và base-devel, rồi chạy các lệnh dưới đây bằng tài khoản thường. Công thức kiểm tra mã băm của tệp DEB chính thức và tạo gói zenithw-bin.",
+  "Git ve base-devel kuruluysa komutları normal kullanıcı hesabıyla çalıştır. Tarif, resmî DEB’in özetini doğrular ve zenithw-bin paketini hazırlar.": "Cài Git và base-devel, rồi chạy các lệnh dưới đây bằng tài khoản thường. Công thức kiểm tra mã băm của tệp DEB chính thức và tạo gói zenithw-bin.",
+  "View Arch recipe on GitHub": "Xem công thức Arch trên GitHub",
+  "Arch tarifini GitHub’da aç": "Xem công thức Arch trên GitHub",
+  "Cloudsmith deposunda Fedora 43 x86_64 için RPM var.": "Kho Cloudsmith cung cấp gói RPM cho Fedora 43 x86_64.",
+  "Linux 510 compatibility": "Gói DEB cần glibc 2.39 trở lên và không chạy trên Debian 12. Trên Fedora 43, hãy bật kho RPM Fusion Free để có FFmpeg trước khi cài RPM.",
+  "DEB paketi glibc 2.39 veya üstünü gerektirir ve Debian 12’de çalışmaz. Fedora 43’te RPM’i kurmadan önce FFmpeg için RPM Fusion Free deposunu etkinleştir.": "Gói DEB cần glibc 2.39 trở lên và không chạy trên Debian 12. Trên Fedora 43, hãy bật kho RPM Fusion Free để có FFmpeg trước khi cài RPM.",
+  "Enable RPM Fusion Free": "Hướng dẫn cài RPM Fusion Free",
+  "RPM Fusion Free kurulum rehberi": "Hướng dẫn cài RPM Fusion Free"
 }

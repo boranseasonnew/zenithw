@@ -126,10 +126,10 @@ test('download choices use actual release assets, verified versions and honest p
  const html=read('frontend/en/downloads.html');
  assert.ok(html.includes('Windows 10/11'));assert.ok(html.includes('Android 7.0'));
  for(const platform of ['windows','android'])assert.ok(html.includes(config[platform].version));
- for(const asset of [config.windows.installer,config.windows.portable,...config.android.apks])assert.ok(html.includes('href="'+asset.url+'"'));
+ for(const asset of [config.windows.installer,config.windows.installerArm64,...config.android.apks])assert.ok(html.includes('href="'+asset.url+'"'));
  const underReview=Object.values(config.windows.stores).concat(Object.values(config.android.stores)).filter(store=>store.status==='review').length;
  assert.equal((html.match(/>Under Review<\/span>/g)||[]).length,underReview);
- assert.ok(!html.includes('https://apps.microsoft.com/detail/'));assert.ok(!html.includes('https://www.uptodown.com/zenith'));
+ assert.ok(html.includes('href="'+config.windows.stores.microsoft.url+'"'));assert.ok(!html.includes('https://www.uptodown.com/zenith'));
  assert.ok(html.includes('winget install --id ZenithW.Desktop --exact --source winget'));
  const wingetCard=html.match(/>WinGet<\/span>[\s\S]*?<\/details>/)?.[0]??'';
  assert.match(wingetCard, /status-available[^>]*>Approved<\/span>/);

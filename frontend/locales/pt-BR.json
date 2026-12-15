@@ -4604,5 +4604,22 @@
   "この説明はZenithWの実態を表していません。ZenithWは海賊版サービスではなく、オープンソースのメディアワークスペースです。ダウンロードは機能の一つにすぎず、メディア変換、リマックス、音声分離、GIF作成などのツールも備えています。ZenithWは著作権で保護されたメディアを配布しません。": "Essa descrição não reflete o que é ZenithW. ZenithW é um espaço de trabalho de mídia de código aberto, não um serviço de pirataria. O download é uma parte do projeto, junto com a conversão de mídia, remixagem, separação de áudio, criação de GIF e outras ferramentas de mídia. ZenithW não distribui mídia protegida por direitos autorais.",
   "この評価には同意しませんが、Uptodownの判断を尊重し、異議申し立ては行いません。Android版は引き続きGitHubから直接入手できます。": "Discordamos desta caracterização, mas respeitamos a decisão da Uptodown e não iremos recorrer dela. A versão Android permanece disponível diretamente em GitHub.",
   "GitHub ReleasesからAndroid版をダウンロード": "Baixe o Android de GitHub versões",
-  "Bu tarayıcı bu çıkış biçimini desteklemiyor。": "Este formato de saída não é compatível com seu navegador."
+  "Bu tarayıcı bu çıkış biçimini desteklemiyor。": "Este formato de saída não é compatível com seu navegador.",
+  "Cloudsmith packages": "Repositório de pacotes do Cloudsmith",
+  "Cloudsmith paket deposu": "Repositório de pacotes do Cloudsmith",
+  "Cloudsmith targets": "O repositório do Cloudsmith oferece o RPM para Fedora 43 x86_64.",
+  "Cloudsmith’te Debian 12 (DEB) ve Fedora 43 (RPM) için x86_64 paketleri var.": "O Cloudsmith hospeda os pacotes x86_64 para Debian 12 (DEB) e Fedora 43 (RPM).",
+  "Open Cloudsmith repository": "Abrir o repositório no Cloudsmith",
+  "Cloudsmith deposunu aç": "Abrir o repositório no Cloudsmith",
+  "Install on Arch Linux": "Instalar no Arch Linux",
+  "Arch Linux’ta kurulum": "Instalar no Arch Linux",
+  "Arch recipe instructions": "Com Git e base-devel instalados, execute os comandos como usuário comum. A receita verifica a soma de verificação do DEB oficial e gera o pacote zenithw-bin.",
+  "Git ve base-devel kuruluysa komutları normal kullanıcı hesabıyla çalıştır. Tarif, resmî DEB’in özetini doğrular ve zenithw-bin paketini hazırlar.": "Com Git e base-devel instalados, execute os comandos como usuário comum. A receita verifica a soma de verificação do DEB oficial e gera o pacote zenithw-bin.",
+  "View Arch recipe on GitHub": "Ver a receita para Arch no GitHub",
+  "Arch tarifini GitHub’da aç": "Ver a receita para Arch no GitHub",
+  "Cloudsmith deposunda Fedora 43 x86_64 için RPM var.": "O repositório do Cloudsmith oferece o RPM para Fedora 43 x86_64.",
+  "Linux 510 compatibility": "O DEB exige glibc 2.39 ou posterior e não funciona no Debian 12. No Fedora 43, habilite o RPM Fusion Free para o FFmpeg antes de instalar o RPM.",
+  "DEB paketi glibc 2.39 veya üstünü gerektirir ve Debian 12’de çalışmaz. Fedora 43’te RPM’i kurmadan önce FFmpeg için RPM Fusion Free deposunu etkinleştir.": "O DEB exige glibc 2.39 ou posterior e não funciona no Debian 12. No Fedora 43, habilite o RPM Fusion Free para o FFmpeg antes de instalar o RPM.",
+  "Enable RPM Fusion Free": "Guia de configuração do RPM Fusion Free",
+  "RPM Fusion Free kurulum rehberi": "Guia de configuração do RPM Fusion Free"
 }
