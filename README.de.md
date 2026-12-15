@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://zenithw.space"><img src="assets/web-v17.3.svg" width="116" height="24" alt="ZenithW Web v17.3"></a>
+  <a href="https://zenithw.space"><img src="assets/web-v17.4.svg" width="116" height="24" alt="ZenithW Web v17.4"></a>
   <a href="https://zenithw.space/de/downloads#windows"><img src="assets/windows-v5.1.0.svg" width="142" height="24" alt="ZenithW Windows v5.1.0"></a>
   <a href="https://github.com/boranseasonnew/zenithw/releases/tag/v5.1.0"><img src="assets/linux-v5.1.0.svg" width="120" height="24" alt="ZenithW Linux v5.1.0"></a>
 </p>
@@ -55,10 +55,17 @@ docker compose up -d --build
 
 Öffne `http://localhost:8080` im Browser:
 
-## Neu in Web 17.3
-- **Vimeo-Unterstützung wieder aktiviert:** Links laufen wieder über den normalen Web-Downloadablauf und yt-dlp. Anmeldung oder Zugriffsbeschränkungen können Downloads verhindern; ein dauerhafter Betrieb ist nicht garantiert.
-- **Sprachwechsel korrigiert:** Die Web-App sucht nicht mehr nach veralteten Übersetzungsdateien.
-- **Serversicherheit aktualisiert:** Der Amazon-EC2-Server wurde aktualisiert und mit Sicherheitsupdates versehen.
+## Neu in Web 17.4
+
+ZenithW läuft jetzt auch unter Linux. Im Web übernehmen wir den warmen Schwarzton und die cremefarbenen Überschriften der Update-Seite.
+
+Amber ist jetzt Standard. Die Einstellungen springen nicht mehr zu Video. Wir haben die Infoseiten, Urheberrechtshinweise und den Verlauf vereinfacht und erneute Downloads korrigiert. Die Dateiauswahl steht bei Konvertierung, Remux und Bildern im Mittelpunkt. Der Player trennt Gesang und Musik farblich. Spanisch, Aserbaidschanisch, Hindi und brasilianisches Portugiesisch erweitern die Auswahl auf zwölf Sprachen.
+
+- **[Android 3.1.2](https://zenithw.space/de/downloads#android)** Medientyp, Format und Qualität stehen zusammen. Vorhandene Vorschauen werden wiederverwendet. Bei Speicherfehlern bleibt die lokale Datei erhalten. Remux und Konvertierung haben eigene Ansichten. Bilder lassen sich skalieren und als PNG, JPEG oder WebP speichern.
+- **[Windows 5.1.0](https://zenithw.space/de/downloads#windows)** Vorschau und Qualität teilen sich einen Dialog. Downloads und Verlauf wurden überarbeitet. Zehn Designs umfassen Mist, Aurora, Ocean, Sakura, Sunset, Pumpkin, Christmas, Witcher, Cat und Dog. Remux, Convert und Image Separator unterstützen auch eigene Bildgrößen wie 3000 × 3000. MSI für x64 und ARM64 ist verfügbar.
+- **[Linux 5.1.0](https://zenithw.space/de/downloads#linux)** Die erste Linux-Version ist da. Für x86_64 gibt es DEB für Ubuntu und Debian sowie RPM für Fedora. Die Downloadseite enthält Details zu den Distributionen.
+
+[Amber und Linux-Unterstützung · 17.4](https://zenithw.space/de/updates)
 
 Für Windows und Linux gilt die Desktop-Version 5.1.0. Web und Android haben eigene Versionsnummern.
 

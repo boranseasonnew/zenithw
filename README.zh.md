@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://zenithw.space"><img src="assets/web-v17.3.svg" width="116" height="24" alt="ZenithW Web v17.3"></a>
+  <a href="https://zenithw.space"><img src="assets/web-v17.4.svg" width="116" height="24" alt="ZenithW Web v17.4"></a>
   <a href="https://zenithw.space/zh/downloads#windows"><img src="assets/windows-v5.1.0.svg" width="142" height="24" alt="ZenithW Windows v5.1.0"></a>
   <a href="https://github.com/boranseasonnew/zenithw/releases/tag/v5.1.0"><img src="assets/linux-v5.1.0.svg" width="120" height="24" alt="ZenithW Linux v5.1.0"></a>
 </p>
@@ -55,10 +55,17 @@ docker compose up -d --build
 
 在浏览器中打开 `http://localhost:8080`：
 
-## 网页版 17.3 更新
-- **重新启用 Vimeo 支持：**链接重新进入常规网页下载流程并由 yt-dlp 处理。身份验证或访问限制可能导致部分视频无法下载；不保证持续可用。
-- **修复语言切换：**网页版不再查找旧翻译文件。
-- **更新服务器安全：**Amazon EC2 服务器已更新并应用安全更新。
+## 网页版 17.4 更新
+
+ZenithW 现已支持 Linux。更新页面的暖黑背景和奶油色标题也用到了网站的其他页面。
+
+Amber 成为默认主题。打开设置时不再跳到视频选项卡。关于、版权和历史记录页面更加简洁，重新下载功能已修复。格式转换、重新封装和图片处理工具都突出了文件选择。播放器用不同颜色区分人声和伴奏。新增西班牙语、阿塞拜疆语、印地语和巴西葡萄牙语，共支持 12 种语言。
+
+- **[Android 3.1.2](https://zenithw.space/zh/downloads#android)** 下载面板集中显示媒体类型、格式和画质。应用会复用预览，保存失败时保留本地文件。重新封装和转码各有独立面板。可调整图片尺寸并导出为 PNG、JPEG 或 WebP。
+- **[Windows 5.1.0](https://zenithw.space/zh/downloads#windows)** 在同一窗口预览并选择画质。下载和历史记录采用新布局。新增十款主题，包括带插画的 Pumpkin、Christmas、Witcher、Cat 和 Dog。内置 Remux、Convert 和 Image Separator，可制作 3000 × 3000 的封面。提供 x64 和 ARM64 的 MSI 安装包。
+- **[Linux 5.1.0](https://zenithw.space/zh/downloads#linux)** 首个 Linux x86_64 版本现已发布。Ubuntu 和 Debian 用户请选择 DEB，Fedora 用户请选择 RPM。下载页列出了发行版详情。
+
+[Amber 主题和 Linux 支持 · 17.4](https://zenithw.space/zh/updates)
 
 Windows 和 Linux 共用桌面版 5.1.0。网页版和 Android 版各自独立编号。
 

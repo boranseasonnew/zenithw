@@ -12,13 +12,12 @@ export function initializeApplication(){
   try{const sl=localStorage.getItem('zw_lang');if(sl)state.LANG=sl;else state.LANG=detectLang();}catch(e){state.LANG=detectLang();}
   applyStUI();
   setTheme(S.theme||'dark');
-  setAccent(S.accent||'default');
+  setAccent(S.accent||'amber');
   applyLang(); // LAST — after all functions are defined
   renderHomeActivity();
   if(document.body.classList.contains('settings-page')){
-    const returnPath=new URLSearchParams(location.search).get('return')||'';
     let hashTab='';try{hashTab=decodeURIComponent(location.hash.slice(1));}catch{hashTab=location.hash.slice(1);}
-    const tab=(hashTab||returnPath.split('#')[1]||'').toLowerCase();
+    const tab=hashTab.toLowerCase();
     const button=Array.from(document.querySelectorAll('.st-nav-btn')).find(candidate=>candidate.dataset.page===tab);
     if(window.matchMedia('(max-width:900px)').matches)showMobileSettingsHome();
     if(button){document.body.classList.remove('mobile-settings-index');button.click();}

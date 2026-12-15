@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://zenithw.space"><img src="assets/web-v17.3.svg" width="116" height="24" alt="ZenithW Web v17.3"></a>
+  <a href="https://zenithw.space"><img src="assets/web-v17.4.svg" width="116" height="24" alt="ZenithW Web v17.4"></a>
   <a href="https://zenithw.space/en/downloads#windows"><img src="assets/windows-v5.1.0.svg" width="142" height="24" alt="ZenithW Windows v5.1.0"></a>
   <a href="https://github.com/boranseasonnew/zenithw/releases/tag/v5.1.0"><img src="assets/linux-v5.1.0.svg" width="120" height="24" alt="ZenithW Linux v5.1.0"></a>
 </p>
@@ -53,10 +53,17 @@ docker compose up -d --build
 
 Open `http://localhost:8080` in your browser:
 
-## What’s new in web 17.3
-- **Vimeo support restored:** links use the regular download flow and yt-dlp. Authentication or access restrictions may prevent some downloads; continuous availability is not guaranteed.
-- **Language switching fixed:** the app no longer searches for outdated translation files.
-- **Server security updated:** the Amazon EC2 server was updated and security updates were applied.
+## What’s new in web 17.4
+
+ZenithW now runs on Linux. On the web, you’ll recognize the warm black background and cream headings from the updates page.
+
+Amber is the new default. Settings opens without jumping to Video. We simplified About, copyright notices and history, fixed repeat downloads and put file selection first in Convert, Remux and the image tool. The audio player uses distinct colors for vocals and music. Spanish, Azerbaijani, Hindi and Brazilian Portuguese bring the total to 12 languages.
+
+- **[Android 3.1.2](https://zenithw.space/en/downloads#android)** The download sheet groups media type, format and quality. Downloads reuse previews and keep the local file if saving fails. Remux and Convert have separate panels. Resize images on your phone and save them as PNG, JPEG or WebP.
+- **[Windows 5.1.0](https://zenithw.space/en/downloads#windows)** Preview media and choose quality in one dialog. Downloads and History have new layouts. Ten themes include Mist, Aurora, Ocean, Sakura, Sunset and the illustrated Pumpkin, Christmas, Witcher, Cat and Dog. Remux, Convert and Image Separator are built in, including custom sizes such as 3000 × 3000. MSI installers support x64 and ARM64.
+- **[Linux 5.1.0](https://zenithw.space/en/downloads#linux)** Our first Linux release is here. For x86_64, choose DEB on Ubuntu or Debian and RPM on Fedora. The downloads page lists supported distributions and installers for each platform.
+
+[Amber and Linux support · 17.4](https://zenithw.space/en/updates)
 
 Windows and Linux share desktop version 5.1.0. The web and Android apps have separate release numbers.
 

@@ -1,12 +1,28 @@
 /* Site-owned copy only. Media titles, filenames, URLs and visitor data are never translated. */
 (() => {
   'use strict';
-  // Apply the saved palette before first paint, including pages without the app bundle.
+  // Migrate the previous default once. Subsequent choices take precedence.
+  let theme = 'dark', accent = 'amber';
   try {
-    if (JSON.parse(localStorage.getItem('zw_s') || '{}')?.theme === 'amber') {
-      document.documentElement.classList.add('zw-amber');
+    const saved = JSON.parse(localStorage.getItem('zw_s') || '{}');
+    if (saved?.appearanceVersion === 2) {
+      if (['auto','dark','light'].includes(saved.theme)) theme = saved.theme;
+      if (['default','purple','amber'].includes(saved.accent)) accent = saved.accent;
     }
-  } catch {} // Storage may be unavailable in private browsing.
+  } catch {}
+  const root = document.documentElement;
+  function applyPalette(mode, scheme) {
+    theme = mode;
+    accent = scheme;
+    root.classList.toggle('zw-amber', scheme === 'amber');
+    root.classList.toggle('light', mode === 'light' || (mode === 'auto' && window.matchMedia('(prefers-color-scheme: light)').matches));
+    root.dataset.palette = scheme;
+  }
+  if (root.classList && root.dataset) applyPalette(theme,accent);
+  window.ZWAppearance = {applyPalette};
+  window.matchMedia?.('(prefers-color-scheme: light)').addEventListener?.('change', () => {
+    if (theme === 'auto') applyPalette(theme,accent);
+  });
   const names = {tr:'Türkçe',en:'English',fr:'Français',de:'Deutsch',ru:'Русский',vi:'Tiếng Việt',zh:'中文（简体）',ja:'日本語',es:'Español',az:'Azərbaycanca',hi:'हिन्दी','pt-BR':'Português (Brasil)'};
   const files = {tr:'/locales/tr.json',en:'/locales/en.json',fr:'/locales/fr.json',de:'/locales/de.json',ru:'/locales/ru.json',vi:'/locales/vi.json',zh:'/locales/zh.json',ja:'/locales/ja.json',es:'/locales/es.json',az:'/locales/az.json',hi:'/locales/hi.json','pt-BR':'/locales/pt-BR.json'};
   const locales = {tr:'tr-TR',en:'en-US',fr:'fr-FR',de:'de-DE',ru:'ru-RU',vi:'vi-VN',zh:'zh-CN',ja:'ja-JP',es:'es-ES',az:'az-AZ',hi:'hi-IN','pt-BR':'pt-BR'};
@@ -15,7 +31,7 @@
     return primary === 'pt' ? 'pt-BR' : primary;
   };
   /* generated localized routes */
-  const localizedRoutes = new Set(["/", "/about", "/about/community", "/about/credit", "/audio-separator", "/convert", "/downloads", "/guides", "/guides/convert-vs-remux", "/guides/instagram-reels-download", "/guides/tiktok-video-download", "/guides/youtube-web-and-apps", "/remux", "/support", "/updates", "/updates/v10.0/", "/updates/v10.1/", "/updates/v10.2/", "/updates/v10.3/", "/updates/v10.4/", "/updates/v10.5/", "/updates/v10.6/", "/updates/v10.7/", "/updates/v10.8/", "/updates/v10.9/", "/updates/v11.0/", "/updates/v11.1/", "/updates/v11.2/", "/updates/v11.3/", "/updates/v11.4/", "/updates/v11.5/", "/updates/v11.6/", "/updates/v11.7/", "/updates/v12.0/", "/updates/v12.1/", "/updates/v12.2/", "/updates/v12.3/", "/updates/v12.4/", "/updates/v12.5/", "/updates/v12.6/", "/updates/v12.7/", "/updates/v12.8/", "/updates/v12.9/", "/updates/v13.0/", "/updates/v13.1/", "/updates/v13.2/", "/updates/v13.3/", "/updates/v13.4/", "/updates/v13.5/", "/updates/v13.6/", "/updates/v13.7/", "/updates/v13.8/", "/updates/v14.0/", "/updates/v14.1/", "/updates/v14.2/", "/updates/v14.3/", "/updates/v14.4/", "/updates/v15.0/", "/updates/v15.1/", "/updates/v15.2/", "/updates/v15.3/", "/updates/v15.4/", "/updates/v15.5/", "/updates/v15.6/", "/updates/v15.7/", "/updates/v15.8/", "/updates/v15.9/", "/updates/v16.0/", "/updates/v16.1/", "/updates/v17.0/", "/updates/v17.1/", "/updates/v17.2/", "/updates/v4.0/", "/updates/v5.0/", "/updates/v5.1/", "/updates/v5.2/", "/updates/v5.3/", "/updates/v5.4/", "/updates/v5.5/", "/updates/v5.6/", "/updates/v6.0/", "/updates/v6.1/", "/updates/v7.0/", "/updates/v7.1/", "/updates/v7.2/", "/updates/v7.3/", "/updates/v8.0/", "/updates/v8.1/", "/updates/v9.0/"]);
+  const localizedRoutes = new Set(["/", "/about", "/about/community", "/about/credit", "/audio-separator", "/convert", "/downloads", "/guides", "/guides/convert-vs-remux", "/guides/instagram-reels-download", "/guides/tiktok-video-download", "/guides/youtube-web-and-apps", "/remux", "/support", "/updates", "/updates/v10.0/", "/updates/v10.1/", "/updates/v10.2/", "/updates/v10.3/", "/updates/v10.4/", "/updates/v10.5/", "/updates/v10.6/", "/updates/v10.7/", "/updates/v10.8/", "/updates/v10.9/", "/updates/v11.0/", "/updates/v11.1/", "/updates/v11.2/", "/updates/v11.3/", "/updates/v11.4/", "/updates/v11.5/", "/updates/v11.6/", "/updates/v11.7/", "/updates/v12.0/", "/updates/v12.1/", "/updates/v12.2/", "/updates/v12.3/", "/updates/v12.4/", "/updates/v12.5/", "/updates/v12.6/", "/updates/v12.7/", "/updates/v12.8/", "/updates/v12.9/", "/updates/v13.0/", "/updates/v13.1/", "/updates/v13.2/", "/updates/v13.3/", "/updates/v13.4/", "/updates/v13.5/", "/updates/v13.6/", "/updates/v13.7/", "/updates/v13.8/", "/updates/v14.0/", "/updates/v14.1/", "/updates/v14.2/", "/updates/v14.3/", "/updates/v14.4/", "/updates/v15.0/", "/updates/v15.1/", "/updates/v15.2/", "/updates/v15.3/", "/updates/v15.4/", "/updates/v15.5/", "/updates/v15.6/", "/updates/v15.7/", "/updates/v15.8/", "/updates/v15.9/", "/updates/v16.0/", "/updates/v16.1/", "/updates/v17.0/", "/updates/v17.1/", "/updates/v17.2/", "/updates/v17.3/", "/updates/v4.0/", "/updates/v5.0/", "/updates/v5.1/", "/updates/v5.2/", "/updates/v5.3/", "/updates/v5.4/", "/updates/v5.5/", "/updates/v5.6/", "/updates/v6.0/", "/updates/v6.1/", "/updates/v7.0/", "/updates/v7.1/", "/updates/v7.2/", "/updates/v7.3/", "/updates/v8.0/", "/updates/v8.1/", "/updates/v9.0/"]);
   const location = window.location;
   const requestedReturn = location && new URLSearchParams(location.search || '').get('return');
   const prefix = /^\/(en|de|fr|ru|vi|zh|ja|es|az|hi|pt-BR)(?:\/|$)/.exec(requestedReturn || location?.pathname || '')?.[1];
@@ -36,7 +52,7 @@
       if (!original?.startsWith('/') || original.startsWith('//')) return;
       let destination=path(original);
       if (/^\/settings(?:\.html)?$/.test(original) && localizedRoutes.has(basePath(location.pathname))) {
-        destination='/settings?return='+encodeURIComponent(location.pathname+(location.hash||''))+'#video';
+        destination='/settings?return='+encodeURIComponent(location.pathname+(location.hash||''));
       }
       if (destination!==original) link.setAttribute('href',destination);
     });

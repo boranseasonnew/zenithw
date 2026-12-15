@@ -38,8 +38,54 @@ const UPDATE_V17_2 = {
   "outroEn": "Thanks for the feedback. This release also includes related refinements to keep supported-platform names and interface guidance consistent."
 };
 const LATEST_UPDATE = {
-  "ver": "v17.3",
+  "ver": "v17.4",
   "latest": true,
+  "dateTr": "15 Aralık 2026",
+  "dateEn": "December 15, 2026",
+  "cover": null,
+  "titleTr": "Amber ve Linux desteği",
+  "titleEn": "Amber and Linux support",
+  "introTr": [
+    "ZenithW artık Linux’ta da çalışıyor. Web’de ilk fark edeceğin değişiklik ise Güncellemeler sayfasından tanıdığın sıcak siyah zemin ve krem renkli başlıklar."
+  ],
+  "introEn": [
+    "ZenithW now runs on Linux. On the web, you’ll recognize the warm black background and cream headings from the updates page."
+  ],
+  "sections": [
+    {
+      "hTr": "Web’de neler değişti?",
+      "hEn": "What changed on the web?",
+      "pTr": "Amber artık varsayılan tema. Ayarlar, Video sekmesine atlamadan açılıyor. Hakkında, telif bildirimi ve geçmiş sayfalarını sadeleştirdik. Dönüştürme, Remux ve görsel araçlarında dosya seçimi öne çıkıyor. Ses ayırıcıda vokali ve müziği ayrı renklerle takip edebilirsin. Geçmişten yeniden indirmeyi de düzelttik. İspanyolca, Azerbaycanca, Hintçe ve Brezilya Portekizcesiyle dil sayısı 12’ye çıktı.",
+      "pEn": "Amber is the new default. Settings opens without jumping to Video. We simplified About, copyright notices and history, fixed repeat downloads and put file selection first in Convert, Remux and the image tool. The audio player uses distinct colors for vocals and music. Spanish, Azerbaijani, Hindi and Brazilian Portuguese bring the total to 12 languages."
+    },
+    {
+      "hTr": "Android 3.1.2",
+      "hEn": "Android 3.1.2",
+      "pTr": "Dosya türü, biçim ve kalite indirme ekranında bir arada. Hazır önizlemeler yeniden kullanılıyor. Kaydetme başarısız olursa yerel dosya korunuyor. Remux ve Dönüştür ayrı panellere taşındı. Görselleri telefonda boyutlandırıp PNG, JPEG veya WebP olarak kaydedebilirsin.",
+      "pEn": "The download sheet groups media type, format and quality. Downloads reuse previews and keep the local file if saving fails. Remux and Convert have separate panels. Resize images on your phone and save them as PNG, JPEG or WebP.",
+      "platform": "android"
+    },
+    {
+      "hTr": "Windows 5.1.0",
+      "hEn": "Windows 5.1.0",
+      "pTr": "İndirme penceresinde önizleme ve kaliteyi birlikte görüyorsun. İndirmeler ve geçmiş yenilendi. Mist, Aurora, Ocean, Sakura ve Sunset ile birlikte çizimli Pumpkin, Christmas, Witcher, Cat ve Dog temaları geldi. Remux, Dönüştür ve Image Separator ile 3000 × 3000 kapak hazırlama gibi işler artık uygulamada. x64 ve ARM64 için MSI paketleri hazır.",
+      "pEn": "Preview media and choose quality in one dialog. Downloads and History have new layouts. Ten themes include Mist, Aurora, Ocean, Sakura, Sunset and the illustrated Pumpkin, Christmas, Witcher, Cat and Dog. Remux, Convert and Image Separator are built in, including custom sizes such as 3000 × 3000. MSI installers support x64 and ARM64.",
+      "platform": "windows"
+    },
+    {
+      "hTr": "Linux 5.1.0",
+      "hEn": "Linux 5.1.0",
+      "pTr": "İlk Linux sürümünü yayınladık. x86_64 için Ubuntu ve Debian’da DEB, Fedora’da RPM paketini seç. İndirmeler sayfasında dağıtım bilgilerini ve her platformun kurulum dosyalarını bulabilirsin.",
+      "pEn": "Our first Linux release is here. For x86_64, choose DEB on Ubuntu or Debian and RPM on Fedora. The downloads page lists supported distributions and installers for each platform.",
+      "platform": "linux"
+    }
+  ],
+  "outroTr": "Web, Android ve masaüstü sürümlerini ayrı numaralandırıyoruz.",
+  "outroEn": "Web, Android and desktop releases have separate version numbers."
+};
+const UPDATE_V17_3 = {
+  "ver": "v17.3",
+  "latest": false,
   "dateTr": "3 aralık 2026",
   "dateEn": "December 3, 2026",
   "cover": null,
@@ -76,7 +122,7 @@ const LATEST_UPDATE = {
 };
 const UPDATE_V17_1 = {
   "ver": "v17.1",
-  "latest": true,
+  "latest": false,
   "dateTr": "20 kasım 2026",
   "dateEn": "November 20, 2026",
   "cover": null,
@@ -679,8 +725,8 @@ sections:[
 outroTr:'Kısacası v14.1, yönetilen bir platformun rahatlığından kendi sunucumuzun kontrolüne geçiş sürümü. Daha fazla görünürlük ve özgürlük kazandık; karşılığında bakım, maliyet ve erişilebilirlik sorumluluğunu da üstlendik.',
 outroEn:'In short, v14.1 moves ZenithW from the convenience of a managed platform to the control of its own server. We gained visibility and freedom while taking on maintenance, cost, and availability responsibilities.'
 };
-const UPDATE_VERSIONS=['v17.3', 'v17.2', 'v17.1', 'v17.0', 'v16.1', 'v16.0', 'v15.9', 'v15.8', 'v15.7', 'v15.6', 'v15.5', 'v15.4', 'v15.3', 'v15.2', 'v15.1', 'v15.0', 'v14.4', 'v14.3', 'v14.2', 'v14.1', 'v14.0', 'v13.8', 'v13.7', 'v13.6', 'v13.5', 'v13.4', 'v13.3', 'v13.2', 'v13.1', 'v13.0', 'v12.9', 'v12.8', 'v12.7', 'v12.6', 'v12.5', 'v12.4', 'v12.3', 'v12.2', 'v12.1', 'v12.0', 'v11.7', 'v11.6', 'v11.5', 'v11.4', 'v11.3', 'v11.2', 'v11.1', 'v11.0', 'v10.9', 'v10.8', 'v10.7', 'v10.6', 'v10.5', 'v10.4', 'v10.3', 'v10.2', 'v10.1', 'v10.0', 'v9.0', 'v8.1', 'v8.0', 'v7.3', 'v7.2', 'v7.1', 'v7.0', 'v6.1', 'v6.0', 'v5.6', 'v5.5', 'v5.4', 'v5.3', 'v5.2', 'v5.1', 'v5.0', 'v4.0'];
-const CURRENT_RELEASES=[LATEST_UPDATE,UPDATE_V17_2,UPDATE_V17_1,UPDATE_V17_0,UPDATE_V16_1,UPDATE_V16_0,UPDATE_V15_9,UPDATE_V15_8,UPDATE_V15_7,UPDATE_V15_6,UPDATE_V15_5,UPDATE_V15_4,UPDATE_V15_3,UPDATE_V15_2,UPDATE_V15_1,UPDATE_V15_0,UPDATE_V14_4,UPDATE_V14_3,UPDATE_V14_2,UPDATE_V14_1];
+const UPDATE_VERSIONS=['v17.4', 'v17.3', 'v17.2', 'v17.1', 'v17.0', 'v16.1', 'v16.0', 'v15.9', 'v15.8', 'v15.7', 'v15.6', 'v15.5', 'v15.4', 'v15.3', 'v15.2', 'v15.1', 'v15.0', 'v14.4', 'v14.3', 'v14.2', 'v14.1', 'v14.0', 'v13.8', 'v13.7', 'v13.6', 'v13.5', 'v13.4', 'v13.3', 'v13.2', 'v13.1', 'v13.0', 'v12.9', 'v12.8', 'v12.7', 'v12.6', 'v12.5', 'v12.4', 'v12.3', 'v12.2', 'v12.1', 'v12.0', 'v11.7', 'v11.6', 'v11.5', 'v11.4', 'v11.3', 'v11.2', 'v11.1', 'v11.0', 'v10.9', 'v10.8', 'v10.7', 'v10.6', 'v10.5', 'v10.4', 'v10.3', 'v10.2', 'v10.1', 'v10.0', 'v9.0', 'v8.1', 'v8.0', 'v7.3', 'v7.2', 'v7.1', 'v7.0', 'v6.1', 'v6.0', 'v5.6', 'v5.5', 'v5.4', 'v5.3', 'v5.2', 'v5.1', 'v5.0', 'v4.0'];
+const CURRENT_RELEASES=[LATEST_UPDATE,UPDATE_V17_3,UPDATE_V17_2,UPDATE_V17_1,UPDATE_V17_0,UPDATE_V16_1,UPDATE_V16_0,UPDATE_V15_9,UPDATE_V15_8,UPDATE_V15_7,UPDATE_V15_6,UPDATE_V15_5,UPDATE_V15_4,UPDATE_V15_3,UPDATE_V15_2,UPDATE_V15_1,UPDATE_V15_0,UPDATE_V14_4,UPDATE_V14_3,UPDATE_V14_2,UPDATE_V14_1];
 let UPDATES=[...CURRENT_RELEASES];
 let archivePromise=null;
 let archiveLoaded=false;
@@ -751,6 +797,7 @@ async function render(){
     <section class="upd-section" id="release-section-${index+1}">
       <h3>${releaseText(s.hTr,s.hEn)}</h3>
       <p>${releaseText(s.pTr,s.pEn)}</p>
+      ${s.platform ? `<a class="release-download" href="${window.ZWLanguage?.path("/downloads") || "/downloads"}#${s.platform}">${releaseText("İndirmeler","Downloads")} · ${s.hEn} ↗</a>` : ""}
     </section>`).join('');
   document.getElementById('updContents').innerHTML=u.sections.map((s,index)=>`<a href="#release-section-${index+1}"><span aria-hidden="true">${String(index+1).padStart(2,'0')}</span>${releaseText(s.hTr,s.hEn)}</a>`).join('');
 

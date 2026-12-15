@@ -1,0 +1,153 @@
+@import url("/cache-assets/fonts.3a124c10a8b3.css");
+html[lang=zh],html[lang=ja]{word-break:normal;line-break:auto}
+html[lang=zh] body,html[lang=ja] body{font-family:var(--font-sans,system-ui),"Microsoft YaHei","Yu Gothic","Noto Sans CJK SC",sans-serif}
+@media(max-width:640px){.site-header{flex-wrap:wrap;gap:.65rem}.site-header nav{flex-wrap:wrap;gap:.75rem}.info-nav,.upd-site-header{flex-wrap:wrap;gap:.6rem}}
+
+/* Reading palette shared with the release journal. */
+.settings-page .theme-row {grid-template-columns:repeat(4,minmax(0,1fr))}
+.settings-page .theme-btn {min-height:38px;font-size:.75rem;overflow-wrap:anywhere}
+#themeAmber {background:#141310;color:#e3c593;font:600 1.15rem var(--font-serif)}
+#themeAmber.active {box-shadow:inset 0 0 0 1px #e3c593}
+@media(max-width:540px){.settings-page .theme-row {grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+html.zw-amber,html.zw-amber body,
+html.zw-amber body:is(.about-page,.history-page,.image-convert-page,.convert-page,.remux-page,.audio-tools-page,.dmca-page):not(.light) {
+  --bg:#080806; --surface:#141310; --surface2:#1b1915;
+  --border:#2c2a24; --border2:#474137; --line:#2c2a24;
+  --text:#f6f0e4; --text2:#c8c3b9; --text3:#a7a49b;
+  --chip-bg:#191814; --chip-hover:#26231c;
+  --modal-bg:#141310; --modal-border:#343129;
+  --accent:#e3c593; --accent-rgb:227,197,147; --accent-secondary-rgb:196,148,93;
+  --btn-bg:#e3c593; --btn-color:#141310; --nav-bg:#0b0b09;
+  --theme-bg-start:#080806; --theme-bg-end:#080806;
+  --ambient-a:transparent; --ambient-b:transparent;
+  --signal:#e3c593; --signal-rgb:227,197,147;
+  color-scheme:dark;
+  background:#080806!important;color:var(--text);
+}
+html.zw-amber body:not(.about-page) {
+  --font:"Segoe UI",system-ui,"Nirmala UI",sans-serif;
+  --font-sans:var(--font);
+  font-family:var(--font)!important;
+}
+html.zw-amber body:not(.about-page) :is(h1,h2,.st-modal-heading,.st-section-label,.upd-title,.drop-title,.image-modal-head strong) {
+  font-family:"Cormorant Garamond",Georgia,"Nirmala UI","Yu Mincho",serif!important;
+  font-weight:600;letter-spacing:-.022em;
+}
+html.zw-amber :is(.settings-version,.dl-prog-pct,.image-resize-meta,.info-meta,.format-control label) {font-family:var(--font-mono)}
+html.zw-amber :is(.home-ambient,.page-ambient) {display:none}
+html.zw-amber body :is(.st-modal,.st-sidebar,.url-field,.bottom-bar,.download-card,.modal,.tool-page-panel,.app-card,.updates-card) {
+  background:var(--surface)!important;border-color:var(--border)!important;box-shadow:none!important;
+}
+html.zw-amber body :is(.st-nav-btn.active,.chip.active,.theme-btn.active,.bottom-bar a.active) {
+  color:var(--accent)!important;background:#29241b!important;border-color:#6d5a3e!important;
+}
+html.zw-amber body :is(.url-go-btn,.action-btn:not(.danger),.btn-paste):not(:disabled) {
+  background:var(--btn-bg);color:var(--btn-color);box-shadow:none;
+}
+
+/* Reading pages keep the typeface and navigation of About. */
+body:is(.about-page,.dmca-page) {
+  .info-shell {padding-block:clamp(2rem,6vh,5rem) 7rem}
+  .info-hero {padding:0 0 1.75rem;margin:0;text-align:left;background:none;border:0;box-shadow:none}
+  .info-hero h1 {max-width:24ch;font-size:clamp(2rem,1.4rem + 2vw,3.35rem);line-height:1.09;letter-spacing:-.045em;color:var(--text);text-wrap:balance;overflow-wrap:anywhere}
+  .info-lead {max-width:62ch;font-size:1.03rem;line-height:1.72;color:var(--text2);margin:1rem 0 0}
+  .info-meta {margin-top:1.25rem;color:var(--text3)}
+  .info-card {background:none;border:0;padding:0;box-shadow:none;backdrop-filter:none}
+  .info-section,.credit-section {border-top:1px solid var(--border);padding:1.8rem 0;margin:0}
+  .info-section h2,.credit-section h2 {font-size:1.32rem;letter-spacing:-.025em;line-height:1.3;color:var(--text)}
+  .info-section p,.info-section li,.credit-section p {font-size:.975rem;line-height:1.75;color:var(--text2)}
+  :is(.info-kicker,.about-section-index,.mini-card-number,.credit-number,.credit-eyebrow,.credit-intro-mark,.notice-mark) {display:none}
+  :is(.signal-row,.mini-card,.notice,.credit-person,.credit-tool,.credit-intro,.privacy-answer-card,.project-grid) {
+    background:var(--surface);border:1px solid var(--border);border-radius:14px;box-shadow:none;padding:1.2rem;color:var(--text);
+  }
+  .signal-row:hover,.credit-tool:hover {background:var(--chip-hover);border-color:var(--border2)}
+  .about-section-nav {background:none;box-shadow:none;border:none;padding:0}
+  .about-section-nav a {border-radius:8px;color:var(--text2);padding:.8rem 1rem}
+  .about-section-nav a.active {background:var(--chip-bg);color:var(--accent);box-shadow:inset 2px 0 var(--accent)}
+}
+body.dmca-page .info-shell {max-width:46rem}
+body.dmca-page .info-nav {margin-bottom:2.5rem}
+
+/* One working area, without duplicate branding and feature chips. */
+body:is(.history-page,.image-convert-page,.convert-page,.remux-page,.audio-tools-page) {
+  :is(.tool-page-brand,.premium-kicker,.premium-proof-row,.convert-kicker,.convert-trust-row,.image-kicker,.image-trust-row,.image-panel-head,.image-drop-glow,.convert-drop-glow,.remux-drop-orbit,.intro-points,.eyebrow,.workspace-top,.zw-section-kicker,.zw-guide-stats,.zw-engine-emblem,.history-panel-head) {display:none!important}
+  .tool-page-main,main:not(.tool-page-main) {width:100%;max-width:48rem;margin-inline:auto;padding:clamp(2rem,7vh,5rem) clamp(1rem,4vw,2rem) 7rem;box-sizing:border-box}
+  :is(.premium-page-hero,.convert-hero,.image-hero,.intro) {display:block;text-align:left;background:none;border:0;padding:0;margin:0 0 1.75rem;box-shadow:none}
+  :is(.premium-page-hero,.convert-hero,.image-hero,.intro) h1 {
+    font-size:clamp(2.1rem,1.4rem + 2.55vw,3.6rem);font-weight:600;letter-spacing:-.045em;line-height:1.1;
+    margin:0;max-width:none;color:var(--text);background:none;-webkit-text-fill-color:currentColor;overflow-wrap:anywhere;
+  }
+  :is(.premium-page-hero,.convert-hero,.image-hero,.intro) p {margin:.85rem 0 0;max-width:58ch;font-size:1rem;color:var(--text2);line-height:1.6}
+  :is(.tool-page-panel,.image-workspace,.audio-workspace,.engine-info) {
+    width:100%;max-width:none;padding:clamp(.85rem,2vw,1.5rem);box-sizing:border-box;
+    background:var(--surface);border:1px solid var(--border);border-radius:20px;box-shadow:none;color:var(--text);
+  }
+  :is(.dropzone,.image-dropzone,.drop-area) {
+    border:1px dashed var(--border2);border-radius:14px;background:var(--bg);box-shadow:none;
+    padding:2rem 1rem;min-height:14rem;color:var(--text);transition:background .18s,border-color .18s;
+  }
+  :is(.dropzone,.image-dropzone,.drop-area):is(:hover,:focus-within,.dragover) {border-color:var(--accent);background:var(--chip-bg)}
+  :is(.tool-drop-icon,.image-drop-icon,.upload-icon) {width:40px;height:40px;background:none;color:var(--accent);box-shadow:none;border:0}
+  :is(.drop-title,.image-dropzone strong,.drop-area h3) {color:var(--text);font-size:1.15rem;letter-spacing:-.02em}
+  :is(.drop-sub,.image-drop-sub,.drop-area small,.filename) {color:var(--text3);font-size:.85rem}
+  :is(.image-choose,.convert-file-button,.remux-file-cta,.drop-area .primary) {
+    background:var(--btn-bg);color:var(--btn-color);border:0;border-radius:10px;box-shadow:none;
+    min-height:42px;padding:.75rem 1.35rem;font-size:.9rem;font-weight:600;
+  }
+  :is(.tool-page-panel,.image-workspace,.dropzone,.image-dropzone,.audio-workspace,.drop-area,.intro)::before,
+  :is(.tool-page-panel,.image-workspace,.dropzone,.image-dropzone,.audio-workspace,.drop-area,.intro)::after {content:none}
+  :focus-visible {outline:2px solid var(--accent);outline-offset:3px}
+}
+.history-page #historyList {max-height:none;overflow:visible}
+.history-page #historyList > div {background:transparent!important;border:0!important;border-radius:0!important;margin:0!important;padding:1.25rem .25rem!important}
+.history-page #historyList > div + div {border-top:1px solid var(--border)!important}
+.history-page #historyList > div > div:nth-child(2) {font-size:1rem!important;margin:.65rem 0 .85rem!important}
+.history-page #historyList button {min-height:36px;padding:.5rem .9rem!important;border-radius:9px!important;font-size:.82rem!important}
+.history-page #historyList > div:only-child:not(:has(button)) {padding:4rem 1rem!important;font-size:1rem!important}
+body.audio-tools-page .engine-info {margin-top:2rem}
+body.audio-tools-page .intro-copy {max-width:none}
+body.audio-tools-page :is(.zw-guide-step,.zw-engine-copy,.track-strip,.processing-panel) {background:var(--chip-bg);border-color:var(--border);color:var(--text)}
+
+
+/* Sections without a number or illustration use the entire text column. */
+body.about-page :is(.about-story-section,.credit-intro,.credit-section-head) {display:block}
+body.about-page .about-story-section::before {content:none}
+body.about-page .credit-intro p {margin:0;color:var(--text2);line-height:1.7}
+body.about-page .signal-stack {display:grid;gap:.65rem}
+body.history-page #historyList:has(> div:only-child:not(:has(button))) + .history-clear-btn {display:none!important}
+body.history-page .history-clear-btn {box-shadow:none!important}
+body.history-page #historyList > div > div:last-child {flex-wrap:wrap}
+body.audio-tools-page #studio :is(.audio-workspace,.drop-area,.upload-icon,.primary) {box-shadow:none;background-image:none}
+body.audio-tools-page #studio .audio-workspace {border-color:var(--border);background:var(--surface)}
+body.audio-tools-page #studio .drop-area {background:var(--bg);border:1px dashed var(--border2);border-radius:14px}
+body.audio-tools-page #studio .drop-area:is(:hover,:focus-within) {border-color:var(--accent)}
+body.audio-tools-page #studio .drop-area :is(.filename,small) {color:var(--text2)}
+body.audio-tools-page #studio .drop-area h3 {color:var(--text)}
+body.audio-tools-page #studio .upload-icon {color:var(--accent);background:transparent;border:none}
+body.audio-tools-page #studio .primary {background:var(--btn-bg);color:var(--btn-color);border:none}
+body.audio-tools-page .tools-switch {background:var(--surface);border-color:var(--border)}
+body.audio-tools-page .tools-switch a[aria-current] {background:var(--chip-hover);color:var(--accent)}
+body.audio-tools-page .intro p {color:var(--text2)}
+body:is(.remux-page,.convert-page,.image-convert-page) main select {
+  background-color:var(--chip-bg);color:var(--text);border-color:var(--border2);
+}
+body:is(.remux-page,.convert-page) main .action-btn:disabled {
+  background:var(--chip-hover)!important;color:var(--text3)!important;box-shadow:none;
+}
+html.zw-amber .downloads-shell :is(.platform,.platform-icon,.downloads-menu,select) {
+  background:var(--surface);border-color:var(--border);color:var(--text);
+}
+html.zw-amber .downloads-shell .download-primary {background:var(--btn-bg);color:var(--btn-color)}
+html.zw-amber .downloads-shell :is(h1,h2) {font-weight:600}
+html.zw-amber body .st-content,html.zw-amber body .st-modal-layout {background:var(--surface)}
+html.zw-amber .home-page :is(.url-field,.url-input,.url-textarea,.home-activity,.services-chip) {border-color:var(--border);color:var(--text)}
+html.zw-amber .home-page .url-field:focus-within {border-color:var(--accent)!important}
+html.zw-amber body .bottom-bar .bar-btn.active {
+  background:#30291e!important;color:#f6d39b!important;box-shadow:none!important;
+}
+html.zw-amber body .bar-btn.active::before {content:none}
+@media(max-width:540px){
+  body:is(.history-page,.image-convert-page,.convert-page,.remux-page,.audio-tools-page) .tool-page-main {padding:2rem 1rem 7rem}
+  body.remux-page .remux-workspace {padding:0}
+}

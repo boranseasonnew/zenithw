@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://zenithw.space"><img src="assets/web-v17.3.svg" width="116" height="24" alt="ZenithW Web v17.3"></a>
+  <a href="https://zenithw.space"><img src="assets/web-v17.4.svg" width="116" height="24" alt="ZenithW Web v17.4"></a>
   <a href="https://zenithw.space/fr/downloads#windows"><img src="assets/windows-v5.1.0.svg" width="142" height="24" alt="ZenithW Windows v5.1.0"></a>
   <a href="https://github.com/boranseasonnew/zenithw/releases/tag/v5.1.0"><img src="assets/linux-v5.1.0.svg" width="120" height="24" alt="ZenithW Linux v5.1.0"></a>
 </p>
@@ -55,10 +55,17 @@ docker compose up -d --build
 
 Ouvrez `http://localhost:8080` dans votre navigateur :
 
-## Nouveautés du Web 17.3
-- **Support Vimeo réactivé :** les liens suivent le flux Web habituel avec yt-dlp. Une authentification ou des restrictions peuvent empêcher certains téléchargements ; le fonctionnement continu n’est pas garanti.
-- **Changement de langue corrigé :** l’application ne recherche plus d’anciens fichiers de traduction.
-- **Sécurité du serveur mise à jour :** le serveur Amazon EC2 a été mis à jour et a reçu des correctifs de sécurité.
+## Nouveautés du Web 17.4
+
+ZenithW arrive sur Linux. Le site reprend le fond noir chaud et les titres crème de la page des mises à jour.
+
+Amber devient le thème par défaut. Les réglages ne basculent plus vers Vidéo. Les pages À propos, droits d’auteur et historique sont plus lisibles. Le téléchargement depuis l’historique fonctionne à nouveau. La sélection des fichiers est plus directe pour la conversion, le remux et les images. Le lecteur distingue voix et musique par couleur. L’espagnol, l’azéri, le hindi et le portugais du Brésil portent le total à douze langues.
+
+- **[Android 3.1.2](https://zenithw.space/fr/downloads#android)** Type, format et qualité sont regroupés. Les aperçus sont réutilisés et un échec de sauvegarde conserve le fichier local. Remux et Conversion ont chacun leur panneau. Redimensionnez les images en PNG, JPEG ou WebP.
+- **[Windows 5.1.0](https://zenithw.space/fr/downloads#windows)** Aperçu et qualité partagent une fenêtre. Téléchargements et historique ont été revus. Dix thèmes arrivent, dont Pumpkin, Christmas, Witcher, Cat et Dog illustrés. Remux, Convert et Image Separator permettent aussi de créer une pochette de 3000 × 3000. Les installateurs MSI couvrent x64 et ARM64.
+- **[Linux 5.1.0](https://zenithw.space/fr/downloads#linux)** Voici notre première version Linux x86_64. Choisissez DEB pour Ubuntu ou Debian et RPM pour Fedora. Les distributions sont détaillées sur la page de téléchargement.
+
+[Amber et prise en charge de Linux · 17.4](https://zenithw.space/fr/updates)
 
 Windows et Linux partagent la version 5.1.0 de l’application de bureau. Les versions web et Android ont leur propre numérotation.
 

@@ -4,14 +4,13 @@ html[lang=zh] body,html[lang=ja] body{font-family:var(--font-sans,system-ui),"Mi
 @media(max-width:640px){.site-header{flex-wrap:wrap;gap:.65rem}.site-header nav{flex-wrap:wrap;gap:.75rem}.info-nav,.upd-site-header{flex-wrap:wrap;gap:.6rem}}
 
 /* Reading palette shared with the release journal. */
-.settings-page .theme-row {grid-template-columns:repeat(4,minmax(0,1fr))}
-.settings-page .theme-btn {min-height:38px;font-size:.75rem;overflow-wrap:anywhere}
-#themeAmber {background:#141310;color:#e3c593;font:600 1.15rem var(--font-serif)}
-#themeAmber.active {box-shadow:inset 0 0 0 1px #e3c593}
-@media(max-width:540px){.settings-page .theme-row {grid-template-columns:repeat(2,minmax(0,1fr))}}
+.settings-page .theme-btn {min-height:38px;font-size:.75rem}
+.settings-page .swatch-amber {background:linear-gradient(135deg,#080806,#614f34);color:#e3c593}
+.settings-page .swatch-amber i {background:#e3c593}
+.settings-page #stAccentChips {grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr))}
+.settings-page [data-v=amber] strong {font:600 1.1rem var(--font-serif)}
 
-html.zw-amber,html.zw-amber body,
-html:not(.light) body:is(.about-page,.history-page,.image-convert-page,.convert-page,.remux-page,.audio-tools-page,.dmca-page):not(.light) {
+html.zw-amber:not(.light),html.zw-amber:not(.light) body {
   --bg:#080806; --surface:#141310; --surface2:#1b1915;
   --border:#2c2a24; --border2:#474137; --line:#2c2a24;
   --text:#f6f0e4; --text2:#c8c3b9; --text3:#a7a49b;
@@ -39,7 +38,7 @@ html.zw-amber :is(.home-ambient,.page-ambient) {display:none}
 html.zw-amber body :is(.st-modal,.st-sidebar,.url-field,.bottom-bar,.download-card,.modal,.tool-page-panel,.app-card,.updates-card) {
   background:var(--surface)!important;border-color:var(--border)!important;box-shadow:none!important;
 }
-html.zw-amber body :is(.st-nav-btn.active,.chip.active,.theme-btn.active,.bottom-bar a.active) {
+html.zw-amber:not(.light) body :is(.st-nav-btn.active,.chip.active,.theme-btn.active,.bottom-bar a.active) {
   color:var(--accent)!important;background:#29241b!important;border-color:#6d5a3e!important;
 }
 html.zw-amber body :is(.url-go-btn,.action-btn:not(.danger),.btn-paste):not(:disabled) {
@@ -151,3 +150,92 @@ html.zw-amber body .bar-btn.active::before {content:none}
   body:is(.history-page,.image-convert-page,.convert-page,.remux-page,.audio-tools-page) .tool-page-main {padding:2rem 1rem 7rem}
   body.remux-page .remux-workspace {padding:0}
 }
+/* The scheme controls the ink and the background independently of light mode. */
+html[data-palette] {
+  --wave-rest:#55575e;--wave-voice:#98c9ff;--wave-music:#7fdbbb;--wave-cursor:#fff;
+}
+html[data-palette=purple] {--wave-voice:#c9a6ff;--wave-music:#7ed8e0}
+html[data-palette=amber] {--wave-rest:#61594c;--wave-voice:#efb36c;--wave-music:#96d2bf;--wave-cursor:#fff8e8}
+html[data-palette].light {
+  --wave-rest:#b5ada0;--wave-voice:#994a12;--wave-music:#006958;--wave-cursor:#17130e;
+}
+html[data-palette]:not(.zw-amber):not(.light) body:is(.history-page,.convert-page,.remux-page,.image-convert-page,.audio-tools-page,.about-page,.dmca-page) {
+  --bg:#030405;--surface:#101114;--surface2:#18191c;--border:#27292c;--border2:#42454b;
+  --text:#f4f5f7;--text2:#ced0d4;--text3:#aaaeb6;--chip-bg:#18191c;--chip-hover:#222328;
+  --accent:var(--wave-voice);--btn-bg:var(--accent);--btn-color:#08090c;
+  background:var(--bg)!important;color:var(--text);
+}
+html[data-palette].light body:is(.history-page,.convert-page,.remux-page,.image-convert-page,.audio-tools-page,.about-page,.dmca-page),
+html.zw-amber.light,html.zw-amber.light body {
+  --bg:#f6f8fa;--surface:#fff;--surface2:#eceef2;--border:#d8dce1;--border2:#a9afb8;
+  --text:#17191d;--text2:#363c44;--text3:#59616e;--chip-bg:#eef1f6;--chip-hover:#e2e6ed;
+  --accent:#29547f;--btn-bg:var(--accent);--btn-color:white;--nav-bg:var(--surface);
+  --modal-bg:var(--surface);--modal-border:var(--border);
+  color-scheme:light;background:var(--bg)!important;color:var(--text)!important;
+}
+html.zw-amber.light body {
+  --bg:#faf6ed!important;--surface:#fffcf6!important;--text:#231d15!important;
+  --accent:#814419!important;--accent-rgb:129,68,25;--chip-bg:#eee7da!important;
+  --chip-hover:#e9dfce!important;--border:#ded5c5!important;--text2:#504538!important;--text3:#6f604e!important;
+}
+html.light[data-palette=purple] body {--accent:#6634a5!important}
+html[data-palette] body:is(.history-page,.convert-page,.remux-page,.image-convert-page,.audio-tools-page,.about-page,.dmca-page) {
+  &::before,&::after {content:none}
+  :is(.feature-grid,.signal-stack,.credit-people-grid,.credit-tool-grid) {gap:.85rem}
+  :is(.mini-card,.credit-person,.signal-row,.credit-tool,.info-section,.notice,.credit-section-head,.image-hero,.intro,.convert-hero,.premium-page-hero) :is(h2,h3,strong) {color:var(--text)}
+  :is(.mini-card,.credit-person,.signal-row,.credit-tool,.info-section,.notice,.credit-section-head,.image-hero,.intro,.convert-hero,.premium-page-hero) :is(p,small) {color:var(--text2)}
+  :is(.tool-page-panel,.image-workspace,.image-modal-panel,.image-editor-card,.workspace-details,.remux-drop-card,.conversion-preflight,.audio-workspace,.engine-info,.zw-guide-step) {
+    background:var(--surface);border-color:var(--border);box-shadow:none;color:var(--text);
+  }
+  :is(.tool-page-panel,.image-workspace,.image-modal-panel,.image-editor-card) :is(label,summary,small,.format-label) {color:var(--text2)}
+  :is(.dropzone,.image-dropzone) {background:var(--bg);border-color:var(--border2)}
+  .tool-page-main :is(.dropzone,.image-dropzone):is(:focus-within,:hover) {border-color:var(--accent)}
+  .tool-page-main :is(.convert-file-button,.image-choose,.remux-file-cta) {color:var(--btn-color);background:var(--btn-bg)}
+}
+body.audio-tools-page :is(.separator-future,.zw-engine-kicker,.zw-kicker-rule,.zw-guide-step-line,.zw-guide-number,.results-meta-pill) {display:none}
+body.audio-tools-page main:has(.results:not([hidden])) {max-width:64rem}
+body.audio-tools-page #studio {
+  :is(.results,.stems-container) {background:none;padding:0;box-shadow:none;border:0}
+  .stems-container {display:grid;gap:.85rem}
+  .stem-card[data-stem] {
+    --stem-color:var(--wave-voice);--stem-bg:color-mix(in srgb,var(--stem-color) 10%,var(--surface));
+    --stem-glow:transparent;
+    border:1px solid var(--border);border-radius:16px;background:var(--bg);
+    box-shadow:none;color:var(--text);transition:border-color .18s,background .18s;
+  }
+  .stem-card[data-stem=instrumental] {--stem-color:var(--wave-music)}
+  .stem-card:is([data-playing=true],:focus-within,:hover) {border-color:color-mix(in srgb,var(--stem-color) 50%,var(--border))}
+  .stem-card[data-playing=true] {background:color-mix(in srgb,var(--stem-color) 4%,var(--bg))}
+  .stem-card .stem-badge {background:none;color:var(--stem-color);padding:0;font-size:.87rem;letter-spacing:.01em}
+  .stem-card .waveform-wrap {
+    background:linear-gradient(transparent 49.5%,var(--border) 50%,transparent 50.5%),var(--surface);
+    border:1px solid var(--border);box-shadow:none;border-radius:10px;overflow:hidden;
+  }
+  .waveform-wrap:focus-within {outline:2px solid var(--stem-color);outline-offset:2px}
+  :is(.stem-time-badge,.master-digital-clock,.vol-value-text) {font-family:var(--font-mono);font-variant-numeric:tabular-nums;color:var(--text2)}
+  .stem-card :is(.stem-play-btn,.stem-download-btn,.btn-ms) {background:var(--stem-bg);color:var(--stem-color);border-color:transparent;box-shadow:none}
+  .stem-card :is(.stem-play-btn,.btn-ms)[aria-pressed=true],.stem-card .stem-download-btn:hover {background:var(--stem-color);color:var(--bg)}
+  .master-transport-bar {padding:1rem;gap:.85rem;flex-wrap:wrap;background:var(--bg);border:1px solid var(--border);border-radius:16px;box-shadow:none}
+  .master-transport-bar :is(.master-play-btn,.btn-both) {background:var(--btn-bg);color:var(--btn-color);border:none;box-shadow:none}
+  .master-transport-bar .transport-sub-btn {background:var(--chip-bg);border:1px solid var(--border);color:var(--text2)}
+  .transport-sub-btn[aria-pressed=true] {color:var(--accent);border-color:var(--accent)}
+  :is(.results-title-group h2,.master-digital-clock,.track-strip strong,.range-panel label,.drop-area h3) {color:var(--text)}
+  :is(.btn-replace,.track-strip,.processing-panel,.range-panel,.export-dialog) {color:var(--text);background:var(--surface);border-color:var(--border)}
+}
+@media(max-width:540px){
+  body.audio-tools-page #studio .master-transport-bar {padding:.75rem;justify-content:center}
+  body.audio-tools-page #studio .transport-right {width:100%;justify-content:center;flex-wrap:wrap}
+}
+.updates-page .release-download {display:inline-block;margin-top:.85rem;color:var(--accent);text-underline-offset:.25em}
+html.light body.about-page .about-section-nav :is(h2,a:not(.active)),
+html.light body.about-page :is(.info-lead,.info-meta,.credit-person span,.signal-copy small) {color:var(--text2)!important}
+html.light body.audio-tools-page :is(.intro p,.privacy-note,.device-note,.engine-license,.credits,.zw-guide-step p,.zw-guide-lead,.zw-engine-description,.engine-info-links p) {color:var(--text2)!important}
+html.light body.audio-tools-page :is(.zw-guide h2,.zw-guide h3,.zw-engine h2,.engine-label,.tools-switch a,.site-header a) {color:var(--text)!important}
+body.audio-tools-page :is(.zw-guide-header,.zw-engine-aside,.zw-guide-steps,.zw-engine-copy,.device-note,.cache-bar) {background:var(--surface)!important;border-color:var(--border)!important;box-shadow:none}
+body.audio-tools-page #studio .vol-value-text {fill:var(--text)}
+body.audio-tools-page #studio :is(.master-digital-clock,.stem-time-badge) {background:transparent;color:var(--text2)}
+body.audio-tools-page #studio .transport-right .btn-both + .btn-both {color:var(--text);background:var(--chip-hover);border:1px solid var(--border2)}
+body.audio-tools-page #studio .results:not([hidden]) {opacity:1;animation:none}
+html.light body.audio-tools-page #studio :is(.drop-area,.stem-card,.track-strip,.results-heading) :is(p,h2,h3,small,strong) {color:var(--text)}
+html.light body.audio-tools-page #studio .master-transport-bar .master-play-btn {color:var(--btn-color)}
+html.light body:is(.convert-page,.remux-page,.image-convert-page) .tool-page-main :is(.drop-title,.drop-sub,.image-drop-sub,.remux-format-note,.image-footnote,.image-privacy-note,.dropzone strong,.image-dropzone strong) {color:var(--text2)!important}
