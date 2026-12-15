@@ -132,7 +132,7 @@ const sitemapPages = new Map();
 for (const file of walk(frontend).filter(file => file.endsWith('.html'))) {
   const path = relative(frontend, file).replaceAll('\\', '/');
   let source = read(path);
-  if ((source.includes('data-static-language=') && /^(en|de|fr|ru|vi|zh|ja)\//.test(path)) || ['/app','/pc-app'].includes(routeFor(path))) continue;
+  if ((source.includes('data-static-language=') && /^(en|de|fr|ru|vi|zh|ja|es|az|hi|pt-BR)\//.test(path)) || ['/app','/pc-app'].includes(routeFor(path))) continue;
   if (/name="robots"[^>]*content="[^"]*noindex/.test(source)) continue;
   const canonical = /rel="canonical"\s+href="([^"]+)"/.exec(source)?.[1];
   if (!canonical?.startsWith(origin)) continue;

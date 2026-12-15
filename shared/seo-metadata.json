@@ -31,6 +31,22 @@
     "ja": [
       "Android・Windows 動画ダウンローダーをダウンロード | ZenithW",
       "署名済み Android APK、Windows インストーラー、ポータブル版をダウンロード。無料・オープンソース・広告なしの ZenithW で動画と音声を保存。動作要件と検証用ファイルも確認できます。"
+    ],
+    "es": [
+      "Descargue el Descargador de videos para Android y Windows | ZenithW",
+      "Obtenga el Android firmado APK o el instalador y la aplicación portátil de Windows. Descarga vídeo y audio con ZenithW, gratis, de código abierto y sin publicidad."
+    ],
+    "az": [
+      "Android & Windows üçün Video Yükləyicisini yükləyin | ZenithW",
+      "İmzalanmış Android APK və ya Windows quraşdırıcısı və portativ proqramı əldə edin. Pulsuz, açıq mənbə və reklamsız ZenithW ilə video və audio yükləyin."
+    ],
+    "hi": [
+      "एंड्रॉइड और विंडोज़ के लिए वीडियो डाउनलोडर डाउनलोड करें | ZenithW",
+      "हस्ताक्षरित एंड्रॉइड APK या विंडोज इंस्टॉलर और पोर्टेबल ऐप प्राप्त करें। ZenithW से वीडियो और ऑडियो डाउनलोड करें, मुफ़्त, खुला स्रोत और विज्ञापन-मुक्त।"
+    ],
+    "pt-BR": [
+      "Baixe o downloader de vídeo para Android e Windows | ZenithW",
+      "Obtenha o Android assinado APK ou o instalador e aplicativo portátil do Windows. Baixe vídeo e áudio com ZenithW, gratuito, de código aberto e sem anúncios."
     ]
   },
   "/support": {
@@ -65,6 +81,22 @@
     "ja": [
       "ZenithW サポート：不具合報告・連絡・開発への協力",
       "ZenithW の不具合報告先、プロジェクトの連絡先、コミュニティへのリンクを確認。オープンソースの動画・音声ツールの改善に参加したり、開発を支援したりできます。"
+    ],
+    "es": [
+      "ZenithW Soporte: informar problemas, contactar y contribuir",
+      "Encuentre ZenithW informes de problemas, contactos de proyectos y enlaces de la comunidad. Ayude a mejorar las herramientas de audio y video de código abierto o apoye su desarrollo."
+    ],
+    "az": [
+      "ZenithW Dəstək: Problemləri bildirin, Əlaqə saxlayın və Töhfə verin",
+      "ZenithW problem hesabatı, layihə ilə əlaqə və icma bağlantılarını tapın. Açıq mənbəli video və audio alətləri təkmilləşdirməyə kömək edin və ya onların inkişafını dəstəkləyin."
+    ],
+    "hi": [
+      "ZenithW समर्थन: समस्याओं की रिपोर्ट करें, संपर्क करें और योगदान दें",
+      "ZenithW समस्या रिपोर्टिंग, परियोजना संपर्क और सामुदायिक लिंक ढूंढें। ओपन-सोर्स वीडियो और ऑडियो टूल को बेहतर बनाने में सहायता करें या उनके विकास का समर्थन करें।"
+    ],
+    "pt-BR": [
+      "ZenithW Suporte: relatar problemas, entrar em contato e contribuir",
+      "Encontre ZenithW relatórios de problemas, contato do projeto e links da comunidade. Ajude a melhorar as ferramentas de vídeo e áudio de código aberto ou apoie seu desenvolvimento."
     ]
   },
   "/about/community": {
@@ -99,6 +131,22 @@
     "ja": [
       "ZenithW コミュニティ：ソースコード・ニュース・更新情報",
       "ZenithW のソースコード、リリース情報、公式コミュニティをご紹介。オープンソースの動画ダウンローダーの開発状況を確認し、改善に参加できます。"
+    ],
+    "es": [
+      "ZenithW Comunidad: Código fuente, noticias y actualizaciones",
+      "Explore el código fuente ZenithW, anuncios de lanzamiento y canales oficiales de la comunidad. Siga el descargador de vídeos de código abierto y contribuya a su desarrollo."
+    ],
+    "az": [
+      "ZenithW İcma: Mənbə Kodu, Xəbərlər və Yeniləmələr",
+      "ZenithW mənbə kodunu, buraxılış elanlarını və rəsmi icma kanallarını araşdırın. Açıq mənbəli video yükləyicisini izləyin və onun inkişafına töhfə verin."
+    ],
+    "hi": [
+      "ZenithW समुदाय: स्रोत कोड, समाचार और अपडेट",
+      "ZenithW स्रोत कोड, रिलीज़ घोषणाएँ और आधिकारिक सामुदायिक चैनल देखें। ओपन-सोर्स वीडियो डाउनलोडर का अनुसरण करें और इसके विकास में योगदान दें।"
+    ],
+    "pt-BR": [
+      "ZenithW Comunidade: código-fonte, notícias e atualizações",
+      "Explore o código-fonte ZenithW, anúncios de lançamento e canais oficiais da comunidade. Siga o downloader de vídeo de código aberto e contribua para o seu desenvolvimento."
     ]
   }
 }

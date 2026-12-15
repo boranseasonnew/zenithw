@@ -2,7 +2,7 @@
   "origin": "https://zenithw.space",
   "contentLastModified": {
     "/downloads": "2026-12-15",
-    "/updates": "2026-11-02",
+    "/updates": "2026-12-15",
     "/audio-separator": "2026-11-02",
     "/remux": "2026-11-02",
     "/": "2026-11-02",
@@ -27,7 +27,7 @@
     "checksums": "https://github.com/boranseasonnew/zenithw/releases/download/v5.1.0/SHA256SUMS.txt",
     "stores": {
       "microsoft": {
-        "status": "review",
+        "status": "available",
         "productId": "9NVWM7S7MJP7",
         "url": "https://apps.microsoft.com/store/detail/9NVWM7S7MJP7?cid=DevShareMCLPCS"
       },
@@ -39,28 +39,28 @@
     }
   },
   "android": {
-    "version": "3.1.1",
+    "version": "3.1.2",
     "requirements": "Android 7.0+ (API 24)",
-    "release": "https://github.com/boranseasonnew/zenithw-android/releases/tag/v3.1.1",
-    "checksums": "https://github.com/boranseasonnew/zenithw-android/releases/download/v3.1.1/SHA256SUMS.txt",
+    "release": "https://github.com/boranseasonnew/zenithw-android/releases/tag/v3.1.2",
+    "checksums": "https://github.com/boranseasonnew/zenithw-android/releases/download/v3.1.2/SHA256SUMS.txt",
     "apks": [
       {
         "abi": "arm64-v8a",
-        "name": "Zenith-3.1.1-stable-arm64-v8a.apk",
-        "url": "https://github.com/boranseasonnew/zenithw-android/releases/download/v3.1.1/Zenith-3.1.1-stable-arm64-v8a.apk",
-        "bytes": 80206933
+        "name": "Zenith-3.1.2-stable-arm64-v8a.apk",
+        "url": "https://github.com/boranseasonnew/zenithw-android/releases/download/v3.1.2/Zenith-3.1.2-stable-arm64-v8a.apk",
+        "bytes": 76478492
       },
       {
         "abi": "armeabi-v7a",
-        "name": "Zenith-3.1.1-stable-armeabi-v7a.apk",
-        "url": "https://github.com/boranseasonnew/zenithw-android/releases/download/v3.1.1/Zenith-3.1.1-stable-armeabi-v7a.apk",
-        "bytes": 72429549
+        "name": "Zenith-3.1.2-stable-armeabi-v7a.apk",
+        "url": "https://github.com/boranseasonnew/zenithw-android/releases/download/v3.1.2/Zenith-3.1.2-stable-armeabi-v7a.apk",
+        "bytes": 68701104
       },
       {
         "abi": "x86_64",
-        "name": "Zenith-3.1.1-stable-x86_64.apk",
-        "url": "https://github.com/boranseasonnew/zenithw-android/releases/download/v3.1.1/Zenith-3.1.1-stable-x86_64.apk",
-        "bytes": 83329323
+        "name": "Zenith-3.1.2-stable-x86_64.apk",
+        "url": "https://github.com/boranseasonnew/zenithw-android/releases/download/v3.1.2/Zenith-3.1.2-stable-x86_64.apk",
+        "bytes": 79600882
       }
     ],
     "stores": {
@@ -77,7 +77,6 @@
   },
   "linux": {
     "version": "5.1.0",
-    "requirements": "Linux x86_64 · Ubuntu 22.04+ · Debian 12+ · Fedora 39+ · Arch/Manjaro"
+    "requirements": "x86_64 · DEB / RPM"
   }
 }
-

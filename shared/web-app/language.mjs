@@ -378,7 +378,13 @@ export function setLang(lang){
 
 export function bindLanguageChanges(){
 if(window.ZWLanguage){
-  const apply=lang=>{TX[lang]=ZWLanguage.copy(TX,lang);state.LANG=lang;applyLang();renderHomeActivity();};
+  const originals = {...TX};
+  const apply = lang => {
+    TX[lang] = ZWLanguage.copy(originals, lang);
+    state.LANG = lang;
+    applyLang();
+    renderHomeActivity();
+  };
   apply(ZWLanguage.current);
   ZWLanguage.onChange(apply);
 }

@@ -21,7 +21,7 @@ export function tutorialEmbedUrl(source, language = 'en') {
   url.searchParams.set('playsinline', '1');
   url.searchParams.set('rel', '0');
   url.searchParams.set('autoplay', '1');
-  url.searchParams.set('hl', /^(tr|en|de|fr|ru|vi|zh|ja)(?:-[A-Za-z]+)?$/.test(language) ? language : 'en');
+  url.searchParams.set('hl', /^(tr|en|de|fr|ru|vi|zh|ja|es|az|hi|pt-BR)(?:-[A-Za-z]+)?$/.test(language) ? language : 'en');
   return url.href;
 }
 

@@ -53,5 +53,11 @@
     "source": "Existing Uptodown brand asset in uptodown.svg",
     "owner": "Uptodown",
     "note": "Unchanged pictogram isolated from the wordmark."
+  },
+  "linux.svg": {
+    "source": "https://commons.wikimedia.org/wiki/File:Tux.svg",
+    "owner": "Larry Ewing (lewing@isc.tamu.edu), Simon Budig, Garrett LeSage",
+    "attribution": "Tux was drawn by Larry Ewing using The GIMP. Vector artwork by Simon Budig and Garrett LeSage.",
+    "notice": "/brands/Tux-README.txt"
   }
 }
