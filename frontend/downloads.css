@@ -33,7 +33,19 @@
 .linux-platform .platform-icon .brand-logo{width:44px;height:47px}
 .linux-platform .linux-note{margin-top:12px}
 
-.linux-channels { display:grid; gap:8px; margin-top:16px; }
+.linux-channels {
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  gap:8px;
+  min-width:0;
+  margin-top:16px;
+}
+.linux-channels > *, .linux-channels .channel-content { min-width:0; }
+.linux-channels > .download-secondary {
+  white-space:normal;
+  overflow-wrap:anywhere;
+  text-align:center;
+}
 .linux-channels > p { margin:0 0 4px; color:var(--text2,#a8aab3); font-size:.8rem; line-height:1.5; }
 .linux-channels .install-command {
   box-sizing:border-box;
