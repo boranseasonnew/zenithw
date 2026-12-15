@@ -32,3 +32,18 @@
 .linux-platform>.download-details:last-child{margin-top:20px}
 .linux-platform .platform-icon .brand-logo{width:44px;height:47px}
 .linux-platform .linux-note{margin-top:12px}
+
+.linux-channels { display:grid; gap:8px; margin-top:16px; }
+.linux-channels > p { margin:0 0 4px; color:var(--text2,#a8aab3); font-size:.8rem; line-height:1.5; }
+.linux-channels .install-command {
+  box-sizing:border-box;
+  max-width:100%;
+  overflow:auto;
+  padding:.75rem;
+  border:1px solid var(--border,#ffffff1c);
+  border-radius:8px;
+  background:var(--bg,#101214);
+  color:var(--text,#f6f0e4);
+  font-size:.75rem;
+  line-height:1.55;
+}

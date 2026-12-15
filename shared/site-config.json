@@ -76,6 +76,8 @@
   },
   "linux": {
     "version": "5.1.0",
-    "requirements": "x86_64 · DEB / RPM"
+    "requirements": "x86_64 · DEB / RPM",
+    "cloudsmith": "https://broadcasts.cloudsmith.com/zenithw/linux",
+    "archRecipe": "https://github.com/boranseasonnew/zenithw/tree/main/desktop/packaging/arch"
   }
 }

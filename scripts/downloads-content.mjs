@@ -459,3 +459,125 @@ const linuxCopy510={
 'Linux runtime requirements':['GTK3 ve WebKitGTK 4.1 çalışma zamanı, FFmpeg ve aria2 gerekir.','GTK3 and WebKitGTK 4.1 runtime dependencies, FFmpeg and aria2 are required.','GTK3- und WebKitGTK-4.1-Laufzeitabhängigkeiten, FFmpeg und aria2 sind erforderlich.','Les dépendances d’exécution GTK3 et WebKitGTK 4.1, FFmpeg et aria2 sont requis.','Требуются зависимости среды GTK3 и WebKitGTK 4.1, FFmpeg и aria2.','Cần các thư viện GTK3 và WebKitGTK 4.1, FFmpeg và aria2.','需要 GTK3 与 WebKitGTK 4.1 运行时依赖、FFmpeg 和 aria2。','GTK3 と WebKitGTK 4.1 の実行時依存関係、FFmpeg、aria2 が必要です。']};
 const langs=['tr','en','de','fr','ru','vi','zh','ja'];
 for(const [key,labels] of Object.entries(linuxCopy510)) langs.forEach((lang,i)=>downloadCopy[lang][key]=labels[i]);
+
+const linuxChannelLocales = ['tr', 'en', 'de', 'fr', 'ru', 'vi', 'zh', 'ja', 'es', 'az', 'hi', 'pt-BR'];
+const linuxChannelCopy = {
+  "Cloudsmith packages": [
+    "Cloudsmith paket deposu",
+    "Cloudsmith package repository",
+    "Cloudsmith-Paketrepository",
+    "Dépôt de paquets Cloudsmith",
+    "Репозиторий пакетов Cloudsmith",
+    "Kho gói Cloudsmith",
+    "Cloudsmith 软件包仓库",
+    "Cloudsmith パッケージリポジトリ",
+    "Repositorio de paquetes de Cloudsmith",
+    "Cloudsmith paket deposu",
+    "Cloudsmith पैकेज रिपॉज़िटरी",
+    "Repositório de pacotes do Cloudsmith"
+  ],
+  "Cloudsmith targets": [
+    "Cloudsmith deposunda Fedora 43 x86_64 için RPM var.",
+    "The Cloudsmith repository provides the RPM for Fedora 43 x86_64.",
+    "Im Cloudsmith-Repository liegt das RPM für Fedora 43 x86_64.",
+    "Le dépôt Cloudsmith propose le RPM pour Fedora 43 x86_64.",
+    "В репозитории Cloudsmith доступен RPM для Fedora 43 x86_64.",
+    "Kho Cloudsmith cung cấp gói RPM cho Fedora 43 x86_64.",
+    "Cloudsmith 仓库提供适用于 Fedora 43 x86_64 的 RPM。",
+    "Cloudsmith リポジトリでは Fedora 43 x86_64 用の RPM を配布しています。",
+    "El repositorio de Cloudsmith ofrece el RPM para Fedora 43 x86_64.",
+    "Cloudsmith deposunda Fedora 43 x86_64 üçün RPM var.",
+    "Cloudsmith रिपॉज़िटरी में Fedora 43 x86_64 के लिए RPM उपलब्ध है।",
+    "O repositório do Cloudsmith oferece o RPM para Fedora 43 x86_64."
+  ],
+  "Linux 510 compatibility": [
+    "DEB paketi glibc 2.39 veya üstünü gerektirir ve Debian 12’de çalışmaz. Fedora 43’te RPM’i kurmadan önce FFmpeg için RPM Fusion Free deposunu etkinleştir.",
+    "The DEB requires glibc 2.39 or later and does not run on Debian 12. On Fedora 43, enable RPM Fusion Free for FFmpeg before installing the RPM.",
+    "Das DEB benötigt glibc 2.39 oder neuer und läuft nicht unter Debian 12. Aktiviere unter Fedora 43 vor der RPM-Installation RPM Fusion Free für FFmpeg.",
+    "Le DEB nécessite glibc 2.39 ou une version ultérieure et ne fonctionne pas sous Debian 12. Sur Fedora 43, activez RPM Fusion Free pour FFmpeg avant d’installer le RPM.",
+    "Для DEB нужна glibc 2.39 или новее. В Debian 12 приложение не запускается. В Fedora 43 перед установкой RPM подключите RPM Fusion Free для FFmpeg.",
+    "Gói DEB cần glibc 2.39 trở lên và không chạy trên Debian 12. Trên Fedora 43, hãy bật kho RPM Fusion Free để có FFmpeg trước khi cài RPM.",
+    "DEB 需要 glibc 2.39 或更高版本，无法在 Debian 12 上运行。在 Fedora 43 上安装 RPM 前，请启用 RPM Fusion Free 以获取 FFmpeg。",
+    "DEB には glibc 2.39 以降が必要で、Debian 12 では動作しません。Fedora 43 では RPM のインストール前に FFmpeg 用の RPM Fusion Free を有効にしてください。",
+    "El DEB requiere glibc 2.39 o posterior y no funciona en Debian 12. En Fedora 43, habilita RPM Fusion Free para FFmpeg antes de instalar el RPM.",
+    "DEB paketi glibc 2.39 və ya daha yeni versiya tələb edir və Debian 12-də işləmir. Fedora 43-də RPM-i quraşdırmazdan əvvəl FFmpeg üçün RPM Fusion Free deposunu aktiv et.",
+    "DEB पैकेज को glibc 2.39 या बाद का संस्करण चाहिए और यह Debian 12 पर नहीं चलता। Fedora 43 पर RPM इंस्टॉल करने से पहले FFmpeg के लिए RPM Fusion Free चालू करें।",
+    "O DEB exige glibc 2.39 ou posterior e não funciona no Debian 12. No Fedora 43, habilite o RPM Fusion Free para o FFmpeg antes de instalar o RPM."
+  ],
+  "Enable RPM Fusion Free": [
+    "RPM Fusion Free kurulum rehberi",
+    "RPM Fusion Free setup guide",
+    "RPM Fusion Free einrichten",
+    "Guide de configuration de RPM Fusion Free",
+    "Настройка RPM Fusion Free",
+    "Hướng dẫn cài RPM Fusion Free",
+    "RPM Fusion Free 配置指南",
+    "RPM Fusion Free の設定ガイド",
+    "Guía de configuración de RPM Fusion Free",
+    "RPM Fusion Free quraşdırma bələdçisi",
+    "RPM Fusion Free सेटअप गाइड",
+    "Guia de configuração do RPM Fusion Free"
+  ],
+  "Open Cloudsmith repository": [
+    "Cloudsmith deposunu aç",
+    "Open Cloudsmith repository",
+    "Cloudsmith-Repository öffnen",
+    "Ouvrir le dépôt Cloudsmith",
+    "Открыть репозиторий Cloudsmith",
+    "Mở kho Cloudsmith",
+    "打开 Cloudsmith 仓库",
+    "Cloudsmith リポジトリを開く",
+    "Abrir el repositorio de Cloudsmith",
+    "Cloudsmith deposunu aç",
+    "Cloudsmith रिपॉज़िटरी खोलें",
+    "Abrir o repositório no Cloudsmith"
+  ],
+  "Install on Arch Linux": [
+    "Arch Linux’ta kurulum",
+    "Install on Arch Linux",
+    "Installation unter Arch Linux",
+    "Installer sur Arch Linux",
+    "Установка в Arch Linux",
+    "Cài đặt trên Arch Linux",
+    "在 Arch Linux 上安装",
+    "Arch Linux にインストール",
+    "Instalar en Arch Linux",
+    "Arch Linux-da quraşdırma",
+    "Arch Linux पर इंस्टॉल करें",
+    "Instalar no Arch Linux"
+  ],
+  "Arch recipe instructions": [
+    "Git ve base-devel kuruluysa komutları normal kullanıcı hesabıyla çalıştır. Tarif, resmî DEB’in özetini doğrular ve zenithw-bin paketini hazırlar.",
+    "With Git and base-devel installed, run these commands as a regular user. The recipe verifies the official DEB checksum and builds zenithw-bin.",
+    "Wenn Git und base-devel installiert sind, führe diese Befehle als normaler Benutzer aus. Das Rezept prüft die Prüfsumme der offiziellen DEB-Datei und baut zenithw-bin.",
+    "Après avoir installé Git et base-devel, exécutez ces commandes avec votre compte habituel. La recette vérifie la somme de contrôle du DEB officiel et construit zenithw-bin.",
+    "Установите Git и base-devel, затем выполните команды от обычного пользователя. Рецепт проверяет контрольную сумму официального DEB и собирает zenithw-bin.",
+    "Cài Git và base-devel, rồi chạy các lệnh dưới đây bằng tài khoản thường. Công thức kiểm tra mã băm của tệp DEB chính thức và tạo gói zenithw-bin.",
+    "安装 Git 和 base-devel 后，以普通用户身份运行以下命令。构建脚本将校验官方 DEB 的校验和并生成 zenithw-bin。",
+    "Git と base-devel を入れた状態で、一般ユーザーとして以下を実行してください。公式 DEB のチェックサムを検証し、zenithw-bin を作成します。",
+    "Con Git y base-devel instalados, ejecuta estos comandos como usuario normal. La receta verifica la suma de comprobación del DEB oficial y genera zenithw-bin.",
+    "Git və base-devel quraşdırılıbsa, əmrləri adi istifadəçi hesabı ilə icra et. Tarif rəsmi DEB faylının yoxlama cəmini təsdiqləyir və zenithw-bin paketini hazırlayır.",
+    "Git और base-devel इंस्टॉल होने पर ये कमांड सामान्य उपयोगकर्ता के रूप में चलाएँ। रेसिपी आधिकारिक DEB का चेकसम सत्यापित करके zenithw-bin बनाती है।",
+    "Com Git e base-devel instalados, execute os comandos como usuário comum. A receita verifica a soma de verificação do DEB oficial e gera o pacote zenithw-bin."
+  ],
+  "View Arch recipe on GitHub": [
+    "Arch tarifini GitHub’da aç",
+    "View Arch recipe on GitHub",
+    "Arch-Rezept auf GitHub ansehen",
+    "Voir la recette Arch sur GitHub",
+    "Посмотреть рецепт Arch на GitHub",
+    "Xem công thức Arch trên GitHub",
+    "在 GitHub 上查看 Arch 构建脚本",
+    "Arch のビルドレシピを GitHub で見る",
+    "Ver la receta de Arch en GitHub",
+    "Arch tarifini GitHub-da aç",
+    "GitHub पर Arch रेसिपी देखें",
+    "Ver a receita para Arch no GitHub"
+  ]
+};
+for (const [key, labels] of Object.entries(linuxChannelCopy)) {
+  if (labels.length !== linuxChannelLocales.length) throw new Error(`Linux channel copy mismatch: ${key}`);
+  linuxChannelLocales.forEach((locale, index) => {
+    (downloadCopy[locale] ??= {})[key] = labels[index];
+  });
+}
