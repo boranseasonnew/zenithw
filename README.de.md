@@ -6,12 +6,13 @@
 
 <p align="center">
   Medien speichern. Einfach bleiben.<br>
-  <a href="https://zenithw.space">Web-App</a> · <a href="https://github.com/boranseasonnew/zenithw/releases/latest">Windows</a> · <a href="https://github.com/boranseasonnew/zenithw-android/releases/latest">Android</a>
+  <a href="https://zenithw.space">Web-App</a> · <a href="https://zenithw.space/de/downloads#windows">Windows</a> · <a href="https://github.com/boranseasonnew/zenithw/releases/tag/v5.1.0">Linux</a> · <a href="https://github.com/boranseasonnew/zenithw-android/releases/latest">Android</a>
 </p>
 
 <p align="center">
   <a href="https://zenithw.space"><img src="assets/web-v17.3.svg" width="116" height="24" alt="ZenithW Web v17.3"></a>
-  <a href="https://github.com/boranseasonnew/zenithw/releases/latest"><img src="assets/windows-v5.0.0.svg" width="142" height="24" alt="ZenithW Windows v5.0.0"></a>
+  <a href="https://zenithw.space/de/downloads#windows"><img src="assets/windows-v5.1.0.svg" width="142" height="24" alt="ZenithW Windows v5.1.0"></a>
+  <a href="https://github.com/boranseasonnew/zenithw/releases/tag/v5.1.0"><img src="assets/linux-v5.1.0.svg" width="120" height="24" alt="ZenithW Linux v5.1.0"></a>
 </p>
 
 <p align="center"><strong><a href="why_zenithw.md">✦ Warum ZenithW? Die Geschichte lesen (Englisch)</a></strong></p>
@@ -59,11 +60,12 @@ docker compose up -d --build
 - **Sprachwechsel korrigiert:** Die Web-App sucht nicht mehr nach veralteten Übersetzungsdateien.
 - **Serversicherheit aktualisiert:** Der Amazon-EC2-Server wurde aktualisiert und mit Sicherheitsupdates versehen.
 
-Windows und Android behalten ihre eigenen Versionsnummern; diese Versionsangabe bezieht sich auf das Web.
+Für Windows und Linux gilt die Desktop-Version 5.1.0. Web und Android haben eigene Versionsnummern.
+
 ## Projekt
 
 - [Weboberfläche](frontend/) und [API](backend/)
-- [Windows-App](desktop/) · [Android-Quellcode](https://github.com/boranseasonnew/zenithw-android)
+- [Windows / Linux-App](desktop/) · [Android-Quellcode](https://github.com/boranseasonnew/zenithw-android)
 
 ## Dokumentation
 
@@ -72,7 +74,7 @@ Windows und Android behalten ihre eigenen Versionsnummern; diese Versionsangabe 
 - [Medienverarbeitung auf dem Gerät — auf Englisch](docs/LOCAL_MEDIA.md)
 - [Dienststatus](https://zenithw.space/status) · [Updates](https://zenithw.space/updates)
 
-YouTube-Downloads sind im öffentlichen Webdienst deaktiviert. Windows, Android und selbst gehostete Installationen verwenden ihre eigene Verbindung; Einschränkungen der Quellen gelten weiterhin.
+YouTube-Downloads sind im öffentlichen Webdienst deaktiviert. Windows, Linux, Android und selbst gehostete Installationen verwenden ihre eigene Verbindung; Einschränkungen der Quellen gelten weiterhin.
 
 ## Verantwortungsvolle Nutzung
 

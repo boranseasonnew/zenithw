@@ -6,12 +6,13 @@
 
 <p align="center">
   Save media. Keep it simple.<br>
-  <a href="https://zenithw.space">Web app</a> · <a href="https://github.com/boranseasonnew/zenithw/releases/latest">Windows</a> · <a href="https://github.com/boranseasonnew/zenithw-android/releases/latest">Android</a>
+  <a href="https://zenithw.space">Web app</a> · <a href="https://zenithw.space/en/downloads#windows">Windows</a> · <a href="https://github.com/boranseasonnew/zenithw/releases/tag/v5.1.0">Linux</a> · <a href="https://github.com/boranseasonnew/zenithw-android/releases/latest">Android</a>
 </p>
 
 <p align="center">
   <a href="https://zenithw.space"><img src="assets/web-v17.3.svg" width="116" height="24" alt="ZenithW Web v17.3"></a>
-  <a href="https://github.com/boranseasonnew/zenithw/releases/latest"><img src="assets/windows-v5.0.0.svg" width="142" height="24" alt="ZenithW Windows v5.0.0"></a>
+  <a href="https://zenithw.space/en/downloads#windows"><img src="assets/windows-v5.1.0.svg" width="142" height="24" alt="ZenithW Windows v5.1.0"></a>
+  <a href="https://github.com/boranseasonnew/zenithw/releases/tag/v5.1.0"><img src="assets/linux-v5.1.0.svg" width="120" height="24" alt="ZenithW Linux v5.1.0"></a>
 </p>
 
 <p align="center"><strong><a href="why_zenithw.md">✦ Why ZenithW? Read our story</a></strong></p>
@@ -57,11 +58,12 @@ Open `http://localhost:8080` in your browser:
 - **Language switching fixed:** the app no longer searches for outdated translation files.
 - **Server security updated:** the Amazon EC2 server was updated and security updates were applied.
 
-Windows and Android keep their own independent version numbers; this release label refers to the web version.
+Windows and Linux share desktop version 5.1.0. The web and Android apps have separate release numbers.
+
 ## Project
 
 - [Web interface](frontend/) and [API](backend/)
-- [Windows app](desktop/) · [Android source](https://github.com/boranseasonnew/zenithw-android)
+- [Windows / Linux app](desktop/) · [Android source](https://github.com/boranseasonnew/zenithw-android)
 
 ## Documentation
 

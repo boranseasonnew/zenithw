@@ -6,12 +6,13 @@
 
 <p align="center">
   Lưu nội dung media. Giữ mọi thứ đơn giản.<br>
-  <a href="https://zenithw.space/vi/">Ứng dụng web</a> · <a href="https://github.com/boranseasonnew/zenithw/releases/latest">Windows</a> · <a href="https://github.com/boranseasonnew/zenithw-android/releases/latest">Android</a>
+  <a href="https://zenithw.space/vi/">Ứng dụng web</a> · <a href="https://zenithw.space/vi/downloads#windows">Windows</a> · <a href="https://github.com/boranseasonnew/zenithw/releases/tag/v5.1.0">Linux</a> · <a href="https://github.com/boranseasonnew/zenithw-android/releases/latest">Android</a>
 </p>
 
 <p align="center">
   <a href="https://zenithw.space"><img src="assets/web-v17.3.svg" width="116" height="24" alt="ZenithW Web v17.3"></a>
-  <a href="https://github.com/boranseasonnew/zenithw/releases/latest"><img src="assets/windows-v5.0.0.svg" width="142" height="24" alt="ZenithW Windows v5.0.0"></a>
+  <a href="https://zenithw.space/vi/downloads#windows"><img src="assets/windows-v5.1.0.svg" width="142" height="24" alt="ZenithW Windows v5.1.0"></a>
+  <a href="https://github.com/boranseasonnew/zenithw/releases/tag/v5.1.0"><img src="assets/linux-v5.1.0.svg" width="120" height="24" alt="ZenithW Linux v5.1.0"></a>
 </p>
 
 <p align="center"><strong><a href="why_zenithw.md">✦ Vì sao có ZenithW? Đọc câu chuyện (tiếng Anh)</a></strong></p>
@@ -59,11 +60,12 @@ Mở `http://localhost:8080` trong trình duyệt:
 - **Đã sửa lỗi chuyển ngôn ngữ:** ứng dụng không còn tìm tệp dịch cũ.
 - **Đã cập nhật bảo mật máy chủ:** máy chủ Amazon EC2 được cập nhật và áp dụng bản vá bảo mật.
 
-Windows và Android giữ số phiên bản riêng; số phiên bản này chỉ áp dụng cho web.
+Windows và Linux dùng chung phiên bản 5.1.0 của ứng dụng máy tính. Bản web và Android có số phiên bản riêng.
+
 ## Dự án
 
 - [Giao diện web](frontend/) và [API](backend/)
-- [Ứng dụng Windows](desktop/) · [Mã nguồn Android](https://github.com/boranseasonnew/zenithw-android)
+- [Ứng dụng Windows / Linux](desktop/) · [Mã nguồn Android](https://github.com/boranseasonnew/zenithw-android)
 
 ## Tài liệu
 
@@ -72,7 +74,7 @@ Windows và Android giữ số phiên bản riêng; số phiên bản này chỉ
 - [Xử lý media trên thiết bị — tiếng Anh](docs/LOCAL_MEDIA.md)
 - [Trạng thái dịch vụ](https://zenithw.space/status) · [Cập nhật](https://zenithw.space/vi/updates)
 
-Dịch vụ web công khai không cho tải từ YouTube. Windows, Android và bản tự lưu trữ dùng kết nối riêng; các giới hạn của nguồn vẫn áp dụng.
+Dịch vụ web công khai không cho tải từ YouTube. Windows, Linux, Android và bản tự lưu trữ dùng kết nối riêng; các giới hạn của nguồn vẫn áp dụng.
 
 ## Sử dụng có trách nhiệm
 

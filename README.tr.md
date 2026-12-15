@@ -6,12 +6,13 @@
 
 <p align="center">
   Medyayı kaydet. Sade tut.<br>
-  <a href="https://zenithw.space">Web uygulaması</a> · <a href="https://github.com/boranseasonnew/zenithw/releases/latest">Windows</a> · <a href="https://github.com/boranseasonnew/zenithw-android/releases/latest">Android</a>
+  <a href="https://zenithw.space">Web uygulaması</a> · <a href="https://zenithw.space/downloads#windows">Windows</a> · <a href="https://github.com/boranseasonnew/zenithw/releases/tag/v5.1.0">Linux</a> · <a href="https://github.com/boranseasonnew/zenithw-android/releases/latest">Android</a>
 </p>
 
 <p align="center">
   <a href="https://zenithw.space"><img src="assets/web-v17.3.svg" width="116" height="24" alt="ZenithW Web v17.3"></a>
-  <a href="https://github.com/boranseasonnew/zenithw/releases/latest"><img src="assets/windows-v5.0.0.svg" width="142" height="24" alt="ZenithW Windows v5.0.0"></a>
+  <a href="https://zenithw.space/downloads#windows"><img src="assets/windows-v5.1.0.svg" width="142" height="24" alt="ZenithW Windows v5.1.0"></a>
+  <a href="https://github.com/boranseasonnew/zenithw/releases/tag/v5.1.0"><img src="assets/linux-v5.1.0.svg" width="120" height="24" alt="ZenithW Linux v5.1.0"></a>
 </p>
 
 <p align="center"><strong><a href="why_zenithw.md">✦ ZenithW neden var? Hikâyemizi oku</a></strong></p>
@@ -59,11 +60,12 @@ Tarayıcında `http://localhost:8080` adresini aç:
 - **Dil değiştirme sorunu giderildi:** web uygulaması artık eski çeviri dosyalarını aramıyor.
 - **Sunucu güvenliği güncellendi:** Amazon EC2 sunucusu güncellendi ve güvenlik güncellemeleri uygulandı.
 
-Windows ve Android kendi bağımsız sürüm numaralarını korur; bu sürüm etiketi web sürümünü belirtir.
+Windows ve Linux aynı masaüstü sürümünü kullanıyor (5.1.0). Web ve Android sürümleri ayrı numaralandırılıyor.
+
 ## Proje
 
 - [Web arayüzü](frontend/) ve [API](backend/)
-- [Windows uygulaması](desktop/) · [Android kaynak kodu](https://github.com/boranseasonnew/zenithw-android)
+- [Windows / Linux uygulaması](desktop/) · [Android kaynak kodu](https://github.com/boranseasonnew/zenithw-android)
 
 ## Belgeler
 
@@ -72,7 +74,7 @@ Windows ve Android kendi bağımsız sürüm numaralarını korur; bu sürüm et
 - [Cihaz üzerinde medya işleme — İngilizce](docs/LOCAL_MEDIA.md)
 - [Servis durumu](https://zenithw.space/status) · [Güncellemeler](https://zenithw.space/updates)
 
-Genel web servisinde YouTube indirmeleri kapalıdır. Windows, Android ve kendi sunucundaki kurulumlar kendi bağlantılarını kullanır; kaynak kısıtlamaları yine geçerlidir.
+Genel web servisinde YouTube indirmeleri kapalıdır. Windows, Linux, Android ve kendi sunucundaki kurulumlar kendi bağlantılarını kullanır; kaynak kısıtlamaları yine geçerlidir.
 
 ## Sorumlu kullanım
 

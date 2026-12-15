@@ -6,12 +6,13 @@
 
 <p align="center">
   保存媒体，保持简单。<br>
-  <a href="https://zenithw.space/zh/">网页应用</a> · <a href="https://github.com/boranseasonnew/zenithw/releases/latest">Windows</a> · <a href="https://github.com/boranseasonnew/zenithw-android/releases/latest">Android</a>
+  <a href="https://zenithw.space/zh/">网页应用</a> · <a href="https://zenithw.space/zh/downloads#windows">Windows</a> · <a href="https://github.com/boranseasonnew/zenithw/releases/tag/v5.1.0">Linux</a> · <a href="https://github.com/boranseasonnew/zenithw-android/releases/latest">Android</a>
 </p>
 
 <p align="center">
   <a href="https://zenithw.space"><img src="assets/web-v17.3.svg" width="116" height="24" alt="ZenithW Web v17.3"></a>
-  <a href="https://github.com/boranseasonnew/zenithw/releases/latest"><img src="assets/windows-v5.0.0.svg" width="142" height="24" alt="ZenithW Windows v5.0.0"></a>
+  <a href="https://zenithw.space/zh/downloads#windows"><img src="assets/windows-v5.1.0.svg" width="142" height="24" alt="ZenithW Windows v5.1.0"></a>
+  <a href="https://github.com/boranseasonnew/zenithw/releases/tag/v5.1.0"><img src="assets/linux-v5.1.0.svg" width="120" height="24" alt="ZenithW Linux v5.1.0"></a>
 </p>
 
 <p align="center"><strong><a href="why_zenithw.md">✦ 为什么创建 ZenithW？阅读项目故事（英文）</a></strong></p>
@@ -59,11 +60,12 @@ docker compose up -d --build
 - **修复语言切换：**网页版不再查找旧翻译文件。
 - **更新服务器安全：**Amazon EC2 服务器已更新并应用安全更新。
 
-Windows 和 Android 继续使用各自独立的版本编号；此处版本号仅指网页版。
+Windows 和 Linux 共用桌面版 5.1.0。网页版和 Android 版各自独立编号。
+
 ## 项目
 
 - [网页界面](frontend/)与 [API](backend/)
-- [Windows 应用](desktop/) · [Android 源码](https://github.com/boranseasonnew/zenithw-android)
+- [Windows / Linux 应用](desktop/) · [Android 源码](https://github.com/boranseasonnew/zenithw-android)
 
 ## 文档
 
@@ -72,7 +74,7 @@ Windows 和 Android 继续使用各自独立的版本编号；此处版本号仅
 - [设备本地媒体处理（英语）](docs/LOCAL_MEDIA.md)
 - [服务状态](https://zenithw.space/status) · [更新](https://zenithw.space/zh/updates)
 
-公共网页服务已停用 YouTube 下载。Windows、Android 和自行部署的实例使用各自的网络连接；来源平台的限制仍然适用。
+公共网页服务已停用 YouTube 下载。Windows、Linux、Android 和自行部署的实例使用各自的网络连接；来源平台的限制仍然适用。
 
 ## 负责任地使用
 

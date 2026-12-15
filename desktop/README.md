@@ -1,12 +1,12 @@
 # ZenithW Desktop 5.1.0
 
-[![Windows](https://img.shields.io/badge/Windows-10%2F11_x64-222222)](https://zenithw.space/downloads#windows) [![License](https://img.shields.io/badge/License-AGPL--3.0-555555)](LICENSE)
+[![Windows v5.1.0](../assets/windows-v5.1.0.svg)](https://zenithw.space/downloads#windows) [![Linux v5.1.0](../assets/linux-v5.1.0.svg)](https://github.com/boranseasonnew/zenithw/releases/tag/v5.1.0) [![License](https://img.shields.io/badge/License-AGPL--3.0-555555)](LICENSE)
 
 ZenithW’nin yerel medya uygulaması. Windows x64 ve ARM64 ile Linux x64 için paketleme hedefleri bulunur. Video ve ses indirme, playlist seçimi, format/kalite tercihleri ve kalıcı geçmiş tek çalışma alanında toplanır. İndirmeler bilgisayarının bağlantısını kullanır; kaynak sitelerin erişim, oturum ve codec kısıtlamaları geçerlidir.
 
-Web 17.3 ve Windows 5.1.0 ayrı yayın sürümleridir.
+Web 17.3 ve masaüstü 5.1.0 ayrı yayın sürümleridir.
 
-[Windows yayınları](https://github.com/boranseasonnew/zenithw/releases) · [Ana proje](../README.tr.md) · [Hata bildir](https://github.com/boranseasonnew/zenithw/issues)
+[Windows ve Linux yayınları](https://github.com/boranseasonnew/zenithw/releases) · [Ana proje](../README.tr.md) · [Hata bildir](https://github.com/boranseasonnew/zenithw/issues)
 
 ## Özellikler
 
