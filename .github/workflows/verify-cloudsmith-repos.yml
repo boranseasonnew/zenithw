@@ -1,0 +1,49 @@
+name: Verify Cloudsmith APT and DNF installs
+
+on:
+  push:
+    branches: [codex/cloudsmith-apt-dnf-test]
+
+permissions:
+  contents: read
+
+jobs:
+  debian-13-apt:
+    runs-on: ubuntu-latest
+    container: debian:13
+    steps:
+      - name: Install ZenithW from the Cloudsmith APT repository
+        shell: bash
+        run: |
+          set -euxo pipefail
+          apt-get update
+          apt-get install -y --no-install-recommends ca-certificates curl
+          curl -fsSL https://dl.cloudsmith.io/public/zenithw/linux/cfg/setup/bash.deb.sh | bash
+          apt-get update
+          apt-cache policy zenith | tee /tmp/zenith-policy.txt
+          grep -F 'dl.cloudsmith.io/public/zenithw/linux/deb/debian' /tmp/zenith-policy.txt
+          apt-get install -y --no-install-recommends zenith
+          dpkg-query -W -f='${Status} ${Version}\n' zenith | grep -E '^install ok installed 5\.1\.0([.-]|$)'
+          test -x /usr/bin/zenithw-desktop
+          ldd /usr/bin/zenithw-desktop | tee /tmp/zenith-ldd.txt
+          ! grep -F 'not found' /tmp/zenith-ldd.txt
+
+  fedora-43-dnf:
+    runs-on: ubuntu-latest
+    container: fedora:43
+    steps:
+      - name: Install ZenithW from the Cloudsmith DNF repository
+        shell: bash
+        run: |
+          set -euxo pipefail
+          dnf -y install curl
+          dnf -y install https://mirrors.rpmfusion.org/free/fedora/rpmfusion-free-release-43.noarch.rpm
+          curl -fsSL https://dl.cloudsmith.io/public/zenithw/linux/cfg/setup/bash.rpm.sh | bash
+          dnf -q makecache
+          dnf repoquery --available --qf '%{repoid}' zenith | tee /tmp/zenith-repo.txt
+          grep -E '^zenithw-linux$' /tmp/zenith-repo.txt
+          dnf -y --setopt=install_weak_deps=False install zenith
+          rpm -q --qf '%{NAME} %{VERSION}-%{RELEASE}\n' zenith | grep -E '^zenith 5\.1\.0-1$'
+          test -x /usr/bin/zenithw-desktop
+          ldd /usr/bin/zenithw-desktop | tee /tmp/zenith-ldd.txt
+          ! grep -F 'not found' /tmp/zenith-ldd.txt
