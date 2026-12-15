@@ -1,0 +1,49 @@
+/* Each palette supplies accessible foregrounds for its own surfaces. */
+:root[data-theme=mist], [data-palette=mist] {
+ --bg:#24242c;--panel:#2c2c36;--surface:#34343f;--raised:#424151;--muted:#c7c5d6;--text:#faf8ff;--accent:#c9bbff;--glow:#9383ca;--shade:#778498;
+}
+:root[data-theme=pumpkin], [data-palette=pumpkin] {
+ --bg:#181014;--panel:#25171b;--surface:#302024;--raised:#452a28;--muted:#e4c5b5;--text:#fff4e9;--accent:#ffa14f;--glow:#ec641e;--shade:#823dae;
+}
+:root[data-theme=christmas], [data-palette=christmas] {
+ --bg:#081b1a;--panel:#0f2826;--surface:#17332f;--raised:#254640;--muted:#bfdbd4;--text:#fffaf0;--accent:#ff9e9e;--glow:#ce334f;--shade:#24b887;
+}
+:root[data-theme=aurora], [data-palette=aurora] {
+ --bg:#08151e;--panel:#0e202e;--surface:#132d38;--raised:#1e414c;--muted:#bfdce0;--text:#edfffb;--accent:#6deac0;--glow:#14c590;--shade:#8356eb;
+}
+:root[data-theme=ocean], [data-palette=ocean] {
+ --bg:#071325;--panel:#0d1c35;--surface:#122748;--raised:#1d3c61;--muted:#b8d3eb;--text:#edf7ff;--accent:#72d6ff;--glow:#2688fa;--shade:#174bc5;
+}
+:root[data-theme=sakura], [data-palette=sakura] {
+ --bg:#211623;--panel:#301f32;--surface:#38273c;--raised:#50304a;--muted:#e0c3d9;--text:#fff7fd;--accent:#ffb6d4;--glow:#e983b4;--shade:#a87bed;
+}
+:root[data-theme=sunset], [data-palette=sunset] {
+ --bg:#20172b;--panel:#2b203b;--surface:#362849;--raised:#50385c;--muted:#e3cee6;--text:#fff6ef;--accent:#ffbb83;--glow:#ff904b;--shade:#e95587;
+}
+:root:is([data-theme=mist],[data-theme=pumpkin],[data-theme=christmas],[data-theme=aurora],[data-theme=ocean],[data-theme=sakura],[data-theme=sunset],[data-theme=witcher],[data-theme=cat],[data-theme=dog]) {
+ color-scheme:dark;--on-accent:#14141e;--line:#eee8ff26;--field-border:#ddd9ff75;--focus:#eee5ff;--shadow:#06061075;--error:#ffa8ad;
+}
+:root.special-theme body {background-image:radial-gradient(ellipse at 100% 0%,color-mix(in srgb,var(--glow) 22%,transparent),transparent 58%),radial-gradient(ellipse at 5% 100%,color-mix(in srgb,var(--shade) 19%,transparent),transparent 62%)}
+:root[data-theme=mist] body {background-image:linear-gradient(128deg,#303036 0%,#282830 45%,#393449 100%)}
+:root[data-theme=aurora] body {background-image:linear-gradient(128deg,transparent 15%,#42dda70e 29%,#42dda735 35%,#42dda710 42%,#765ff526 58%,transparent 75%),linear-gradient(175deg,#0d2b38,transparent 70%)}
+:root[data-theme=christmas] body {background-image:radial-gradient(ellipse at 90% 5%,#bd294f21,transparent 56%),linear-gradient(130deg,#184337,#081b1a 60%)}
+:root[data-theme=sunset] body {background-image:radial-gradient(ellipse at 86% 105%,#ff8b4850,#dc397429 29%,transparent 60%)}
+:root.special-theme .titlebar,:root.special-theme .statusbar {background-color:color-mix(in srgb,var(--bg) 72%,transparent)}
+:root.special-theme .theme-swatch {background:linear-gradient(125deg,var(--shade),var(--glow),var(--accent))}
+.theme-setting {display:grid;grid-template-columns:1fr auto;gap:12px}
+.theme-palette {grid-column:1/-1;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.theme-palette button {padding:3px;border-radius:10px;border:1px solid transparent;background:none;min-width:0}
+.theme-palette button[aria-pressed=true],.theme-palette button:hover {border-color:var(--accent)}
+.theme-palette i {display:block;height:34px;border-radius:7px;position:relative;background:linear-gradient(125deg,var(--shade),var(--bg) 52%,var(--glow));box-shadow:inset 0 0 0 1px #ffffff24}
+.theme-palette i::after {content:'';position:absolute;right:6px;bottom:6px;width:9px;height:9px;border-radius:50%;background:var(--accent)}
+.brand {position:relative}
+.brand .holiday {display:none;position:absolute;height:auto;stroke:none;pointer-events:none}
+[data-theme=christmas] .brand .hat {display:block;width:30px;left:-9px;top:-11px;transform:rotate(-22deg)}
+[data-theme=pumpkin] .brand .pumpkin {display:block;width:24px;left:-10px;bottom:-6px;transform:rotate(-13deg)}
+[data-theme=christmas] .titlebar {background-image:radial-gradient(circle at center,#fff9 1px,transparent 1.6px),radial-gradient(circle at center,#fff5 1px,transparent 1.7px);background-size:79px 47px,107px 32px;background-position:7px -12px,25px 22px}
+[data-theme=christmas] .empty-emblem::after {content:'❄';position:absolute;right:-15px;top:-24px;color:#efffff;font-size:31px;transform:rotate(15deg)}
+[data-theme=sakura] .empty-emblem::after {content:'✿';position:absolute;right:-14px;top:-22px;color:#ffb6d4;font-size:34px}
+[data-theme=pumpkin] .empty-emblem {transform:rotate(-7deg)}
+
+.special-theme .setting:has(#accentColor) {display:none}
+.theme-setting[hidden] {display:none}

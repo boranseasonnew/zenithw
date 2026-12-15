@@ -24,9 +24,17 @@ impl Tools {
         {
             return Err("Unknown tool.".into());
         }
-        let bundled = self.root.join("bin").join(name);
+        let mut bundled = self.root.join("bin").join(name);
+        if cfg!(target_os = "linux") {
+            let binary = name.trim_end_matches(".exe");
+            bundled = if matches!(binary, "ffmpeg" | "ffprobe" | "aria2c") {
+                Path::new("/usr/bin").join(binary)
+            } else {
+                self.root.join("bin").join(binary)
+            };
+        }
         let file = if name == "yt-dlp.exe" {
-            let file = self.data.join("engine").join(name);
+            let file = self.data.join("engine").join(bundled.file_name().unwrap());
             if !file.exists() {
                 fs::create_dir_all(file.parent().unwrap()).map_err(|e| e.to_string())?;
                 let staged = file.with_extension(format!("{}.tmp", Uuid::new_v4()));
@@ -37,6 +45,11 @@ impl Tools {
                         .create_new(true)
                         .open(&staged)?;
                     io::copy(&mut source, &mut output)?;
+                    #[cfg(unix)]
+                    {
+                        use std::os::unix::fs::PermissionsExt;
+                        output.set_permissions(fs::Permissions::from_mode(0o700))?;
+                    }
                     output.sync_all()?;
                     drop(output);
                     // A concurrent launch may have installed a newer engine.
@@ -559,7 +572,7 @@ mod tests {
             data: temp.path().join("data"),
         };
         fs::create_dir(tools.root.join("bin")).unwrap();
-        for name in ["ffmpeg.exe", "deno.exe"] {
+        for name in ["ffmpeg.exe", "deno.exe", "deno"] {
             fs::write(tools.root.join("bin").join(name), []).unwrap();
         }
         let mut settings = Settings::defaults();
@@ -599,7 +612,7 @@ mod tests {
             root: temp.path().into(),
             data: temp.path().join("data"),
         };
-        let bundle = tools.root.join("bin/yt-dlp.exe");
+        let bundle = tools.root.join(if cfg!(target_os="linux") {"bin/yt-dlp"} else {"bin/yt-dlp.exe"});
         fs::create_dir(bundle.parent().unwrap()).unwrap();
         fs::write(&bundle, "bundled").unwrap();
         let installed = tools.get("yt-dlp.exe").unwrap();

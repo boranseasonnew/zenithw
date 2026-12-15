@@ -1,0 +1,43 @@
+#studio-open {color:var(--accent);font-weight:650}
+#studio {width:min(650px,94vw);max-height:92vh;overflow:auto}
+.studio-modes,.studio-size,.studio-flow,.studio-canvas {display:flex;align-items:center;gap:12px}
+.studio-modes button {flex:1;display:flex;align-items:center;justify-content:center;gap:8px;padding:14px 4px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--text)}
+.studio-modes button[aria-pressed=true],#media-dialog .quality.selected {border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,var(--surface));color:var(--text);box-shadow:inset 0 0 0 1px var(--accent)}
+.studio-modes svg,.studio-flow svg {width:20px;height:20px;flex-shrink:0}
+.studio-canvas,.studio-flow {margin:20px 0;min-height:130px;justify-content:center;border:1px dashed var(--line);border-radius:16px;padding:14px}
+.studio-flow {background:linear-gradient(120deg,color-mix(in srgb,var(--accent) 12%,var(--panel)),var(--panel));gap:22px}
+.studio-canvas {flex-direction:column;background:repeating-conic-gradient(var(--surface) 0 25%,var(--raised) 0 50%) 0/20px 20px}
+.studio-canvas canvas {max-width:100%;object-fit:contain}
+.studio-size {flex-wrap:wrap}
+.studio-size label {display:grid;gap:5px;font-size:12px}
+.studio-size input {width:100px;padding:9px}
+#studio p,#studio-status {color:var(--muted);font-size:13px}
+#studio-status {display:block;overflow-wrap:anywhere;max-height:90px;overflow:auto;margin-top:12px}
+#job-list .job {animation:none;position:relative;border:1px solid var(--line);border-radius:16px;background:var(--surface);transition:border-color .18s}
+#job-list .job:hover,#job-list .job:focus-within {border-color:var(--field-border)}
+#job-list:not(.grid-view) .job {margin-bottom:10px;padding:12px 16px 12px 12px;gap:16px}
+#job-list:not(.grid-view) .job-cover {width:122px;height:78px;border-radius:10px;object-fit:cover}
+#job-list.grid-view .job-cover {aspect-ratio:16/9;height:auto;object-fit:cover}
+#job-list.grid-view .job-body {padding:15px}
+#job-list .job-state {border-radius:20px;padding:5px 10px;font-size:11px;backdrop-filter:blur(8px)}
+#job-list .job-meta {font-size:11px;color:var(--muted);letter-spacing:.2px;margin-bottom:4px}
+#job-list .job h3 {font-size:15px;margin:0 0 6px;line-height:1.35}
+#job-list .job .detail {font-size:12px;line-height:1.45;margin:4px 0 0}
+#job-list .job:not(.active) .progress {display:none}
+#job-list .finished .detail::before {content:'✓ ';color:var(--accent);font-weight:700}
+#job-list .job-actions button {background:var(--raised);color:var(--text);border-radius:50%;display:grid;place-items:center;width:34px;height:34px}
+#job-list .job-actions button:hover {background:var(--accent);color:var(--on-accent)}
+#job-list progress {height:6px;border-radius:8px}
+#job-list progress::-webkit-progress-value {background:linear-gradient(90deg,var(--accent),color-mix(in srgb,var(--accent),white 38%))}
+#media-dialog #destination {min-width:0}
+#media-folder {overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(prefers-reduced-motion:no-preference){
+  :root:not(.reduced-motion) #media-dialog[open] .media-head {animation:studio-rise .28s ease-out}
+  :root:not(.reduced-motion) #media-dialog[open] .quality {animation:studio-rise .26s .06s backwards}
+  :root:not(.reduced-motion) #job-list .just-started {animation:studio-rise .35s ease-out,studio-flash 1.4s ease-out}
+  :root:not(.reduced-motion) #download:disabled svg {animation:studio-drop .85s infinite}
+}
+@keyframes studio-rise {from{opacity:0;transform:translateY(10px) scale(.98)}}
+@keyframes studio-flash {from{border-color:var(--accent);box-shadow:inset 4px 0 var(--accent)}}
+@keyframes studio-drop {50%{transform:translateY(4px);opacity:.5}}
+@media(max-width:930px){#command-note{display:none}.command-caption>div{gap:12px;flex-wrap:wrap}#job-list:not(.grid-view) .job-cover{width:88px;height:65px}}

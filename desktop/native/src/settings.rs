@@ -342,9 +342,9 @@ pub fn load(data: &Path) -> Result<Settings> {
     let language = locale
         .split(['-', '_', '.'])
         .next()
-        .filter(|value| ["tr", "ru", "de"].contains(value))
+        .filter(|value| ["tr", "ru", "de", "fr", "ja", "vi", "zh", "es", "az", "hi", "pt"].contains(value))
         .unwrap_or("en");
-    settings.set("language", json!(language));
+    settings.set("language", json!(if language == "pt" { "pt-BR" } else { language }));
     let saved = data.join("settings.json");
     let Ok(mut saved) = read_json(&saved, 65536) else {
         return Ok(settings);

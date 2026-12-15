@@ -255,7 +255,9 @@ Dosya bulunamadı.|File not found.|Файл не найден.|Datei nicht gefun
 const uiCopy = new Map(copyRows.trim().split('\n').map(row=>{const a=row.split('|');return [a[0],a];}));
 for(const a of Object.values(words)) if(!uiCopy.has(a[0]))uiCopy.set(a[0],a);
 const originalText=new WeakMap(),originalAttrs=new WeakMap();
-function localText(source,language='tr',fallback=source){const a=uiCopy.get(source);return a?.[Math.max(0,['tr','en','ru','de'].indexOf(language))]||fallback;}
+function localText(source,language='tr',fallback=source){const a=uiCopy.get(source);
+ if(translations[language])return translations[language][a?.[1]||fallback]||a?.[1]||fallback;
+ return a?.[Math.max(0,['tr','en','ru','de'].indexOf(language))]||fallback;}
 function localizeUi(root,language='tr'){
  const walk=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
  for(let node;node=walk.nextNode();){

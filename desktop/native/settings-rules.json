@@ -4,7 +4,15 @@
       "tr",
       "en",
       "ru",
-      "de"
+      "de",
+      "fr",
+      "ja",
+      "vi",
+      "zh",
+      "es",
+      "az",
+      "hi",
+      "pt-BR"
     ],
     "ipMode": [
       "auto",
@@ -83,7 +91,17 @@
       "dark",
       "light",
       "system",
-      "neon"
+      "neon",
+      "mist",
+      "pumpkin",
+      "christmas",
+      "aurora",
+      "ocean",
+      "sakura",
+      "witcher",
+      "cat",
+      "dog",
+      "sunset"
     ],
     "accentColor": [
       "rose",
