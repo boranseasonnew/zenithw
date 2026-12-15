@@ -4,7 +4,7 @@
 
 ZenithW’nin yerel medya uygulaması. Windows x64 ve ARM64 ile Linux x64 için paketleme hedefleri bulunur. Video ve ses indirme, playlist seçimi, format/kalite tercihleri ve kalıcı geçmiş tek çalışma alanında toplanır. İndirmeler bilgisayarının bağlantısını kullanır; kaynak sitelerin erişim, oturum ve codec kısıtlamaları geçerlidir.
 
-Web 17.4 ve masaüstü 5.1.0 ayrı yayın sürümleridir.
+Web 18.0 ve masaüstü 5.1.0 ayrı yayın sürümleridir.
 
 [Windows ve Linux yayınları](https://github.com/boranseasonnew/zenithw/releases) · [Ana proje](../README.tr.md) · [Hata bildir](https://github.com/boranseasonnew/zenithw/issues)
 

@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="https://zenithw.space"><img src="assets/web-v17.4.svg" width="116" height="24" alt="ZenithW Web v17.4"></a>
+  <a href="https://zenithw.space"><img src="assets/web-v18.0.svg" width="116" height="24" alt="ZenithW Web v18.0"></a>
   <a href="https://zenithw.space/ru/downloads#windows"><img src="assets/windows-v5.1.0.svg" width="142" height="24" alt="ZenithW Windows v5.1.0"></a>
   <a href="https://zenithw.space/ru/downloads#linux"><img src="assets/linux-v5.1.0.svg" width="120" height="24" alt="ZenithW Linux v5.1.0"></a>
   <a href="https://zenithw.space/ru/downloads#android"><img src="https://img.shields.io/badge/Android-v3.1.2-eac994" height="24" alt="Android v3.1.2"></a>
@@ -65,17 +65,17 @@ docker compose up -d --build
 
 Откройте `http://localhost:8080` в браузере:
 
-## Что нового в веб-версии 17.4
+## Что нового в веб-версии 18.0
 
-ZenithW теперь работает в Linux. На сайте появился знакомый по странице обновлений тёплый чёрный фон с кремовыми заголовками.
+В ZenithW Web 18.0 можно добавить файлы в очередь, задать размер видео и проверить параметры медиа до обработки.
 
-Amber теперь включена по умолчанию. Настройки больше не открывают вкладку видео. Мы упростили страницы о проекте, авторских правах и истории, исправили повторную загрузку и сделали выбор файлов заметнее. В плеере вокал и музыка выделены разными цветами. С испанским, азербайджанским, хинди и бразильским португальским стало 12 языков.
+В разделе пакетной обработки Convert выберите WebM, MP4 или WAV. Файлы обрабатываются по очереди на устройстве. Если видео превышает заданный размер, ZenithW повторяет попытку один раз с меньшим битрейтом. Каждый результат можно скачать отдельно.
 
 - **[Android 3.1.2](https://zenithw.space/ru/downloads#android)** Тип, формат и качество собраны вместе. Предпросмотр используется повторно. При ошибке сохранения локальный файл остаётся на устройстве. У Remux и конвертации отдельные панели. Меняйте размер изображений и сохраняйте в PNG, JPEG или WebP.
 - **[Windows 5.1.0](https://zenithw.space/ru/downloads#windows)** Предпросмотр и выбор качества теперь в одном окне. Обновлены загрузки и история. Добавлены десять тем, включая иллюстрированные Pumpkin, Christmas, Witcher, Cat и Dog. Встроены Remux, Convert и Image Separator с размерами до нужных вам значений, например 3000 × 3000. Доступны MSI для x64 и ARM64.
 - **[Linux 5.1.0](https://zenithw.space/ru/downloads#linux)** Вышла первая версия для Linux x86_64. Для Ubuntu и Debian выберите DEB, для Fedora — RPM. Подробности на странице загрузок.
 
-[Amber и поддержка Linux · 17.4](https://zenithw.space/ru/updates)
+[Пакетная конвертация и сжатие видео · 18.0](https://zenithw.space/ru/updates)
 
 Для Windows и Linux доступна версия 5.1.0 настольного приложения. Веб-приложение и Android используют отдельную нумерацию версий.
 

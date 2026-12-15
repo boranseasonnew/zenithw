@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="https://zenithw.space/hi/"><img src="assets/web-v17.4.svg" width="116" height="24" alt="ZenithW Web v17.4"></a>
+  <a href="https://zenithw.space/hi/"><img src="assets/web-v18.0.svg" width="116" height="24" alt="ZenithW Web v18.0"></a>
   <a href="https://zenithw.space/hi/downloads#windows"><img src="assets/windows-v5.1.0.svg" width="142" height="24" alt="ZenithW Windows v5.1.0"></a>
   <a href="https://zenithw.space/hi/downloads#linux"><img src="assets/linux-v5.1.0.svg" width="120" height="24" alt="ZenithW Linux v5.1.0"></a>
   <a href="https://zenithw.space/hi/downloads#android"><img src="https://img.shields.io/badge/Android-v3.1.2-eac994" height="24" alt="Android v3.1.2"></a>
@@ -63,17 +63,17 @@ docker compose up -d --build
 
 अपने ब्राउज़र में `http://localhost:8080` खोलें।
 
-## वेब संस्करण 17.4 में नया क्या है?
+## वेब संस्करण 18.0 में नया क्या है?
 
-ZenithW अब Linux पर भी चलता है। अपडेट पेज की हल्की गर्म रंगत वाली काली पृष्ठभूमि और क्रीम रंग के शीर्षक अब वेब ऐप में भी दिखते हैं।
+ZenithW Web 18.0 में फ़ाइलों को कतार में लगाएँ, वीडियो का लक्ष्य आकार तय करें और प्रोसेसिंग से पहले मीडिया की जानकारी देखें।
 
-Amber अब डिफ़ॉल्ट थीम है। सेटिंग्स खोलने पर अब सीधे वीडियो सेक्शन नहीं खुलता। हमने परिचय, कॉपीराइट सूचनाओं और इतिहास को पढ़ना आसान बनाया है और बार-बार डाउनलोड होने की समस्या ठीक की है। Convert, Remux और तस्वीरों वाले टूल में अब पहले फ़ाइल चुनी जाती है। ऑडियो प्लेयर में आवाज़ और संगीत के लिए अलग-अलग रंग हैं। स्पेनिश, अज़रबैजानी, हिन्दी और ब्राज़ीलियाई पुर्तगाली जुड़ने से अब कुल 12 भाषाएँ उपलब्ध हैं।
+Convert के बैच सेक्शन में WebM, MP4 या WAV चुनें। फ़ाइलें आपके डिवाइस पर एक-एक करके प्रोसेस होती हैं। अगर वीडियो लक्ष्य से बड़ा हो तो ZenithW कम बिटरेट पर एक बार फिर कोशिश करता है। हर सफल परिणाम अलग से डाउनलोड करें।
 
 - **[Android 3.1.2](https://zenithw.space/hi/downloads#android)** डाउनलोड पैनल में मीडिया का प्रकार, फ़ॉर्मैट और गुणवत्ता एक साथ चुन सकते हैं। डाउनलोड के लिए पहले से बने प्रीव्यू दोबारा इस्तेमाल होते हैं। अगर फ़ाइल सेव नहीं हो पाती, तो उसकी स्थानीय कॉपी बनी रहती है। Remux और Convert के अलग-अलग पैनल हैं। फ़ोन पर तस्वीरों का आकार बदलें और उन्हें PNG, JPEG या WebP में सेव करें।
 - **[Windows 5.1.0](https://zenithw.space/hi/downloads#windows)** एक ही विंडो में मीडिया का प्रीव्यू देखें और गुणवत्ता चुनें। डाउनलोड और इतिहास का लेआउट बदल गया है। दस थीम उपलब्ध हैं जिनमें Mist, Aurora, Ocean, Sakura, Sunset और चित्रों वाली Pumpkin, Christmas, Witcher, Cat और Dog शामिल हैं। ऐप में Remux, Convert और Image Separator मौजूद हैं। आप 3000 × 3000 जैसे आकार भी सेट कर सकते हैं। MSI इंस्टॉलर x64 और ARM64 पर काम करते हैं।
 - **[Linux 5.1.0](https://zenithw.space/hi/downloads#linux)** Linux के लिए हमारा पहला संस्करण आ गया है। x86_64 सिस्टम पर Ubuntu या Debian के लिए DEB और Fedora के लिए RPM चुनें। डाउनलोड पेज पर समर्थित डिस्ट्रीब्यूशन और हर प्लेटफ़ॉर्म के इंस्टॉलर की सूची है।
 
-[Amber और Linux का समर्थन · 17.4](https://zenithw.space/hi/updates)
+[एक साथ कई फ़ाइलों का रूपांतरण और वीडियो संपीड़न · 18.0](https://zenithw.space/hi/updates)
 
 Windows और Linux के लिए डेस्कटॉप संस्करण 5.1.0 है। वेब और Android ऐप के संस्करण नंबर अलग हैं।
 

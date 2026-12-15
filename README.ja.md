@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="https://zenithw.space"><img src="assets/web-v17.4.svg" width="116" height="24" alt="ZenithW Web v17.4"></a>
+  <a href="https://zenithw.space"><img src="assets/web-v18.0.svg" width="116" height="24" alt="ZenithW Web v18.0"></a>
   <a href="https://zenithw.space/ja/downloads#windows"><img src="assets/windows-v5.1.0.svg" width="142" height="24" alt="ZenithW Windows v5.1.0"></a>
   <a href="https://zenithw.space/ja/downloads#linux"><img src="assets/linux-v5.1.0.svg" width="120" height="24" alt="ZenithW Linux v5.1.0"></a>
   <a href="https://zenithw.space/ja/downloads#android"><img src="https://img.shields.io/badge/Android-v3.1.2-eac994" height="24" alt="Android v3.1.2"></a>
@@ -65,17 +65,17 @@ docker compose up -d --build
 
 ブラウザで `http://localhost:8080` を開きます：
 
-## Web 17.4 の更新内容
+## Web 18.0 の更新内容
 
-ZenithW が Linux に対応しました。ウェブ版には更新ページの温かみのある黒い背景とクリーム色の見出しを取り入れました。
+ZenithW Web 18.0 ではファイルをキューに追加し、動画の目標サイズを指定して、処理前にメディア情報を確認できます。
 
-標準テーマは Amber です。設定を開いても動画タブに移動しません。概要、著作権、履歴の表示を整理し、再ダウンロードを修正しました。変換、再多重化、画像処理でファイルを選びやすくしました。プレーヤーは歌声と伴奏を色で区別します。スペイン語、アゼルバイジャン語、ヒンディー語、ブラジルポルトガル語を加え、全12言語に対応しました。
+Convert の一括処理で WebM、MP4、WAV を選ぶと、端末内で順番に処理します。動画が目標サイズを超えた場合はビットレートを下げて一度だけ再試行します。処理済みのファイルは個別にダウンロードできます。
 
 - **[Android 3.1.2](https://zenithw.space/ja/downloads#android)** 種類、形式、画質をまとめて表示します。プレビューを再利用し、保存に失敗しても元のファイルは残ります。Remux と Convert は別々のパネルになりました。画像のサイズを変更して PNG、JPEG、WebP で保存できます。
 - **[Windows 5.1.0](https://zenithw.space/ja/downloads#windows)** プレビューと画質選択を一つの画面にまとめ、ダウンロードと履歴を刷新しました。イラスト付きの Pumpkin、Christmas、Witcher、Cat、Dog を含む10テーマを追加。Remux、Convert、Image Separator を搭載し、3000 × 3000 のカバーも作れます。x64 と ARM64 用の MSI を用意しました。
 - **[Linux 5.1.0](https://zenithw.space/ja/downloads#linux)** 初の Linux x86_64 版です。Ubuntu と Debian は DEB、Fedora は RPM を選択してください。詳細はダウンロードページにあります。
 
-[Amber と Linux 対応 · 17.4](https://zenithw.space/ja/updates)
+[一括変換と動画圧縮 · 18.0](https://zenithw.space/ja/updates)
 
 Windows 版と Linux 版は共通のデスクトップ版 5.1.0 です。Web 版と Android 版にはそれぞれ独自のバージョン番号があります。
 

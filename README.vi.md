@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="https://zenithw.space"><img src="assets/web-v17.4.svg" width="116" height="24" alt="ZenithW Web v17.4"></a>
+  <a href="https://zenithw.space"><img src="assets/web-v18.0.svg" width="116" height="24" alt="ZenithW Web v18.0"></a>
   <a href="https://zenithw.space/vi/downloads#windows"><img src="assets/windows-v5.1.0.svg" width="142" height="24" alt="ZenithW Windows v5.1.0"></a>
   <a href="https://zenithw.space/vi/downloads#linux"><img src="assets/linux-v5.1.0.svg" width="120" height="24" alt="ZenithW Linux v5.1.0"></a>
   <a href="https://zenithw.space/vi/downloads#android"><img src="https://img.shields.io/badge/Android-v3.1.2-eac994" height="24" alt="Android v3.1.2"></a>
@@ -65,17 +65,17 @@ docker compose up -d --build
 
 Mở `http://localhost:8080` trong trình duyệt:
 
-## Có gì mới trong web 17.4
+## Có gì mới trong web 18.0
 
-ZenithW đã có trên Linux. Nền đen ấm và tiêu đề màu kem từ trang cập nhật nay xuất hiện trên toàn trang web.
+ZenithW Web 18.0 cho phép xếp tệp vào hàng đợi, đặt dung lượng mục tiêu cho video và xem thông tin trước khi xử lý.
 
-Amber là giao diện mặc định. Cài đặt không còn tự chuyển sang Video. Các trang giới thiệu, bản quyền và lịch sử gọn hơn. Lỗi tải lại đã được sửa. Việc chọn tệp để chuyển đổi, đóng gói lại và xử lý ảnh dễ hơn. Trình phát dùng màu riêng cho giọng hát và nhạc. Tiếng Tây Ban Nha, Azerbaijan, Hindi và Bồ Đào Nha Brazil nâng tổng số lên 12 ngôn ngữ.
+Chọn WebM, MP4 hoặc WAV trong mục chuyển đổi hàng loạt của Convert. Từng tệp được xử lý trên thiết bị. Nếu video vượt mục tiêu, ZenithW thử lại một lần với tốc độ bit thấp hơn. Bạn có thể tải riêng từng kết quả.
 
 - **[Android 3.1.2](https://zenithw.space/vi/downloads#android)** Loại tệp, định dạng và chất lượng nằm cùng chỗ. Ứng dụng dùng lại bản xem trước và giữ tệp gốc nếu lưu thất bại. Remux và Convert có bảng riêng. Có thể đổi kích thước ảnh và lưu thành PNG, JPEG hoặc WebP.
 - **[Windows 5.1.0](https://zenithw.space/vi/downloads#windows)** Xem trước và chọn chất lượng trong cùng cửa sổ. Danh sách tải xuống và lịch sử có bố cục mới. Có mười chủ đề, gồm năm chủ đề minh họa Pumpkin, Christmas, Witcher, Cat và Dog. Remux, Convert và Image Separator hỗ trợ tạo ảnh bìa 3000 × 3000. Có bộ cài MSI cho x64 và ARM64.
 - **[Linux 5.1.0](https://zenithw.space/vi/downloads#linux)** Phiên bản Linux x86_64 đầu tiên đã có mặt. Chọn DEB cho Ubuntu hoặc Debian và RPM cho Fedora. Xem chi tiết trên trang tải xuống.
 
-[Amber và hỗ trợ Linux · 17.4](https://zenithw.space/vi/updates)
+[Chuyển đổi hàng loạt và nén video · 18.0](https://zenithw.space/vi/updates)
 
 Windows và Linux dùng chung phiên bản 5.1.0 của ứng dụng máy tính. Bản web và Android có số phiên bản riêng.
 

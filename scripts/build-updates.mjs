@@ -6,21 +6,24 @@ import {rows as v161Rows} from './v161-release-copy.mjs';
 import {rows as v17Rows} from './v17-release-copy.mjs';
 import {rows as v172Rows} from './v172-release-copy.mjs';
 import {rows as v173Rows} from './v173-release-copy.mjs';
-import {notes} from './v174-release-copy.mjs';
+import {notes as notes180} from './v180-release-copy.mjs';
+import {notes as notes174} from './v174-release-copy.mjs';
 const rows=[...v16Rows,...v161Rows,...v17Rows,...v172Rows,...v173Rows];
 const langs=['tr','en','de','fr','ru','vi','zh','ja'];
 for(let i=0;i<langs.length;i++){const p=new URL('../frontend/locales/'+langs[i]+'.json',import.meta.url),catalog=JSON.parse(readFileSync(p,'utf8'));for(const row of rows){if(row.length!==8)throw Error('Incomplete release translation');catalog[row[0]]=row[i];catalog[row[1]]=row[i];}writeFileSync(p,JSON.stringify(catalog,null,2)+'\n','utf8');}
 
-for (const [language, copy] of Object.entries(notes)) {
-  const path = new URL('../frontend/locales/' + language + '.json', import.meta.url);
-  const catalog = JSON.parse(readFileSync(path, 'utf8'));
-  if (copy.length !== notes.tr.length) throw Error('Missing release copy for ' + language);
-  for (const platform of ['Android 3.1.2','Windows 5.1.0','Linux 5.1.0']) catalog[platform] = platform;
-  copy.forEach((value, index) => {
-    catalog[notes.tr[index]] = value;
-    catalog[notes.en[index]] = value;
-  });
-  writeFileSync(path, JSON.stringify(catalog, null, 2) + '\n', 'utf8');
+for (const notes of [notes174, notes180]) {
+  for (const [language, copy] of Object.entries(notes)) {
+    const path = new URL('../frontend/locales/' + language + '.json', import.meta.url);
+    const catalog = JSON.parse(readFileSync(path, 'utf8'));
+    if (copy.length !== notes.tr.length) throw Error('Missing release copy for ' + language);
+    for (const platform of ['Android 3.1.2','Windows 5.1.0','Linux 5.1.0']) catalog[platform] = platform;
+    copy.forEach((value, index) => {
+      catalog[notes.tr[index]] = value;
+      catalog[notes.en[index]] = value;
+    });
+    writeFileSync(path, JSON.stringify(catalog, null, 2) + '\n', 'utf8');
+  }
 }
 
 const root = new URL('../frontend/', import.meta.url);

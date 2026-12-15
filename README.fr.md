@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="https://zenithw.space"><img src="assets/web-v17.4.svg" width="116" height="24" alt="ZenithW Web v17.4"></a>
+  <a href="https://zenithw.space"><img src="assets/web-v18.0.svg" width="116" height="24" alt="ZenithW Web v18.0"></a>
   <a href="https://zenithw.space/fr/downloads#windows"><img src="assets/windows-v5.1.0.svg" width="142" height="24" alt="ZenithW Windows v5.1.0"></a>
   <a href="https://zenithw.space/fr/downloads#linux"><img src="assets/linux-v5.1.0.svg" width="120" height="24" alt="ZenithW Linux v5.1.0"></a>
   <a href="https://zenithw.space/fr/downloads#android"><img src="https://img.shields.io/badge/Android-v3.1.2-eac994" height="24" alt="Android v3.1.2"></a>
@@ -65,17 +65,17 @@ docker compose up -d --build
 
 Ouvrez `http://localhost:8080` dans votre navigateur :
 
-## Nouveautés du Web 17.4
+## Nouveautés du Web 18.0
 
-ZenithW arrive sur Linux. Le site reprend le fond noir chaud et les titres crème de la page des mises à jour.
+Avec ZenithW Web 18.0, mettez vos fichiers en file d’attente, fixez une taille cible pour vos vidéos et consultez leurs caractéristiques avant le traitement.
 
-Amber devient le thème par défaut. Les réglages ne basculent plus vers Vidéo. Les pages À propos, droits d’auteur et historique sont plus lisibles. Le téléchargement depuis l’historique fonctionne à nouveau. La sélection des fichiers est plus directe pour la conversion, le remux et les images. Le lecteur distingue voix et musique par couleur. L’espagnol, l’azéri, le hindi et le portugais du Brésil portent le total à douze langues.
+Choisissez WebM, MP4 ou WAV dans la section de traitement par lot de Convert. Les fichiers sont traités un par un sur votre appareil. Si une vidéo dépasse la taille cible, ZenithW réessaie une fois avec un débit inférieur. Téléchargez chaque résultat séparément.
 
 - **[Android 3.1.2](https://zenithw.space/fr/downloads#android)** Type, format et qualité sont regroupés. Les aperçus sont réutilisés et un échec de sauvegarde conserve le fichier local. Remux et Conversion ont chacun leur panneau. Redimensionnez les images en PNG, JPEG ou WebP.
 - **[Windows 5.1.0](https://zenithw.space/fr/downloads#windows)** Aperçu et qualité partagent une fenêtre. Téléchargements et historique ont été revus. Dix thèmes arrivent, dont Pumpkin, Christmas, Witcher, Cat et Dog illustrés. Remux, Convert et Image Separator permettent aussi de créer une pochette de 3000 × 3000. Les installateurs MSI couvrent x64 et ARM64.
 - **[Linux 5.1.0](https://zenithw.space/fr/downloads#linux)** Voici notre première version Linux x86_64. Choisissez DEB pour Ubuntu ou Debian et RPM pour Fedora. Les distributions sont détaillées sur la page de téléchargement.
 
-[Amber et prise en charge de Linux · 17.4](https://zenithw.space/fr/updates)
+[Conversion par lot et compression vidéo · 18.0](https://zenithw.space/fr/updates)
 
 Windows et Linux partagent la version 5.1.0 de l’application de bureau. Les versions web et Android ont leur propre numérotation.
 

@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="https://zenithw.space/az/"><img src="assets/web-v17.4.svg" width="116" height="24" alt="ZenithW Web v17.4"></a>
+  <a href="https://zenithw.space/az/"><img src="assets/web-v18.0.svg" width="116" height="24" alt="ZenithW Web v18.0"></a>
   <a href="https://zenithw.space/az/downloads#windows"><img src="assets/windows-v5.1.0.svg" width="142" height="24" alt="ZenithW Windows v5.1.0"></a>
   <a href="https://zenithw.space/az/downloads#linux"><img src="assets/linux-v5.1.0.svg" width="120" height="24" alt="ZenithW Linux v5.1.0"></a>
   <a href="https://zenithw.space/az/downloads#android"><img src="https://img.shields.io/badge/Android-v3.1.2-eac994" height="24" alt="Android v3.1.2"></a>
@@ -63,17 +63,17 @@ docker compose up -d --build
 
 Brauzerində `http://localhost:8080` ünvanını aç.
 
-## Veb versiyası 17.4-də nə yenidir?
+## Veb versiyası 18.0-də nə yenidir?
 
-ZenithW artıq Linux-da da işləyir. Yeniliklər səhifəsindəki isti çalarlı qara fon və krem rəngli başlıqlar indi veb tətbiqində də var.
+ZenithW Web 18.0 ilə faylları növbəyə əlavə edə, videolar üçün hədəf ölçü seçə və emaldan əvvəl media məlumatlarına baxa bilərsən.
 
-Amber artıq standart mövzudur. Parametrlər açılarkən avtomatik olaraq Video bölməsinə keçid baş vermir. Haqqında, müəllif hüquqları bildirişləri və tarixçə bölmələrini sadələşdirdik, təkrar yükləmə problemini aradan qaldırdıq. Convert, Remux və şəkil alətində ilk addım fayl seçimidir. Pleyerdə vokal və musiqi fərqli rənglərlə göstərilir. Azərbaycan, ispan, hindi və Braziliya portuqalcasının əlavə olunması ilə dillərin sayı 12-yə çatdı.
+Convert bölməsində toplu emal üçün WebM, MP4 və ya WAV seç. Fayllar cihazında növbə ilə emal edilir. Video hədəf ölçünü keçərsə, ZenithW daha aşağı bit sürəti ilə bir dəfə də cəhd edir. Hər nəticəni ayrıca yüklə.
 
 - **[Android 3.1.2](https://zenithw.space/az/downloads#android)** Yükləmə panelində media növü, format və keyfiyyət bir yerdədir. Yükləmələrdə əvvəlki önizləmələrdən istifadə olunur. Saxlama alınmasa, yerli fayl qorunur. Remux və Convert üçün ayrı panellər var. Telefonunda şəkillərin ölçüsünü dəyişib onları PNG, JPEG və ya WebP formatında saxla.
 - **[Windows 5.1.0](https://zenithw.space/az/downloads#windows)** Eyni pəncərədə mediaya əvvəlcədən bax və keyfiyyəti seç. Yükləmələr və Tarixçə bölmələrinin görünüşü yeniləndi. On mövzu var — Mist, Aurora, Ocean, Sakura, Sunset və illüstrasiyalı Pumpkin, Christmas, Witcher, Cat və Dog. Remux, Convert və Image Separator tətbiqə daxildir. 3000 × 3000 kimi fərdi ölçülər seçmək mümkündür. MSI quraşdırıcıları x64 və ARM64 arxitekturalarını dəstəkləyir.
 - **[Linux 5.1.0](https://zenithw.space/az/downloads#linux)** Linux üçün ilk buraxılışımız hazırdır. x86_64 sistemlərində Ubuntu və Debian üçün DEB, Fedora üçün RPM seç. Dəstəklənən distributivlər və hər platforma üçün quraşdırıcılar yükləmələr səhifəsində göstərilir.
 
-[Amber və Linux dəstəyi · 17.4](https://zenithw.space/az/updates)
+[Toplu çevirmə və video sıxma · 18.0](https://zenithw.space/az/updates)
 
 Windows və Linux üçün masaüstü versiyası eynidir — 5.1.0. Veb və Android tətbiqlərinin versiya nömrələri ayrıdır.
 

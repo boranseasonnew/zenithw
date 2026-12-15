@@ -38,8 +38,45 @@ const UPDATE_V17_2 = {
   "outroEn": "Thanks for the feedback. This release also includes related refinements to keep supported-platform names and interface guidance consistent."
 };
 const LATEST_UPDATE = {
-  "ver": "v17.4",
+  "ver": "v18.0",
   "latest": true,
+  "dateTr": "16 Aralık 2026",
+  "dateEn": "December 16, 2026",
+  "cover": null,
+  "titleTr": "Toplu dönüşüm ve video sıkıştırma",
+  "titleEn": "Batch conversion and video compression",
+  "introTr": [
+    "ZenithW Web 18.0 ile dosyalarını sıraya alabilir, videolar için bir hedef boyut belirleyebilir ve işlemden önce medya bilgilerini görebilirsin."
+  ],
+  "introEn": [
+    "ZenithW Web 18.0 lets you queue files, set a target size for videos and inspect media before processing."
+  ],
+  "sections": [
+    {
+      "hTr": "Dönüştürmeden önce dosyanı incele",
+      "hEn": "Inspect files before converting",
+      "pTr": "Dönüştür ve Remux ekranlarında codec, çözünürlük, kare hızı, bit hızı ve ses kanallarını gör. Desteklenen dosyaları yeniden seçmeden araçlar arasında aç. Çıktı boyutu tahmini, biçime ve içeriğe göre değişebilir.",
+      "pEn": "Check codecs, resolution, frame rate, bitrate and audio channels in Convert and Remux. Open supported files in another tool without selecting them again. Output size estimates vary by format and content."
+    },
+    {
+      "hTr": "Tek seferde 20 dosyaya kadar",
+      "hEn": "Up to 20 files in a queue",
+      "pTr": "Dönüştür ekranındaki toplu işlem bölümünde WebM, MP4 veya WAV seç. Dosyalar sırayla cihazında işlenir. Video hedefi aşılırsa daha düşük bit hızıyla bir kez daha denenir. Başarılı çıktıları ayrı ayrı indirebilirsin.",
+      "pEn": "Choose WebM, MP4 or WAV in the batch section of Convert. Files run one at a time on your device. If a video exceeds its target size, ZenithW retries once at a lower bitrate. Download each successful result separately."
+    },
+    {
+      "hTr": "Ses ve geçmiş üzerinde daha fazla kontrol",
+      "hEn": "More control over audio and history",
+      "pTr": "Ses ayırıcıda vokal ve müziğin sesini ayrı ayarla, dalga formunu 2× veya 4× büyüt. Geçmişte tarihe göre gruplanan kayıtları ara, favorilere ekle veya tek tek sil. Amber renklerini yumuşattık, Hakkında sayfasını sadeleştirdik ve telif bildirimine bölüm bağlantıları ekledik.",
+      "pEn": "Adjust voice and music levels independently and zoom into waveforms at 2× or 4×. Search your date-grouped history, mark favorites or delete individual entries. Amber has softer colors, About is simpler and copyright notices have section links."
+    }
+  ],
+  "outroTr": "Yerel toplu işlem dosya başına masaüstünde 64 MiB, mobil veya düşük bellekli cihazlarda 24 MiB ve 30 dakika ile sınırlı. Codec desteği tarayıcıya bağlı. Başarısız toplu işlemlerde dosyalar sunucuya gönderilmez.",
+  "outroEn": "Local batches allow 64 MiB per file on desktop or 24 MiB on mobile and low-memory devices, up to 30 minutes each. Codec support depends on your browser. Failed batch jobs never upload files to a server."
+};
+const UPDATE_V17_4 = {
+  "ver": "v17.4",
+  "latest": false,
   "dateTr": "15 Aralık 2026",
   "dateEn": "December 15, 2026",
   "cover": null,
@@ -725,8 +762,8 @@ sections:[
 outroTr:'Kısacası v14.1, yönetilen bir platformun rahatlığından kendi sunucumuzun kontrolüne geçiş sürümü. Daha fazla görünürlük ve özgürlük kazandık; karşılığında bakım, maliyet ve erişilebilirlik sorumluluğunu da üstlendik.',
 outroEn:'In short, v14.1 moves ZenithW from the convenience of a managed platform to the control of its own server. We gained visibility and freedom while taking on maintenance, cost, and availability responsibilities.'
 };
-const UPDATE_VERSIONS=['v17.4', 'v17.3', 'v17.2', 'v17.1', 'v17.0', 'v16.1', 'v16.0', 'v15.9', 'v15.8', 'v15.7', 'v15.6', 'v15.5', 'v15.4', 'v15.3', 'v15.2', 'v15.1', 'v15.0', 'v14.4', 'v14.3', 'v14.2', 'v14.1', 'v14.0', 'v13.8', 'v13.7', 'v13.6', 'v13.5', 'v13.4', 'v13.3', 'v13.2', 'v13.1', 'v13.0', 'v12.9', 'v12.8', 'v12.7', 'v12.6', 'v12.5', 'v12.4', 'v12.3', 'v12.2', 'v12.1', 'v12.0', 'v11.7', 'v11.6', 'v11.5', 'v11.4', 'v11.3', 'v11.2', 'v11.1', 'v11.0', 'v10.9', 'v10.8', 'v10.7', 'v10.6', 'v10.5', 'v10.4', 'v10.3', 'v10.2', 'v10.1', 'v10.0', 'v9.0', 'v8.1', 'v8.0', 'v7.3', 'v7.2', 'v7.1', 'v7.0', 'v6.1', 'v6.0', 'v5.6', 'v5.5', 'v5.4', 'v5.3', 'v5.2', 'v5.1', 'v5.0', 'v4.0'];
-const CURRENT_RELEASES=[LATEST_UPDATE,UPDATE_V17_3,UPDATE_V17_2,UPDATE_V17_1,UPDATE_V17_0,UPDATE_V16_1,UPDATE_V16_0,UPDATE_V15_9,UPDATE_V15_8,UPDATE_V15_7,UPDATE_V15_6,UPDATE_V15_5,UPDATE_V15_4,UPDATE_V15_3,UPDATE_V15_2,UPDATE_V15_1,UPDATE_V15_0,UPDATE_V14_4,UPDATE_V14_3,UPDATE_V14_2,UPDATE_V14_1];
+const UPDATE_VERSIONS=['v18.0', 'v17.4', 'v17.3', 'v17.2', 'v17.1', 'v17.0', 'v16.1', 'v16.0', 'v15.9', 'v15.8', 'v15.7', 'v15.6', 'v15.5', 'v15.4', 'v15.3', 'v15.2', 'v15.1', 'v15.0', 'v14.4', 'v14.3', 'v14.2', 'v14.1', 'v14.0', 'v13.8', 'v13.7', 'v13.6', 'v13.5', 'v13.4', 'v13.3', 'v13.2', 'v13.1', 'v13.0', 'v12.9', 'v12.8', 'v12.7', 'v12.6', 'v12.5', 'v12.4', 'v12.3', 'v12.2', 'v12.1', 'v12.0', 'v11.7', 'v11.6', 'v11.5', 'v11.4', 'v11.3', 'v11.2', 'v11.1', 'v11.0', 'v10.9', 'v10.8', 'v10.7', 'v10.6', 'v10.5', 'v10.4', 'v10.3', 'v10.2', 'v10.1', 'v10.0', 'v9.0', 'v8.1', 'v8.0', 'v7.3', 'v7.2', 'v7.1', 'v7.0', 'v6.1', 'v6.0', 'v5.6', 'v5.5', 'v5.4', 'v5.3', 'v5.2', 'v5.1', 'v5.0', 'v4.0'];
+const CURRENT_RELEASES=[LATEST_UPDATE,UPDATE_V17_4,UPDATE_V17_3,UPDATE_V17_2,UPDATE_V17_1,UPDATE_V17_0,UPDATE_V16_1,UPDATE_V16_0,UPDATE_V15_9,UPDATE_V15_8,UPDATE_V15_7,UPDATE_V15_6,UPDATE_V15_5,UPDATE_V15_4,UPDATE_V15_3,UPDATE_V15_2,UPDATE_V15_1,UPDATE_V15_0,UPDATE_V14_4,UPDATE_V14_3,UPDATE_V14_2,UPDATE_V14_1];
 let UPDATES=[...CURRENT_RELEASES];
 let archivePromise=null;
 let archiveLoaded=false;
