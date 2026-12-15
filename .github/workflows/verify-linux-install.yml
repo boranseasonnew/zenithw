@@ -6,6 +6,10 @@ permissions:
   contents: read
 jobs:
   debian:
+    strategy:
+      fail-fast: false
+      matrix:
+        image: ['debian:13', 'ubuntu:24.04']
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -13,9 +17,9 @@ jobs:
         run: |
           curl --fail --silent --show-error --location https://dl.cloudsmith.io/public/zenithw/linux/deb/debian/pool/bookworm/main/Z/Ze/zenith_5.1.0/Zenith-5.1.0-Linux-x64.deb -o zenith.deb
           echo '59f03e63cbd653570cfa64392ab8df52a241258a47b55e91c2f5c15c9294c026  zenith.deb' | sha256sum --check
-      - name: Install on Debian 12 and check runtime files
+      - name: Install on a current Debian or Ubuntu system
         run: |
-          docker run --rm -i -v "$PWD/zenith.deb:/tmp/zenith.deb:ro" debian:12 bash -se <<'LINUX'
+          docker run --rm -i -v "$PWD/zenith.deb:/tmp/zenith.deb:ro" ${{ matrix.image }} bash -se <<'LINUX'
           export DEBIAN_FRONTEND=noninteractive
           apt-get update -qq
           apt-get install -y --no-install-recommends /tmp/zenith.deb >/tmp/install.log 2>&1 || { tail -80 /tmp/install.log; exit 1; }
