@@ -19,6 +19,18 @@
     "url": "/cache-assets/product-tour.b625896b66ce.css",
     "sha256": "b625896b66ceb91cd5fefc51f9a115a64282cc917e95b0e0a54b8cb349df32f2"
   },
+  "workspace-layout.css": {
+    "url": "/cache-assets/workspace-layout.2c0fb629be3f.css",
+    "sha256": "2c0fb629be3f60bb5727c252f5a22d4c1a3cc14226b02f925f30f0f9712b8b5b"
+  },
+  "local-media.js": {
+    "url": "/cache-assets/local-media.8f06bcc335a0.js",
+    "sha256": "8f06bcc335a097c95862afa8623c104282b0ab2be6947b7adf1ff4bece0d8519"
+  },
+  "workspace-layout.js": {
+    "url": "/cache-assets/workspace-layout.8d36059a09d1.js",
+    "sha256": "8d36059a09d1f27a90db634b9afa6eba67d766ba3a7e04f7be1d4ead6978a9bf"
+  },
   "typing-i18n.js": {
     "url": "/cache-assets/typing-i18n.575ac3fa80da.js",
     "sha256": "575ac3fa80da561c86caea79e76f45d8ab53818294bb63cf643c33c72f87beb4"
@@ -82,10 +94,6 @@
   "audio-tools-link.css": {
     "url": "/cache-assets/audio-tools-link.9f69c6e1e66e.css",
     "sha256": "9f69c6e1e66eb8e62be22e0ecd0490110d51a9e9c907841ebbc2a8f40ec7892d"
-  },
-  "local-media.js": {
-    "url": "/cache-assets/local-media.8f06bcc335a0.js",
-    "sha256": "8f06bcc335a097c95862afa8623c104282b0ab2be6947b7adf1ff4bece0d8519"
   },
   "image-convert.js": {
     "url": "/cache-assets/image-convert.7dbf185070fd.js",

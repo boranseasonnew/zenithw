@@ -17,8 +17,9 @@ execFileSync(process.platform === 'win32' ? 'python' : 'python3',
 // Only generated, content-hashed copies receive immutable response headers.
 // Only publish fingerprinted tour assets. No extra Pages header rules are needed.
 const tourAssets = new Set(['tour.webp', 'tour.webm', 'tour.mp4', 'product-tour.js', 'product-tour.css']);
+const layoutAssets = new Set(['workspace-layout.css', 'workspace-layout.js']);
 const sources = [
-  ...tourAssets,
+  ...tourAssets, ...layoutAssets,
   'typing-i18n.js', 'typing-badges.js', 'typing-config.js', 'typing-online.js',
   'typing-companions.js', 'typing.js', 'typing-duels.js', 'typing-profiles.js',
   'typing-history.js', 'typing-seasons.js', 'typing-focus.css', 'typing-seo.css',
@@ -77,7 +78,8 @@ function fingerprint(source) {
   if (manifest[source]) return manifest[source].url;
   if (building.has(source)) throw new Error('Circular static asset dependency: ' + source);
   building.add(source);
-  const directory = tourAssets.has(source) ? join(repository, 'assets/tour') : frontend;
+  const directory = layoutAssets.has(source) ? join(repository, 'assets/workspaces') :
+    tourAssets.has(source) ? join(repository, 'assets/tour') : frontend;
   let bytes = readFileSync(join(directory, source));
   if (extname(source) === '.json') bytes = Buffer.from(bytes.toString('utf8').replaceAll('\r\n', '\n'));
   if (['.js', '.css'].includes(extname(source))) {

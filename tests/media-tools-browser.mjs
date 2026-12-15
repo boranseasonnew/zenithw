@@ -6,7 +6,6 @@ import {resolve,join,extname} from 'node:path';
 import {tmpdir} from 'node:os';
 import {pathToFileURL} from 'node:url';
 import {execFileSync} from 'node:child_process';
-import {rows as v17Copy} from '../scripts/v17-release-copy.mjs';
 const {chromium}=await import(process.env.PLAYWRIGHT_MODULE?pathToFileURL(process.env.PLAYWRIGHT_MODULE).href:'playwright');
 const root=resolve('frontend'),temp=await mkdtemp(join(tmpdir(),'zenith-media-ui-'));
 const server=createServer(async(req,res)=>{
@@ -46,18 +45,18 @@ try{
  await page.locator('.stem-card').nth(1).waitFor();
  await page.waitForFunction(()=>!document.querySelector('#studio input[type=file]').disabled);
  assert.equal(await page.evaluate(()=>window.previewPlayers),0,'Do not copy PCM into playback buffers before playback');
- const first=page.locator('.stem-card').first();
- await first.locator('.mute-button').click();
- await first.locator('.play-button').click();
+ const first=page.locator('.stem-card[data-stem=vocals]');
+ await first.locator('.btn-mute').click();
+ await first.locator('.stem-play-btn').click();
  await page.waitForFunction(()=>window.previewPlayers===1);
- await page.locator('.stem-card').nth(1).locator('.play-button').click();
+ await page.locator('.stem-card[data-stem=instrumental]').locator('.stem-play-btn').click();
  assert.equal(await page.evaluate(()=>window.previewPlayers),1,'Both stems share one player');
- await first.locator('.download-button').click();
+ await first.locator('.stem-download-btn').click();
  const wavDownload=page.waitForEvent('download');
  await page.locator('.format-choice[data-format=wav]').click();
- const wav=await wavDownload;assert.ok(wav.suggestedFilename().endsWith('_vocals.wav'));assert.equal(await wav.failure(),null);
+ const wav=await wavDownload;assert.match(wav.suggestedFilename(),/_vocals\.wav$/);assert.equal(await wav.failure(),null);
  const zipDownload=page.waitForEvent('download');
- await page.locator('.results-heading button').last().click();
+ await page.locator('.master-download-btn').last().click();
  const zip=await zipDownload;assert.ok(zip.suggestedFilename().endsWith('_stems.zip'));assert.equal(await zip.failure(),null);
  await page.waitForFunction(()=>!document.querySelector('#studio input[type=file]').disabled);
  assert.equal(uploads,0);
@@ -69,21 +68,38 @@ try{
  await page.locator('#localMediaMode').selectOption('only');
  await page.locator('#remuxFileInput').setInputFiles(fixture);
  assert.equal(uploads,0,'Choosing a file must not upload it');
- await page.locator('#remuxFormat').selectOption('mkv');
+ await page.locator('.format-shortcuts button[value=mkv]').click();
+ assert.equal(await page.locator('#remuxFormat').inputValue(),'mkv');
  assert.equal(await page.locator('#remuxTargetType').textContent(),'MKV');
  await page.locator('#remuxStart').click();
  await page.waitForFunction(()=>document.querySelector('.local-media-panel progress').value===1);
  assert.equal(uploads,0,'Local MP4-to-MKV must not upload');
  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Remux fits mobile width');
- for(const [language,index] of [['en',1],['ja',7]]){
-  await page.goto('http://127.0.0.1:8766/'+language+'/updates.html');
-  await page.waitForFunction(title=>document.querySelector('#updPostTitle').textContent===title,v17Copy[0][index]);
+ await page.goto('http://127.0.0.1:8766/en/convert.html');
+ await page.locator('.format-shortcuts button[value=wav]').click();
+ assert.equal(await page.locator('#convFormat').inputValue(),'wav');
+ await page.goto('http://127.0.0.1:8766/dmca.html');
+ await page.locator('.notice-index a').nth(1).click();
+ assert.equal(await page.locator('#pgBody h2:target').count(),1);
+ await page.evaluate(()=>localStorage.setItem('zw_history',JSON.stringify(['mp4','wav'].map(format=>({
+  title:format,format,url:'https://example.org/'+format,timestamp:'2026-12-15'
+ })))));
+ await page.goto('http://127.0.0.1:8766/history.html');
+ await page.locator('.archive-actions input').fill('wav');
+ assert.deepEqual(await page.locator('#historyList button:visible').evaluateAll(items=>items.map(b=>b.dataset.hidx)),['1','1']);
+ await page.locator('.history-clear-btn').click();
+ await page.locator('.archive-home').waitFor();
+ assert.equal(await page.locator('.history-clear-btn').isVisible(),false);
+ for(const language of ['en','ja']){
+  const catalog=JSON.parse(await readFile(join(root,'locales',language+'.json'),'utf8'));
+  await page.goto('http://127.0.0.1:8766/'+language+'/updates/v17.0/');
+  await page.waitForFunction(title=>document.querySelector('#updPostTitle').textContent===title,catalog['Daha akıcı medya araçları, daha sağlam bir ZenithW']);
   assert.equal(await page.locator('#updBadge').textContent(),'v17.0');
   assert.equal(await page.locator('#updNavRow a.next').getAttribute('href'),'/'+language+'/updates/v16.1/');
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Release notes fit mobile width');
   await page.locator('#updNavRow a.next').click();
   await page.waitForFunction(()=>document.querySelector('#updBadge')?.textContent==='v16.1');
-  assert.equal(await page.locator('#updNavRow a').first().getAttribute('href'),'/'+language+'/updates');
+  assert.equal(await page.locator('#updNavRow a').first().getAttribute('href'),'/'+language+'/updates/v17.0/');
  }
  console.log('PASS: lazy real playback, WAV/ZIP downloads, local MP4→MKV, privacy, mobile layout, web 17.0 localized release/archive navigation. Synthetic separator result; neural inference not tested.');
 }finally{

@@ -314,6 +314,8 @@ export const STATIC_ASSET_PATHS = new Set([
   "/cache-assets/winget.0ed19a44f6a0.png",
   "/cache-assets/workspace-choices.3bde24ce7a60.js",
   "/cache-assets/workspace-choices.a29fbcc02bdd.js",
+  "/cache-assets/workspace-layout.2c0fb629be3f.css",
+  "/cache-assets/workspace-layout.8d36059a09d1.js",
   "/cache-assets/workspace.989ccacf2862.png",
   "/cache-assets/workspace.ed6a7db72c0d.png",
   "/cache-assets/youtube.1027b1b05177.png",

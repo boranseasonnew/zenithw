@@ -12,7 +12,10 @@ import { STATIC_ASSET_PATHS } from '../shared/pages-cache-assets.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const read = file => readFileSync(join(root, file), 'utf8');
+const layoutSources = new Set(['workspace-layout.css', 'workspace-layout.js']);
 const tourSources = new Set(['tour.webp', 'tour.webm', 'tour.mp4', 'product-tour.js', 'product-tour.css']);
+const sourceDirectory = source => layoutSources.has(source) ? 'assets/workspaces/' :
+  tourSources.has(source) ? 'assets/tour/' : 'frontend/';
 const manifest = JSON.parse(read('scripts/cache-assets-manifest.json'));
 const routes = JSON.parse(read('frontend/_routes.json'));
 const headersText = read('frontend/_headers');
@@ -43,8 +46,8 @@ test('only verified content-hashed copies are immutable; ordinary assets have bo
     let sourceRule = '/' + source;
     if (/^typing-[^/]+\.js$/.test(source)) sourceRule = '/typing-*.js';
     if (source.startsWith('brands/')) sourceRule = '/brands/*';
-    if (tourSources.has(source)) {
-      assert.ok(readFileSync(join(root, 'assets/tour', source)).length);
+    if (sourceDirectory(source) !== 'frontend/') {
+      assert.ok(readFileSync(join(root, sourceDirectory(source), source)).length);
       assert.equal(headers.has(sourceRule), false);
     } else {
       assert.ok(!headers.get(sourceRule)['cache-control'].includes('immutable'));
@@ -196,7 +199,7 @@ test('source/dependency changes rotate URLs and retain old hashed copies for cac
   try {
     for (const path of ['shared/build-files.mjs', 'scripts/build-cache-assets.mjs', 'scripts/update_csp.py', 'scripts/cache-assets-manifest.json',
       'frontend/_headers', 'frontend/index.html', 'frontend/about.html', 'frontend/cache-assets',
-      ...Object.keys(manifest).map(source => (tourSources.has(source) ? 'assets/tour/' : 'frontend/') + source)]) {
+      ...Object.keys(manifest).map(source => sourceDirectory(source) + source)]) {
       const destination = join(fixture, path);
       mkdirSync(dirname(destination), { recursive: true });
       cpSync(join(root, path), destination, { recursive: true });
