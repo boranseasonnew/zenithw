@@ -152,37 +152,57 @@
   .app-popup-actions h3 { grid-column: 1 / -1; }
 }
 
-@media (max-height: 420px) and (min-width: 620px) {
-  .youtube-handoff-card {
-    display: grid;
-    grid-template-columns: 200px minmax(0, 1fr);
-    width: min(100%, 640px);
-    padding: 14px 18px;
-  }
-
-  .youtube-handoff-logo { grid-row: span 2; margin: -8px -10px; }
-  .youtube-handoff-card h2 { align-self: end; margin-right: 36px; }
-  .youtube-handoff-card > p { margin: 8px 36px 12px 0; }
-  .youtube-handoff-card .app-popup-actions { grid-column: 1 / -1; }
+/* Keep the icon next to the message and let the app links remain the main action. */
+.overlay.youtube-app-overlay { background:rgb(10 9 14 / 78%) }
+.youtube-handoff-card {
+  display:grid;
+  grid-template-columns:56px minmax(0,1fr);
+  align-items:center;
+  column-gap:13px;
+  width:min(100%,520px);
+  padding:clamp(16px,4vw,25px);
+  border-color:var(--border2);
+  border-radius:23px;
+  background:radial-gradient(ellipse at 10% 0,rgba(var(--accent-rgb),.08),transparent 65%),var(--surface);
 }
-
+.youtube-handoff-card .youtube-handoff-logo {
+  width:56px;height:auto;margin:0;align-self:start;
+}
+.youtube-handoff-card h2 {
+  font-family:var(--zw-face,system-ui);
+  font-size:clamp(18px,3.4vw,25px);
+  line-height:1.18;
+  padding-inline-end:35px;
+  text-wrap:pretty;
+}
+.youtube-handoff-card > p,.youtube-handoff-card .app-popup-actions { grid-column:1 / -1 }
+.youtube-handoff-card > p { margin:12px 0 16px;font-size:14px;line-height:1.5 }
+.youtube-handoff-card .app-popup-close { border-radius:13px;background:var(--surface2) }
+.youtube-handoff-card .app-popup-link {
+  min-height:49px;border-color:var(--border);
+  background:var(--surface2);border-radius:12px;
+}
+.youtube-handoff-card .app-popup-link:hover { border-color:var(--accent);background:var(--chip-hover) }
+.youtube-handoff-card .app-popup-actions { grid-template-columns:1fr; }
+@media (min-width:780px) {
+  .youtube-handoff-card { width:min(100%,580px); }
+  .youtube-handoff-card .app-popup-actions { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .youtube-handoff-card .app-popup-link { grid-template-columns:24px minmax(0,1fr);gap:7px; }
+  .youtube-handoff-card .app-popup-link > svg { display:none }
+}
+@media (max-width:440px) {
+  .youtube-handoff-card { padding:13px;column-gap:8px;grid-template-columns:42px minmax(0,1fr); }
+  .youtube-handoff-card .youtube-handoff-logo { width:42px; }
+  .youtube-handoff-card h2 { font-size:17px; }
+  .youtube-handoff-card > p { margin:8px 0 10px;font-size:13px;line-height:1.4; }
+  .youtube-handoff-card .app-popup-close { width:36px;height:36px;top:9px;right:9px }
+}
+@media (max-height:420px) and (min-width:620px) {
+  .youtube-handoff-card { width:min(100%,630px); }
+  .youtube-handoff-card .app-popup-actions { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .youtube-handoff-card .app-popup-link { grid-template-columns:24px minmax(0,1fr);gap:6px;padding-inline:7px; }
+  .youtube-handoff-card .app-popup-link > svg { display:none; }
+}
 @media (prefers-reduced-motion: reduce) {
   .overlay.app-popup, .app-popup-link { transition: none; }
-}
-
-@media (max-width: 440px), (max-height: 640px) and (max-width: 619px) {
-  .youtube-handoff-card { padding: 12px }
-  .youtube-handoff-card .youtube-handoff-logo {
-    width: 100px;
-    height: auto;
-    margin: -4px auto 2px;
-  }
-  .youtube-handoff-card h2 { font-size: 18px }
-  .youtube-handoff-card > p { margin: 7px 0 10px;font-size:13px;line-height:1.35 }
-  .youtube-handoff-card .app-popup-actions { gap:5px;padding-top:8px }
-  .youtube-handoff-card .app-popup-link { min-height:46px }
-}
-@media (max-height: 420px) and (min-width: 620px) {
-  .youtube-handoff-card .app-popup-actions { grid-template-columns:repeat(3,minmax(0,1fr)) }
-  .youtube-handoff-card .app-popup-link { gap:5px;padding-inline:7px }
 }
