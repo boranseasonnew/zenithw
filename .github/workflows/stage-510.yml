@@ -1,0 +1,32 @@
+name: Stage verified 5.1.0 installers
+on:
+  push:
+    branches: [codex/stage-510-installers]
+    paths: [.github/workflows/stage-510.yml]
+permissions:
+  actions: read
+  contents: write
+jobs:
+  stage:
+    if: github.repository == 'boranseasonnew/zenithw' && github.actor == 'boranseasonnew'
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: boranseasonnew/zenithw
+        run: |
+          set -eu
+          gh api repos/$GH_REPO/releases/482843709 | jq -e '.draft and .tag_name=="v5.1.0" and .target_commitish=="codex/desktop-5.1.0"'
+          gh run download 49485740667 -D builds
+          cat > SHA256SUMS.txt <<'EOF'
+          b06625ef4bc6ad0bd474812fe851d05acc221acc538e9302d6b62131732912d6  Zenith-5.1.0-Windows-x64.msi
+          30b7db152d36f5aa0e7b6d5735919d1e25f44b396abf181bfceefa2804e90f2d  Zenith-5.1.0-Windows-x64-Setup.exe
+          bbca1288144de3bd268866eebfdf627a63a69ac21a83404aa2df0a93493a03b5  Zenith-5.1.0-Windows-arm64-Setup.exe
+          59f03e63cbd653570cfa64392ab8df52a241258a47b55e91c2f5c15c9294c026  Zenith-5.1.0-Linux-x64.deb
+          5cf1860a1d9b07bdc542fc3fc3053ab34d6348ffd1b167a94cfab3ced6c662d6  Zenith-5.1.0-Linux-x64.rpm
+          EOF
+          while read -r hash name; do
+            cp "$(find builds -type f -name "$name")" "$name"
+          done < SHA256SUMS.txt
+          sha256sum -c SHA256SUMS.txt
+          gh release upload v5.1.0 Zenith-5.1.0-* SHA256SUMS.txt
