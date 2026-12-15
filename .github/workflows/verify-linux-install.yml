@@ -19,10 +19,11 @@ jobs:
           echo '59f03e63cbd653570cfa64392ab8df52a241258a47b55e91c2f5c15c9294c026  zenith.deb' | sha256sum --check
       - name: Install on a current Debian or Ubuntu system
         run: |
-          docker run --rm -i -v "$PWD/zenith.deb:/tmp/zenith.deb:ro" ${{ matrix.image }} bash -se <<'LINUX'
+          docker run --rm -i -v /etc/ssl/certs/ca-certificates.crt:/tmp/runner-ca.pem:ro -v "$PWD/zenith.deb:/tmp/zenith.deb:ro" ${{ matrix.image }} bash -se <<'LINUX'
           export DEBIAN_FRONTEND=noninteractive
+          printf 'Acquire::https::CaInfo "/tmp/runner-ca.pem";\n' > /etc/apt/apt.conf.d/90verify-ca
           sed -i -e "s|http://security.ubuntu.com/ubuntu|https://mirrors.kernel.org/ubuntu|g" -e "s|http://archive.ubuntu.com/ubuntu|https://mirrors.kernel.org/ubuntu|g" /etc/apt/sources.list.d/ubuntu.sources
-          apt-get -o Acquire::http::Timeout=20 -o Acquire::https::Timeout=20 -o Acquire::Retries=1 update -qq
+          apt-get -o Acquire::http::Timeout=20 -o Acquire::https::Timeout=20 -o Acquire::Retries=1 -o APT::Update::Error-Mode=any update -qq
           apt-get -o Acquire::https::Timeout=20 -o Acquire::Retries=1 install -y --no-install-recommends /tmp/zenith.deb >/tmp/install.log 2>&1 || { tail -80 /tmp/install.log; exit 1; }
           dpkg-query -s zenith | grep -E '^(Package|Status|Version|Architecture):'
           test -x /usr/bin/zenithw-desktop
