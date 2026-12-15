@@ -84,16 +84,16 @@
     "sha256": "817a8c734de64978658afc52638a064357668ff50e721c4a39ce4b32ec17db37"
   },
   "downloads.js": {
-    "url": "/cache-assets/downloads.501fd77d93c3.js",
-    "sha256": "501fd77d93c36d41efba96df0f4683bc87b8781ef193a191a7bc84e3b2a46b01"
+    "url": "/cache-assets/downloads.04d2f8ba0020.js",
+    "sha256": "04d2f8ba00206ef4df4098c13fde0c393b10ec88dee590c2240d983dca799791"
   },
   "android-tutorial.js": {
     "url": "/cache-assets/android-tutorial.7d54ccf59f6c.js",
     "sha256": "7d54ccf59f6c8b2b6fe447d42e9f32795ec11fe48af9ec2aaf511e9f3f088933"
   },
   "downloads.css": {
-    "url": "/cache-assets/downloads.2f59151a38c8.css",
-    "sha256": "2f59151a38c8bcfb3d62fd070484b4dabc8a729361ce11b9e6892c64ff6c491e"
+    "url": "/cache-assets/downloads.88733f09d95f.css",
+    "sha256": "88733f09d95ffc71063a0664b9fb7ff2d81258c968c3c76f131e86329115315b"
   },
   "site-community.css": {
     "url": "/cache-assets/site-community.3f344770a2cb.css",
@@ -131,6 +131,10 @@
     "url": "/cache-assets/android.5f05dae657da.svg",
     "sha256": "5f05dae657da9f31e5d4a09b7976f39881617f6b3e4d4562d9ee16295d250bdb"
   },
+  "brands/linux.svg": {
+    "url": "/cache-assets/linux.0a68fdcd2caf.svg",
+    "sha256": "0a68fdcd2caf885c741567a2da89c31e083439618bb7960814d206b8350086db"
+  },
   "brands/github.svg": {
     "url": "/cache-assets/github.788ecd868a39.svg",
     "sha256": "788ecd868a399c773fbba916c137f9498159b17aefa8389c034edbffcaecf477"
@@ -148,40 +152,40 @@
     "sha256": "4b5b087cac6d991277a0647750ea2f636f6aa941f80815a3172fa5b70900d171"
   },
   "locales/tr.json": {
-    "url": "/cache-assets/tr.28b533c72efa.json",
-    "sha256": "28b533c72efada1865a39c0bda3742e76bb0a805148824085c74e02fb6c8d316"
+    "url": "/cache-assets/tr.ad5a15b3649a.json",
+    "sha256": "ad5a15b3649aeacf90277347ec7f38e53aa7d302d247cc0749a3ed46279da95c"
   },
   "locales/en.json": {
-    "url": "/cache-assets/en.bca735ac97e2.json",
-    "sha256": "bca735ac97e270e65c979210d2a3122ccb0457b6deac343b8e30d09dc8959468"
+    "url": "/cache-assets/en.fbf0567ff60a.json",
+    "sha256": "fbf0567ff60ae1e13f81063a311ba374b9a54b0b05726f2c3b8eeaaa1be5b41b"
   },
   "locales/fr.json": {
-    "url": "/cache-assets/fr.78a324d82bca.json",
-    "sha256": "78a324d82bcac837b076bbdbe259371fff0d27eb755e29e5305985c948c37fb1"
+    "url": "/cache-assets/fr.ca071f171c06.json",
+    "sha256": "ca071f171c06fcb95fca491c42d68cb629fe1f66aa62e57efecf4ebc2838cbe3"
   },
   "locales/de.json": {
-    "url": "/cache-assets/de.aeab829384b9.json",
-    "sha256": "aeab829384b980dcf2a1aff65647085c540b4466c9db88946b20d263c2dc0de2"
+    "url": "/cache-assets/de.16949e53f838.json",
+    "sha256": "16949e53f8383d3e45f497a868a91101dfb54c0155a6c7f3bc78608f36aedfb2"
   },
   "locales/ru.json": {
-    "url": "/cache-assets/ru.e906b037ba08.json",
-    "sha256": "e906b037ba0866a9c480d1e4607cc30c730996ca70736136b9f788ec7a44d341"
+    "url": "/cache-assets/ru.208d6a3518dd.json",
+    "sha256": "208d6a3518ddacef702b7fee1ee7914dec8de10d1f2e02fb2b0250773c15062a"
   },
   "locales/vi.json": {
-    "url": "/cache-assets/vi.b4736835fcd7.json",
-    "sha256": "b4736835fcd74fe7fcd739135cdef606651284b67f07874c9c1e5f15143fa59f"
+    "url": "/cache-assets/vi.4d5e67fce45b.json",
+    "sha256": "4d5e67fce45b84c4ed01b6f3156e8fed6edf29864b5239f7d816934cd2e0f415"
   },
   "locales/zh.json": {
-    "url": "/cache-assets/zh.5993af3f5042.json",
-    "sha256": "5993af3f50429b5e5bf83ac6a06d549c9af86f00030dc1c5d5c8c2cde2c9ce69"
+    "url": "/cache-assets/zh.95d378936bc2.json",
+    "sha256": "95d378936bc28333b233c8627803b0399abca33656836508232413a1604b9b72"
   },
   "locales/ja.json": {
-    "url": "/cache-assets/ja.700730106e3f.json",
-    "sha256": "700730106e3f0bf5e7653d13c7fef3309409ff9f6a2af78f0874f5da8165006b"
+    "url": "/cache-assets/ja.df448989cd63.json",
+    "sha256": "df448989cd6325f2716eb5e08282e60a490a285a448a61d4e93cceaacbd8d124"
   },
   "site-language.js": {
-    "url": "/cache-assets/site-language.900a4db8d7a0.js",
-    "sha256": "900a4db8d7a05ccb099e3169d75f51f1b7c2b829b5fb4848d2335e9a88698581"
+    "url": "/cache-assets/site-language.31bd1fbc60af.js",
+    "sha256": "31bd1fbc60af75a83e0edb34b49196a6af419f58c7debf60d4d648223fa825bf"
   },
   "site-language.css": {
     "url": "/cache-assets/site-language.750ddfc30c31.css",

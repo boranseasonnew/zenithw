@@ -2,7 +2,7 @@
 
 [Mağaza sayfası](https://apps.microsoft.com/store/detail/9NVWM7S7MJP7) · [Windows kaynak rehberi](../README.md)
 
-ZenithW Desktop **5.0.0** için Windows x64 APPX paketi üretilir. Microsoft Store paketi sertifikasyon sonrasında imzalar. Store sürümünün güncellemeleri mevcut uygulama kaydı üzerinden dağıtılır.
+ZenithW Desktop **5.1.0** için Windows x64 MSIX paketi üretilir. Microsoft Store paketi sertifikasyon sonrasında imzalar. Store sürümünün güncellemeleri mevcut uygulama kaydı üzerinden dağıtılır.
 
 ## Hesaba bağlama
 
@@ -30,7 +30,7 @@ cargo build --locked --release --manifest-path desktop/native/Cargo.toml
 pwsh -File desktop/scripts/package-store.ps1 -ExePath desktop/native/target/release/zenithw-desktop.exe
 ```
 
-Paket `ZenithW-Builds/Microsoft-Store-Preparation/5.0.0/ZenithW-5.0.0-Store-x64.appx` yoluna yazılır. Aynı klasörde `SHA256SUMS.txt` bulunur.
+Paket `ZenithW-Builds/Microsoft-Store-Preparation/5.1.0/ZenithW-5.1.0-Store-x64.msix` yoluna yazılır. Aynı klasörde `SHA256SUMS.txt` bulunur.
 
 Hesap kimliği olmadan paketleme denemesi için `-Draft` kullan.
 
@@ -38,7 +38,7 @@ Hesap kimliği olmadan paketleme denemesi için `-Draft` kullan.
 pwsh -File desktop/scripts/package-store.ps1 -ExePath desktop/native/target/release/zenithw-desktop.exe -Draft
 ```
 
-Paketleyici Windows SDK’daki MakeAppx aracını kullanır. **DRAFT** dosyası yerel hazırlık kimliği taşır. Store gönderiminde Partner Center kimliğiyle üretilen APPX dosyasını kullan.
+Paketleyici Windows SDK’daki MakeAppx aracını kullanır. **DRAFT** dosyası yerel hazırlık kimliği taşır. Store gönderiminde Partner Center kimliğiyle üretilen MSIX dosyasını kullan.
 
 ## Başvuru içeriği
 
@@ -48,7 +48,7 @@ Paketleyici Windows SDK’daki MakeAppx aracını kullanır. **DRAFT** dosyası 
 - `assets/StoreLogo-300.png`, `assets/StoreLogo-150.png`: mağaza logoları.
 - `build/appx/`: uygulama kutucukları ve paket logoları.
 
-Fiyatı **Free / Ücretsiz**, cihazı **PC**, dilleri **tr-TR, en-US, de-DE, ru-RU** seç. Açıklamada mevcut özellikleri kullan; tüm kaynaklarda sürekli indirme garantisi verme. Gizlilik URL'si: https://github.com/boranseasonnew/zenithw/blob/main/desktop/store/privacy.md . Destek: https://github.com/boranseasonnew/zenithw/issues . Web sitesi: https://zenithw.space/pc-app .
+Fiyatı **Free / Ücretsiz**, cihazı **PC**, dilleri **tr-TR, en-US, de-DE, ru-RU, fr-FR, ja-JP, vi-VN, zh-CN, es-ES, az-Latn-AZ, hi-IN, pt-BR** seç. Açıklamada mevcut özellikleri kullan; tüm kaynaklarda sürekli indirme garantisi verme. Gizlilik URL'si: https://github.com/boranseasonnew/zenithw/blob/main/desktop/store/privacy.md . Destek: https://github.com/boranseasonnew/zenithw/issues . Web sitesi: https://zenithw.space/pc-app .
 
 Paket, yerel yt-dlp, FFmpeg, FFprobe, aria2 ve Deno araçlarını çalıştırmak için `runFullTrust` iznini bildirir. Masaüstü arayüzü Windows WebView2 Runtime’ı kullanır. yt-dlp’nin güncellenebilir kopyası kullanıcı verisi klasöründedir. İsteğe bağlı motor güncellemesi resmî yt-dlp GitHub yayınlarından gelir. Uygulamanın güncelleme düğmesi Microsoft Store’un indirmeler ve güncellemeler sayfasını açar. Son 300 indirme kaydı cihazda saklanır.
 

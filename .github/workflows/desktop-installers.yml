@@ -1,0 +1,87 @@
+name: Desktop installers
+on:
+  workflow_dispatch:
+  push:
+    branches: ['codex/desktop-5.1.0']
+    tags: ['v*.*.*']
+permissions:
+  contents: read
+jobs:
+  installers:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            target: x86_64-pc-windows-msvc
+            arch: x64
+            bundles: nsis,msi
+          - os: windows-latest
+            target: aarch64-pc-windows-msvc
+            arch: arm64
+            bundles: nsis
+          - os: ubuntu-24.04
+            target: x86_64-unknown-linux-gnu
+            arch: x64
+            bundles: deb,rpm
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev libssl-dev libxdo-dev patchelf rpm ffmpeg aria2
+          bash desktop/scripts/stage-linux.sh
+      - if: runner.os == 'Windows'
+        shell: pwsh
+        run: ./desktop/scripts/stage-release-tools.ps1 -CacheDirectory (Join-Path $env:RUNNER_TEMP zenith-tools)
+      - shell: pwsh
+        run: |
+          ./desktop/scripts/prepare-rust.ps1 -UiOnly
+          rustup target add ${{ matrix.target }}
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          node --test tests/desktop-bridge.test.mjs desktop/tests/studio.test.mjs
+      - if: matrix.arch == 'x64'
+        run: cargo test --locked --manifest-path desktop/native/Cargo.toml
+      - working-directory: desktop/native
+        run: npx --yes "@tauri-apps/cli@2.13.1" build --target ${{ matrix.target }} --bundles ${{ matrix.bundles }} -- --locked
+      - shell: pwsh
+        run: |
+          $version = (Get-Content desktop/native/tauri.conf.json -Raw | ConvertFrom-Json).version
+          if ($env:GITHUB_REF_TYPE -eq 'tag' -and $env:GITHUB_REF_NAME -ne "v$version") { throw 'Tag mismatch' }
+          $dir = 'desktop/native/target/${{ matrix.target }}/release/bundle'
+          New-Item -ItemType Directory -Force desktop/dist | Out-Null
+          foreach ($type in '${{ matrix.bundles }}'.Split(',')) {
+            $suffix = if ($type -eq 'nsis') { '-Setup.exe' } else { ".$type" }
+            $files = @(Get-ChildItem "$dir/$type/*$($suffix.ToLowerInvariant())" -File)
+            if ($files.Count -ne 1) { throw "Expected one $type package" }
+            $name = "Zenith-$version-$env:RUNNER_OS-${{ matrix.arch }}$suffix"
+            Copy-Item -LiteralPath $files[0].FullName -Destination "desktop/dist/$name"
+            "$((Get-FileHash "desktop/dist/$name").Hash)  $name" | Add-Content desktop/dist/SHA256SUMS.txt
+          }
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: Zenith-${{ runner.os }}-${{ matrix.arch }}-installers
+          path: desktop/dist/
+          if-no-files-found: error
+          compression-level: 0
+      - if: runner.os == 'Windows' && matrix.arch == 'x64'
+        shell: pwsh
+        run: |
+          $identity = @{
+            identityName = 'ZenithW.200013B314382'
+            publisher = 'CN=933DA335-9E02-46E8-AFC3-F0B2BB81979D'
+            publisherDisplayName = 'ZenithW'
+          } | ConvertTo-Json
+          [IO.File]::WriteAllText('desktop/store/identity.json', $identity, [Text.UTF8Encoding]::new($false))
+          ./desktop/scripts/package-store.ps1 -ExePath 'desktop/native/target/x86_64-pc-windows-msvc/release/zenithw-desktop.exe' -OutputDirectory 'desktop/store-dist'
+      - if: runner.os == 'Windows' && matrix.arch == 'x64'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: Zenith-Store-MSIX
+          path: desktop/store-dist/
+          if-no-files-found: error
+          compression-level: 0
+

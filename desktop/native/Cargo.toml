@@ -1,7 +1,10 @@
 [package]
 name = "zenithw-desktop"
-version = "5.0.0"
+version = "5.1.0"
 edition = "2024"
+description = "ZenithW desktop media downloader and converter"
+license = "AGPL-3.0-only"
+authors = ["ZenithW"]
 publish = false
 build = "build.rs"
 
@@ -9,6 +12,7 @@ build = "build.rs"
 tauri-build = { version = "2", features = [] }
 
 [dependencies]
+base64 = "0.22"
 zenithw-desktop-core = { path = "../rust-core" }
 tauri = { version = "2", features = ["tray-icon", "image-png", "custom-protocol"] }
 tauri-plugin-dialog = "2"

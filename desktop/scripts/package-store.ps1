@@ -87,6 +87,14 @@ try {
     <Resource Language="en-US" />
     <Resource Language="de-DE" />
     <Resource Language="ru-RU" />
+    <Resource Language="fr-FR" />
+    <Resource Language="ja-JP" />
+    <Resource Language="vi-VN" />
+    <Resource Language="zh-CN" />
+    <Resource Language="es-ES" />
+    <Resource Language="az-Latn-AZ" />
+    <Resource Language="hi-IN" />
+    <Resource Language="pt-BR" />
   </Resources>
   <Applications>
     <Application Id="ZenithW" Executable="Zenith.exe" EntryPoint="Windows.FullTrustApplication">
@@ -107,7 +115,7 @@ try {
     [IO.File]::WriteAllText($manifestPath, $manifest, [Text.UTF8Encoding]::new($false))
 
     $suffix = if ($Draft) { '-DRAFT' } else { '' }
-    $packageName = "ZenithW-$version-Store-x64$suffix.appx"
+    $packageName = "ZenithW-$version-Store-x64$suffix.msix"
     $package = Join-Path $stage $packageName
     & $MakeAppxPath pack /h SHA256 /d $payload /p $package
     if ($LASTEXITCODE -ne 0 -or -not (Test-Path -LiteralPath $package -PathType Leaf)) {
@@ -118,7 +126,7 @@ try {
     Write-ZenithChecksums -Files @($package) -Destination $checksums
     Move-Item -LiteralPath $package -Destination $output -Force
     Move-Item -LiteralPath $checksums -Destination $output -Force
-    Write-Host "Store APPX package saved in $(Join-Path $output $packageName)."
+    Write-Host "Store MSIX package saved in $(Join-Path $output $packageName)."
 }
 finally {
     Remove-ZenithStaging -Path $stage -OutputDirectory $output

@@ -14,6 +14,7 @@
     history: { get: invoke('history:get'), open: invoke('history:open'), remove: invoke('history:remove') },
     appInfo: invoke('app:info'), checkAppUpdate: invoke('app:checkUpdate'), openAppRelease: invoke('app:openRelease'), openExternal: invoke('app:external'),
     pickFolder: invoke('folder:choose'), inspect: invoke('media:inspect'), cancelInspect: invoke('media:cancelInspect'), playlist: invoke('media:playlist'),
+    exportMedia: invoke('studio:export'),
     start: invoke('download:start'), cancel: invoke('download:cancel'),
     openDownloads: invoke('folder:open'), tools: invoke('app:tools'), updateYtDlp: invoke('engine:update'),
     cookies: { login: invoke('cookies:login'), save: invoke('cookies:save'), clear: invoke('cookies:clear'), import: invoke('cookies:import') },

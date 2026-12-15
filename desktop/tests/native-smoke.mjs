@@ -129,7 +129,7 @@ function contrast(first, second) {
 try {
   let { evaluate, request } = await connect();
   const call = (name, ...args) => evaluate('window.zenith.' + name + '(...' + JSON.stringify(args) + ')');
-  assert.equal((await call('appInfo')).version, '5.0.0');
+  assert.equal((await call('appInfo')).version, '5.1.0');
   assert.equal((await call('settings.get')).theme, 'light');
   await call('settings.save', { theme: 'dark', videoQuality: 720 });
   assert.equal(JSON.parse(await readFile(join(data, 'settings.json'), 'utf8')).videoQuality, 720);
@@ -158,8 +158,9 @@ try {
   const setting = async (id, expected) => until(async () => (await call('settings.get'))[id] === expected, id + ' persisted as ' + expected);
   await openSettings();
   const themes = await evaluate('[...document.querySelector("#theme").options].map(option => [option.value,option.textContent])');
-  assert.deepEqual(themes, [['light', 'White'], ['dark', 'Black'], ['neon', 'Purple neon'], ['system', 'System']]);
-  for (const [value, background] of [['light', 'rgb(255, 255, 255)'], ['dark', 'rgb(12, 12, 15)'], ['neon', 'rgb(18, 11, 34)']]) {
+  assert.deepEqual(themes.slice(0,4), [['light', 'White'], ['dark', 'Black'], ['neon', 'Purple neon'], ['system', 'System']]);
+  assert.equal(themes.length,14);
+  for (const [value, background] of [['light', 'rgb(255, 255, 255)'], ['dark', 'rgb(12, 12, 15)'], ['neon', 'rgb(18, 11, 34)'],['mist','rgb(36, 36, 44)'],['pumpkin','rgb(24, 16, 20)'],['christmas','rgb(8, 27, 26)'],['aurora','rgb(8, 21, 30)'],['ocean','rgb(7, 19, 37)'],['sakura','rgb(33, 22, 35)'],['sunset','rgb(32, 23, 43)'],['witcher','rgb(18, 13, 33)'],['cat','rgb(34, 25, 44)'],['dog','rgb(35, 28, 23)']]) {
     await change('#theme', value);
     await setting('theme', value);
     await until(() => evaluate(`document.documentElement.dataset.theme === ${JSON.stringify(value)}`), value + ' applied in the renderer');
@@ -233,7 +234,7 @@ try {
   await setting('advancedMode', false);
   await request('Emulation.setDeviceMetricsOverride', { width: 780, height: 540, deviceScaleFactor: 1, mobile: false });
   const headings = new Set();
-  for (const lang of ['tr', 'de', 'ru', 'en']) {
+  for (const lang of ['tr', 'de', 'ru', 'fr', 'ja', 'zh', 'vi', 'az', 'es', 'pt-BR', 'hi', 'en']) {
     await tab('general-settings');
     await change('#language', lang);
     await setting('language', lang);
@@ -247,13 +248,13 @@ try {
           horizontallyFits: content.scrollWidth <= content.clientWidth + 2, scrolls: content.scrollHeight > content.clientHeight };
       })()`);
       assert.ok(article.visible && article.horizontallyFits && article.scrolls, lang + ' ' + name + ' at minimum viewport');
-      assert.ok(article.sections >= 3 && article.body.length > 700, lang + ' ' + name + ' has substantive content');
+      assert.ok(article.sections >= 3 && article.body.length > (['zh','ja'].includes(lang) ? 300 : 700), lang + ' ' + name + ' has substantive content');
       assert.match(article.body, /Rust/);
       assert.match(article.body, /WebView2/);
       if (name === 'news') headings.add(article.heading);
     }
   }
-  assert.equal(headings.size, 4, 'new release headings are localized in every desktop language');
+  assert.equal(headings.size, 12, 'new release headings are localized in every desktop language');
   await request('Emulation.clearDeviceMetricsOverride');
   await click('#settings-dialog .close-dialog');
   assert.equal(await evaluate('document.querySelector("#settings-dialog").open'), false);
@@ -281,7 +282,7 @@ try {
   await key('Escape', 'Escape', 27);
   assert.equal(await evaluate('document.querySelector("#url-options").matches(":popover-open")'), false);
   assert.equal(await evaluate('document.activeElement.dataset.quick'), 'subtitles');
-  console.log('PASS: four theme modes, contrast, ' + switches.length + ' switches in both directions, native settings persistence, failed-save feedback, dialog controls, and quick settings focus.');
+  console.log('PASS: fourteen theme modes, contrast, ' + switches.length + ' switches in both directions, native settings persistence, failed-save feedback, dialog controls, and quick settings focus.');
   const found = await call('tools');
   assert.ok(found.ytDlp && found.ffmpeg && found.aria2, JSON.stringify(found));
   await assert.rejects(call('cookies.login', 'http://example.com/'), /HTTPS/);

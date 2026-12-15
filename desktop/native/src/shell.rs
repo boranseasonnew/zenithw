@@ -188,7 +188,7 @@ fn sync_theme(engine: &Engine) {
     let settings = engine.settings();
     let theme = match settings.text("theme") {
         "light" => Some(tauri::Theme::Light),
-        "dark" | "neon" => Some(tauri::Theme::Dark),
+        "dark" | "neon" | "mist" | "pumpkin" | "christmas" | "aurora" | "ocean" | "sakura" | "sunset" | "witcher" | "cat" | "dog" => Some(tauri::Theme::Dark),
         _ => None,
     };
     if let Some(window) = engine.app.get_webview_window("main") {
@@ -298,7 +298,12 @@ fn release_candidate(value: &Value) -> Option<(semver::Version, String, Value)> 
     ];
     let supported = value["assets"].as_array()?.iter().any(|asset| {
         asset["name"].as_str().is_some_and(|name| {
+            if cfg!(target_os = "linux") {
+                return ["deb", "rpm"].iter().any(|ext| name == format!("Zenith-{version}-Linux-x64.{ext}"));
+            }
             names.iter().any(|expected| expected == name)
+                || ["x64", "arm64"].iter().any(|arch| name == format!("Zenith-{version}-Windows-{arch}.msi")
+                    || name == format!("Zenith-{version}-Windows-{arch}-Setup.exe"))
                 || (name == "ZenithW-Setup.exe"
                     && value["name"].as_str().is_some_and(|s| {
                         let s = s.to_ascii_lowercase();
@@ -393,6 +398,29 @@ async fn dispatch(
     let dialog = || engine.app.dialog().file().set_parent(&window);
     let first = args.first().cloned().unwrap_or(Value::Null);
     match channel.as_str() {
+        "studio:export" => {
+            let mode = arg(&args, 0)?;
+            let format = arg(&args, 1)?;
+            let (source, profile, image) = if mode == "image" {
+                if !matches!(format, "png" | "jpg" | "webp") {
+                    return Err("Invalid image format.".into());
+                }
+                (None, vec![], Some(arg(&args, 2)?))
+            } else {
+                let profile = crate::studio::preset(mode, format)?;
+                let Some(input) = selected(dialog().add_filter("Media", &[
+                    "mp4", "mkv", "mov", "webm", "avi", "mp3", "m4a", "wav", "flac", "ogg", "aac", "opus"
+                ]).blocking_pick_file())? else { return Ok(Value::Null) };
+                (Some(input), profile, None)
+            };
+            let stem = source.as_deref().and_then(Path::file_stem).and_then(|s| s.to_str()).unwrap_or("Zenith");
+            let Some(output) = selected(dialog().add_filter("Output", &[format])
+                .set_file_name(format!("{stem}-{mode}.{format}")).blocking_save_file())?
+                else { return Ok(Value::Null) };
+            Box::pin(crate::studio::export(&engine.tools, source.as_deref(), &output, format, profile, image)).await?;
+            as_json(output)
+        }
+
         "settings:get" => as_json(engine.settings()),
         "settings:save" => {
             let value = engine.save(&first)?;
@@ -839,7 +867,7 @@ mod tests {
         ));
         let mut release = json!({"tag_name":"v5.0.0","assets":[{"name":"website.zip"}]});
         assert!(release_candidate(&release).is_none());
-        release["assets"][0]["name"] = json!("Zenith-5.0.0-Windows-Setup.exe");
+        release["assets"][0]["name"] = json!(if cfg!(target_os="linux") {"Zenith-5.0.0-Linux-x64.deb"} else {"Zenith-5.0.0-Windows-Setup.exe"});
         assert_eq!(release_candidate(&release).unwrap().0.to_string(), "5.0.0");
     }
 }

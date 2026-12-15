@@ -7,6 +7,7 @@ mod process;
 mod progress;
 mod settings;
 mod shell;
+mod studio;
 
 fn main() {
     shell::run();

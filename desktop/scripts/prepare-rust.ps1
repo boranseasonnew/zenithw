@@ -10,7 +10,7 @@ $ui = Join-Path $desktop 'ui'
 $renderer = @(
     'app.html', 'app.css', 'app.js', 'brand.png', 'desktop-news.js', 'locales.js', 'native.js',
     'premium.css', 'ui-copy.js', 'upgrade-copy.js', 'upgrade.css',
-    'workspace-copy.js', 'workspace.css'
+    'workspace-copy.js', 'workspace.css', 'translations.js', 'studio.js', 'studio.css', 'transfer.js', 'transfer.css', 'themes.css', 'themes.js', 'landscape.js', 'sheet.css'
 )
 
 New-Item -ItemType Directory -Path $ui -Force | Out-Null

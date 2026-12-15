@@ -1,7 +1,7 @@
 {
   "origin": "https://zenithw.space",
   "contentLastModified": {
-    "/downloads": "2026-11-11",
+    "/downloads": "2026-12-15",
     "/updates": "2026-11-02",
     "/audio-separator": "2026-11-02",
     "/remux": "2026-11-02",
@@ -10,31 +10,31 @@
   },
   "telegram": "https://t.me/zenithwon",
   "windows": {
-    "version": "5.0.0",
-    "requirements": "Windows 10/11 · x64",
+    "version": "5.1.0",
+    "requirements": "Windows 10/11 · x64 and ARM64",
     "storeMinimum": "Windows 10 version 2004 (build 19041)",
-    "release": "https://github.com/boranseasonnew/zenithw/releases/tag/v5.0.0",
+    "release": "https://github.com/boranseasonnew/zenithw/releases/tag/v5.1.0",
     "installer": {
-      "url": "https://github.com/boranseasonnew/zenithw/releases/download/v5.0.0/Zenith-5.0.0-Windows-Setup.exe",
-      "name": "Zenith-5.0.0-Windows-Setup.exe",
-      "bytes": 116470105
+      "url": "https://github.com/boranseasonnew/zenithw/releases/download/v5.1.0/Zenith-5.1.0-Windows-x64.msi",
+      "name": "Zenith-5.1.0-Windows-x64.msi",
+      "bytes": 148344832
     },
-    "portable": {
-      "url": "https://github.com/boranseasonnew/zenithw/releases/download/v5.0.0/Zenith-5.0.0-Windows.zip",
-      "name": "Zenith-5.0.0-Windows.zip",
-      "bytes": 152099674
+    "installerArm64": {
+      "url": "https://github.com/boranseasonnew/zenithw/releases/download/v5.1.0/Zenith-5.1.0-Windows-arm64-Setup.exe",
+      "name": "Zenith-5.1.0-Windows-arm64-Setup.exe",
+      "bytes": 114405630
     },
-    "checksums": "https://github.com/boranseasonnew/zenithw/releases/download/v5.0.0/SHA256SUMS.txt",
+    "checksums": "https://github.com/boranseasonnew/zenithw/releases/download/v5.1.0/SHA256SUMS.txt",
     "stores": {
       "microsoft": {
-        "status": "available",
+        "status": "review",
         "productId": "9NVWM7S7MJP7",
         "url": "https://apps.microsoft.com/store/detail/9NVWM7S7MJP7?cid=DevShareMCLPCS"
       },
       "winget": {
-        "status": "available",
+        "status": "review",
         "packageId": "ZenithW.Desktop",
-        "reviewUrl": "https://github.com/microsoft/winget-pkgs/pull/449816"
+        "reviewUrl": "https://github.com/microsoft/winget-pkgs/pull/506935"
       }
     }
   },
@@ -74,5 +74,10 @@
         "url": null
       }
     }
+  },
+  "linux": {
+    "version": "5.1.0",
+    "requirements": "Linux x86_64 · Ubuntu 22.04+ · Debian 12+ · Fedora 39+ · Arch/Manjaro"
   }
 }
+

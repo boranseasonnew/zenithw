@@ -122,7 +122,7 @@ impl Engine {
             serde_json::from_str(include_str!("../../src/engine-copy.json")).unwrap()
         });
         let language = self.settings().text("language").to_owned();
-        let index = ["tr", "en", "ru", "de"]
+        let index = ["tr", "en", "ru", "de", "fr", "ja", "vi", "zh", "es", "az", "hi", "pt-BR"]
             .iter()
             .position(|v| *v == language)
             .unwrap_or(1);
@@ -413,6 +413,7 @@ impl Engine {
             {
                 return Err("Choose a valid PowerShell script.".into());
             }
+            #[cfg(windows)]
             let system = PathBuf::from(
                 std::env::var_os("SystemRoot").ok_or("Windows directory is unavailable.")?,
             );
@@ -439,7 +440,10 @@ impl Engine {
                 ),
             ];
             process::run(
+                #[cfg(windows)]
                 &system.join("System32/WindowsPowerShell/v1.0/powershell.exe"),
+                #[cfg(not(windows))]
+                Path::new("/usr/bin/pwsh"),
                 &args,
                 &job.cancel,
                 Options {
@@ -636,7 +640,7 @@ impl Engine {
         } else {
             write_json(
                 &job.work.join("failure.json"),
-                &json!({"version":"5.0.0","code":output.code,"detail":redact_diagnostic(&output.stderr)}),
+                &json!({"version":"5.1.0","code":output.code,"detail":redact_diagnostic(&output.stderr)}),
             )?;
             return Err(if output.stderr.trim().is_empty() {
                 "No verified media file was produced.".into()
