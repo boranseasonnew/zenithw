@@ -131,7 +131,9 @@ test('download choices use actual release assets, verified versions and honest p
  assert.equal((html.match(/>Under Review<\/span>/g)||[]).length,underReview);
  assert.ok(!html.includes('https://apps.microsoft.com/detail/'));assert.ok(!html.includes('https://www.uptodown.com/zenith'));
  assert.ok(html.includes('winget install --id ZenithW.Desktop --exact --source winget'));
- assert.ok(visible(html).includes(catalogs.en['This command will be available after the WinGet package is approved.']));
+ const wingetCard=html.match(/>WinGet<\/span>[\s\S]*?<\/details>/)?.[0]??'';
+ assert.match(wingetCard, /status-available[^>]*>Approved<\/span>/);
+ assert.doesNotMatch(wingetCard, /View submission|This command will be available after/);
  assert.match(html,/<details class="channel-details uptodown-rejected">/);
  assert.match(html,/class="status status-rejected"/);
  assert.ok(!html.includes('class="uptodown-status"'));

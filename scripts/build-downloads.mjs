@@ -37,13 +37,13 @@ const icon = (name, extra='') => `<svg viewBox="0 0 24 24" fill="none" stroke="c
  chevron:'<path d="m9 5 7 7-7 7"/>'
 }[name]}</svg>`;
 const brand = (file, cls='') => `<img class="brand-logo ${cls}" src="/brands/${file}" width="32" height="32" alt="" aria-hidden="true" decoding="async">`;
-const rowHeading = (name, file, state, wordmark=false) => `<span class="channel-brand">${brand(file,wordmark?'wordmark':'')}<span${wordmark?' class="sr-only"':''}>${escape(name)}</span></span>${name==='Microsoft Store' && state==='available'?text('span','Approved','class="status status-available"'):state?status(state):''}${icon('chevron','class="row-chevron"')}`;
+const rowHeading = (name, file, state, wordmark=false) => `<span class="channel-brand">${brand(file,wordmark?'wordmark':'')}<span${wordmark?' class="sr-only"':''}>${escape(name)}</span></span>${(name==='Microsoft Store' || name==='WinGet') && state==='available'?text('span','Approved','class="status status-available"'):state?status(state):''}${icon('chevron','class="row-chevron"')}`;
 function storeRow(name, store, logo, wordmark=false) {
  const destination=store.status==='available'?store.url:store.reviewUrl;
  return destination ? `<a class="channel-row" href="${escape(destination)}" target="_blank" rel="noopener noreferrer">${rowHeading(name,logo,store.status,wordmark)}</a>` : `<div class="channel-row channel-pending">${rowHeading(name,logo,store.status,wordmark)}</div>`;
 }
 const command=`winget install --id ${config.windows.stores.winget.packageId} --exact --source winget`;
-const winget=`<details class="channel-details"><summary>${rowHeading('WinGet','winget.png',config.windows.stores.winget.status)}</summary><div class="channel-content">${config.windows.stores.winget.status==='available'?'':text('p','This command will be available after the WinGet package is approved.')}<div class="command"><code>${escape(command)}</code><button type="button" data-copy-command="${escape(command)}" hidden ${label('Copy')}>${t('Copy')}</button></div>${config.windows.stores.winget.reviewUrl?external(config.windows.stores.winget.reviewUrl,'View submission'):''}</div></details>`;
+const winget=`<details class="channel-details"><summary>${rowHeading('WinGet','winget.png',config.windows.stores.winget.status)}</summary><div class="channel-content">${config.windows.stores.winget.status==='available'?'':text('p','This command will be available after the WinGet package is approved.')}<div class="command"><code>${escape(command)}</code><button type="button" data-copy-command="${escape(command)}" hidden ${label('Copy')}>${t('Copy')}</button></div></div></details>`;
 const github = platform => `<details class="channel-details"><summary>${rowHeading('GitHub Releases','github.svg')}</summary><div class="channel-content">${external(platform.release,'View release')}${external(platform.checksums,'Checksums')}</div></details>`;
 const featureItems = {
   "windows": [

@@ -32,9 +32,8 @@
         "url": "https://apps.microsoft.com/store/detail/9NVWM7S7MJP7?cid=DevShareMCLPCS"
       },
       "winget": {
-        "status": "review",
-        "packageId": "ZenithW.Desktop",
-        "reviewUrl": "https://github.com/microsoft/winget-pkgs/pull/506935"
+        "status": "available",
+        "packageId": "ZenithW.Desktop"
       }
     }
   },
