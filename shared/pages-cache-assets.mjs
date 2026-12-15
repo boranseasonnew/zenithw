@@ -93,6 +93,7 @@ export const STATIC_ASSET_PATHS = new Set([
   "/cache-assets/desktop-promo.5039db70d934.css",
   "/cache-assets/desktop-promo.b0d9cd408b51.css",
   "/cache-assets/download-safety.f8da11af7c3c.js",
+  "/cache-assets/downloads.0121ee22fbf9.css",
   "/cache-assets/downloads.04d2f8ba0020.js",
   "/cache-assets/downloads.1b967f77c38e.css",
   "/cache-assets/downloads.298c0e9c14f9.css",
