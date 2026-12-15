@@ -8,7 +8,7 @@ import {openOverlay, toast} from './ui.mjs';
 
 
 // ── SETTINGS ─────────────────────────────────────────
-export const DEFAULT_SETTINGS={quality:'1080',codec:'h264',vfmt:'mp4',afmt:'mp3',audioQ:'256',downloadProfile:'custom',youtubeAdaptiveQuality:true,metadata:true,sponsorblock:false,subtitles:false,theme:'dark',fnfTemplate:'{title}.{ext}',filenameStyle:'basic',accent:'default',reduceMotion:false,reduceTransparency:false,keepQueueClosed:false,subtitleLang:'tr',saveMethod:'ask'};
+export const DEFAULT_SETTINGS={quality:'1080',codec:'h264',vfmt:'mp4',afmt:'mp3',audioQ:'256',downloadProfile:'custom',youtubeAdaptiveQuality:true,metadata:true,sponsorblock:false,subtitles:false,theme:'dark',appearanceVersion:2,fnfTemplate:'{title}.{ext}',filenameStyle:'basic',accent:'amber',reduceMotion:false,reduceTransparency:false,keepQueueClosed:false,subtitleLang:'tr',saveMethod:'ask'};
 
 
 export const S={...DEFAULT_SETTINGS};
@@ -55,6 +55,7 @@ export function cleanSettings(raw){
   const clean={};
   if(!raw||typeof raw!=='object'||Array.isArray(raw))return clean;
   Object.keys(DEFAULT_SETTINGS).forEach(key=>{const value=raw[key],sample=DEFAULT_SETTINGS[key];if(typeof value===typeof sample)clean[key]=value;});
+  if(clean.appearanceVersion!==2){clean.theme='dark';clean.accent='amber';clean.appearanceVersion=2;}
   if(clean.fnfTemplate)clean.fnfTemplate=clean.fnfTemplate.slice(0,180);
   if(clean.saveMethod&&!['ask','download','share','copy'].includes(clean.saveMethod))clean.saveMethod='ask';
   return clean;
@@ -88,7 +89,7 @@ export function applyStUI(){
   const subLang=document.getElementById('subtitleLangSelect');if(subLang)subLang.value=S.subtitleLang||'tr';
   document.querySelectorAll('#saveMethodChips .chip').forEach(c=>{const selected=c.dataset.v===(S.saveMethod||'ask');c.classList.toggle('active',selected);c.setAttribute('aria-pressed',String(selected));});
   document.querySelectorAll('#filenameStyleChips .chip').forEach(c=>c.classList.toggle('active',c.dataset.v===(S.filenameStyle||'basic')));
-  ['Auto','Light','Dark','Amber'].forEach(n=>{const b=document.getElementById('theme'+n);if(b)b.classList.toggle('active',S.theme===n.toLowerCase());});
+  ['Auto','Light','Dark'].forEach(n=>{const b=document.getElementById('theme'+n);if(b)b.classList.toggle('active',S.theme===n.toLowerCase());});
   const fi=document.getElementById('fnfInput');if(fi){fi.value=S.fnfTemplate||'{title}.{ext}';updateFnfPreview();}
   renderDownloadProfileUI();
   renderDownloadPlan();
@@ -98,10 +99,10 @@ export function applyStUI(){
 
 // ── THEME ─────────────────────────────────────────────
 export function setTheme(th){
-  if(!['auto','light','dark','amber'].includes(th))th='dark';
+  if(!['auto','light','dark'].includes(th))th='dark';
   S.theme=th;saveSt();
-  document.documentElement.classList.toggle('zw-amber',th==='amber');
-  ['Auto','Light','Dark','Amber'].forEach(n=>{const b=document.getElementById('theme'+n);if(b)b.classList.toggle('active',th===n.toLowerCase());});
+  window.ZWAppearance?.applyPalette(th,S.accent);
+  ['Auto','Light','Dark'].forEach(n=>{const b=document.getElementById('theme'+n);if(b)b.classList.toggle('active',th===n.toLowerCase());});
   let isLight;
   if(th==='auto'){isLight=!window.matchMedia('(prefers-color-scheme:dark)').matches;}
   else{isLight=(th==='light');}
@@ -115,15 +116,16 @@ export function setTheme(th){
 
 
 export function setAccent(acc){
-  const themes=['default','purple'];
+  const themes=['default','purple','amber'];
   if(!themes.includes(acc))acc='default';
   S.accent=acc;saveSt();
+  window.ZWAppearance?.applyPalette(S.theme,acc);
   document.querySelectorAll('#stAccentChips .accent-option').forEach(option=>{
     const selected=option.dataset.v===acc;
     option.classList.toggle('active',selected);
     option.setAttribute('aria-pressed',String(selected));
   });
-  document.body.classList.remove('theme-default','theme-purple','theme-gray','theme-pink','theme-cobalt');
+  document.body.classList.remove('theme-amber','theme-default','theme-purple','theme-gray','theme-pink','theme-cobalt');
   document.body.classList.add('theme-'+acc);
   syncBrowserThemeColor(document.body.classList.contains('light'));
 }
@@ -133,7 +135,7 @@ export function syncBrowserThemeColor(isLight){
   const dark={default:'#07090d',purple:'#0b0410',gray:'#080808',pink:'#0f0509',cobalt:'#040a16'};
   const light={default:'#eef6fb',purple:'#f7f1fb',gray:'#f3f3f3',pink:'#fff2f7',cobalt:'#eef4ff'};
   const palette=isLight?light:dark;
-  const color=S.theme==='amber'?'#080806':palette[S.accent]||palette.default;
+  const color=S.accent==='amber'?(isLight?'#faf6ed':'#080806'):palette[S.accent]||palette.default;
   const meta=document.querySelector('meta[name="theme-color"]');
   if(meta)meta.setAttribute('content',color);
 }

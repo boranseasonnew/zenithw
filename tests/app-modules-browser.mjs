@@ -154,7 +154,7 @@ const vimeoHint='Some Vimeo videos may not be downloadable because they require 
  assert.deepEqual(youtubeRequests,[]);
 
  await page.goto(base+'/settings?return=%2F%23video');
- await page.waitForFunction(()=>document.querySelector('.st-nav-btn.active')?.dataset.page==='video');
+ await page.waitForFunction(()=>document.querySelector('.st-nav-btn.active')?.dataset.page==='appearance');
  await page.goto(base+'/settings?return=%2Fen%2F#video');
  await page.waitForFunction(()=>document.querySelector('.st-nav-btn.active')?.dataset.page==='video');
  await page.goto(base+'/settings#video');
@@ -172,9 +172,9 @@ const vimeoHint='Some Vimeo videos may not be downloadable because they require 
  await page.goto(base+'/en/');
  await page.evaluate(()=>ZWLanguage.ready);
  const settingsHref=await page.locator('.bar-btn[href^="/settings"]').getAttribute('href');
- assert.equal(settingsHref,'/settings?return=%2Fen%2F#video','The sidebar Settings shortcut should open the Video tab');
+ assert.equal(settingsHref,'/settings?return=%2Fen%2F','The sidebar Settings shortcut should open the Appearance tab');
  await page.goto(base+settingsHref);
- await page.waitForFunction(()=>document.querySelector('.st-nav-btn.active')?.dataset.page==='video');
+ await page.waitForFunction(()=>document.querySelector('.st-nav-btn.active')?.dataset.page==='appearance');
 
  const promoContext=await browser.newContext({viewport:{width:320,height:568},locale:'en'});
  await promoContext.route('**/*',route=>new URL(route.request().url()).origin===base?route.continue():route.abort());

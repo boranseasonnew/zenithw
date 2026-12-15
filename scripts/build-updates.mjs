@@ -6,9 +6,22 @@ import {rows as v161Rows} from './v161-release-copy.mjs';
 import {rows as v17Rows} from './v17-release-copy.mjs';
 import {rows as v172Rows} from './v172-release-copy.mjs';
 import {rows as v173Rows} from './v173-release-copy.mjs';
+import {notes} from './v174-release-copy.mjs';
 const rows=[...v16Rows,...v161Rows,...v17Rows,...v172Rows,...v173Rows];
 const langs=['tr','en','de','fr','ru','vi','zh','ja'];
 for(let i=0;i<langs.length;i++){const p=new URL('../frontend/locales/'+langs[i]+'.json',import.meta.url),catalog=JSON.parse(readFileSync(p,'utf8'));for(const row of rows){if(row.length!==8)throw Error('Incomplete release translation');catalog[row[0]]=row[i];catalog[row[1]]=row[i];}writeFileSync(p,JSON.stringify(catalog,null,2)+'\n','utf8');}
+
+for (const [language, copy] of Object.entries(notes)) {
+  const path = new URL('../frontend/locales/' + language + '.json', import.meta.url);
+  const catalog = JSON.parse(readFileSync(path, 'utf8'));
+  if (copy.length !== notes.tr.length) throw Error('Missing release copy for ' + language);
+  for (const platform of ['Android 3.1.2','Windows 5.1.0','Linux 5.1.0']) catalog[platform] = platform;
+  copy.forEach((value, index) => {
+    catalog[notes.tr[index]] = value;
+    catalog[notes.en[index]] = value;
+  });
+  writeFileSync(path, JSON.stringify(catalog, null, 2) + '\n', 'utf8');
+}
 
 const root = new URL('../frontend/', import.meta.url);
 const read = (name) => readFileSync(new URL(name, root), 'utf8');
@@ -39,7 +52,7 @@ const render = (release, index) => {
   const description = `ZenithW ${release.ver}: ${release.titleTr}. ${release.introTr[0]}`.slice(0, 220);
   const canonical = index === 0 ? 'https://zenithw.space/updates' : `https://zenithw.space/updates/${release.ver}/`;
   const intro = release.introTr.map(paragraph => `<p>${paragraph}</p>`).join('\n');
-  const sections = release.sections.map((section, sectionIndex) => `<section class="upd-section" id="release-section-${sectionIndex + 1}"><h3>${escape(section.hTr)}</h3><p>${section.pTr}</p></section>`).join('\n');
+  const sections = release.sections.map((section, sectionIndex) => `<section class="upd-section" id="release-section-${sectionIndex + 1}"><h3>${escape(section.hTr)}</h3><p>${section.pTr}</p>${section.platform ? `<a class="release-download" href="/downloads#${section.platform}"><span>İndirmeler</span> · ${section.hEn} ↗</a>` : ""}</section>`).join('\n');
   const newer = index > 0 ? `<a class="upd-nav-link" href="${index === 1 ? '/updates' : '/updates/' + versions[index - 1] + '/'}"><span class="upd-nav-label">yeni sürüm</span>← ${versions[index - 1]}</a>` : '<span aria-hidden="true"></span>';
   const older = index < versions.length - 1 ? `<a class="upd-nav-link next" href="/updates/${versions[index + 1]}/"><span class="upd-nav-label">eski sürüm</span>${versions[index + 1]} →</a>` : '<span aria-hidden="true"></span>';
   return template

@@ -112,7 +112,7 @@ test('A slow earlier selection cannot replace a newer language choice',async()=>
 });
 
 test('Pages without a Settings selector detect browser language without saving a preference',async()=>{
-  for(const [browser,expected] of [[['es-ES','de-DE'],'de'],[['vi-VN'],'vi'],[['ko-KR'],'en']]){
+  for(const [browser,expected] of [[['es-ES','de-DE'],'es'],[['vi-VN'],'vi'],[['ko-KR'],'en']]){
     const state=runtime(null,{settings:false,browser});
     state.complete(0);await state.api.ready;
     assert.equal(state.api.current,expected);
@@ -136,5 +136,5 @@ test('Settings navigation retains the source route and opens the Video tab direc
   const location={pathname:'/en/',search:'',hash:''};
   const state=runtime('en',{settings:false,location,route:'/',links:[settingsLink]});
   state.complete(0);await state.api.ready;
-  assert.equal(settingsLink.href,'/settings?return=%2Fen%2F#video');
+  assert.equal(settingsLink.href,'/settings?return=%2Fen%2F');
 });

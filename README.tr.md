@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://zenithw.space"><img src="assets/web-v17.3.svg" width="116" height="24" alt="ZenithW Web v17.3"></a>
+  <a href="https://zenithw.space"><img src="assets/web-v17.4.svg" width="116" height="24" alt="ZenithW Web v17.4"></a>
   <a href="https://zenithw.space/downloads#windows"><img src="assets/windows-v5.1.0.svg" width="142" height="24" alt="ZenithW Windows v5.1.0"></a>
   <a href="https://github.com/boranseasonnew/zenithw/releases/tag/v5.1.0"><img src="assets/linux-v5.1.0.svg" width="120" height="24" alt="ZenithW Linux v5.1.0"></a>
 </p>
@@ -55,10 +55,17 @@ docker compose up -d --build
 
 Tarayıcında `http://localhost:8080` adresini aç:
 
-## Web 17.3 ile neler değişti?
-- **Vimeo desteği yeniden etkin:** bağlantılar normal web indirme akışı ve yt-dlp üzerinden işleniyor. Kimlik doğrulaması veya başka erişim kısıtları olan videolar indirilemeyebilir; kesintisiz çalışma garantisi yoktur.
-- **Dil değiştirme sorunu giderildi:** web uygulaması artık eski çeviri dosyalarını aramıyor.
-- **Sunucu güvenliği güncellendi:** Amazon EC2 sunucusu güncellendi ve güvenlik güncellemeleri uygulandı.
+## Web 17.4 ile neler değişti?
+
+ZenithW artık Linux’ta da çalışıyor. Web’de ilk fark edeceğin değişiklik ise Güncellemeler sayfasından tanıdığın sıcak siyah zemin ve krem renkli başlıklar.
+
+Amber artık varsayılan tema. Ayarlar, Video sekmesine atlamadan açılıyor. Hakkında, telif bildirimi ve geçmiş sayfalarını sadeleştirdik. Dönüştürme, Remux ve görsel araçlarında dosya seçimi öne çıkıyor. Ses ayırıcıda vokali ve müziği ayrı renklerle takip edebilirsin. Geçmişten yeniden indirmeyi de düzelttik. İspanyolca, Azerbaycanca, Hintçe ve Brezilya Portekizcesiyle dil sayısı 12’ye çıktı.
+
+- **[Android 3.1.2](https://zenithw.space/downloads#android)** Dosya türü, biçim ve kalite indirme ekranında bir arada. Hazır önizlemeler yeniden kullanılıyor. Kaydetme başarısız olursa yerel dosya korunuyor. Remux ve Dönüştür ayrı panellere taşındı. Görselleri telefonda boyutlandırıp PNG, JPEG veya WebP olarak kaydedebilirsin.
+- **[Windows 5.1.0](https://zenithw.space/downloads#windows)** İndirme penceresinde önizleme ve kaliteyi birlikte görüyorsun. İndirmeler ve geçmiş yenilendi. Mist, Aurora, Ocean, Sakura ve Sunset ile birlikte çizimli Pumpkin, Christmas, Witcher, Cat ve Dog temaları geldi. Remux, Dönüştür ve Image Separator ile 3000 × 3000 kapak hazırlama gibi işler artık uygulamada. x64 ve ARM64 için MSI paketleri hazır.
+- **[Linux 5.1.0](https://zenithw.space/downloads#linux)** İlk Linux sürümünü yayınladık. x86_64 için Ubuntu ve Debian’da DEB, Fedora’da RPM paketini seç. İndirmeler sayfasında dağıtım bilgilerini ve her platformun kurulum dosyalarını bulabilirsin.
+
+[Amber ve Linux desteği · 17.4](https://zenithw.space/updates)
 
 Windows ve Linux aynı masaüstü sürümünü kullanıyor (5.1.0). Web ve Android sürümleri ayrı numaralandırılıyor.
 

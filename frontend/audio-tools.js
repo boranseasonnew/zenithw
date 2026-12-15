@@ -782,7 +782,10 @@ function mountStudio(root2, overrides = {}, options = {}) {
       const peaks = await waveformPeaksAsync(value[name].channels, 400, signal);
       const ctx = canvas.getContext("2d"), layers = [document.createElement("canvas"), document.createElement("canvas")];
       const isVoc = name === "vocals";
-      const colors = ["#171922", isVoc ? "#a855f7" : "#22c55e"];
+      const palette = getComputedStyle(document.documentElement);
+      const color = (name2, fallback) => palette.getPropertyValue(name2).trim() || fallback;
+      const colors = [color("--wave-rest", "#575551"), color(isVoc ? "--wave-voice" : "--wave-music", isVoc ? "#edb579" : "#92c9bd")];
+      const cursor = color("--wave-cursor", "#fffaf0");
       for (const [index, layer] of layers.entries()) {
         layer.width = 1200;
         layer.height = 144;
@@ -881,9 +884,9 @@ function mountStudio(root2, overrides = {}, options = {}) {
           ctx.drawImage(layers[1], 0, 0);
           ctx.restore();
           ctx.save();
-          ctx.shadowColor = "#ffffff";
+          ctx.shadowColor = cursor;
           ctx.shadowBlur = 6;
-          ctx.fillStyle = "#ffffff";
+          ctx.fillStyle = cursor;
           ctx.fillRect(pixel, 0, 2, 144);
           ctx.restore();
         }

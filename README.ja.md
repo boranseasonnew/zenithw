@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://zenithw.space"><img src="assets/web-v17.3.svg" width="116" height="24" alt="ZenithW Web v17.3"></a>
+  <a href="https://zenithw.space"><img src="assets/web-v17.4.svg" width="116" height="24" alt="ZenithW Web v17.4"></a>
   <a href="https://zenithw.space/ja/downloads#windows"><img src="assets/windows-v5.1.0.svg" width="142" height="24" alt="ZenithW Windows v5.1.0"></a>
   <a href="https://github.com/boranseasonnew/zenithw/releases/tag/v5.1.0"><img src="assets/linux-v5.1.0.svg" width="120" height="24" alt="ZenithW Linux v5.1.0"></a>
 </p>
@@ -55,10 +55,17 @@ docker compose up -d --build
 
 ブラウザで `http://localhost:8080` を開きます：
 
-## Web 17.3 の更新内容
-- **Vimeo 対応を再開：**リンクを通常のウェブダウンロード処理に戻し、yt-dlp で処理します。認証やアクセス制限で取得できない動画があり、継続稼働は保証できません。
-- **言語切り替えを修正：**古い翻訳ファイルを探さないようにしました。
-- **サーバーのセキュリティを更新：**Amazon EC2 サーバーを更新し、セキュリティ更新を適用しました。
+## Web 17.4 の更新内容
+
+ZenithW が Linux に対応しました。ウェブ版には更新ページの温かみのある黒い背景とクリーム色の見出しを取り入れました。
+
+標準テーマは Amber です。設定を開いても動画タブに移動しません。概要、著作権、履歴の表示を整理し、再ダウンロードを修正しました。変換、再多重化、画像処理でファイルを選びやすくしました。プレーヤーは歌声と伴奏を色で区別します。スペイン語、アゼルバイジャン語、ヒンディー語、ブラジルポルトガル語を加え、全12言語に対応しました。
+
+- **[Android 3.1.2](https://zenithw.space/ja/downloads#android)** 種類、形式、画質をまとめて表示します。プレビューを再利用し、保存に失敗しても元のファイルは残ります。Remux と Convert は別々のパネルになりました。画像のサイズを変更して PNG、JPEG、WebP で保存できます。
+- **[Windows 5.1.0](https://zenithw.space/ja/downloads#windows)** プレビューと画質選択を一つの画面にまとめ、ダウンロードと履歴を刷新しました。イラスト付きの Pumpkin、Christmas、Witcher、Cat、Dog を含む10テーマを追加。Remux、Convert、Image Separator を搭載し、3000 × 3000 のカバーも作れます。x64 と ARM64 用の MSI を用意しました。
+- **[Linux 5.1.0](https://zenithw.space/ja/downloads#linux)** 初の Linux x86_64 版です。Ubuntu と Debian は DEB、Fedora は RPM を選択してください。詳細はダウンロードページにあります。
+
+[Amber と Linux 対応 · 17.4](https://zenithw.space/ja/updates)
 
 Windows 版と Linux 版は共通のデスクトップ版 5.1.0 です。Web 版と Android 版にはそれぞれ独自のバージョン番号があります。
 
