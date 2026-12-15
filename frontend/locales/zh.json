@@ -4043,5 +4043,15 @@
   "Witcher": "Witcher",
   "Yosun yeşili ve kor taneleri": "苔藓绿与飘动的余烬",
   "Moss green and drifting embers": "苔藓绿与飘动的余烬",
-  "The web version uses shared servers. To download from YouTube, use one of the apps below. Downloads run on your device using your own connection.": "网页版使用共享服务器。若要下载 YouTube 视频，请使用下方任一应用。应用会在你的设备上通过你自己的网络连接下载。"
+  "The web version uses shared servers. To download from YouTube, use one of the apps below. Downloads run on your device using your own connection.": "网页版使用共享服务器。若要下载 YouTube 视频，请使用下方任一应用。应用会在你的设备上通过你自己的网络连接下载。",
+  "Remux local files without re-encoding, convert video and audio, and resize or export images as PNG, JPEG and WebP.": "使用 Remux 无需重新编码即可更换文件容器，也可转换音视频、调整图片大小，或将图片导出为 PNG、JPEG 和 WebP。",
+  "Yerel dosyaları Remux ile yeniden kodlamadan taşı, video ve sesi dönüştür, görselleri boyutlandır veya PNG, JPEG ve WebP olarak dışa aktar.": "使用 Remux 无需重新编码即可更换文件容器，也可转换音视频、调整图片大小，或将图片导出为 PNG、JPEG 和 WebP。",
+  "Use trimming, subtitles and SponsorBlock options. Manage local history, download profiles, filenames and notifications.": "使用裁剪、字幕和 SponsorBlock 选项，管理本地历史、下载配置、文件名和通知。",
+  "Kırpma, altyazı ve SponsorBlock seçeneklerini kullan. Yerel geçmişi, indirme profillerini, dosya adlarını ve bildirimleri yönet.": "使用裁剪、字幕和 SponsorBlock 选项，管理本地历史、下载配置、文件名和通知。",
+  "Windows requires Microsoft Edge WebView2. The x64 and ARM64 installers are separate. The ARM64 edition uses emulation for x64 media tools.": "Windows 需要 Microsoft Edge WebView2。x64 和 ARM64 使用不同的安装程序。ARM64 版通过模拟运行 x64 媒体工具。",
+  "Windows’ta Microsoft Edge WebView2 gerekir. x64 ve ARM64 kurulumları ayrıdır. ARM64 sürümündeki x64 medya araçları emülasyon kullanır.": "Windows 需要 Microsoft Edge WebView2。x64 和 ARM64 使用不同的安装程序。ARM64 版通过模拟运行 x64 媒体工具。",
+  "YouTube downloads are available in the Windows, Linux and Android apps. Age verification or sign-in may require session cookies. Use an eligible session for content you have permission to access. Results vary by source, network and session.": "Windows、Linux 和 Android 应用支持 YouTube 下载。需要验证年龄或登录的内容可能需要会话 Cookie。请使用有效会话访问获准访问的内容。结果取决于来源、网络和会话。",
+  "YouTube, Windows, Linux ve Android uygulamalarında kullanılabilir. Yaş doğrulaması veya oturum gerektiren içerikler çerezsiz indirilemeyebilir. Uygun oturum, erişim iznin olan içeriklerde kullanılabilir. Sonuç kaynağa, ağa ve oturuma göre değişebilir.": "Windows、Linux 和 Android 应用支持 YouTube 下载。需要验证年龄或登录的内容可能需要会话 Cookie。请使用有效会话访问获准访问的内容。结果取决于来源、网络和会话。",
+  "Choose video and audio formats, quality and download profiles. Manage browser sessions for supported sources and filename preferences in Settings.": "选择音视频格式、质量和下载配置。在设置中管理支持来源的浏览器会话和文件名偏好。",
+  "Video ve ses biçimini, kaliteyi ve indirme profilini seç. Tarayıcı oturumlarını desteklenen kaynaklar için ve dosya adı tercihlerini Ayarlar’dan yönet.": "选择音视频格式、质量和下载配置。在设置中管理支持来源的浏览器会话和文件名偏好。"
 }

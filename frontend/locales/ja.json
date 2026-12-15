@@ -4043,5 +4043,15 @@
   "Witcher": "Witcher",
   "Yosun yeşili ve kor taneleri": "苔の緑と漂う火の粉",
   "Moss green and drifting embers": "苔の緑と漂う火の粉",
-  "The web version uses shared servers. To download from YouTube, use one of the apps below. Downloads run on your device using your own connection.": "ウェブ版は共有サーバーを使用します。YouTube からダウンロードするには、下のアプリをお使いください。アプリは端末上で、端末のインターネット接続を使ってダウンロードします。"
+  "The web version uses shared servers. To download from YouTube, use one of the apps below. Downloads run on your device using your own connection.": "ウェブ版は共有サーバーを使用します。YouTube からダウンロードするには、下のアプリをお使いください。アプリは端末上で、端末のインターネット接続を使ってダウンロードします。",
+  "Remux local files without re-encoding, convert video and audio, and resize or export images as PNG, JPEG and WebP.": "Remux で再エンコードせずにコンテナを変更し、動画や音声を変換できます。画像のリサイズと PNG、JPEG、WebP 形式での書き出しにも対応します。",
+  "Yerel dosyaları Remux ile yeniden kodlamadan taşı, video ve sesi dönüştür, görselleri boyutlandır veya PNG, JPEG ve WebP olarak dışa aktar.": "Remux で再エンコードせずにコンテナを変更し、動画や音声を変換できます。画像のリサイズと PNG、JPEG、WebP 形式での書き出しにも対応します。",
+  "Use trimming, subtitles and SponsorBlock options. Manage local history, download profiles, filenames and notifications.": "トリミング、字幕、SponsorBlock の設定を利用できます。ローカル履歴、ダウンロードプロファイル、ファイル名、通知も管理できます。",
+  "Kırpma, altyazı ve SponsorBlock seçeneklerini kullan. Yerel geçmişi, indirme profillerini, dosya adlarını ve bildirimleri yönet.": "トリミング、字幕、SponsorBlock の設定を利用できます。ローカル履歴、ダウンロードプロファイル、ファイル名、通知も管理できます。",
+  "Windows requires Microsoft Edge WebView2. The x64 and ARM64 installers are separate. The ARM64 edition uses emulation for x64 media tools.": "Windows では Microsoft Edge WebView2 が必要です。x64 と ARM64 のインストーラーは別です。ARM64 版では x64 のメディアツールをエミュレーションで実行します。",
+  "Windows’ta Microsoft Edge WebView2 gerekir. x64 ve ARM64 kurulumları ayrıdır. ARM64 sürümündeki x64 medya araçları emülasyon kullanır.": "Windows では Microsoft Edge WebView2 が必要です。x64 と ARM64 のインストーラーは別です。ARM64 版では x64 のメディアツールをエミュレーションで実行します。",
+  "YouTube downloads are available in the Windows, Linux and Android apps. Age verification or sign-in may require session cookies. Use an eligible session for content you have permission to access. Results vary by source, network and session.": "Windows、Linux、Android アプリで YouTube からダウンロードできます。年齢確認やログインにはセッション Cookie が必要な場合があります。アクセス権のあるコンテンツに対して有効なセッションを使ってください。結果は配信元、ネットワーク、セッションによって異なります。",
+  "YouTube, Windows, Linux ve Android uygulamalarında kullanılabilir. Yaş doğrulaması veya oturum gerektiren içerikler çerezsiz indirilemeyebilir. Uygun oturum, erişim iznin olan içeriklerde kullanılabilir. Sonuç kaynağa, ağa ve oturuma göre değişebilir.": "Windows、Linux、Android アプリで YouTube からダウンロードできます。年齢確認やログインにはセッション Cookie が必要な場合があります。アクセス権のあるコンテンツに対して有効なセッションを使ってください。結果は配信元、ネットワーク、セッションによって異なります。",
+  "Choose video and audio formats, quality and download profiles. Manage browser sessions for supported sources and filename preferences in Settings.": "動画・音声の形式、品質、ダウンロードプロファイルを選べます。対応サイトのブラウザーセッションとファイル名は設定から管理できます。",
+  "Video ve ses biçimini, kaliteyi ve indirme profilini seç. Tarayıcı oturumlarını desteklenen kaynaklar için ve dosya adı tercihlerini Ayarlar’dan yönet.": "動画・音声の形式、品質、ダウンロードプロファイルを選べます。対応サイトのブラウザーセッションとファイル名は設定から管理できます。"
 }

@@ -609,3 +609,93 @@ for (const [key, labels] of Object.entries(linuxChannelCopy)) {
     (downloadCopy[locale] ??= {})[key] = labels[index];
   });
 }
+
+const currentAppFeatures = {
+  "tr": [
+    "Yerel dosyaları Remux ile yeniden kodlamadan taşı, video ve sesi dönüştür, görselleri boyutlandır veya PNG, JPEG ve WebP olarak dışa aktar.",
+    "Kırpma, altyazı ve SponsorBlock seçeneklerini kullan. Yerel geçmişi, indirme profillerini, dosya adlarını ve bildirimleri yönet.",
+    "Windows’ta Microsoft Edge WebView2 gerekir. x64 ve ARM64 kurulumları ayrıdır. ARM64 sürümündeki x64 medya araçları emülasyon kullanır.",
+    "YouTube, Windows, Linux ve Android uygulamalarında kullanılabilir. Yaş doğrulaması veya oturum gerektiren içerikler çerezsiz indirilemeyebilir. Uygun oturum, erişim iznin olan içeriklerde kullanılabilir. Sonuç kaynağa, ağa ve oturuma göre değişebilir.",
+    "Video ve ses biçimini, kaliteyi ve indirme profilini seç. Tarayıcı oturumlarını desteklenen kaynaklar için ve dosya adı tercihlerini Ayarlar’dan yönet."
+  ],
+  "en": [
+    "Remux local files without re-encoding, convert video and audio, and resize or export images as PNG, JPEG and WebP.",
+    "Use trimming, subtitles and SponsorBlock options. Manage local history, download profiles, filenames and notifications.",
+    "Windows requires Microsoft Edge WebView2. The x64 and ARM64 installers are separate. The ARM64 edition uses emulation for x64 media tools.",
+    "YouTube downloads are available in the Windows, Linux and Android apps. Age verification or sign-in may require session cookies. Use an eligible session for content you have permission to access. Results vary by source, network and session.",
+    "Choose video and audio formats, quality and download profiles. Manage browser sessions for supported sources and filename preferences in Settings."
+  ],
+  "de": [
+    "Packe lokale Dateien mit Remux ohne Neukodierung um, konvertiere Video und Audio und ändere die Bildgröße oder exportiere als PNG, JPEG und WebP.",
+    "Nutze Zuschnitt, Untertitel und SponsorBlock. Verwalte lokalen Verlauf, Downloadprofile, Dateinamen und Benachrichtigungen.",
+    "Windows benötigt Microsoft Edge WebView2. Es gibt getrennte Installationspakete für x64 und ARM64. Die ARM64-Version emuliert die x64-Medienwerkzeuge.",
+    "YouTube-Downloads sind in den Apps für Windows, Linux und Android verfügbar. Eine Altersprüfung oder Anmeldung kann Sitzungscookies erfordern. Nutze eine passende Sitzung für Inhalte, auf die du zugreifen darfst. Die Ergebnisse hängen von Quelle, Netzwerk und Sitzung ab.",
+    "Wähle Video- und Audioformat, Qualität und Downloadprofil. Verwalte Browsersitzungen für unterstützte Quellen und Dateinamen in den Einstellungen."
+  ],
+  "fr": [
+    "Utilisez Remux pour changer de conteneur sans réencodage, convertissez l’audio et la vidéo et redimensionnez ou exportez vos images en PNG, JPEG et WebP.",
+    "Utilisez les options de découpe, de sous-titres et de SponsorBlock. Gérez l’historique local, les profils de téléchargement, les noms de fichiers et les notifications.",
+    "Windows nécessite Microsoft Edge WebView2. Les installateurs x64 et ARM64 sont distincts. Sur ARM64, les outils multimédias x64 utilisent l’émulation.",
+    "Le téléchargement YouTube est disponible dans les applications Windows, Linux et Android. La vérification de l’âge ou la connexion peut exiger des cookies de session. Utilisez une session autorisée pour les contenus auxquels vous avez accès. Les résultats varient selon la source, le réseau et la session.",
+    "Choisissez les formats vidéo et audio, la qualité et le profil de téléchargement. Gérez les sessions de navigateur des sources prises en charge et les noms de fichiers dans les paramètres."
+  ],
+  "ru": [
+    "Перепаковывайте локальные файлы без перекодирования, конвертируйте видео и аудио, меняйте размер изображений и экспортируйте в PNG, JPEG и WebP.",
+    "Обрезайте медиа, используйте субтитры и SponsorBlock. Управляйте локальной историей, профилями загрузки, именами файлов и уведомлениями.",
+    "Для Windows нужен Microsoft Edge WebView2. Для x64 и ARM64 используются отдельные установщики. В версии ARM64 медиаинструменты x64 работают через эмуляцию.",
+    "Загрузка с YouTube доступна в приложениях для Windows, Linux и Android. Проверка возраста или вход могут требовать файлов cookie сеанса. Используйте подходящий сеанс для контента, к которому у вас есть доступ. Результат зависит от источника, сети и сеанса.",
+    "Выбирайте форматы видео и аудио, качество и профиль загрузки. Управляйте сеансами для поддерживаемых источников и именами файлов в настройках."
+  ],
+  "vi": [
+    "Dùng Remux để đổi vùng chứa mà không mã hóa lại, chuyển đổi video và âm thanh, đổi kích thước hoặc xuất ảnh PNG, JPEG và WebP.",
+    "Dùng các tùy chọn cắt, phụ đề và SponsorBlock. Quản lý lịch sử cục bộ, cấu hình tải, tên tệp và thông báo.",
+    "Windows cần Microsoft Edge WebView2. Bộ cài x64 và ARM64 tách riêng. Phiên bản ARM64 dùng giả lập cho các công cụ đa phương tiện x64.",
+    "Các ứng dụng Windows, Linux và Android hỗ trợ tải từ YouTube. Nội dung yêu cầu xác minh tuổi hoặc đăng nhập có thể cần cookie phiên. Hãy dùng phiên hợp lệ cho nội dung bạn được phép truy cập. Kết quả tùy nguồn, mạng và phiên.",
+    "Chọn định dạng video và âm thanh, chất lượng và cấu hình tải. Quản lý phiên trình duyệt cho nguồn được hỗ trợ và tên tệp trong Cài đặt."
+  ],
+  "zh": [
+    "使用 Remux 无需重新编码即可更换文件容器，也可转换音视频、调整图片大小，或将图片导出为 PNG、JPEG 和 WebP。",
+    "使用裁剪、字幕和 SponsorBlock 选项，管理本地历史、下载配置、文件名和通知。",
+    "Windows 需要 Microsoft Edge WebView2。x64 和 ARM64 使用不同的安装程序。ARM64 版通过模拟运行 x64 媒体工具。",
+    "Windows、Linux 和 Android 应用支持 YouTube 下载。需要验证年龄或登录的内容可能需要会话 Cookie。请使用有效会话访问获准访问的内容。结果取决于来源、网络和会话。",
+    "选择音视频格式、质量和下载配置。在设置中管理支持来源的浏览器会话和文件名偏好。"
+  ],
+  "ja": [
+    "Remux で再エンコードせずにコンテナを変更し、動画や音声を変換できます。画像のリサイズと PNG、JPEG、WebP 形式での書き出しにも対応します。",
+    "トリミング、字幕、SponsorBlock の設定を利用できます。ローカル履歴、ダウンロードプロファイル、ファイル名、通知も管理できます。",
+    "Windows では Microsoft Edge WebView2 が必要です。x64 と ARM64 のインストーラーは別です。ARM64 版では x64 のメディアツールをエミュレーションで実行します。",
+    "Windows、Linux、Android アプリで YouTube からダウンロードできます。年齢確認やログインにはセッション Cookie が必要な場合があります。アクセス権のあるコンテンツに対して有効なセッションを使ってください。結果は配信元、ネットワーク、セッションによって異なります。",
+    "動画・音声の形式、品質、ダウンロードプロファイルを選べます。対応サイトのブラウザーセッションとファイル名は設定から管理できます。"
+  ],
+  "es": [
+    "Usa Remux sin recodificar, convierte vídeo y audio, y cambia el tamaño o exporta imágenes en PNG, JPEG y WebP.",
+    "Usa las opciones de recorte, subtítulos y SponsorBlock. Gestiona el historial local, los perfiles de descarga, los nombres de archivo y las notificaciones.",
+    "Windows requiere Microsoft Edge WebView2. Los instaladores x64 y ARM64 son independientes. En ARM64, las herramientas multimedia x64 se ejecutan mediante emulación.",
+    "Las descargas de YouTube están disponibles en las aplicaciones para Windows, Linux y Android. La verificación de edad o el inicio de sesión pueden requerir cookies de sesión. Usa una sesión válida para contenido al que tengas permiso de acceso. Los resultados dependen de la fuente, la red y la sesión.",
+    "Elige los formatos de vídeo y audio, la calidad y el perfil de descarga. Gestiona las sesiones del navegador de fuentes compatibles y los nombres de archivo en Ajustes."
+  ],
+  "az": [
+    "Yerli faylları Remux ilə yenidən kodlamadan köçür, video və səsi çevir, şəkillərin ölçüsünü dəyiş və ya PNG, JPEG və WebP kimi ixrac et.",
+    "Kəsmə, altyazı və SponsorBlock seçimlərindən istifadə et. Yerli tarixçəni, endirmə profillərini, fayl adlarını və bildirişləri idarə et.",
+    "Windows üçün Microsoft Edge WebView2 lazımdır. x64 və ARM64 quraşdırıcıları ayrıdır. ARM64 versiyasında x64 media alətləri emulyasiya ilə işləyir.",
+    "YouTube endirmələri Windows, Linux və Android tətbiqlərində mövcuddur. Yaş təsdiqi və ya giriş üçün sessiya kukiləri tələb oluna bilər. İcazən olan məzmun üçün uyğun sessiyadan istifadə et. Nəticə mənbə, şəbəkə və sessiyadan asılıdır.",
+    "Video və səs formatını, keyfiyyəti və endirmə profilini seç. Dəstəklənən mənbələr üçün brauzer sessiyalarını və fayl adlarını Ayarlardan idarə et."
+  ],
+  "hi": [
+    "Remux से स्थानीय फ़ाइलों का कंटेनर बिना दोबारा एन्कोड किए बदलें, वीडियो और ऑडियो कन्वर्ट करें और इमेज का आकार बदलें या PNG, JPEG और WebP में सेव करें।",
+    "ट्रिमिंग, सबटाइटल और SponsorBlock विकल्प इस्तेमाल करें। स्थानीय इतिहास, डाउनलोड प्रोफ़ाइल, फ़ाइल के नाम और सूचनाएँ संभालें।",
+    "Windows पर Microsoft Edge WebView2 चाहिए। x64 और ARM64 के अलग इंस्टॉलर हैं। ARM64 संस्करण में x64 मीडिया टूल एमुलेशन से चलते हैं।",
+    "YouTube डाउनलोड Windows, Linux और Android ऐप में उपलब्ध हैं। उम्र की पुष्टि या साइन-इन वाले वीडियो के लिए सेशन कुकी की ज़रूरत हो सकती है। जिस सामग्री को देखने की अनुमति है उसके लिए वैध सेशन इस्तेमाल करें। परिणाम स्रोत, नेटवर्क और सेशन पर निर्भर करते हैं।",
+    "वीडियो और ऑडियो फ़ॉर्मैट, क्वालिटी और डाउनलोड प्रोफ़ाइल चुनें। समर्थित स्रोतों के ब्राउज़र सेशन और फ़ाइल के नाम सेटिंग में संभालें।"
+  ],
+  "pt-BR": [
+    "Use Remux para trocar o contêiner sem recodificar, converta vídeo e áudio e redimensione ou exporte imagens em PNG, JPEG e WebP.",
+    "Use as opções de corte, legendas e SponsorBlock. Gerencie o histórico local, os perfis de download, os nomes dos arquivos e as notificações.",
+    "O Windows requer o Microsoft Edge WebView2. Os instaladores x64 e ARM64 são separados. A edição ARM64 usa emulação para as ferramentas de mídia x64.",
+    "Os downloads do YouTube estão disponíveis nos aplicativos para Windows, Linux e Android. A verificação de idade ou o login pode exigir cookies de sessão. Use uma sessão válida para conteúdo que você tem permissão para acessar. Os resultados dependem da fonte, da rede e da sessão.",
+    "Escolha os formatos de vídeo e áudio, a qualidade e o perfil de download. Gerencie as sessões de navegador para fontes compatíveis e os nomes de arquivos nas Configurações."
+  ]
+};
+for (const [locale, items] of Object.entries(currentAppFeatures)) {
+  currentAppFeatures.en.forEach((key, index) => { downloadCopy[locale][key] = items[index]; });
+}
