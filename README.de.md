@@ -1,33 +1,41 @@
 <p align="center">
-  <img src="frontend/zenithw.png" width="96" height="96" alt="ZenithW logo">
+  <img src="frontend/zenithw.png" width="64" height="64" alt="ZenithW logo">
 </p>
 
 <h1 align="center">ZenithW</h1>
 
 <p align="center">
-  Medien speichern. Einfach bleiben.<br>
-  <a href="https://zenithw.space">Web-App</a> · <a href="https://zenithw.space/de/downloads#windows">Windows</a> · <a href="https://github.com/boranseasonnew/zenithw/releases/tag/v5.1.0">Linux</a> · <a href="https://github.com/boranseasonnew/zenithw-android/releases/latest">Android</a>
+  ZenithW ist ein quelloffenes Medienwerkzeug zum Herunterladen von Videos und Audio sowie zum Extrahieren, Konvertieren und Remuxen. Ohne Werbung, Abonnement oder verpflichtendes Konto.
 </p>
 
 <p align="center">
   <a href="https://zenithw.space"><img src="assets/web-v17.4.svg" width="116" height="24" alt="ZenithW Web v17.4"></a>
   <a href="https://zenithw.space/de/downloads#windows"><img src="assets/windows-v5.1.0.svg" width="142" height="24" alt="ZenithW Windows v5.1.0"></a>
-  <a href="https://github.com/boranseasonnew/zenithw/releases/tag/v5.1.0"><img src="assets/linux-v5.1.0.svg" width="120" height="24" alt="ZenithW Linux v5.1.0"></a>
+  <a href="https://zenithw.space/de/downloads#linux"><img src="assets/linux-v5.1.0.svg" width="120" height="24" alt="ZenithW Linux v5.1.0"></a>
+  <a href="https://zenithw.space/de/downloads#android"><img src="https://img.shields.io/badge/Android-v3.1.2-eac994" height="24" alt="Android v3.1.2"></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/boranseasonnew/zenithw"><img src="https://img.shields.io/github/stars/boranseasonnew/zenithw?color=eac994" alt="GitHub Stars"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0--only-eac994" alt="AGPL-3.0-only"></a>
+  <a href="https://github.com/boranseasonnew/zenithw/releases"><img src="https://img.shields.io/github/v/release/boranseasonnew/zenithw?label=Releases&amp;color=eac994" alt="Releases"></a>
+</p>
+
+<p align="center">
+  <a href="https://zenithw.space"><img src="assets/tour.gif" width="900" alt="ZenithW · Web, Windows, Linux, Android"></a>
+</p>
+
+<p align="center">
+  <a href="https://zenithw.space">ZenithW Web</a> · <a href="https://zenithw.space/de/downloads">Windows / Linux / Android</a> · <a href="https://zenithw.space/de/downloads#windows">WinGet</a> · <a href="https://zenithw.space/de/downloads#linux">Cloudsmith</a>
 </p>
 
 <p align="center"><strong><a href="why_zenithw.md">✦ Warum ZenithW? Die Geschichte lesen (Englisch)</a></strong></p>
 
 [English](README.md) · [Türkçe](README.tr.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Русский](README.ru.md) · [Tiếng Việt](README.vi.md) · [简体中文](README.zh.md) · [日本語](README.ja.md)
 
-[Zenith Type](https://zenithw.space/typing) bietet Tipptraining und Duelle. Ranglistenspiele unterstützen bis zu 50.000 Elo, beidseitig bestätigte Rückspiele und einen Spielverlauf mit direkten Vergleichswerten. Für das Online-Spiel ist ein Konto erforderlich. Regeln und Veröffentlichungsstatus stehen in der [Dokumentation](docs/TYPING.md). Die WPM-Rangliste und Elo der Ranglistenduelle werden alle 30 Tage zurückgesetzt; ein Countdown zeigt die verbleibende Saisonzeit. Gastgeber können private Räume vor dem Spiel konfigurieren. Die nur für den Besitzer verfügbare Tastenhilfe lässt sich während des Spiels umschalten. Private Räume haben einen separaten, dauerhaften Elo-Wert im Profil, ohne Einfluss auf die Rangliste.
-
-ZenithW ist ein quelloffenes Medienwerkzeug zum Herunterladen von Videos und Audio sowie zum Extrahieren, Konvertieren und Remuxen. Ohne Werbung, Abonnement oder verpflichtendes Konto.
-
 Unterstützten Link einfügen, Format wählen und Datei herunterladen. Verfügbare Formate hängen von der Quelle ab.
 
-## Warum ZenithW?
-
-Ein Open-Source-Medienarbeitsbereich zum Herunterladen und Verarbeiten von Medien ohne Pflichtkonto, Abonnement oder Werbung.
+[Wenn dir ZenithW hilft, kannst du dem Projekt auf GitHub einen Stern geben. So entdecken es mehr Menschen.](https://github.com/boranseasonnew/zenithw)
 
 ## Funktionen
 
@@ -36,6 +44,8 @@ Ein Open-Source-Medienarbeitsbereich zum Herunterladen und Verarbeiten von Medie
 - Medienformate konvertieren und kompatible MKV/MP4-Streams ohne erneute Codierung remuxen.
 - Bilder direkt im Browser lokal konvertieren und skalieren.
 - Mit dem Audio Separator Gesang und Instrumente trennen.
+
+[Zenith Type](https://zenithw.space/typing) bietet Tipptraining und Duelle. Ranglistenspiele unterstützen bis zu 50.000 Elo, beidseitig bestätigte Rückspiele und einen Spielverlauf mit direkten Vergleichswerten. Für das Online-Spiel ist ein Konto erforderlich. Regeln und Veröffentlichungsstatus stehen in der [Dokumentation](docs/TYPING.md). Die WPM-Rangliste und Elo der Ranglistenduelle werden alle 30 Tage zurückgesetzt; ein Countdown zeigt die verbleibende Saisonzeit. Gastgeber können private Räume vor dem Spiel konfigurieren. Die nur für den Besitzer verfügbare Tastenhilfe lässt sich während des Spiels umschalten. Private Räume haben einen separaten, dauerhaften Elo-Wert im Profil, ohne Einfluss auf die Rangliste.
 
 ## Schnellstart
 

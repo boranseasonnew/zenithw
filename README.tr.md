@@ -1,33 +1,41 @@
 <p align="center">
-  <img src="frontend/zenithw.png" width="96" height="96" alt="ZenithW logo">
+  <img src="frontend/zenithw.png" width="64" height="64" alt="ZenithW logo">
 </p>
 
 <h1 align="center">ZenithW</h1>
 
 <p align="center">
-  Medyayı kaydet. Sade tut.<br>
-  <a href="https://zenithw.space">Web uygulaması</a> · <a href="https://zenithw.space/downloads#windows">Windows</a> · <a href="https://github.com/boranseasonnew/zenithw/releases/tag/v5.1.0">Linux</a> · <a href="https://github.com/boranseasonnew/zenithw-android/releases/latest">Android</a>
+  ZenithW, video ve ses indirme, ses ayıklama, dönüştürme ve remux için açık kaynaklı bir medya aracıdır. Reklam, abonelik veya zorunlu hesap yok.
 </p>
 
 <p align="center">
   <a href="https://zenithw.space"><img src="assets/web-v17.4.svg" width="116" height="24" alt="ZenithW Web v17.4"></a>
   <a href="https://zenithw.space/downloads#windows"><img src="assets/windows-v5.1.0.svg" width="142" height="24" alt="ZenithW Windows v5.1.0"></a>
-  <a href="https://github.com/boranseasonnew/zenithw/releases/tag/v5.1.0"><img src="assets/linux-v5.1.0.svg" width="120" height="24" alt="ZenithW Linux v5.1.0"></a>
+  <a href="https://zenithw.space/downloads#linux"><img src="assets/linux-v5.1.0.svg" width="120" height="24" alt="ZenithW Linux v5.1.0"></a>
+  <a href="https://zenithw.space/downloads#android"><img src="https://img.shields.io/badge/Android-v3.1.2-eac994" height="24" alt="Android v3.1.2"></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/boranseasonnew/zenithw"><img src="https://img.shields.io/github/stars/boranseasonnew/zenithw?color=eac994" alt="GitHub Stars"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0--only-eac994" alt="AGPL-3.0-only"></a>
+  <a href="https://github.com/boranseasonnew/zenithw/releases"><img src="https://img.shields.io/github/v/release/boranseasonnew/zenithw?label=Releases&amp;color=eac994" alt="Releases"></a>
+</p>
+
+<p align="center">
+  <a href="https://zenithw.space"><img src="assets/tour.gif" width="900" alt="ZenithW · Web, Windows, Linux, Android"></a>
+</p>
+
+<p align="center">
+  <a href="https://zenithw.space">ZenithW Web</a> · <a href="https://zenithw.space/downloads">Windows / Linux / Android</a> · <a href="https://zenithw.space/downloads#windows">WinGet</a> · <a href="https://zenithw.space/downloads#linux">Cloudsmith</a>
 </p>
 
 <p align="center"><strong><a href="why_zenithw.md">✦ ZenithW neden var? Hikâyemizi oku</a></strong></p>
 
 [English](README.md) · [Türkçe](README.tr.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Русский](README.ru.md) · [Tiếng Việt](README.vi.md) · [简体中文](README.zh.md) · [日本語](README.ja.md)
 
-[Zenith Type](https://zenithw.space/typing), yazma pratiği ve düellolar sunar. Dereceli oyunda 50.000 Elo sınırı, karşılıklı onayla tekrar maç ve ikili galibiyet kayıtlarını içeren maç geçmişi bulunur. Çevrimiçi oyun için hesap gerekir. Kurallar ve yayın durumu için [Zenith Type belgesine](docs/TYPING.md) bak. WPM sıralaması ve dereceli düello Elo’su 30 günde bir yenilenir; sezonun kalan süresi canlı sayaçta gösterilir. Özel oda sahibi maç öncesinde ayarları değiştirebilir; sana özel doğru tuş yardımı oyun sırasında açılıp kapatılabilir. Özel odalarda yalnızca profilde görünen, sezonla sıfırlanmayan ayrı bir Elo vardır; sıralamayı etkilemez.
-
-ZenithW; video ve ses indirme, ses ayıklama, dönüştürme ve remux için açık kaynaklı bir medya aracıdır. Reklam, abonelik veya zorunlu hesap yok.
-
 Desteklenen bağlantıyı yapıştır, formatı seç ve dosyayı indir. Kullanılabilir formatlar kaynağa bağlıdır.
 
-## ZenithW neden var?
-
-Zorunlu hesap, abonelik veya reklam olmadan medya indirmek ve işlemek için açık kaynaklı bir medya çalışma alanı.
+[ZenithW işine yarıyorsa GitHub’da bir yıldız vermeyi düşünebilirsin. Böylece daha fazla kişi projeyi keşfedebilir.](https://github.com/boranseasonnew/zenithw)
 
 ## Özellikler
 
@@ -36,6 +44,8 @@ Zorunlu hesap, abonelik veya reklam olmadan medya indirmek ve işlemek için aç
 - Medya biçimlerini dönüştür; uyumlu MKV/MP4 akışlarını yeniden kodlamadan remux et.
 - Görselleri tarayıcında yerel olarak dönüştür ve boyutlandır.
 - Ses Ayırıcı ile vokalleri ve enstrümantalleri ayır.
+
+[Zenith Type](https://zenithw.space/typing), yazma pratiği ve düellolar sunar. Dereceli oyunda 50.000 Elo sınırı, karşılıklı onayla tekrar maç ve ikili galibiyet kayıtlarını içeren maç geçmişi bulunur. Çevrimiçi oyun için hesap gerekir. Kurallar ve yayın durumu için [Zenith Type belgesine](docs/TYPING.md) bak. WPM sıralaması ve dereceli düello Elo’su 30 günde bir yenilenir; sezonun kalan süresi canlı sayaçta gösterilir. Özel oda sahibi maç öncesinde ayarları değiştirebilir; sana özel doğru tuş yardımı oyun sırasında açılıp kapatılabilir. Özel odalarda yalnızca profilde görünen, sezonla sıfırlanmayan ayrı bir Elo vardır; sıralamayı etkilemez.
 
 ## Hızlı başlangıç
 

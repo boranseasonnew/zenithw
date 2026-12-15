@@ -1,4 +1,24 @@
 {
+  "tour.webp": {
+    "url": "/cache-assets/tour.265c015e5903.webp",
+    "sha256": "265c015e5903ad5fb4ec303275bb84de2cb15f8939d1e4b0d84927d441ac91bc"
+  },
+  "tour.webm": {
+    "url": "/cache-assets/tour.bfeb81c18c20.webm",
+    "sha256": "bfeb81c18c20d83fe4a8f11f382286ef5eabb471bd63a0a0d2416d13030e1457"
+  },
+  "tour.mp4": {
+    "url": "/cache-assets/tour.de72cdd7e741.mp4",
+    "sha256": "de72cdd7e741f89f7ef2c65df86077083bf08517601fdcb22f3c883647deffaf"
+  },
+  "product-tour.js": {
+    "url": "/cache-assets/product-tour.fae628ecad39.js",
+    "sha256": "fae628ecad39bcef0deef8286265e7f2a7329c83634d8cbbe4aea0e7d8e758ae"
+  },
+  "product-tour.css": {
+    "url": "/cache-assets/product-tour.b625896b66ce.css",
+    "sha256": "b625896b66ceb91cd5fefc51f9a115a64282cc917e95b0e0a54b8cb349df32f2"
+  },
   "typing-i18n.js": {
     "url": "/cache-assets/typing-i18n.575ac3fa80da.js",
     "sha256": "575ac3fa80da561c86caea79e76f45d8ab53818294bb63cf643c33c72f87beb4"

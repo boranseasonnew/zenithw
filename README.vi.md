@@ -1,33 +1,41 @@
 <p align="center">
-  <img src="frontend/zenithw.png" width="96" height="96" alt="Logo ZenithW">
+  <img src="frontend/zenithw.png" width="64" height="64" alt="Logo ZenithW">
 </p>
 
 <h1 align="center">ZenithW</h1>
 
 <p align="center">
-  Lưu nội dung media. Giữ mọi thứ đơn giản.<br>
-  <a href="https://zenithw.space/vi/">Ứng dụng web</a> · <a href="https://zenithw.space/vi/downloads#windows">Windows</a> · <a href="https://github.com/boranseasonnew/zenithw/releases/tag/v5.1.0">Linux</a> · <a href="https://github.com/boranseasonnew/zenithw-android/releases/latest">Android</a>
+  ZenithW là công cụ media mã nguồn mở để tải video và âm thanh, trích xuất tiếng, chuyển đổi và remux. Các công cụ media không có quảng cáo, không cần thuê bao hay tài khoản bắt buộc.
 </p>
 
 <p align="center">
   <a href="https://zenithw.space"><img src="assets/web-v17.4.svg" width="116" height="24" alt="ZenithW Web v17.4"></a>
   <a href="https://zenithw.space/vi/downloads#windows"><img src="assets/windows-v5.1.0.svg" width="142" height="24" alt="ZenithW Windows v5.1.0"></a>
-  <a href="https://github.com/boranseasonnew/zenithw/releases/tag/v5.1.0"><img src="assets/linux-v5.1.0.svg" width="120" height="24" alt="ZenithW Linux v5.1.0"></a>
+  <a href="https://zenithw.space/vi/downloads#linux"><img src="assets/linux-v5.1.0.svg" width="120" height="24" alt="ZenithW Linux v5.1.0"></a>
+  <a href="https://zenithw.space/vi/downloads#android"><img src="https://img.shields.io/badge/Android-v3.1.2-eac994" height="24" alt="Android v3.1.2"></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/boranseasonnew/zenithw"><img src="https://img.shields.io/github/stars/boranseasonnew/zenithw?color=eac994" alt="GitHub Stars"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0--only-eac994" alt="AGPL-3.0-only"></a>
+  <a href="https://github.com/boranseasonnew/zenithw/releases"><img src="https://img.shields.io/github/v/release/boranseasonnew/zenithw?label=Releases&amp;color=eac994" alt="Releases"></a>
+</p>
+
+<p align="center">
+  <a href="https://zenithw.space"><img src="assets/tour.gif" width="900" alt="ZenithW · Web, Windows, Linux, Android"></a>
+</p>
+
+<p align="center">
+  <a href="https://zenithw.space">ZenithW Web</a> · <a href="https://zenithw.space/vi/downloads">Windows / Linux / Android</a> · <a href="https://zenithw.space/vi/downloads#windows">WinGet</a> · <a href="https://zenithw.space/vi/downloads#linux">Cloudsmith</a>
 </p>
 
 <p align="center"><strong><a href="why_zenithw.md">✦ Vì sao có ZenithW? Đọc câu chuyện (tiếng Anh)</a></strong></p>
 
 [English](README.md) · [Türkçe](README.tr.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Русский](README.ru.md) · [Tiếng Việt](README.vi.md) · [简体中文](README.zh.md) · [日本語](README.ja.md)
 
-ZenithW là công cụ media mã nguồn mở để tải video và âm thanh, trích xuất tiếng, chuyển đổi và remux. Các công cụ media không có quảng cáo, không cần thuê bao hay tài khoản bắt buộc.
-
 Dán liên kết được hỗ trợ, chọn định dạng rồi tải tệp. Các định dạng có sẵn phụ thuộc vào nguồn.
 
-[Zenith Type](https://zenithw.space/typing) có luyện gõ tiếng Thổ Nhĩ Kỳ/tiếng Anh, hồ sơ, bảng xếp hạng đã xác minh, đấu xếp hạng và phòng riêng. Tính năng trực tuyến cần tài khoản; luyện tập cục bộ thì không. Bảng WPM và Elo đấu xếp hạng đặt lại mỗi 30 ngày. Elo phòng riêng tách biệt và giữ lâu dài. Xem quy tắc, tùy chọn phòng và trạng thái triển khai trong [tài liệu Type](docs/TYPING.md).
-
-## Vì sao có ZenithW?
-
-Không gian media mã nguồn mở để tải xuống và xử lý media mà không cần tài khoản bắt buộc, thuê bao hay quảng cáo.
+[Nếu ZenithW hữu ích với bạn, hãy cân nhắc tặng dự án một sao trên GitHub. Điều này giúp nhiều người biết đến dự án hơn.](https://github.com/boranseasonnew/zenithw)
 
 ## Tính năng
 
@@ -36,6 +44,8 @@ Không gian media mã nguồn mở để tải xuống và xử lý media mà kh
 - Chuyển đổi định dạng và remux luồng MKV/MP4 tương thích mà không mã hóa lại.
 - Chuyển đổi và thay đổi kích thước hình ảnh ngay trong trình duyệt.
 - Tách giọng hát và nhạc nền bằng Audio Separator.
+
+[Zenith Type](https://zenithw.space/typing) có luyện gõ tiếng Thổ Nhĩ Kỳ/tiếng Anh, hồ sơ, bảng xếp hạng đã xác minh, đấu xếp hạng và phòng riêng. Tính năng trực tuyến cần tài khoản; luyện tập cục bộ thì không. Bảng WPM và Elo đấu xếp hạng đặt lại mỗi 30 ngày. Elo phòng riêng tách biệt và giữ lâu dài. Xem quy tắc, tùy chọn phòng và trạng thái triển khai trong [tài liệu Type](docs/TYPING.md).
 
 ## Bắt đầu nhanh
 

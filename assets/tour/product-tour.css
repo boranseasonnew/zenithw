@@ -1,0 +1,15 @@
+#product-tour {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 30 / 17;
+  background: #100e0b;
+  border-radius: 16px;
+  margin-block: 1.5rem 1rem;
+}
+#tour-repository {
+  max-width: 100%;
+  white-space: normal;
+  text-align: center;
+  overflow-wrap: anywhere;
+}

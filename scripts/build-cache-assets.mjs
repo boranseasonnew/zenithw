@@ -15,7 +15,10 @@ execFileSync(process.platform === 'win32' ? 'python' : 'python3',
   [join(repository, 'scripts/update_csp.py'), ...(check ? ['--check'] : [])], { stdio: 'inherit' });
 // Keep the checked-in source URLs available for old pages and development.
 // Only generated, content-hashed copies receive immutable response headers.
+// Only publish fingerprinted tour assets. No extra Pages header rules are needed.
+const tourAssets = new Set(['tour.webp', 'tour.webm', 'tour.mp4', 'product-tour.js', 'product-tour.css']);
 const sources = [
+  ...tourAssets,
   'typing-i18n.js', 'typing-badges.js', 'typing-config.js', 'typing-online.js',
   'typing-companions.js', 'typing.js', 'typing-duels.js', 'typing-profiles.js',
   'typing-history.js', 'typing-seasons.js', 'typing-focus.css', 'typing-seo.css',
@@ -74,7 +77,8 @@ function fingerprint(source) {
   if (manifest[source]) return manifest[source].url;
   if (building.has(source)) throw new Error('Circular static asset dependency: ' + source);
   building.add(source);
-  let bytes = readFileSync(join(frontend, source));
+  const directory = tourAssets.has(source) ? join(repository, 'assets/tour') : frontend;
+  let bytes = readFileSync(join(directory, source));
   if (extname(source) === '.json') bytes = Buffer.from(bytes.toString('utf8').replaceAll('\r\n', '\n'));
   if (['.js', '.css'].includes(extname(source))) {
     let text = bytes.toString('utf8').replaceAll('\r\n', '\n');
@@ -93,9 +97,34 @@ function fingerprint(source) {
   building.delete(source);
   return url;
 }
+// A single public request per hosted build, never from a visitor's browser.
+// Reuse a recent snapshot across rebuilds and keep the link on any failure.
+let snapshot;
+if (!check && (process.env.CF_PAGES === '1' || process.argv.includes('--refresh-stars'))) {
+  const page = readFileSync(join(frontend, 'about.html'), 'utf8');
+  const checked = Number(page.match(/id="tour-repository" data-stars="\d+" data-checked="(\d+)"/)?.[1] || 0);
+  if (Date.now() - checked >= 86400000) {
+    try {
+      const response = await fetch('https://api.github.com/repos/boranseasonnew/zenithw', {
+        signal: AbortSignal.timeout(3000),
+        headers: { 'User-Agent': 'ZenithW-site-build' }
+      });
+      if (!response.ok) throw new Error('GitHub HTTP ' + response.status);
+      const { stargazers_count: stars } = await response.json();
+      if (Number.isSafeInteger(stars) && stars >= 0) {
+        snapshot = 'id="tour-repository" data-stars="' + stars + '" data-checked="' + Date.now() + '"';
+      }
+    } catch (error) {
+      console.warn('Skipping GitHub star refresh:', error.message);
+    }
+  }
+}
 sources.forEach(fingerprint);
 for (const path of walk(frontend).filter(path => path.endsWith('.html'))) {
   let text = readFileSync(path, 'utf8');
+  if (snapshot && path.endsWith('about.html')) {
+    text = text.replace(/id="tour-repository"(?: data-stars="\d+" data-checked="\d+")?/, snapshot);
+  }
   for (const source of sources) {
     const url = manifest[source].url;
     if (previous[source]) text = text.replaceAll(previous[source].url, url);

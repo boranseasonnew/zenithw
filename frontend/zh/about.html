@@ -14,6 +14,8 @@
 <link rel="stylesheet" href="/cache-assets/site-shell.8774e697ef53.css">
 <link rel="stylesheet" href="/cache-assets/guides.8e81aba3443d.css">
 <link rel="stylesheet" href="/cache-assets/site-language.f73bf177ce4e.css">
+<link rel="stylesheet" href="/cache-assets/product-tour.b625896b66ce.css">
+<script defer src="/cache-assets/product-tour.fae628ecad39.js"></script>
 <!-- generated SEO metadata -->
 <link rel="canonical" href="https://zenithw.space/zh/about">
 <link rel="alternate" hreflang="tr" href="https://zenithw.space/about">
@@ -82,6 +84,11 @@
             <h2 data-l10n="{&quot;text:0&quot;:&quot;Bağlantıdan teslimata kadar kontrollü bir akış.&quot;}">从连接到交付的受控流程。</h2>
             <p data-l10n="{&quot;text:0&quot;:&quot;Gönderilen bağlantı önce güvenlik ve desteklenen platform kurallarından geçirilir. Backend, kaynak sağlayıcıdan medya bilgisini alır; uygun akışları yt-dlp ile bulur ve gerektiğinde FFmpeg ile birleştirme, remux veya dönüştürme işlemini yapar. İlerleme Socket.IO üzerinden arayüze aktarılır. Hazır dosya, süreli ve tek kullanımlık bir aktarım bağlantısıyla aynı kullanıcıya sunulur.&quot;}">发送的链接首先通过安全和支持的平台规则。后端接收来自资源提供者的媒体信息；它使用 yt-dlp 找到合适的流，并在必要时使用 FFmpeg 执行合并、重新复用或转换。进度通过Socket.IO传输到接口。准备好的文件通过定时且一次性的传输链接呈现给同一用户。</p>
             <p data-l10n="{&quot;text:0&quot;:&quot;İşlem dosyaları kalıcı içerik deposu olarak tutulmaz. Başarılı aktarım tamamlandığında dosya temizlenir; yarım kalan veya hata veren işler de süreli temizlik mekanizmasıyla kaldırılır. Bu tasarım hem disk kullanımını sınırlar hem de gereksiz medya birikmesini önler.&quot;}">事务文件不作为持久内容存储进行维护。成功传输完成后，文件被清除；未完成或错误的作业也会通过定期清洁机制删除。这种设计既限制了磁盘使用，又防止了不必要的媒体积累。</p>
+            <video id="product-tour" width="1200" height="680" controls muted loop playsinline preload="none" aria-label="ZenithW">
+              <source src="/cache-assets/tour.bfeb81c18c20.webm" type="video/webm">
+              <source src="/cache-assets/tour.de72cdd7e741.mp4" type="video/mp4">
+            </video>
+              <a id="tour-repository" data-stars="6" data-checked="1797367623955" class="info-button primary" href="https://github.com/boranseasonnew/zenithw" target="_blank" rel="noopener noreferrer" data-l10n="{&quot;text:0&quot;:&quot;kaynak kodu incele ↗&quot;}">查看源代码 ↗</a>
           </section>
           <section class="info-section about-story-section">
             <span class="about-section-index" data-l10n="{&quot;text:0&quot;:&quot;03 / GÜVENLİ Mİ?&quot;}">03 / 安全吗？</span>
@@ -107,7 +114,6 @@
               <li data-l10n="{&quot;text:1&quot;:&quot; erişim hakkın olmayan veya gizli kalması gereken bağlantıları herhangi bir çevrimiçi indirme hizmetine gönderme.&quot;}"><strong data-l10n="{&quot;text:0&quot;:&quot;Hassas içerikte temkinli ol:&quot;}">谨慎对待敏感内容：</strong> 请勿向任何在线下载服务发送您无权访问或必须保密的链接。</li>
             </ul>
             <div class="cta-row">
-              <a class="info-button primary" href="https://github.com/boranseasonnew/zenithw" target="_blank" rel="noopener noreferrer" data-l10n="{&quot;text:0&quot;:&quot;kaynak kodu incele ↗&quot;}">查看源代码 ↗</a>
               <a class="info-button" href="mailto:info@zenithw.space" data-l10n="{&quot;text:0&quot;:&quot;bir soru sor&quot;}">问一个问题</a>
             </div>
           </section>

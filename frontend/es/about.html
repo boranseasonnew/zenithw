@@ -14,6 +14,8 @@
 <link rel="stylesheet" href="/cache-assets/site-shell.8774e697ef53.css">
 <link rel="stylesheet" href="/cache-assets/guides.8e81aba3443d.css">
 <link rel="stylesheet" href="/cache-assets/site-language.f73bf177ce4e.css">
+<link rel="stylesheet" href="/cache-assets/product-tour.b625896b66ce.css">
+<script defer src="/cache-assets/product-tour.fae628ecad39.js"></script>
 <!-- generated SEO metadata -->
 <link rel="canonical" href="https://zenithw.space/es/about">
 <link rel="alternate" hreflang="tr" href="https://zenithw.space/about">
@@ -82,6 +84,11 @@
             <h2 data-l10n="{&quot;text:0&quot;:&quot;Bağlantıdan teslimata kadar kontrollü bir akış.&quot;}">Un flujo controlado desde la conexión hasta la entrega.</h2>
             <p data-l10n="{&quot;text:0&quot;:&quot;Gönderilen bağlantı önce güvenlik ve desteklenen platform kurallarından geçirilir. Backend, kaynak sağlayıcıdan medya bilgisini alır; uygun akışları yt-dlp ile bulur ve gerektiğinde FFmpeg ile birleştirme, remux veya dönüştürme işlemini yapar. İlerleme Socket.IO üzerinden arayüze aktarılır. Hazır dosya, süreli ve tek kullanımlık bir aktarım bağlantısıyla aynı kullanıcıya sunulur.&quot;}">El enlace enviado primero pasa por las reglas de seguridad y de plataforma admitidas. El backend recibe información multimedia del proveedor de recursos; Encuentra flujos adecuados con yt-dlp y realiza fusiones, remuxing o conversión cuando sea necesario con FFmpeg. El progreso se transfiere a la interfaz a través de Socket.IO. El archivo listo se presenta al mismo usuario con un enlace de transferencia desechable y programado.</p>
             <p data-l10n="{&quot;text:0&quot;:&quot;İşlem dosyaları kalıcı içerik deposu olarak tutulmaz. Başarılı aktarım tamamlandığında dosya temizlenir; yarım kalan veya hata veren işler de süreli temizlik mekanizmasıyla kaldırılır. Bu tasarım hem disk kullanımını sınırlar hem de gereksiz medya birikmesini önler.&quot;}">Los archivos de transacciones no se mantienen como almacenamiento de contenido persistente. Una vez que se completa la transferencia exitosa, el archivo se borra; Los trabajos inacabados o erróneos también se eliminan con un mecanismo de limpieza periódica. Este diseño limita el uso del disco y evita la acumulación innecesaria de medios.</p>
+            <video id="product-tour" width="1200" height="680" controls muted loop playsinline preload="none" aria-label="ZenithW">
+              <source src="/cache-assets/tour.bfeb81c18c20.webm" type="video/webm">
+              <source src="/cache-assets/tour.de72cdd7e741.mp4" type="video/mp4">
+            </video>
+              <a id="tour-repository" data-stars="6" data-checked="1797367623955" class="info-button primary" href="https://github.com/boranseasonnew/zenithw" target="_blank" rel="noopener noreferrer" data-l10n="{&quot;text:0&quot;:&quot;kaynak kodu incele ↗&quot;}">revisar el código fuente ↗</a>
           </section>
           <section class="info-section about-story-section">
             <span class="about-section-index" data-l10n="{&quot;text:0&quot;:&quot;03 / GÜVENLİ Mİ?&quot;}">03 / ¿ES SEGURO?</span>
@@ -107,7 +114,6 @@
               <li data-l10n="{&quot;text:1&quot;:&quot; erişim hakkın olmayan veya gizli kalması gereken bağlantıları herhangi bir çevrimiçi indirme hizmetine gönderme.&quot;}"><strong data-l10n="{&quot;text:0&quot;:&quot;Hassas içerikte temkinli ol:&quot;}">Tenga cuidado con el contenido sensible:</strong> No envíe enlaces a los que no tenga derecho a acceder, ni enlaces que deban permanecer confidenciales, a ningún servicio de descarga en línea.</li>
             </ul>
             <div class="cta-row">
-              <a class="info-button primary" href="https://github.com/boranseasonnew/zenithw" target="_blank" rel="noopener noreferrer" data-l10n="{&quot;text:0&quot;:&quot;kaynak kodu incele ↗&quot;}">revisar el código fuente ↗</a>
               <a class="info-button" href="mailto:info@zenithw.space" data-l10n="{&quot;text:0&quot;:&quot;bir soru sor&quot;}">hacer una pregunta</a>
             </div>
           </section>

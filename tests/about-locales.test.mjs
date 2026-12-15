@@ -6,10 +6,10 @@ import {test} from 'node:test';
 const frontend=new URL('../frontend/',import.meta.url);
 const read=path=>readFileSync(new URL(path,frontend),'utf8');
 const files=['about.html','about/community.html','about/credit.html','about/privacy.html','about/terms.html'];
-const languages=['tr','en','fr','de','ru','vi','zh','ja'];
+const languages=['tr','en','fr','de','ru','vi','zh','ja','az','es','hi','pt-BR'];
 const decode=text=>text.replaceAll('&quot;','"').replaceAll('&#x27;',"'").replaceAll('&lt;','<').replaceAll('&gt;','>').replaceAll('&amp;','&');
 
-test('Every About section uses the current static copy and translates in all eight languages',async()=>{
+test('Every About section uses the current static copy and translates in all twelve languages',async()=>{
   for(const file of files){
     const html=read(file);
     assert.doesNotMatch(html,/about-locales|info-page\.[a-f0-9]+\.js|const COPY\s*=/,file);
@@ -47,7 +47,7 @@ test('language controls stay in Settings and the localized Downloads hub',()=>{
       else if(path.endsWith('.html')){
         const html=read(path);
         assert.doesNotMatch(html,/langSwitch|legalLangToggle/,path);
-        const hasLanguageControl=path==='settings.html'||/^(?:(?:en|de|fr|ru|vi|zh|ja)\/)?downloads\.html$/.test(path);
+        const hasLanguageControl=path==='settings.html'||/^(?:(?:en|de|fr|ru|vi|zh|ja|az|es|hi|pt-BR)\/)?downloads\.html$/.test(path);
         if(hasLanguageControl)assert.match(html,/id="langSelect"/,path);
         else {
           assert.doesNotMatch(html,/id="langSelect"/,path);

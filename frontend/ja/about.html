@@ -14,6 +14,8 @@
 <link rel="stylesheet" href="/cache-assets/site-shell.8774e697ef53.css">
 <link rel="stylesheet" href="/cache-assets/guides.8e81aba3443d.css">
 <link rel="stylesheet" href="/cache-assets/site-language.f73bf177ce4e.css">
+<link rel="stylesheet" href="/cache-assets/product-tour.b625896b66ce.css">
+<script defer src="/cache-assets/product-tour.fae628ecad39.js"></script>
 <!-- generated SEO metadata -->
 <link rel="canonical" href="https://zenithw.space/ja/about">
 <link rel="alternate" hreflang="tr" href="https://zenithw.space/about">
@@ -82,6 +84,11 @@
             <h2 data-l10n="{&quot;text:0&quot;:&quot;Bağlantıdan teslimata kadar kontrollü bir akış.&quot;}">接続から配送までの制御されたフロー。</h2>
             <p data-l10n="{&quot;text:0&quot;:&quot;Gönderilen bağlantı önce güvenlik ve desteklenen platform kurallarından geçirilir. Backend, kaynak sağlayıcıdan medya bilgisini alır; uygun akışları yt-dlp ile bulur ve gerektiğinde FFmpeg ile birleştirme, remux veya dönüştürme işlemini yapar. İlerleme Socket.IO üzerinden arayüze aktarılır. Hazır dosya, süreli ve tek kullanımlık bir aktarım bağlantısıyla aynı kullanıcıya sunulur.&quot;}">送信されたリンクは、まずセキュリティとサポートされているプラットフォーム ルールを通過します。バックエンドはリソースプロバイダーからメディア情報を受け取ります。 yt-dlp で適切なストリームを見つけ、必要に応じて FFmpeg でマージ、再多重化、または変換を実行します。進行状況は Socket.IO 経由でインターフェイスに転送されます。準備ができたファイルは、時間指定された使い捨ての転送リンクを使用して同じユーザーに提示されます。</p>
             <p data-l10n="{&quot;text:0&quot;:&quot;İşlem dosyaları kalıcı içerik deposu olarak tutulmaz. Başarılı aktarım tamamlandığında dosya temizlenir; yarım kalan veya hata veren işler de süreli temizlik mekanizmasıyla kaldırılır. Bu tasarım hem disk kullanımını sınırlar hem de gereksiz medya birikmesini önler.&quot;}">トランザクション ファイルは永続的なコンテンツ ストレージとしては維持されません。転送が正常に完了すると、ファイルはクリアされます。未完了のジョブや間違ったジョブも定期的なクリーニング メカニズムによって削除されます。この設計により、ディスクの使用が制限され、不必要なメディアの蓄積が防止されます。</p>
+            <video id="product-tour" width="1200" height="680" controls muted loop playsinline preload="none" aria-label="ZenithW">
+              <source src="/cache-assets/tour.bfeb81c18c20.webm" type="video/webm">
+              <source src="/cache-assets/tour.de72cdd7e741.mp4" type="video/mp4">
+            </video>
+              <a id="tour-repository" data-stars="6" data-checked="1797367623955" class="info-button primary" href="https://github.com/boranseasonnew/zenithw" target="_blank" rel="noopener noreferrer" data-l10n="{&quot;text:0&quot;:&quot;kaynak kodu incele ↗&quot;}">ソースコードを確認する ↗</a>
           </section>
           <section class="info-section about-story-section">
             <span class="about-section-index" data-l10n="{&quot;text:0&quot;:&quot;03 / GÜVENLİ Mİ?&quot;}">03 / 安全ですか?</span>
@@ -107,7 +114,6 @@
               <li data-l10n="{&quot;text:1&quot;:&quot; erişim hakkın olmayan veya gizli kalması gereken bağlantıları herhangi bir çevrimiçi indirme hizmetine gönderme.&quot;}"><strong data-l10n="{&quot;text:0&quot;:&quot;Hassas içerikte temkinli ol:&quot;}">機密性の高いコンテンツには注意してください。</strong> アクセスする権利のないリンクや、秘密にしておく必要があるリンクをオンラインのダウンロードサービスに送信しないでください。</li>
             </ul>
             <div class="cta-row">
-              <a class="info-button primary" href="https://github.com/boranseasonnew/zenithw" target="_blank" rel="noopener noreferrer" data-l10n="{&quot;text:0&quot;:&quot;kaynak kodu incele ↗&quot;}">ソースコードを確認する ↗</a>
               <a class="info-button" href="mailto:info@zenithw.space" data-l10n="{&quot;text:0&quot;:&quot;bir soru sor&quot;}">質問する</a>
             </div>
           </section>
