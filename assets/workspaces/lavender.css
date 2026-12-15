@@ -688,7 +688,7 @@ html:is([data-palette=christmas],[data-palette=pumpkin],[data-palette=witcher]) 
   width:.48em;height:.38em;pointer-events:none
 }
 html[data-palette=christmas] .zenith-mark::after {
-  inset:auto -.055em 78% auto;
+  inset:auto -.245em 73% auto;
   width:.7em;height:.54em;
   transform:rotate(11deg);
   background:center / contain no-repeat url("/santa-hat.svg");
@@ -796,3 +796,14 @@ body.settings-page .st-modal .accent-option-copy small {
 @media(max-width:400px) {
   body.settings-page .st-modal .accent-grid { grid-template-columns:1fr; }
 }
+
+button:has(> .zw-close-icon) {
+  display:grid;
+  place-items:center;
+  line-height:1;
+}
+button > .zw-close-icon {
+  display:block;
+  flex:none;
+}
+.clip-hint-close > .zw-close-icon {width:14px;height:14px}
