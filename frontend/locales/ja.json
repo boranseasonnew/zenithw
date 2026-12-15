@@ -3937,7 +3937,7 @@
   "从 GitHub Releases 下载 Android 版": "GitHub ReleasesからAndroid版をダウンロード",
   "Cloudsmith packages": "Cloudsmith パッケージリポジトリ",
   "Cloudsmith paket deposu": "Cloudsmith パッケージリポジトリ",
-  "Cloudsmith targets": "Cloudsmith リポジトリでは Fedora 43 x86_64 用の RPM を配布しています。",
+  "Cloudsmith targets": "Cloudsmith リポジトリでは Debian 13（DEB）と Fedora 43（RPM）用の x86_64 パッケージを配布しています。",
   "Cloudsmith’te Debian 12 (DEB) ve Fedora 43 (RPM) için x86_64 paketleri var.": "Cloudsmith では Debian 12（DEB）と Fedora 43（RPM）用の x86_64 パッケージを配布しています。",
   "Open Cloudsmith repository": "Cloudsmith リポジトリを開く",
   "Cloudsmith deposunu aç": "Cloudsmith リポジトリを開く",
@@ -3951,5 +3951,6 @@
   "Linux 510 compatibility": "DEB には glibc 2.39 以降が必要で、Debian 12 では動作しません。Fedora 43 では RPM のインストール前に FFmpeg 用の RPM Fusion Free を有効にしてください。",
   "DEB paketi glibc 2.39 veya üstünü gerektirir ve Debian 12’de çalışmaz. Fedora 43’te RPM’i kurmadan önce FFmpeg için RPM Fusion Free deposunu etkinleştir.": "DEB には glibc 2.39 以降が必要で、Debian 12 では動作しません。Fedora 43 では RPM のインストール前に FFmpeg 用の RPM Fusion Free を有効にしてください。",
   "Enable RPM Fusion Free": "RPM Fusion Free の設定ガイド",
-  "RPM Fusion Free kurulum rehberi": "RPM Fusion Free の設定ガイド"
+  "RPM Fusion Free kurulum rehberi": "RPM Fusion Free の設定ガイド",
+  "Cloudsmith deposunda Debian 13 (DEB) ve Fedora 43 (RPM) için x86_64 paketleri var.": "Cloudsmith リポジトリでは Debian 13（DEB）と Fedora 43（RPM）用の x86_64 パッケージを配布しています。"
 }

@@ -3937,7 +3937,7 @@
   "Bu tarayıcı bu çıkış biçimini desteklemiyor。": "浏览器不支持此输出格式。",
   "Cloudsmith packages": "Cloudsmith 软件包仓库",
   "Cloudsmith paket deposu": "Cloudsmith 软件包仓库",
-  "Cloudsmith targets": "Cloudsmith 仓库提供适用于 Fedora 43 x86_64 的 RPM。",
+  "Cloudsmith targets": "Cloudsmith 仓库提供适用于 Debian 13（DEB）和 Fedora 43（RPM）的 x86_64 软件包。",
   "Cloudsmith’te Debian 12 (DEB) ve Fedora 43 (RPM) için x86_64 paketleri var.": "Cloudsmith 提供 Debian 12（DEB）和 Fedora 43（RPM）的 x86_64 软件包。",
   "Open Cloudsmith repository": "打开 Cloudsmith 仓库",
   "Cloudsmith deposunu aç": "打开 Cloudsmith 仓库",
@@ -3951,5 +3951,6 @@
   "Linux 510 compatibility": "DEB 需要 glibc 2.39 或更高版本，无法在 Debian 12 上运行。在 Fedora 43 上安装 RPM 前，请启用 RPM Fusion Free 以获取 FFmpeg。",
   "DEB paketi glibc 2.39 veya üstünü gerektirir ve Debian 12’de çalışmaz. Fedora 43’te RPM’i kurmadan önce FFmpeg için RPM Fusion Free deposunu etkinleştir.": "DEB 需要 glibc 2.39 或更高版本，无法在 Debian 12 上运行。在 Fedora 43 上安装 RPM 前，请启用 RPM Fusion Free 以获取 FFmpeg。",
   "Enable RPM Fusion Free": "RPM Fusion Free 配置指南",
-  "RPM Fusion Free kurulum rehberi": "RPM Fusion Free 配置指南"
+  "RPM Fusion Free kurulum rehberi": "RPM Fusion Free 配置指南",
+  "Cloudsmith deposunda Debian 13 (DEB) ve Fedora 43 (RPM) için x86_64 paketleri var.": "Cloudsmith 仓库提供适用于 Debian 13（DEB）和 Fedora 43（RPM）的 x86_64 软件包。"
 }

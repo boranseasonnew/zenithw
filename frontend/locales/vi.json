@@ -3937,7 +3937,7 @@
   "Bu tarayıcı bu çıkış biçimini desteklemiyor。": "Trình duyệt không hỗ trợ định dạng đầu ra này.",
   "Cloudsmith packages": "Kho gói Cloudsmith",
   "Cloudsmith paket deposu": "Kho gói Cloudsmith",
-  "Cloudsmith targets": "Kho Cloudsmith cung cấp gói RPM cho Fedora 43 x86_64.",
+  "Cloudsmith targets": "Kho Cloudsmith cung cấp gói x86_64 cho Debian 13 (DEB) và Fedora 43 (RPM).",
   "Cloudsmith’te Debian 12 (DEB) ve Fedora 43 (RPM) için x86_64 paketleri var.": "Cloudsmith cung cấp gói x86_64 cho Debian 12 (DEB) và Fedora 43 (RPM).",
   "Open Cloudsmith repository": "Mở kho Cloudsmith",
   "Cloudsmith deposunu aç": "Mở kho Cloudsmith",
@@ -3951,5 +3951,6 @@
   "Linux 510 compatibility": "Gói DEB cần glibc 2.39 trở lên và không chạy trên Debian 12. Trên Fedora 43, hãy bật kho RPM Fusion Free để có FFmpeg trước khi cài RPM.",
   "DEB paketi glibc 2.39 veya üstünü gerektirir ve Debian 12’de çalışmaz. Fedora 43’te RPM’i kurmadan önce FFmpeg için RPM Fusion Free deposunu etkinleştir.": "Gói DEB cần glibc 2.39 trở lên và không chạy trên Debian 12. Trên Fedora 43, hãy bật kho RPM Fusion Free để có FFmpeg trước khi cài RPM.",
   "Enable RPM Fusion Free": "Hướng dẫn cài RPM Fusion Free",
-  "RPM Fusion Free kurulum rehberi": "Hướng dẫn cài RPM Fusion Free"
+  "RPM Fusion Free kurulum rehberi": "Hướng dẫn cài RPM Fusion Free",
+  "Cloudsmith deposunda Debian 13 (DEB) ve Fedora 43 (RPM) için x86_64 paketleri var.": "Kho Cloudsmith cung cấp gói x86_64 cho Debian 13 (DEB) và Fedora 43 (RPM)."
 }

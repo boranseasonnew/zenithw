@@ -4607,7 +4607,7 @@
   "Bu tarayıcı bu çıkış biçimini desteklemiyor。": "यह आउटपुट स्वरूप आपके ब्राउज़र द्वारा समर्थित नहीं है.",
   "Cloudsmith packages": "Cloudsmith पैकेज रिपॉज़िटरी",
   "Cloudsmith paket deposu": "Cloudsmith पैकेज रिपॉज़िटरी",
-  "Cloudsmith targets": "Cloudsmith रिपॉज़िटरी में Fedora 43 x86_64 के लिए RPM उपलब्ध है।",
+  "Cloudsmith targets": "Cloudsmith रिपॉज़िटरी में Debian 13 (DEB) और Fedora 43 (RPM) के लिए x86_64 पैकेज उपलब्ध हैं।",
   "Cloudsmith’te Debian 12 (DEB) ve Fedora 43 (RPM) için x86_64 paketleri var.": "Cloudsmith पर Debian 12 (DEB) और Fedora 43 (RPM) के लिए x86_64 पैकेज उपलब्ध हैं।",
   "Open Cloudsmith repository": "Cloudsmith रिपॉज़िटरी खोलें",
   "Cloudsmith deposunu aç": "Cloudsmith रिपॉज़िटरी खोलें",
@@ -4621,5 +4621,6 @@
   "Linux 510 compatibility": "DEB पैकेज को glibc 2.39 या बाद का संस्करण चाहिए और यह Debian 12 पर नहीं चलता। Fedora 43 पर RPM इंस्टॉल करने से पहले FFmpeg के लिए RPM Fusion Free चालू करें।",
   "DEB paketi glibc 2.39 veya üstünü gerektirir ve Debian 12’de çalışmaz. Fedora 43’te RPM’i kurmadan önce FFmpeg için RPM Fusion Free deposunu etkinleştir.": "DEB पैकेज को glibc 2.39 या बाद का संस्करण चाहिए और यह Debian 12 पर नहीं चलता। Fedora 43 पर RPM इंस्टॉल करने से पहले FFmpeg के लिए RPM Fusion Free चालू करें।",
   "Enable RPM Fusion Free": "RPM Fusion Free सेटअप गाइड",
-  "RPM Fusion Free kurulum rehberi": "RPM Fusion Free सेटअप गाइड"
+  "RPM Fusion Free kurulum rehberi": "RPM Fusion Free सेटअप गाइड",
+  "Cloudsmith deposunda Debian 13 (DEB) ve Fedora 43 (RPM) için x86_64 paketleri var.": "Cloudsmith रिपॉज़िटरी में Debian 13 (DEB) और Fedora 43 (RPM) के लिए x86_64 पैकेज उपलब्ध हैं।"
 }

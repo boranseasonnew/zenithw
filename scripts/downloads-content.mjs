@@ -477,18 +477,18 @@ const linuxChannelCopy = {
     "Repositório de pacotes do Cloudsmith"
   ],
   "Cloudsmith targets": [
-    "Cloudsmith deposunda Fedora 43 x86_64 için RPM var.",
-    "The Cloudsmith repository provides the RPM for Fedora 43 x86_64.",
-    "Im Cloudsmith-Repository liegt das RPM für Fedora 43 x86_64.",
-    "Le dépôt Cloudsmith propose le RPM pour Fedora 43 x86_64.",
-    "В репозитории Cloudsmith доступен RPM для Fedora 43 x86_64.",
-    "Kho Cloudsmith cung cấp gói RPM cho Fedora 43 x86_64.",
-    "Cloudsmith 仓库提供适用于 Fedora 43 x86_64 的 RPM。",
-    "Cloudsmith リポジトリでは Fedora 43 x86_64 用の RPM を配布しています。",
-    "El repositorio de Cloudsmith ofrece el RPM para Fedora 43 x86_64.",
-    "Cloudsmith deposunda Fedora 43 x86_64 üçün RPM var.",
-    "Cloudsmith रिपॉज़िटरी में Fedora 43 x86_64 के लिए RPM उपलब्ध है।",
-    "O repositório do Cloudsmith oferece o RPM para Fedora 43 x86_64."
+    "Cloudsmith deposunda Debian 13 (DEB) ve Fedora 43 (RPM) için x86_64 paketleri var.",
+    "The Cloudsmith repository hosts x86_64 packages for Debian 13 (DEB) and Fedora 43 (RPM).",
+    "Das Cloudsmith-Repository enthält x86_64-Pakete für Debian 13 (DEB) und Fedora 43 (RPM).",
+    "Le dépôt Cloudsmith propose les paquets x86_64 pour Debian 13 (DEB) et Fedora 43 (RPM).",
+    "В репозитории Cloudsmith доступны пакеты x86_64 для Debian 13 (DEB) и Fedora 43 (RPM).",
+    "Kho Cloudsmith cung cấp gói x86_64 cho Debian 13 (DEB) và Fedora 43 (RPM).",
+    "Cloudsmith 仓库提供适用于 Debian 13（DEB）和 Fedora 43（RPM）的 x86_64 软件包。",
+    "Cloudsmith リポジトリでは Debian 13（DEB）と Fedora 43（RPM）用の x86_64 パッケージを配布しています。",
+    "El repositorio de Cloudsmith ofrece los paquetes x86_64 para Debian 13 (DEB) y Fedora 43 (RPM).",
+    "Cloudsmith deposunda Debian 13 (DEB) və Fedora 43 (RPM) üçün x86_64 paketləri var.",
+    "Cloudsmith रिपॉज़िटरी में Debian 13 (DEB) और Fedora 43 (RPM) के लिए x86_64 पैकेज उपलब्ध हैं।",
+    "O repositório do Cloudsmith oferece os pacotes x86_64 para Debian 13 (DEB) e Fedora 43 (RPM)."
   ],
   "Linux 510 compatibility": [
     "DEB paketi glibc 2.39 veya üstünü gerektirir ve Debian 12’de çalışmaz. Fedora 43’te RPM’i kurmadan önce FFmpeg için RPM Fusion Free deposunu etkinleştir.",
