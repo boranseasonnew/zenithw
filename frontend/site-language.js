@@ -1,6 +1,12 @@
 /* Site-owned copy only. Media titles, filenames, URLs and visitor data are never translated. */
 (() => {
   'use strict';
+  // Apply the saved palette before first paint, including pages without the app bundle.
+  try {
+    if (JSON.parse(localStorage.getItem('zw_s') || '{}')?.theme === 'amber') {
+      document.documentElement.classList.add('zw-amber');
+    }
+  } catch {} // Storage may be unavailable in private browsing.
   const names = {tr:'Türkçe',en:'English',fr:'Français',de:'Deutsch',ru:'Русский',vi:'Tiếng Việt',zh:'中文（简体）',ja:'日本語',es:'Español',az:'Azərbaycanca',hi:'हिन्दी','pt-BR':'Português (Brasil)'};
   const files = {tr:'/locales/tr.json',en:'/locales/en.json',fr:'/locales/fr.json',de:'/locales/de.json',ru:'/locales/ru.json',vi:'/locales/vi.json',zh:'/locales/zh.json',ja:'/locales/ja.json',es:'/locales/es.json',az:'/locales/az.json',hi:'/locales/hi.json','pt-BR':'/locales/pt-BR.json'};
   const locales = {tr:'tr-TR',en:'en-US',fr:'fr-FR',de:'de-DE',ru:'ru-RU',vi:'vi-VN',zh:'zh-CN',ja:'ja-JP',es:'es-ES',az:'az-AZ',hi:'hi-IN','pt-BR':'pt-BR'};

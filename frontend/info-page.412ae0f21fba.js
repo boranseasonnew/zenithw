@@ -8,7 +8,7 @@
     const desc=document.getElementById('pgDesc'); if(desc)desc.setAttribute('content',text.desc);
     const back=document.getElementById('pgBack'); if(back)back.textContent=text.back;
     const kicker=document.getElementById('pgKicker'); if(kicker)kicker.textContent=text.kicker;
-    const h1=document.getElementById('pgH1'); if(h1)h1.innerHTML=text.h1;
+    const h1=document.getElementById('pgH1'); if(h1 && !h1.hasAttribute("data-l10n"))h1.innerHTML=text.h1;
     const lead=document.getElementById('pgLead'); if(lead)lead.textContent=text.lead;
     const updated=document.getElementById('pgUpdated'); if(updated&&text.updated)updated.textContent=text.updated;
     const flowFields={pgFlowSource:'flowSource',pgFlowAnalyze:'flowAnalyze',pgFlowPrepare:'flowPrepare',pgFlowDeliver:'flowDeliver',pgFlowNoAds:'flowNoAds',pgFlowNoAccount:'flowNoAccount',pgFlowNoArchive:'flowNoArchive'};

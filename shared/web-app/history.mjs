@@ -81,8 +81,15 @@ export function clearHistory(){
 
 
 export async function reDownload(url){
+  if(!url)return;
+  const input=document.getElementById('urlInput');
+  if(!input){
+    sessionStorage.setItem('zw_pending_url',url);
+    location.assign(window.ZWLanguage?.path('/') || '/');
+    return;
+  }
   closeOverlay('historyOverlay');
-  document.getElementById('urlInput').value=url;
+  input.value=url;
   onInput();
   fetchVideo();
 }
