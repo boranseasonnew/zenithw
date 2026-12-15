@@ -34,7 +34,7 @@
       "winget": {
         "status": "review",
         "packageId": "ZenithW.Desktop",
-        "reviewUrl": "https://github.com/microsoft/winget-pkgs/pulls"
+        "reviewUrl": "https://github.com/microsoft/winget-pkgs/pull/506935"
       }
     }
   },
