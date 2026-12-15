@@ -29,6 +29,37 @@ export function bindMobileUrlEditing(){
 export function setMode(m){state.DL_MODE=m;['Auto','Audio','Mute'].forEach(n=>{const b=document.getElementById('mode'+n);if(b)b.classList.toggle('active',n.toLowerCase()===m);});if(state.videoInfo.url)openDlModal();}
 
 
+function addBulkInputActions(textarea){
+  const field=textarea.closest('.url-field');
+  if(!field||field.querySelector('.bulk-input-actions'))return;
+
+  const actions=document.createElement('div');
+  actions.className='bulk-input-actions';
+  const newLine=document.createElement('button');
+  newLine.type='button';
+  newLine.className='bulk-new-line';
+  newLine.setAttribute('aria-controls',textarea.id);
+  newLine.addEventListener('click',()=>{
+    textarea.setRangeText('\n',textarea.selectionStart,textarea.selectionEnd,'end');
+    textarea.focus();
+    textarea.dispatchEvent(new Event('input',{bubbles:true}));
+  });
+
+  const download=document.createElement('button');
+  download.type='button';
+  download.className='bulk-download';
+  download.addEventListener('click',fetchBulkVideos);
+  const localize=()=>{
+    const label=text=>window.ZWLanguage?.translate(text)||text;
+    newLine.textContent=label('Yeni satır');
+    download.textContent=label('Çoklu indirmeyi başlat');
+  };
+  localize();
+  window.addEventListener('zw-language-ready',localize);
+  actions.append(newLine,download);
+  textarea.after(actions);
+}
+
 export function toggleBulkMode(){
   state.BULK_MODE=!state.BULK_MODE;
   const form=document.querySelector('.url-form');
@@ -48,6 +79,7 @@ export function toggleBulkMode(){
     else urlInput.removeAttribute('aria-describedby');
   }
   if(state.BULK_MODE){
+    addBulkInputActions(document.getElementById('urlTextarea'));
     goBtn.onclick=fetchBulkVideos;
     goBtn.innerHTML='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 3v13M5 16l7 5 7-5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   }else{

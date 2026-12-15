@@ -156,7 +156,7 @@ body.home-page .page:before,body.home-page .logo-wrap{display:none}
 .home-page .home-ambient path:nth-child(3n){stroke-opacity:.5}
 .home-intro{text-align:center;margin-bottom:32px;flex:none}
 .zenith-mark{font:810 clamp(56px,min(12vw,14dvh),116px)/1.08 var(--zw-face);letter-spacing:-.082em;padding-right:.07em;color:var(--text)}
-.zenith-mark span{color:var(--accent);background:linear-gradient(150deg,var(--text),var(--accent) 72%);background-clip:text;-webkit-text-fill-color:transparent}
+.zenith-mark span{display:inline-block;letter-spacing:0;padding-inline-end:.06em;color:var(--accent);background:linear-gradient(150deg,var(--text),var(--accent) 72%);background-clip:text;-webkit-text-fill-color:transparent}
 .home-intro .home-title{
   position:static;width:auto;height:auto;clip-path:none;white-space:normal;
   margin:13px 0 0;overflow:visible;font:450 clamp(16px,1.65vw,21px)/1.3 var(--zw-face);
@@ -178,7 +178,8 @@ body.home-page .mode-row :is(.mode-btn,.bulk-toggle):is(.active,:hover){
   background:rgba(var(--accent-rgb),.1);color:var(--accent);box-shadow:inset 0 0 0 1px rgba(var(--accent-rgb),.2)
 }
 .home-page .services-chip-wrap .services-chip{font:530 12px var(--zw-face);color:var(--text2)}
-.home-page .page:has(.bulk-mode,.playlist-card.show) .home-intro{display:none}
+.home-page .page:has(.playlist-card.show) .home-intro{display:none}
+.home-page .page:has(.bulk-mode) .home-intro{margin-bottom:clamp(12px,3vh,26px)}
 @media(max-width:900px){
   body.home-page .page{padding-block:70px 105px}
   .home-page .home-ambient{opacity:.43}
@@ -192,7 +193,8 @@ body.home-page .mode-row :is(.mode-btn,.bulk-toggle):is(.active,:hover){
   .home-page .url-form{gap:10px}
 }
 @media(max-height:560px){
-  .home-page .home-intro,.home-page .services-chip-wrap{display:none}
+  .home-page .page:not(:has(.bulk-mode)) .home-intro,.home-page .services-chip-wrap{display:none}
+  .home-page .page:has(.bulk-mode) .home-intro .zenith-mark{font-size:clamp(36px,10vw,54px)}
   body.home-page .page{padding-block:90px 8px;overflow-y:auto;justify-content:safe center}
 }
 @media(max-height:560px) and (max-width:900px){
@@ -377,7 +379,7 @@ body.about-page .about-hero-layout .info-lead,.updates-page .upd-page-intro p{
 }
 body.about-page .info-meta{font:500 13px var(--zw-face);color:var(--accent);margin-top:20px}
 body.info-page .info-card{background:transparent;border:0;padding:0;box-shadow:none}
-body.info-page .info-section,body.about-page .credit-section{
+body.info-page .info-card > .info-section,body.about-page .credit-section{
   background:var(--surface);border:1px solid var(--border);border-radius:24px;
   padding:clamp(22px,3.6vw,42px);margin:0 0 18px
 }
@@ -579,4 +581,70 @@ body.dmca-page main.info-shell #pgBody .info-section{padding:clamp(20px,2.5vw,32
 body.dmca-page main.info-shell #pgBody .notice{padding:0;border:0;background:transparent}
 @media(max-width:900px){
   html body.dmca-page main.info-shell .info-hero{top:auto}
+}
+
+body.about-page .about-reading .info-card > .info-section {
+  padding: clamp(22px, 3.3vw, 38px);
+  margin-block: 0 16px;
+  border-radius: 18px;
+}
+body.about-page .about-reading .info-section > h2 {
+  font-size: clamp(21px, 2.2vw, 27px);
+  letter-spacing: -.02em;
+  margin-block: 0 14px;
+  overflow-wrap: anywhere;
+}
+
+body.about-page .about-reading > .about-hero-layout {
+  padding: clamp(24px, 4.3vw, 52px);
+  margin-block: 0 22px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: var(--surface);
+}
+body.about-page .about-reading .info-section :is(p,li) {
+  max-inline-size: 72ch;
+}
+body.about-page .about-reading .info-section ul {
+  padding-inline-start: 1.25rem;
+}
+body.about-page.terms-page .info-section:has(> .notice:only-child) {
+  padding: clamp(18px, 2.6vw, 28px);
+}
+body.about-page.terms-page .info-section > .notice {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: .95rem;
+  line-height: 1.55;
+}
+body.about-page .about-reading .info-section > .project-grid {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 640px) {
+  body.about-page .about-reading > .about-hero-layout::after { opacity: .25 }
+}
+
+.home-page .bulk-input-actions {
+  display: none;
+  width: 100%;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 4px 6px 2px;
+}
+.home-page .bulk-mode .bulk-input-actions { display: flex }
+.home-page .bulk-input-actions button {
+  min-height: 44px;
+  padding: 8px 15px;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  background: var(--surface2);
+  color: var(--text);
+  font: 600 .875rem/1.2 var(--zw-face);
+  cursor: pointer;
+}
+.home-page .bulk-input-actions .bulk-download {
+  background: var(--btn-bg);
+  color: var(--btn-color);
 }

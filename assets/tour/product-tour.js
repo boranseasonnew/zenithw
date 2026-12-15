@@ -1,6 +1,7 @@
 (() => {
   const video = document.querySelector('#product-tour');
   const link = document.querySelector('#tour-repository');
+  if (!video || !link) return;
   const labels = {
     tr: ['ZenithW turu', 'GitHub’da yıldız ver'],
     en: ['ZenithW tour', 'Star on GitHub'],
@@ -27,25 +28,14 @@
   }
   localize(document.documentElement.lang.replace('zh-CN', 'zh'));
   window.addEventListener('zw-language-ready', event => localize(event.detail));
-
-  const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  let initialized = false;
-  function showTour() {
-    video.poster = '/tour.webp';
-    if (initialized) return;
-    initialized = true;
-    // Keep the tour idle until the visitor presses play.
-  }
-  motion.addEventListener('change', () => {
-    if (motion.matches) video.pause();
-  });
-  if ('IntersectionObserver' in window) {
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.intersectionRatio >= 0.5) showTour();
-      else if (!entry.isIntersecting && !video.paused) video.pause();
-    }, { threshold: [0, 0.5] });
-    observer.observe(video);
-  } else {
-    video.poster = '/tour.webp';
-  }
+  // A decoder can fail after loading metadata. Try the other format once.
+  video.addEventListener('error', () => {
+    if (!video.currentSrc) return;
+    const alternate = Array.from(video.querySelectorAll('source')).find(source =>
+      source.src !== video.currentSrc && video.canPlayType(source.type)
+    );
+    if (!alternate) return;
+    video.src = alternate.src;
+    video.play().catch(() => {});
+  }, { once: true });
 })();

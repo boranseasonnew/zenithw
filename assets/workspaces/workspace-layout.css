@@ -100,16 +100,24 @@ body main .output-controls :is(#convBtn,#remuxStart):disabled { background: var(
 @media (min-width: 960px) {
   body main .file-workbench:is(.remux-drop-card,.tool-modal-body) { grid-template-columns: minmax(0,1.3fr) minmax(21rem,1fr) }
   .file-workbench > .dropzone { grid-column: 1; align-self: stretch }
-  .file-workbench > .output-controls { grid-column: 2 }
-  body:is(.convert-page,.remux-page,.history-page) main :is(.convert-hero,.premium-page-hero) {
-    display: grid;
-    grid-template-columns: 1.3fr 1fr;
-    align-items: center;
-    gap: 1.25rem;
-    border-bottom: 1px solid var(--border);
-    padding-bottom: 1.65rem;
-  }
-  body main :is(.convert-hero,.premium-page-hero) p { margin: 0 }
+  .file-workbench > .output-controls { grid-column: 2; align-self: stretch }
+}
+
+body:is(.convert-page,.remux-page) main :is(.convert-hero,.remux-hero) {
+  padding: 0 0 clamp(18px, 3vw, 30px);
+  margin: 0 auto clamp(18px, 3vw, 26px);
+  border-bottom: 1px solid var(--border);
+  text-align: center;
+}
+body:is(.convert-page,.remux-page) main :is(.convert-hero,.remux-hero) :is(h1,p) {
+  margin-inline: auto;
+  text-wrap: balance;
+}
+body:is(.convert-page,.remux-page) main .output-controls :is(#convBtn,#remuxStart) {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
 }
 
 /* Audio studio and adjacent guide */
@@ -324,3 +332,8 @@ body.convert-page .file-workbench:has(.media-specs) #convPreflight {display:none
 body.audio-tools-page #studio .audio-workspace:has(.results:not([hidden])) .track-strip { display:none }
 body.audio-tools-page #studio .stem-vol-dial .vol-hidden-range { visibility:hidden }
 body.audio-tools-page #studio .stem-vol-dial { pointer-events:none }
+
+body.convert-page main #convBtn .convert-btn-copy {
+  align-items: center;
+  text-align: center;
+}

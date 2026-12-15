@@ -22,7 +22,7 @@
 </p>
 
 <p align="center">
-  <a href="https://zenithw.space/hi/"><img src="assets/tour.gif" width="900" alt="ZenithW · Web, Windows, Linux, Android"></a>
+  <a href="https://zenithw.space/hi/"><img src="assets/tour/readme-18.1/hi.gif" width="900" alt="ZenithW · Web, Windows, Linux, Android"></a>
 </p>
 
 <p align="center">

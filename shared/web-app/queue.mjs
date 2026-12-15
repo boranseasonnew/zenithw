@@ -267,7 +267,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   document.getElementById('urlInput').addEventListener('keydown',e=>{if(e.key==='Enter')fetchVideo();});
   document.getElementById('urlInput').addEventListener('paste',()=>setTimeout(()=>{const v=document.getElementById('urlInput').value;onInput();if(v.startsWith('http'))fetchVideo();},80));
   document.getElementById('urlTextarea').addEventListener('keydown',e=>{
-    if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();fetchBulkVideos();}
+    if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();fetchBulkVideos();}
   });
   const youtubeAppOverlay=document.getElementById('youtubeAppOverlay');
   document.getElementById('youtubeAppClose')?.addEventListener('click',()=>closeOverlay('youtubeAppOverlay'));
