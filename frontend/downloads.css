@@ -47,6 +47,7 @@
   text-align:center;
 }
 .linux-channels > p { margin:0 0 4px; color:var(--text2,#a8aab3); font-size:.8rem; line-height:1.5; }
+.linux-channels .channel-content h3 { margin:14px 0 7px; color:var(--text,#f6f0e4); font-size:.8rem; font-weight:600; line-height:1.45; }
 .linux-channels .install-command {
   box-sizing:border-box;
   max-width:100%;

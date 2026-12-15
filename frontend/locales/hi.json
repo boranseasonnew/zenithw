@@ -4622,5 +4622,9 @@
   "DEB paketi glibc 2.39 veya üstünü gerektirir ve Debian 12’de çalışmaz. Fedora 43’te RPM’i kurmadan önce FFmpeg için RPM Fusion Free deposunu etkinleştir.": "DEB पैकेज को glibc 2.39 या बाद का संस्करण चाहिए और यह Debian 12 पर नहीं चलता। Fedora 43 पर RPM इंस्टॉल करने से पहले FFmpeg के लिए RPM Fusion Free चालू करें।",
   "Enable RPM Fusion Free": "RPM Fusion Free सेटअप गाइड",
   "RPM Fusion Free kurulum rehberi": "RPM Fusion Free सेटअप गाइड",
-  "Cloudsmith deposunda Debian 13 (DEB) ve Fedora 43 (RPM) için x86_64 paketleri var.": "Cloudsmith रिपॉज़िटरी में Debian 13 (DEB) और Fedora 43 (RPM) के लिए x86_64 पैकेज उपलब्ध हैं।"
+  "Cloudsmith deposunda Debian 13 (DEB) ve Fedora 43 (RPM) için x86_64 paketleri var.": "Cloudsmith रिपॉज़िटरी में Debian 13 (DEB) और Fedora 43 (RPM) के लिए x86_64 पैकेज उपलब्ध हैं।",
+  "Install from Cloudsmith": "Cloudsmith रिपॉज़िटरी से इंस्टॉल करें",
+  "Cloudsmith deposundan kurulum": "Cloudsmith रिपॉज़िटरी से इंस्टॉल करें",
+  "Run the commands for your distribution": "अपने Linux वितरण के कमांड क्रम से चलाएँ। Fedora पर FFmpeg के लिए पहले RPM Fusion Free चालू करें।",
+  "Dağıtımına uygun komutları sırayla çalıştır. Fedora’da FFmpeg için önce RPM Fusion Free deposu etkinleştirilir.": "अपने Linux वितरण के कमांड क्रम से चलाएँ। Fedora पर FFmpeg के लिए पहले RPM Fusion Free चालू करें।"
 }

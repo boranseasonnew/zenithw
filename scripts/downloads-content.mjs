@@ -573,6 +573,34 @@ const linuxChannelCopy = {
     "Arch tarifini GitHub-da aç",
     "GitHub पर Arch रेसिपी देखें",
     "Ver a receita para Arch no GitHub"
+  ],
+  "Install from Cloudsmith": [
+    "Cloudsmith deposundan kurulum",
+    "Install from the Cloudsmith repository",
+    "Aus dem Cloudsmith-Repository installieren",
+    "Installer depuis le dépôt Cloudsmith",
+    "Установка из репозитория Cloudsmith",
+    "Cài đặt từ kho Cloudsmith",
+    "从 Cloudsmith 软件源安装",
+    "Cloudsmith リポジトリからインストール",
+    "Instalar desde el repositorio de Cloudsmith",
+    "Cloudsmith deposundan quraşdırma",
+    "Cloudsmith रिपॉज़िटरी से इंस्टॉल करें",
+    "Instalar pelo repositório do Cloudsmith"
+  ],
+  "Run the commands for your distribution": [
+    "Dağıtımına uygun komutları sırayla çalıştır. Fedora’da FFmpeg için önce RPM Fusion Free deposu etkinleştirilir.",
+    "Run the commands for your distribution in order. On Fedora, enable RPM Fusion Free first to provide FFmpeg.",
+    "Führe die Befehle für deine Distribution der Reihe nach aus. Aktiviere unter Fedora zuerst RPM Fusion Free für FFmpeg.",
+    "Exécutez les commandes de votre distribution dans l’ordre. Sous Fedora, activez d’abord RPM Fusion Free pour FFmpeg.",
+    "Выполните команды для своего дистрибутива по порядку. В Fedora сначала подключите RPM Fusion Free для FFmpeg.",
+    "Chạy lần lượt các lệnh phù hợp với bản phân phối của bạn. Trên Fedora, hãy bật RPM Fusion Free trước để có FFmpeg.",
+    "按顺序运行适用于你所用发行版的命令。在 Fedora 上，请先启用 RPM Fusion Free 以获取 FFmpeg。",
+    "使用しているディストリビューションのコマンドを順番に実行してください。Fedora では、FFmpeg 用に先に RPM Fusion Free を有効にします。",
+    "Ejecuta los comandos de tu distribución en orden. En Fedora, habilita primero RPM Fusion Free para instalar FFmpeg.",
+    "İstifadə etdiyin distributivə uyğun əmrləri ardıcıllıqla icra et. Fedora-da FFmpeg üçün əvvəlcə RPM Fusion Free deposunu aktivləşdir.",
+    "अपने Linux वितरण के कमांड क्रम से चलाएँ। Fedora पर FFmpeg के लिए पहले RPM Fusion Free चालू करें।",
+    "Execute os comandos da sua distribuição na ordem indicada. No Fedora, habilite primeiro o RPM Fusion Free para instalar o FFmpeg."
   ]
 };
 for (const [key, labels] of Object.entries(linuxChannelCopy)) {
