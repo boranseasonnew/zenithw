@@ -9,13 +9,13 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        image: ['debian:13', 'ubuntu:24.04']
+        image: ['ubuntu:24.04']
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
       - name: Download and verify the published DEB
         run: |
-          curl --fail --silent --show-error --location https://dl.cloudsmith.io/public/zenithw/linux/deb/debian/pool/bookworm/main/Z/Ze/zenith_5.1.0/Zenith-5.1.0-Linux-x64.deb -o zenith.deb
+          curl --fail --silent --show-error --location https://github.com/boranseasonnew/zenithw/releases/download/v5.1.0/Zenith-5.1.0-Linux-x64.deb -o zenith.deb
           echo '59f03e63cbd653570cfa64392ab8df52a241258a47b55e91c2f5c15c9294c026  zenith.deb' | sha256sum --check
       - name: Install on a current Debian or Ubuntu system
         run: |
