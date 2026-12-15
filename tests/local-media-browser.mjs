@@ -30,7 +30,7 @@ try {
   await page.goto('http://127.0.0.1:8766/convert.html');
   await page.locator('#localMediaMode').selectOption('only');
   await page.locator('#convFileInput').setInputFiles(fixture);
-  await page.locator('.chip[data-v="mp4"]').click();
+  await page.locator('#convFormat').selectOption('mp4');
   await page.locator('#convBtn').click();
   await page.waitForFunction(() => document.querySelector('.local-media-panel progress').value === 1);
   assert.equal(uploads, 0, 'Local success must not upload');
