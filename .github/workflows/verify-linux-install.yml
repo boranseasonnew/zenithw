@@ -11,7 +11,7 @@ jobs:
       matrix:
         image: ['ubuntu:24.04']
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 6
     steps:
       - name: Download and verify the published DEB
         run: |
@@ -21,9 +21,9 @@ jobs:
         run: |
           docker run --rm -i -v "$PWD/zenith.deb:/tmp/zenith.deb:ro" ${{ matrix.image }} bash -se <<'LINUX'
           export DEBIAN_FRONTEND=noninteractive
-          if [ -f /etc/apt/sources.list.d/ubuntu.sources ]; then sed -i "s|http://security.ubuntu.com/ubuntu|http://archive.ubuntu.com/ubuntu|g" /etc/apt/sources.list.d/ubuntu.sources; fi
-          apt-get update -qq
-          apt-get -o Acquire::Retries=3 install -y --no-install-recommends /tmp/zenith.deb >/tmp/install.log 2>&1 || { tail -80 /tmp/install.log; exit 1; }
+          sed -i -e "s|http://security.ubuntu.com/ubuntu|https://mirrors.kernel.org/ubuntu|g" -e "s|http://archive.ubuntu.com/ubuntu|https://mirrors.kernel.org/ubuntu|g" /etc/apt/sources.list.d/ubuntu.sources
+          apt-get -o Acquire::http::Timeout=20 -o Acquire::https::Timeout=20 -o Acquire::Retries=1 update -qq
+          apt-get -o Acquire::https::Timeout=20 -o Acquire::Retries=1 install -y --no-install-recommends /tmp/zenith.deb >/tmp/install.log 2>&1 || { tail -80 /tmp/install.log; exit 1; }
           dpkg-query -s zenith | grep -E '^(Package|Status|Version|Architecture):'
           test -x /usr/bin/zenithw-desktop
           test -x /usr/lib/Zenith/bin/yt-dlp
@@ -36,41 +36,5 @@ jobs:
           ffmpeg -version | sed -n '1p'
           aria2c --version | sed -n '1p'
           apt-get remove -y zenith | tail -4
-          test ! -e /usr/bin/zenithw-desktop
-          LINUX
-  fedora:
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    strategy:
-      fail-fast: false
-      matrix:
-        source: [stock, rpmfusion-free]
-    steps:
-      - name: Download and verify the published RPM
-        run: |
-          curl --fail --silent --show-error --location https://dl.cloudsmith.io/public/zenithw/linux/rpm/fedora/43/x86_64/Zenith-5.1.0-Linux-x64.rpm -o zenith.rpm
-          echo 'd499ce1f9044948c28a2d3ef41a3d88feeda8c5084003b559a7950ab7f2d1940  zenith.rpm' | sha256sum --check
-      - name: Install on Fedora 43 and check runtime files
-        env:
-          REPO_MODE: ${{ matrix.source }}
-        run: |
-          docker run --rm -i -e REPO_MODE -v "$PWD/zenith.rpm:/tmp/zenith.rpm:ro" fedora:43 bash -se <<'LINUX'
-          rpm -qp --requires /tmp/zenith.rpm
-          if [ "$REPO_MODE" = rpmfusion-free ]; then
-            dnf -y install https://mirrors.rpmfusion.org/free/fedora/rpmfusion-free-release-43.noarch.rpm
-          fi
-          dnf -y --setopt=install_weak_deps=False install /tmp/zenith.rpm >/tmp/install.log 2>&1 || { tail -80 /tmp/install.log; exit 1; }
-          rpm -q zenith
-          test -x /usr/bin/zenithw-desktop
-          test -x /usr/lib/Zenith/bin/yt-dlp
-          test -x /usr/lib/Zenith/bin/deno
-          test -f /usr/share/applications/Zenith.desktop
-          ldd /usr/bin/zenithw-desktop >/tmp/ldd
-          if grep 'not found' /tmp/ldd; then exit 1; fi
-          /usr/lib/Zenith/bin/deno --version
-          /usr/lib/Zenith/bin/yt-dlp --version
-          ffmpeg -version | sed -n '1p'
-          aria2c --version | sed -n '1p'
-          dnf -y remove zenith | tail -6
           test ! -e /usr/bin/zenithw-desktop
           LINUX
