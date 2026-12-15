@@ -380,7 +380,7 @@ export function bindLanguageChanges(){
 if(window.ZWLanguage){
   const originals = {...TX};
   const apply = lang => {
-    TX[lang] = ZWLanguage.copy(originals, lang);
+    TX[lang] = {...ZWLanguage.copy({en: originals.en}, lang), ...originals[lang]};
     state.LANG = lang;
     applyLang();
     renderHomeActivity();

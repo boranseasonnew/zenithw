@@ -11,7 +11,7 @@ export function initializeApplication(){
   loadSt();
   try{const sl=localStorage.getItem('zw_lang');if(sl)state.LANG=sl;else state.LANG=detectLang();}catch(e){state.LANG=detectLang();}
   applyStUI();
-  setTheme(S.theme||'dark');
+  setTheme();
   setAccent(S.accent||'default');
   applyLang(); // LAST — after all functions are defined
   renderHomeActivity();
@@ -23,7 +23,6 @@ export function initializeApplication(){
     if(button){document.body.classList.remove('mobile-settings-index');button.click();}
   }
   if(typeof resetCatTimer==='function')resetCatTimer();
-  window.matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>{if(S.theme==='auto')setTheme('auto');});
   // Bazı mobil tarayıcılar (özellikle iOS Safari) sayfayı geri/ileri
   // gezinmede bfcache'den eski DOM durumuyla geri getirebiliyor. Bu durumda
   // ayarlar sayfası en son açık kalan alt sekmeyle (ör. görünüm) geri gelip

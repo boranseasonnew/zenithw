@@ -55,6 +55,7 @@ export function cleanSettings(raw){
   const clean={};
   if(!raw||typeof raw!=='object'||Array.isArray(raw))return clean;
   Object.keys(DEFAULT_SETTINGS).forEach(key=>{const value=raw[key],sample=DEFAULT_SETTINGS[key];if(typeof value===typeof sample)clean[key]=value;});
+  clean.theme='dark';
   if(clean.appearanceVersion!==2){clean.theme='dark';clean.accent='default';clean.appearanceVersion=2;}
   if(clean.fnfTemplate)clean.fnfTemplate=clean.fnfTemplate.slice(0,180);
   if(clean.saveMethod&&!['ask','download','share','copy'].includes(clean.saveMethod))clean.saveMethod='ask';
@@ -72,11 +73,31 @@ export function applyAccessibilityPrefs(){
 
 
 export function applyStUI(){
-  document.querySelectorAll('#stQChips .chip').forEach(c=>c.classList.toggle('active',c.dataset.v===S.quality));
-  document.querySelectorAll('#stCodecChips .chip').forEach(c=>c.classList.toggle('active',c.dataset.v===S.codec));
-  document.querySelectorAll('#stVFmtChips .chip').forEach(c=>c.classList.toggle('active',c.dataset.v===S.vfmt));
-  document.querySelectorAll('#stAFmtChips .chip').forEach(c=>c.classList.toggle('active',c.dataset.v===S.afmt));
-  document.querySelectorAll('#stAQChips .chip').forEach(c=>c.classList.toggle('active',c.dataset.v===S.audioQ));
+  document.querySelectorAll('#stQChips .chip').forEach(chip=>{
+    const selected=chip.dataset.v===S.quality;
+    chip.classList.toggle('active',selected);
+    chip.setAttribute('aria-pressed',String(selected));
+  });
+  document.querySelectorAll('#stCodecChips .chip').forEach(chip=>{
+    const selected=chip.dataset.v===S.codec;
+    chip.classList.toggle('active',selected);
+    chip.setAttribute('aria-pressed',String(selected));
+  });
+  document.querySelectorAll('#stVFmtChips .chip').forEach(chip=>{
+    const selected=chip.dataset.v===S.vfmt;
+    chip.classList.toggle('active',selected);
+    chip.setAttribute('aria-pressed',String(selected));
+  });
+  document.querySelectorAll('#stAFmtChips .chip').forEach(chip=>{
+    const selected=chip.dataset.v===S.afmt;
+    chip.classList.toggle('active',selected);
+    chip.setAttribute('aria-pressed',String(selected));
+  });
+  document.querySelectorAll('#stAQChips .chip').forEach(chip=>{
+    const selected=chip.dataset.v===S.audioQ;
+    chip.classList.toggle('active',selected);
+    chip.setAttribute('aria-pressed',String(selected));
+  });
   document.querySelectorAll('#stAccentChips .accent-option').forEach(option=>{
     const selected=option.dataset.v===(S.accent||'default');
     option.classList.toggle('active',selected);
@@ -89,7 +110,6 @@ export function applyStUI(){
   const subLang=document.getElementById('subtitleLangSelect');if(subLang)subLang.value=S.subtitleLang||'tr';
   document.querySelectorAll('#saveMethodChips .chip').forEach(c=>{const selected=c.dataset.v===(S.saveMethod||'ask');c.classList.toggle('active',selected);c.setAttribute('aria-pressed',String(selected));});
   document.querySelectorAll('#filenameStyleChips .chip').forEach(c=>c.classList.toggle('active',c.dataset.v===(S.filenameStyle||'basic')));
-  ['Auto','Light','Dark'].forEach(n=>{const b=document.getElementById('theme'+n);if(b)b.classList.toggle('active',S.theme===n.toLowerCase());});
   const fi=document.getElementById('fnfInput');if(fi){fi.value=S.fnfTemplate||'{title}.{ext}';updateFnfPreview();}
   renderDownloadProfileUI();
   renderDownloadPlan();
@@ -98,46 +118,32 @@ export function applyStUI(){
 
 
 // ── THEME ─────────────────────────────────────────────
-export function setTheme(th){
-  if(!['auto','light','dark'].includes(th))th='dark';
-  S.theme=th;saveSt();
-  window.ZWAppearance?.applyPalette(th,S.accent);
-  ['Auto','Light','Dark'].forEach(n=>{const b=document.getElementById('theme'+n);if(b)b.classList.toggle('active',th===n.toLowerCase());});
-  let isLight;
-  if(th==='auto'){isLight=!window.matchMedia('(prefers-color-scheme:dark)').matches;}
-  else{isLight=(th==='light');}
-  document.body.classList.toggle('light',isLight);
-  // html arkaplanini da senkron tut: iOS rubber-band sirasinda
-  // html'in arkaplani gorunur oluyor, body.light'taki --bg'yi
-  // miras alamadigi icin ayrica isaretliyoruz.
-  document.documentElement.classList.toggle('light',isLight);
-  syncBrowserThemeColor(isLight);
+export function setTheme(){
+  S.theme='dark';
+  document.body.classList.remove('light');
+  window.ZWAppearance?.applyPalette('dark',S.accent);
 }
 
-
-export function setAccent(acc){
-  const themes=['default','purple','amber'];
-  if(!themes.includes(acc))acc='default';
-  S.accent=acc;saveSt();
-  window.ZWAppearance?.applyPalette(S.theme,acc);
+export function setAccent(accent){
+  const palettes=window.ZWAppearance?.palettes||['default','purple','amber','christmas','pumpkin','witcher'];
+  const palette=palettes.includes(accent)?accent:'default';
+  S.accent=palette;
+  saveSt();
+  window.ZWAppearance?.applyPalette('dark',palette);
   document.querySelectorAll('#stAccentChips .accent-option').forEach(option=>{
-    const selected=option.dataset.v===acc;
+    const selected=option.dataset.v===palette;
     option.classList.toggle('active',selected);
     option.setAttribute('aria-pressed',String(selected));
   });
-  document.body.classList.remove('theme-amber','theme-default','theme-purple','theme-gray','theme-pink','theme-cobalt');
-  document.body.classList.add('theme-'+acc);
-  syncBrowserThemeColor(document.body.classList.contains('light'));
+  document.body.classList.remove(...palettes.map(name=>'theme-'+name),'theme-gray','theme-pink','theme-cobalt');
+  document.body.classList.add('theme-'+palette);
+  syncBrowserThemeColor();
 }
 
-
-export function syncBrowserThemeColor(isLight){
-  const dark={default:'#17161b',purple:'#0b0410',gray:'#080808',pink:'#0f0509',cobalt:'#040a16'};
-  const light={default:'#eef6fb',purple:'#f7f1fb',gray:'#f3f3f3',pink:'#fff2f7',cobalt:'#eef4ff'};
-  const palette=isLight?light:dark;
-  const color=S.accent==='amber'?(isLight?'#faf6ed':'#080806'):palette[S.accent]||palette.default;
+export function syncBrowserThemeColor(){
+  const colors={default:'#17161b',purple:'#0b0410',amber:'#16130f',christmas:'#141a20',pumpkin:'#201819',witcher:'#161b18'};
   const meta=document.querySelector('meta[name="theme-color"]');
-  if(meta)meta.setAttribute('content',color);
+  if(meta)meta.content=colors[S.accent]||colors.default;
 }
 
 

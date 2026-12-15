@@ -64,7 +64,8 @@ try{
  await page.goto('http://127.0.0.1:8769/settings');
  assert.equal(await page.evaluate(()=>S.quality),'2160','Settings survive navigation');
  await page.evaluate(()=>setTheme('light'));
- assert.equal(await page.evaluate(()=>document.body.classList.contains('light')),true);
+ assert.equal(await page.evaluate(()=>document.body.classList.contains('light')),false);
+ assert.equal(await page.locator('#themeLight').count(),0);
  await page.evaluate(()=>setTheme('dark'));
  await page.goto('http://127.0.0.1:8769/en/');
  await page.waitForFunction(()=>document.documentElement.lang==='en');
@@ -105,13 +106,13 @@ const vimeoHint='Some Vimeo videos may not be downloadable because they require 
    &&metrics.scrollWidth<=metrics.clientWidth&&metrics.scrollHeight<=metrics.clientHeight,
   'Popup must fit in the viewport without scrolling: '+JSON.stringify(metrics));
  }
- for(const [width,height,theme] of [[1280,800,'dark'],[320,568,'light'],[667,375,'dark']]){
+ for(const [width,height,palette] of [[1280,800,'default'],[320,568,'christmas'],[667,375,'witcher']]){
   await page.setViewportSize({width,height});
   for(const language of ['tr','en','de','fr','ru','vi','zh','ja']){
    const catalog=JSON.parse(await readFile(join(root,'locales',language+'.json'),'utf8'));
    const title=catalog[youtubeTitle]||youtubeTitle;
    await page.goto(base+'/'+(language==='tr'?'':language+'/'));
-   await page.evaluate(async theme=>{await ZWLanguage.ready;setTheme(theme);},theme);
+   await page.evaluate(async palette=>{await ZWLanguage.ready;setAccent(palette);},palette);
    assert.equal(await page.title(),catalog['Ücretsiz Video İndirici: TikTok, Instagram | ZenithW']);
    const infoCountBeforeVimeo=infoRequestCount;
    const input=page.locator('#urlInput');
@@ -137,10 +138,10 @@ const vimeoHint='Some Vimeo videos may not be downloadable because they require 
    assert.ok(await dialog.locator('.youtube-handoff-logo').evaluate(img=>img.complete&&img.naturalWidth>0));
    await page.waitForFunction(()=>document.activeElement.id==='youtubeAppClose');
    await page.keyboard.press('Shift+Tab');
-   assert.equal(await page.evaluate(()=>document.activeElement.id),'youtubeAppMobile');
+   assert.equal(await page.evaluate(()=>document.activeElement.id),'youtubeAppLinux');
    await page.keyboard.press('Tab');
    assert.equal(await page.evaluate(()=>document.activeElement.id),'youtubeAppClose');
-   for(const [id,platform] of [['youtubeAppDesktop','windows'],['youtubeAppMobile','android']]){
+   for(const [id,platform] of [['youtubeAppDesktop','windows'],['youtubeAppMobile','android'],['youtubeAppLinux','linux']]){
     const href=await dialog.locator('#'+id).getAttribute('href');
     const destination=new URL(href,base);
     assert.equal(destination.hash,'#'+platform);

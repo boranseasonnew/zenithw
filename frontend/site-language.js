@@ -1,28 +1,21 @@
 /* Site-owned copy only. Media titles, filenames, URLs and visitor data are never translated. */
 (() => {
   'use strict';
-  // Migrate the previous default once. Subsequent choices take precedence.
-  let theme = 'dark', accent = 'default';
+  const palettes = ['default', 'purple', 'amber', 'christmas', 'pumpkin', 'witcher'];
+  const root = document.documentElement;
+  let accent = 'default';
   try {
     const saved = JSON.parse(localStorage.getItem('zw_s') || '{}');
-    if (saved?.appearanceVersion === 2) {
-      if (['auto','dark','light'].includes(saved.theme)) theme = saved.theme;
-      if (['default','purple','amber'].includes(saved.accent)) accent = saved.accent;
-    }
+    if (saved?.appearanceVersion === 2 && palettes.includes(saved.accent)) accent = saved.accent;
   } catch {}
-  const root = document.documentElement;
-  function applyPalette(mode, scheme) {
-    theme = mode;
-    accent = scheme;
-    root.classList.toggle('zw-amber', scheme === 'amber');
-    root.classList.toggle('light', mode === 'light' || (mode === 'auto' && window.matchMedia('(prefers-color-scheme: light)').matches));
-    root.dataset.palette = scheme;
+  function applyPalette(_mode, scheme) {
+    const palette = palettes.includes(scheme) ? scheme : 'default';
+    root.classList.remove('light');
+    root.classList.toggle('zw-amber', palette === 'amber');
+    root.dataset.palette = palette;
   }
-  if (root.classList && root.dataset) applyPalette(theme,accent);
-  window.ZWAppearance = {applyPalette};
-  window.matchMedia?.('(prefers-color-scheme: light)').addEventListener?.('change', () => {
-    if (theme === 'auto') applyPalette(theme,accent);
-  });
+  if (root.classList && root.dataset) applyPalette('dark', accent);
+  window.ZWAppearance = {applyPalette, palettes};
   const names = {tr:'Türkçe',en:'English',fr:'Français',de:'Deutsch',ru:'Русский',vi:'Tiếng Việt',zh:'中文（简体）',ja:'日本語',es:'Español',az:'Azərbaycanca',hi:'हिन्दी','pt-BR':'Português (Brasil)'};
   const files = {tr:'/locales/tr.json',en:'/locales/en.json',fr:'/locales/fr.json',de:'/locales/de.json',ru:'/locales/ru.json',vi:'/locales/vi.json',zh:'/locales/zh.json',ja:'/locales/ja.json',es:'/locales/es.json',az:'/locales/az.json',hi:'/locales/hi.json','pt-BR':'/locales/pt-BR.json'};
   const locales = {tr:'tr-TR',en:'en-US',fr:'fr-FR',de:'de-DE',ru:'ru-RU',vi:'vi-VN',zh:'zh-CN',ja:'ja-JP',es:'es-ES',az:'az-AZ',hi:'hi-IN','pt-BR':'pt-BR'};

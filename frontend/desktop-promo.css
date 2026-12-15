@@ -169,3 +169,20 @@
 @media (prefers-reduced-motion: reduce) {
   .overlay.app-popup, .app-popup-link { transition: none; }
 }
+
+@media (max-width: 440px), (max-height: 640px) and (max-width: 619px) {
+  .youtube-handoff-card { padding: 12px }
+  .youtube-handoff-card .youtube-handoff-logo {
+    width: 100px;
+    height: auto;
+    margin: -4px auto 2px;
+  }
+  .youtube-handoff-card h2 { font-size: 18px }
+  .youtube-handoff-card > p { margin: 7px 0 10px;font-size:13px;line-height:1.35 }
+  .youtube-handoff-card .app-popup-actions { gap:5px;padding-top:8px }
+  .youtube-handoff-card .app-popup-link { min-height:46px }
+}
+@media (max-height: 420px) and (min-width: 620px) {
+  .youtube-handoff-card .app-popup-actions { grid-template-columns:repeat(3,minmax(0,1fr)) }
+  .youtube-handoff-card .app-popup-link { gap:5px;padding-inline:7px }
+}

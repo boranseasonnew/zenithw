@@ -3,7 +3,7 @@
 const $ = id => document.getElementById(id);
 const $$ = selector => [...document.querySelectorAll(selector)];
 const STORE = 'zenith-type:v1';
-const themes = ['dark','purple','light','kitty','pumpkin','witcher','ocean','rose'];
+const themes = ['dark','purple','kitty','pumpkin','witcher','ocean','rose'];
 const defaults = {theme:'dark',duration:30,language:(window.TypeI18n?.language||'tr')==='tr'?'tr':'en',difficulty:'normal',effect:'glow',sound:false,zen:true,motion:false,name:'Sen',training:'weak',custom:'',ranked:true,autoSubmitVersion:2,smooth:true};
 const wordLists = {
  tr: {
@@ -402,7 +402,7 @@ $('time-options').addEventListener('click',event=>{
 $('custom-time').addEventListener('change',()=>{state.duration=Math.max(10,Math.min(600,Math.round(Number($('custom-time').value))||45));persist();applySettings();reset();});
 $('difficulty-options').addEventListener('click',event=>{const button=event.target.closest('[data-difficulty]');if(button){state.difficulty=button.dataset.difficulty;persist();applySettings();reset();}});
 $('language').addEventListener('change',()=>{state.language=$('language').value;persist();reset();});
-$('theme-choices').addEventListener('click',event=>{const button=event.target.closest('[data-theme]');if(button){state.theme=button.dataset.theme;applyTheme();persist();}});
+$('theme-choices').addEventListener('click',event=>{const button=event.target.closest('[data-theme]');if(button&&themes.includes(button.dataset.theme)){state.theme=button.dataset.theme;applyTheme();persist();}});
 for(const button of $$('.training-card'))button.addEventListener('click',()=>{state.training=button.dataset.training;persist();reset();});
 $('apply-custom').addEventListener('click',()=>{
  const text=$('custom-text').value.replace(/\s+/g,' ').normalize('NFC').trim();
