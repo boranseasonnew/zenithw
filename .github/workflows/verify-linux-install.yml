@@ -21,8 +21,9 @@ jobs:
         run: |
           docker run --rm -i -v "$PWD/zenith.deb:/tmp/zenith.deb:ro" ${{ matrix.image }} bash -se <<'LINUX'
           export DEBIAN_FRONTEND=noninteractive
+          if [ -f /etc/apt/sources.list.d/ubuntu.sources ]; then sed -i "s|http://security.ubuntu.com/ubuntu|http://archive.ubuntu.com/ubuntu|g" /etc/apt/sources.list.d/ubuntu.sources; fi
           apt-get update -qq
-          apt-get install -y --no-install-recommends /tmp/zenith.deb >/tmp/install.log 2>&1 || { tail -80 /tmp/install.log; exit 1; }
+          apt-get -o Acquire::Retries=3 install -y --no-install-recommends /tmp/zenith.deb >/tmp/install.log 2>&1 || { tail -80 /tmp/install.log; exit 1; }
           dpkg-query -s zenith | grep -E '^(Package|Status|Version|Architecture):'
           test -x /usr/bin/zenithw-desktop
           test -x /usr/lib/Zenith/bin/yt-dlp
