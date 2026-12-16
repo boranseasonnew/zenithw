@@ -36,6 +36,13 @@ function guidePage(lang, guide) {
   const lead = copy?.lead || (lang === 'tr' ? 'Doğru bağlantı, uygun format, cihazına uyan araç. Bu rehberler ZenithW’nin mevcut akışını ve erişim sınırlarını açıklar.' : 'The right link, a suitable format, and the tool for your device. These guides explain the current ZenithW workflow and its access limits.');
   const path = hub ? guideRoot(lang) : guideUrl(lang, guide.slug);
   const alternate = hub ? guideRoot(lang === 'tr' ? 'en' : 'tr') : guideUrl(lang === 'tr' ? 'en' : 'tr', guide.slug);
+  const example = {
+    'tiktok-video-download': 'tiktok.com/@…/video/…',
+    'instagram-reels-download': 'instagram.com/reel/…'
+  }[guide?.slug];
+  const actions = example
+    ? `<p class="guide-byline"><span>Example link</span> <code>${example}</code></p>${linkList([['/', 'Open downloader']])}`
+    : '';
   const article = hub ? cards(lang) : `<div class="guide-layout"><nav class="guide-contents" aria-label="${lang === 'tr' ? 'Bu rehberde' : 'On this page'}"><span>${lang === 'tr' ? 'BU REHBERDE' : 'ON THIS PAGE'}</span>${copy.sections.map((section, index) => `<a href="#section-${index + 1}">${escape(section.heading)}</a>`).join('')}</nav><article class="guide-article">${copy.sections.map((section, index) => `<section id="section-${index + 1}"><h2>${escape(section.heading)}</h2>${section.paragraphs?.map(paragraph => `<p>${escape(paragraph)}</p>`).join('') || ''}${section.steps ? `<ol class="guide-steps">${section.steps.map(step => `<li>${escape(step)}</li>`).join('')}</ol>` : ''}${section.links ? linkList(section.links) : ''}</section>`).join('')}<aside class="guide-note"><h2>${lang === 'tr' ? 'İçeriği kullanmadan önce' : 'Before using the content'}</h2><p>${lang === 'tr' ? 'Kendi içeriğin veya kullanma iznin olan içerikler için işlem yap. Kaynağın erişim sınırları ve kullanım koşulları geçerlidir.' : 'Process your own content or content you have permission to use. Source access limits and usage terms still apply.'} <a href="/about/terms">${lang === 'tr' ? 'Kullanım koşulları' : 'Usage terms'}</a></p></aside></article></div>`;
   return `<!DOCTYPE html>
 <html lang="${lang}">
@@ -56,7 +63,7 @@ function guidePage(lang, guide) {
 <div class="guide-shell">
 <header class="guide-header"><a class="guide-brand" href="/" aria-label="ZenithW"><img src="/zenithw.png" width="28" height="28" alt="">ZenithW</a><nav aria-label="${lang === 'tr' ? 'Sayfa bağlantıları' : 'Page links'}"><a href="${guideRoot(lang)}">${lang === 'tr' ? 'Rehberler' : 'Guides'}</a><a class="guide-open" href="/">${lang === 'tr' ? 'İndiriciyi aç' : 'Open downloader'} <span aria-hidden="true">↗</span></a></nav></header>
 <main id="main"><nav class="guide-breadcrumb" aria-label="${lang === 'tr' ? 'İçerik yolu' : 'Breadcrumb'}"><a href="/">${lang === 'tr' ? 'Ana sayfa' : 'Home'}</a><span aria-hidden="true">/</span>${hub ? `<span>${lang === 'tr' ? 'Rehberler' : 'Guides'}</span>` : `<a href="${guideRoot(lang)}">${lang === 'tr' ? 'Rehberler' : 'Guides'}</a>`}</nav>
-<header class="guide-hero"><span class="guide-kicker">ZENITHW / ${lang === 'tr' ? 'KULLANIM REHBERLERİ' : 'PRACTICAL GUIDES'}</span><h1>${escape(heading)}</h1><p>${escape(lead)}</p>${hub ? '' : `<p class="guide-byline">${lang === 'tr' ? 'ZenithW ekibi · Güncellendi' : 'ZenithW team · Updated'} <time datetime="${GUIDE_DATE}">${lang === 'tr' ? '7 Ekim 2026' : 'October 7, 2026'}</time></p>`}</header>
+<header class="guide-hero"><span class="guide-kicker">ZENITHW / ${lang === 'tr' ? 'KULLANIM REHBERLERİ' : 'PRACTICAL GUIDES'}</span><h1>${escape(heading)}</h1><p>${escape(lead)}</p>${hub ? '' : `<p class="guide-byline">${lang === 'tr' ? 'ZenithW ekibi · Güncellendi' : 'ZenithW team · Updated'} <time datetime="${contentLastModified[guideUrl('tr',guide.slug)] || GUIDE_DATE}">${contentLastModified[guideUrl('tr',guide.slug)] || GUIDE_DATE}</time></p>`}${actions}</header>
 ${article}
 ${hub ? `<section class="guide-apps"><h2>${lang === 'tr' ? 'Cihazına uygun devam et.' : 'Continue on your device.'}</h2><p>${lang === 'tr' ? 'Web indiricisi, Android uygulaması ve Windows uygulaması farklı erişim yolları sunar. Kullanılabilir içerik ve formatlar kaynağa bağlıdır.' : 'The web downloader, Android app, and Windows app offer different access paths. Available content and formats depend on the source.'}</p>${linkList([['/', lang === 'tr' ? 'Web indiricisi' : 'Web downloader'], ['/app', 'Android'], ['/pc-app', 'Windows']])}</section>` : `<section class="guide-related"><h2>${lang === 'tr' ? 'Diğer rehberleri keşfet' : 'Explore the other guides'}</h2>${cards(lang)}</section>`}
 </main>
@@ -93,6 +100,12 @@ for (const path of ['dmca.html']) {
 let homepage = read('index.html');
 homepage = homepage.replace(/<!-- generated discovery content -->[\s\S]*?<!-- end generated discovery content -->/, '');
 if (!homepage.includes('class="home-title"')) homepage=homepage.replace('<main id="home-main">','<main id="home-main">\n<h1 class="home-title">Ücretsiz video ve ses indirici.</h1>');
+// Make the existing service badges useful without adding another menu.
+homepage = homepage.replace(/<span class="services-tag has-logo (tiktok|instagram)"[^>]*>([\s\S]*?)<\/span>/g,
+  (_, brand, icon) => {
+    const guide = brand === 'tiktok' ? 'tiktok-video-download' : 'instagram-reels-download';
+    return `<a class="services-tag has-logo ${brand}" href="/guides/${guide}">${icon}</a>`;
+  });
 write('index.html',homepage);
 
 // Canonical URLs are also used in ordinary, crawlable navigation.
@@ -146,10 +159,10 @@ for (const file of walk(frontend).filter(file => file.endsWith('.html'))) {
   source = source.replace(/(<meta\s+name="description"[^>]*content=")[^"]*(")/, (_, opening, closing) => opening + escape(description) + closing);
   const graph = [organization, { '@type': 'WebSite', '@id': origin + '/#website', url: origin + '/', name: 'ZenithW', alternateName: 'ZenithW Video Downloader', inLanguage: ['tr', 'en'], publisher: { '@id': origin + '/#organization' } }];
   const page = { '@type': guide ? 'TechArticle' : 'WebPage', '@id': canonical + '#webpage', url: canonical, name: title, description, inLanguage: lang, isPartOf: { '@id': origin + '/#website' }, publisher: { '@id': origin + '/#organization' } };
-  if (guide) Object.assign(page, { headline: guide[lang].heading, datePublished: GUIDE_DATE, dateModified: GUIDE_DATE, author: { '@id': origin + '/#organization' }, mainEntityOfPage: canonical });
+  if (guide) Object.assign(page, { headline: guide[lang].heading, datePublished: GUIDE_DATE, dateModified: contentLastModified[guideUrl('tr',guide.slug)] || GUIDE_DATE, author: { '@id': origin + '/#organization' }, mainEntityOfPage: canonical });
   graph.push(page);
   if (pathname !== '/') graph.push(breadcrumbs(pathname, lang, guide?.[lang].heading || title));
-  if (['/', '/convert', '/remux', '/app', '/pc-app'].includes(pathname)) graph.push({ '@type': pathname === '/app' || pathname === '/pc-app' ? 'SoftwareApplication' : 'WebApplication', '@id': canonical + '#app', name: pathname === '/app' ? 'ZenithW Android' : pathname === '/pc-app' ? 'ZenithW Windows' : pathname === '/convert' ? 'ZenithW Converter' : pathname === '/remux' ? 'ZenithW Remux' : 'ZenithW', url: canonical, description, applicationCategory: 'MultimediaApplication', operatingSystem: pathname === '/app' ? 'Android' : pathname === '/pc-app' ? 'Windows' : 'Web browser', isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, publisher: { '@id': origin + '/#organization' } });
+  if (['/', '/convert', '/remux', '/image-convert', '/app', '/pc-app'].includes(pathname)) graph.push({ '@type': pathname === '/app' || pathname === '/pc-app' ? 'SoftwareApplication' : 'WebApplication', '@id': canonical + '#app', name: pathname === '/app' ? 'ZenithW Android' : pathname === '/pc-app' ? 'ZenithW Windows' : pathname === '/convert' ? 'ZenithW Converter' : pathname === '/remux' ? 'ZenithW Remux' : pathname === '/image-convert' ? 'ZenithW Görsel Dönüştürücü' : 'ZenithW', url: canonical, description, applicationCategory: 'MultimediaApplication', operatingSystem: pathname === '/app' ? 'Android' : pathname === '/pc-app' ? 'Windows' : 'Web browser', isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, publisher: { '@id': origin + '/#organization' } });
   const separator = source.indexOf('</head>');
   let head = source.slice(0, separator);
   head = head.replace(/\s*<!-- generated SEO metadata -->[\s\S]*?<!-- end generated SEO metadata -->/g, '')

@@ -48,7 +48,7 @@ class Translation(HTMLParser):
         line,col=self.getpos();return self.offsets[line-1]+col
     def handle_starttag(self,tag,attrs):
         a=dict(attrs);raw=self.get_starttag_text();start=self.position()
-        protected_brand=tag=='span' and 'services-tag' in a.get('class','').split()
+        protected_brand=tag in ('span','a') and 'services-tag' in a.get('class','').split()
         protected_format=tag=='option' and a.get('value','').lower() in {'mp3','mp4','webm','mkv','mov','avi','m4v','3gp','ts','wmv','m4a','aac','opus','ogg','flac','wav','aiff','wma'}
         node={'tag':tag,'start':start,'raw':raw,'inner':start+len(raw),'blocked':tag in BLOCKED or any(n['blocked'] for n in self.stack),'protected':protected_brand or protected_format,'fields':json.loads(a.get('data-l10n','{}')),'support_copy':a.get('data-support-copy'),'children':0}
         if self.stack:self.stack[-1]['children']+=1
@@ -133,7 +133,10 @@ def metadata(source,route,lang):
     org={'@type':'Organization','@id':ORIGIN+'/#organization','name':'ZenithW','url':ORIGIN+'/','logo':ORIGIN+'/zenithw.png','sameAs':['https://github.com/boranseasonnew/zenithw','https://www.instagram.com/zenithwonline/']+([CONFIG['telegram']] if CONFIG['telegram'] else [])}
     website={'@type':'WebSite','@id':ORIGIN+'/#website','name':'ZenithW','url':ORIGIN+'/','inLanguage':[HTML_LANG(l) for l in LANGUAGES],'publisher':{'@id':org['@id']}}
     page={'@type':'TechArticle' if route.startswith('/guides/') else 'WebPage','@id':canonical+'#webpage','name':title,'description':description,'url':canonical,'inLanguage':HTML_LANG(lang),'isPartOf':{'@id':website['@id']}}
-    if route.startswith('/guides/'):page['headline']=heading
+    if route.startswith('/guides/'):
+        page.update(headline=heading,author={'@id':org['@id']},publisher={'@id':org['@id']})
+        updated=re.search(r'<time datetime="([0-9-]+)"',source)
+        if updated:page['dateModified']=updated[1]
     graph=[org,website,page]
     if route!='/':
         crumbs=[{'@type':'ListItem','position':1,'name':translate('Home',lang),'item':ORIGIN+language_path('/',lang)}]
@@ -145,7 +148,8 @@ def metadata(source,route,lang):
         for platform in ['windows','linux','android']:
             graph.append({'@type':'SoftwareApplication','@id':canonical+'#'+platform+'-app','name':'ZenithW '+platform.title(),'url':canonical+'#'+platform,'operatingSystem':CONFIG[platform]['requirements'],'softwareVersion':CONFIG[platform]['version'],'applicationCategory':'MultimediaApplication','isAccessibleForFree':True,'offers':{'@type':'Offer','price':'0','priceCurrency':'USD'},'publisher':{'@id':org['@id']}})
     elif route in ['/','/convert','/remux','/audio-separator']:
-        graph.append({'@type':'WebApplication','name':'ZenithW','url':canonical,'operatingSystem':'Web browser','applicationCategory':'MultimediaApplication','isAccessibleForFree':True,'offers':{'@type':'Offer','price':'0','priceCurrency':'USD'}})
+        app_name = 'ZenithW' if route=='/' else title.split(' | ')[0]
+        graph.append({'@type':'WebApplication','@id':canonical+'#app','name':app_name,'description':description,'publisher':{'@id':org['@id']},'inLanguage':HTML_LANG(lang),'url':canonical,'operatingSystem':'Web browser','applicationCategory':'MultimediaApplication','isAccessibleForFree':True,'offers':{'@type':'Offer','price':'0','priceCurrency':'USD'}})
     data=json.dumps({'@context':'https://schema.org','@graph':graph},ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')
     seo=f'\n<!-- generated SEO metadata -->\n<link rel="canonical" href="{canonical}">\n{alternates}\n'
     for key,value in [('og:type','article' if route.startswith('/guides/') else 'website'),('og:title',title),('og:description',description),('og:url',canonical),('og:site_name','ZenithW'),('og:locale',LOCALES[lang]),('og:image',ORIGIN+'/zenithw.png'),('og:image:alt','ZenithW')]:seo+=f'<meta property="{key}" content="{html.escape(value,quote=True)}">\n'
@@ -242,9 +246,27 @@ def release_archive(source, lang):
                + '</nav></details><!-- end release archive -->')
     return source[:recent.end()] + archive + source[recent.end():]
 
+# Keep the related tools in the first HTML response in the current language.
+def related_tools(source, route, lang):
+    links = [('/convert', 'Video and audio converter'), ('/remux', 'Remux'),
+             ('/audio-separator', 'Vocal remover')]
+    if route in ('/convert', '/remux'):
+        links.append(('/guides/convert-vs-remux', 'Conversion and remuxing explained'))
+    anchors = ' '.join(f'<a href="{language_path(path,lang)}">{html.escape(translate(label,lang))}</a>'
+                       for path,label in links if path != route)
+    if route.startswith('/guides'):
+        marker = '<div class="guide-grid">' if route=='/guides' else '<section class="guide-related">'
+        content = '<div class="guide-actions">'+anchors+'</div>'
+        return source.replace(marker, '<!-- related tools -->'+content+'<!-- end related tools -->'+marker, 1)
+    return re.sub(r'(<nav class="guide-entry"[^>]*>.*?)(</nav>)',
+                  lambda m:m[1]+'<!-- related tools -->'+anchors+'<!-- end related tools -->'+m[2],source,count=1,flags=re.S)
+
 for route,source in sources.items():
+    source=re.sub(r'<!-- related tools -->.*?<!-- end related tools -->','',source,flags=re.S)
     for lang in LANGUAGES:
         parser=Translation(source,lang);parser.feed(source);output=metadata(navigation(parser.result(),lang),route,lang)
+        if route.startswith('/guides') or route in ('/convert','/remux'):
+            output=related_tools(output,route,lang)
         if route=='/':output=home_links(output,lang)
         if route=='/updates':output=release_archive(output,lang)
         filename=('index.html' if route=='/' else route[1:]+'.html')

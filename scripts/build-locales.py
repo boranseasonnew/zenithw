@@ -22,7 +22,7 @@ class Markup(HTMLParser):
         script_src=attributes.get('src','')
         defer_script=(tag=='script' and script_src and 'async' not in attributes and 'defer' not in attributes
                   and script_type!='module' and not re.search(r'(?:^|/)site-language(?:\.[a-f0-9]+)?\.js(?:[?#]|$)',script_src))
-        protected_brand=tag=='span' and 'services-tag' in attributes.get('class','').split()
+        protected_brand=tag in ('span','a') and 'services-tag' in attributes.get('class','').split()
         protected_format=tag=='option' and attributes.get('value','').lower() in {'mp3','mp4','webm','mkv','mov','avi','m4v','3gp','ts','wmv','m4a','aac','opus','ogg','flac','wav','aiff','wma'}
         node={'start':start,'raw':self.get_starttag_text(),'fields':{},'children':0,'tag':tag,'defer':bool(defer_script),'blocked':tag in blocked or any(item['blocked'] for item in self.stack),'protected':protected_brand or protected_format}
         if self.stack:self.stack[-1]['children']+=1

@@ -237,3 +237,47 @@ test('duplicate media-tools addresses consolidate to the translated separator an
   assert.ok(!sitemap.includes('<loc>'+config.origin+languagePath('/media-tools',lang)+'</loc>'));
  }
 });
+
+test('platform guides link to the matching downloader and tools in every locale', () => {
+  for (const lang of languages) {
+    const home = languagePath('/', lang);
+    const index = read(fileFor(home));
+    for (const [slug, brand, example] of [
+      ['tiktok-video-download', 'TikTok', 'tiktok.com/@'],
+      ['instagram-reels-download', 'Instagram', 'instagram.com/reel/']
+    ]) {
+      const route = languagePath('/guides/' + slug, lang);
+      assert.ok(index.includes('href="' + route + '"'), route);
+      const guide = read(fileFor(route));
+      const hero = guide.match(/<header class="guide-hero">([\s\S]*?)<\/header>/)[1];
+      assert.ok(hero.includes(example) && hero.includes('href="' + home + '"'), route);
+      assert.ok(guide.match(/<title[^>]*>(.*?)<\/title>/)[1].includes(brand), route);
+      assert.doesNotMatch(visible(guide), /Instagram Makaraları|Instagram-Rollen|bobines et des vidéos Instagram/);
+      const graph = JSON.parse(guide.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'];
+      const article = graph.find(item => item['@type'] === 'TechArticle');
+      assert.equal(article.dateModified, hero.match(/<time datetime="([^"]+)"/)[1]);
+      assert.equal(article.author['@id'], config.origin + '/#organization');
+      for (const path of ['/convert','/remux','/audio-separator']) {
+        assert.ok(guide.includes('href="' + languagePath(path,lang) + '"'), route + path);
+      }
+    }
+  }
+});
+
+test('tool descriptions and structured data describe the specific app', () => {
+  for (const lang of languages) {
+    for (const path of ['/convert','/remux','/audio-separator', ...(lang === 'tr' ? ['/image-convert'] : [])]) {
+      const route = languagePath(path,lang);
+      const html = read(fileFor(route));
+      const graph = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'];
+      const app = graph.find(item => item['@type'] === 'WebApplication');
+      assert.equal(app.url,config.origin+route);
+      assert.notEqual(app.name,'ZenithW');
+      assert.equal(app.description,decode(html.match(/name="description"[^>]*content="([^"]+)"/)[1]),route);
+      assert.doesNotMatch(app.description,/trading plan/i);
+      if (path === '/convert' || path === '/remux') {
+        assert.ok(html.includes('href="'+languagePath('/guides/convert-vs-remux',lang)+'"'));
+      }
+    }
+  }
+});
