@@ -17,7 +17,7 @@ execFileSync(process.platform === 'win32' ? 'python' : 'python3',
 // Only generated, content-hashed copies receive immutable response headers.
 // Only publish fingerprinted tour assets. No extra Pages header rules are needed.
 const tourAssets = new Set(['tour.webp', 'tour.webm', 'tour.mp4', 'product-tour.js', 'product-tour.css']);
-const layoutAssets = new Set(['workspace-layout.css', 'workspace-layout.js', 'media-lab.js', 'lavender.css', 'santa-hat.svg', 'archivo-latin-ext-standard-normal.woff2', 'archivo-latin-standard-normal.woff2', 'archivo-vietnamese-standard-normal.woff2']);
+const layoutAssets = new Set(['workspace-layout.css', 'workspace-layout.js', 'media-lab.js', 'lavender.css', 'santa-hat.svg', 'broom-flight.png', 'reindeer-run.png', 'ridge.svg', 'happy.png', 'grumpy.png', 'lantern.png', 'alternativeto.svg', 'archivo-latin-ext-standard-normal.woff2', 'archivo-latin-standard-normal.woff2', 'archivo-vietnamese-standard-normal.woff2']);
 const sources = [
   ...tourAssets, ...layoutAssets,
   'typing-i18n.js', 'typing-badges.js', 'typing-config.js', 'typing-online.js',
@@ -127,6 +127,12 @@ for (const path of walk(frontend).filter(path => path.endsWith('.html'))) {
   // Last stylesheet on hand-written and generated pages alike.
   if (!text.includes('data-zenith-theme')) {
     text = text.replace('</head>', '<link data-zenith-theme rel="stylesheet" href="/lavender.css">\n</head>');
+  }
+  const route = relative(frontend, path).split(/[\\/]/).join('/');
+  if (/^(?:[a-z]{2}(?:-BR)?\/)?(?:downloads|community|credit|privacy|terms|dmca|about(?:\/[^/]+)?)\.html$/.test(route)) {
+    const badge = '<a class="zw-alternative" href="https://alternativeto.net/software/zenithw/about/?utm_source=badge&amp;utm_medium=referral" target="_blank" rel="noopener noreferrer"><img src="/alternativeto.svg" alt="ZenithW | AlternativeTo" width="156" height="30" loading="lazy"></a>';
+    const end = route.endsWith('downloads.html') ? '</footer>' : '</main>';
+    text = text.replace(/<a class="zw-alternative"[^>]*>.*?<\/a>/g, '').replace(end, end + badge);
   }
   if (snapshot && path.endsWith('about.html')) {
     text = text.replace(/id="tour-repository"(?: data-stars="\d+" data-checked="\d+")?/, snapshot);

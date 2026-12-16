@@ -67,6 +67,7 @@ export function toggleBulkMode(){
   const goBtn=document.querySelector('.url-go-btn');
   form.classList.toggle('bulk-mode',state.BULK_MODE);
   toggle.classList.toggle('active',state.BULK_MODE);
+  toggle.setAttribute('aria-pressed',String(state.BULK_MODE));
   const vimeoHint=document.getElementById('vimeoAuthHint');
   if(vimeoHint){
     const urlInput=document.getElementById('urlInput');

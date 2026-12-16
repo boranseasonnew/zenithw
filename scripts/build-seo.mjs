@@ -73,9 +73,9 @@ for (const lang of ['tr', 'en']) {
 }
 
 // About is authoritative static markup translated by the shared language catalog.
-// Older legal pages still render their trusted Turkish COPY at build time.
+// Only DMCA still renders their trusted Turkish COPY at build time.
 // Only trusted checked-in COPY declarations are evaluated, with no browser or network API.
-for (const path of ['privacy.html', 'terms.html', 'dmca.html']) {
+for (const path of ['dmca.html']) {
   let source = read(path);
   const declaration = [...source.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g)].find(match => /const COPY\s*=/.test(match[1]));
   if (!declaration) throw new Error(`Missing trusted COPY declaration: ${path}`);

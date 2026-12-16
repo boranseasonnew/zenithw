@@ -156,29 +156,12 @@ html[data-palette] {
 }
 html[data-palette=purple] {--wave-voice:#c9a6ff;--wave-music:#7ed8e0}
 html[data-palette=amber] {--wave-rest:#61594c;--wave-voice:#bdc8ee;--wave-music:#96d2bf;--wave-cursor:#fff8e8}
-html[data-palette].light {
-  --wave-rest:#b5ada0;--wave-voice:#994a12;--wave-music:#006958;--wave-cursor:#17130e;
-}
 html[data-palette=purple]:not(.light) body:is(.history-page,.convert-page,.remux-page,.image-convert-page,.audio-tools-page,.about-page,.dmca-page) {
   --bg:#030405;--surface:#101114;--surface2:#18191c;--border:#27292c;--border2:#42454b;
   --text:#f4f5f7;--text2:#ced0d4;--text3:#aaaeb6;--chip-bg:#18191c;--chip-hover:#222328;
   --accent:var(--wave-voice);--btn-bg:var(--accent);--btn-color:#08090c;
   background:var(--bg)!important;color:var(--text);
 }
-html[data-palette].light body:is(.history-page,.convert-page,.remux-page,.image-convert-page,.audio-tools-page,.about-page,.dmca-page),
-html.zw-amber.light,html.zw-amber.light body {
-  --bg:#f6f8fa;--surface:#fff;--surface2:#eceef2;--border:#d8dce1;--border2:#a9afb8;
-  --text:#17191d;--text2:#363c44;--text3:#59616e;--chip-bg:#eef1f6;--chip-hover:#e2e6ed;
-  --accent:#29547f;--btn-bg:var(--accent);--btn-color:white;--nav-bg:var(--surface);
-  --modal-bg:var(--surface);--modal-border:var(--border);
-  color-scheme:light;background:var(--bg)!important;color:var(--text)!important;
-}
-html.zw-amber.light body {
-  --bg:#faf6ed!important;--surface:#fffcf6!important;--text:#231d15!important;
-  --accent:#814419!important;--accent-rgb:129,68,25;--chip-bg:#eee7da!important;
-  --chip-hover:#e9dfce!important;--border:#ded5c5!important;--text2:#504538!important;--text3:#6f604e!important;
-}
-html.light[data-palette=purple] body {--accent:#6634a5!important}
 html[data-palette] body:is(.history-page,.convert-page,.remux-page,.image-convert-page,.audio-tools-page,.about-page,.dmca-page) {
   &::before,&::after {content:none}
   :is(.feature-grid,.signal-stack,.credit-people-grid,.credit-tool-grid) {gap:.85rem}
@@ -227,18 +210,11 @@ body.audio-tools-page #studio {
   body.audio-tools-page #studio .transport-right {width:100%;justify-content:center;flex-wrap:wrap}
 }
 .updates-page .release-download {display:inline-block;margin-top:.85rem;color:var(--accent);text-underline-offset:.25em}
-html.light body.about-page .about-section-nav :is(h2,a:not(.active)),
-html.light body.about-page :is(.info-lead,.info-meta,.credit-person span,.signal-copy small) {color:var(--text2)!important}
-html.light body.audio-tools-page :is(.intro p,.privacy-note,.device-note,.engine-license,.credits,.zw-guide-step p,.zw-guide-lead,.zw-engine-description,.engine-info-links p) {color:var(--text2)!important}
-html.light body.audio-tools-page :is(.zw-guide h2,.zw-guide h3,.zw-engine h2,.engine-label,.tools-switch a,.site-header a) {color:var(--text)!important}
 body.audio-tools-page :is(.zw-guide-header,.zw-engine-aside,.zw-guide-steps,.zw-engine-copy,.device-note,.cache-bar) {background:var(--surface)!important;border-color:var(--border)!important;box-shadow:none}
 body.audio-tools-page #studio .vol-value-text {fill:var(--text)}
 body.audio-tools-page #studio :is(.master-digital-clock,.stem-time-badge) {background:transparent;color:var(--text2)}
 body.audio-tools-page #studio .transport-right .btn-both + .btn-both {color:var(--text);background:var(--chip-hover);border:1px solid var(--border2)}
 body.audio-tools-page #studio .results:not([hidden]) {opacity:1;animation:none}
-html.light body.audio-tools-page #studio :is(.drop-area,.stem-card,.track-strip,.results-heading) :is(p,h2,h3,small,strong) {color:var(--text)}
-html.light body.audio-tools-page #studio .master-transport-bar .master-play-btn {color:var(--btn-color)}
-html.light body:is(.convert-page,.remux-page,.image-convert-page) .tool-page-main :is(.drop-title,.drop-sub,.image-drop-sub,.remux-format-note,.image-footnote,.image-privacy-note,.dropzone strong,.image-dropzone strong) {color:var(--text2)!important}
 
 /* Reading copy stays neutral. Distinguish tool families through controls. */
 html.zw-amber:not(.light) body:is(.convert-page,.remux-page) {--accent:#a7d7cd;--btn-bg:var(--accent);--accent-rgb:167,215,205}

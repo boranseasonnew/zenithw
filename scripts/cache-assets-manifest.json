@@ -39,6 +39,30 @@
     "url": "/cache-assets/santa-hat.0337dd8ba14a.svg",
     "sha256": "0337dd8ba14a538ca1b61dc6168400f8cb1bca66b8739067c36e91c7b1ecd3e9"
   },
+  "broom-flight.png": {
+    "url": "/cache-assets/broom-flight.ace6338d0a00.png",
+    "sha256": "ace6338d0a00d5405b441c10256abacb08ec4ce1df312c3d32ea8df4f31b32f5"
+  },
+  "reindeer-run.png": {
+    "url": "/cache-assets/reindeer-run.406cb1d77da6.png",
+    "sha256": "406cb1d77da6de5e73bb407971efd8c913bbc376c02cca22e8b058ea1050c4d9"
+  },
+  "ridge.svg": {
+    "url": "/cache-assets/ridge.6ce4ffc598ba.svg",
+    "sha256": "6ce4ffc598ba114aa0a43c086c6965846493e412aab3d894f20691e65a9fec38"
+  },
+  "happy.png": {
+    "url": "/cache-assets/happy.5a811b791f01.png",
+    "sha256": "5a811b791f01916c11a43cb41938a306232e299ad6fb3b456b14129209416879"
+  },
+  "grumpy.png": {
+    "url": "/cache-assets/grumpy.473bdb427629.png",
+    "sha256": "473bdb4276291d0fce9253d0098853852f2c76d030cc2c04234fc603cd46d9e1"
+  },
+  "lantern.png": {
+    "url": "/cache-assets/lantern.01ce13f317ba.png",
+    "sha256": "01ce13f317bae0933210105cee5f329c243b050aa339328941425e126634d51e"
+  },
   "archivo-latin-ext-standard-normal.woff2": {
     "url": "/cache-assets/archivo-latin-ext-standard-normal.5717f3705966.woff2",
     "sha256": "5717f37059660ca5c899bad6c48ee22c3ac55cb3c484055241689d0f905a1a86"
@@ -52,8 +76,12 @@
     "sha256": "332e6f66de84927cdffc60894e4e186ced783f5cb4b3e88200f45b7c1d306810"
   },
   "lavender.css": {
-    "url": "/cache-assets/lavender.18fa34b59b1c.css",
-    "sha256": "18fa34b59b1cb4298b878d8c0484e09347450fbba3b54e7406fdcdfbeb5eb18a"
+    "url": "/cache-assets/lavender.c49708724b58.css",
+    "sha256": "c49708724b588a65528e835ba243e48f7b9d257699e132f09d1779dbb1589966"
+  },
+  "alternativeto.svg": {
+    "url": "/cache-assets/alternativeto.abac6d0a72e0.svg",
+    "sha256": "abac6d0a72e0597cd30c97a84055cb7e696aa9ded95c0cf8f5e89813472c93d9"
   },
   "typing-i18n.js": {
     "url": "/cache-assets/typing-i18n.c0aa0ab679c3.js",
@@ -284,8 +312,8 @@
     "sha256": "3a124c10a8b3a1f55f9843190c61207fb0c156b1c134dedd0d3bed5fe1b60aaf"
   },
   "site-language.css": {
-    "url": "/cache-assets/site-language.2519483a6aad.css",
-    "sha256": "2519483a6aad246ec25433dbfaec10742a3c3a224f4d931f4724842ebf997b4a"
+    "url": "/cache-assets/site-language.f75ac4aeb77b.css",
+    "sha256": "f75ac4aeb77b94edf9145ed2466e3621c8706951d1a961abaaaaa7e0ecc32d8e"
   },
   "site-shell.css": {
     "url": "/cache-assets/site-shell.8774e697ef53.css",
@@ -316,12 +344,12 @@
     "sha256": "836d85477c4b991d6678002f6459dee16f104a46fa34714d3b08b021d2a4ef21"
   },
   "app.d4596317c4a7.js": {
-    "url": "/cache-assets/app.b74d4cca9514.js",
-    "sha256": "b74d4cca95146293778a80101718f5dd18ef2f4467f45dbe606e409b36b8b972"
+    "url": "/cache-assets/app.e5c04e7e208d.js",
+    "sha256": "e5c04e7e208d11e46ae5f042db20857ce37b8e1a4d32ac58d12abc0a97ee1622"
   },
   "style.487d49f0164d.css": {
-    "url": "/cache-assets/style.820d404a18bc.css",
-    "sha256": "820d404a18bc17b79211399aac54bad9d129fd4da675c65297837c6deeff82c0"
+    "url": "/cache-assets/style.dcb4c1f296ae.css",
+    "sha256": "dcb4c1f296ae434451e3bf9714b36c6e04d59a7892bc7e5c9fdd351e30b3b729"
   },
   "updates-archive.07c744021db2.js": {
     "url": "/cache-assets/updates-archive.834ee93b2c57.js",

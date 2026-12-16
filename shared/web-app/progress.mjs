@@ -46,16 +46,20 @@ export function renderDownloadPlan(){
   const isAudio=state.DL_MODE==='audio';
   const label=document.getElementById('dlPlanLabel'),title=document.getElementById('dlPlanTitle'),text=document.getElementById('dlPlanText');
   if(label)label.textContent=t(isAudio?'dlPlanAudio':'dlPlanVideo');
-  if(isAudio){
-    if(title)title.textContent=(S.afmt||'mp3').toUpperCase()+' · '+(S.audioQ||'192')+' kbps';
-    if(text)text.textContent=t('dlPlanFallback');
-    return;
-  }
   const profile=activeDownloadProfile();
-  if(title)title.textContent=profile==='custom'?t('profileCustom'):t(profileNameKey(profile));
+  if(title)title.textContent=isAudio?'':profile==='custom'?t('profileCustom'):t(profileNameKey(profile));
+  if(!text)return;
   const quality=S.quality==='9999'?'MAX':(S.quality||'1080')+'p';
-  const adaptive=S.youtubeAdaptiveQuality&&typeof isYT==='function'&&isYT(state.videoInfo.url||'');
-  if(text)text.textContent=quality+' · '+(S.codec||'h264').toUpperCase()+' · '+(S.vfmt||'mp4').toUpperCase()+' — '+(adaptive?t('dlPlanAdaptive'):t('dlPlanFallback'));
+  const adaptive=!isAudio&&S.youtubeAdaptiveQuality&&isYT(state.videoInfo.url||'');
+  const specs=isAudio?[(S.afmt||'mp3').toUpperCase(),(S.audioQ||'192')+' kbps']:
+    [quality,(S.codec||'h264').toUpperCase(),(S.vfmt||'mp4').toUpperCase()];
+  const summary=document.createElement('b');
+  for(const spec of specs){
+    const part=document.createElement('span');
+    part.textContent=spec;
+    summary.append(part);
+  }
+  text.replaceChildren(summary,adaptive?t('dlPlanAdaptive'):t('dlPlanFallback'));
 }
 
 
@@ -66,11 +70,35 @@ export function formatProgressBytes(bytes){
 }
 
 
+function updateTrack(pct){
+  const fill=document.getElementById('dlBarFill');
+  const track=fill.parentElement;
+  if(!track)return;
+  let journey=track.querySelector('.dl-journey');
+  if(!journey){
+    track.setAttribute('role','progressbar');
+    track.setAttribute('aria-labelledby','dlProgLabel');
+    journey=document.createElement('span');
+    journey.className='dl-journey';
+    journey.setAttribute('aria-hidden','true');
+    const marker=document.createElement('span');
+    marker.className='dl-traveller';
+    for(let i=0;i<4;i++)marker.append(document.createElement('i'));
+    journey.append(marker);
+    track.append(journey);
+  }
+  if(track.getAttribute('aria-valuenow')===String(pct))return;
+  track.setAttribute('aria-valuenow',String(pct));
+  fill.style.transform='scaleX('+pct/100+')';
+  journey.style.transform='translateX('+pct+'%)';
+  journey.style.setProperty('--roll',pct*14+'deg');
+}
+
 export function setProgress(pct,label,speed,done,metrics={}){
   pct=Math.max(0,Math.min(100,Math.round(Number(pct)||0)));
   document.querySelector('.dl-modal-sheet')?.classList.add('progress-active');
   document.getElementById('dlProgWrap').classList.add('show');
-  document.getElementById('dlBarFill').style.width=pct+'%';
+  updateTrack(pct);
   document.getElementById('dlProgPct').textContent=pct+'%';
   document.getElementById('dlProgLabel').textContent=label;
   const progressMeta=document.getElementById('dlProgressMeta');
@@ -94,7 +122,7 @@ export function setProgress(pct,label,speed,done,metrics={}){
 export function resetProgress(){
   document.querySelector('.dl-modal-sheet')?.classList.remove('progress-active');
   document.getElementById('dlProgWrap').classList.remove('show');
-  document.getElementById('dlBarFill').style.width='0%';
+  updateTrack(0);
   document.getElementById('dlProgPct').textContent='0%';
   document.getElementById('dlProgLabel').textContent='';
   const progressMeta=document.getElementById('dlProgressMeta');
