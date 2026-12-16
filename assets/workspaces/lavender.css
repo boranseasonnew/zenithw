@@ -992,7 +992,7 @@ body:is(.convert-page,.remux-page) main.tool-page-main :is(.convert-hero,.remux-
 body:is(.convert-page,.remux-page) main.tool-page-main>.tool-page-panel {
   box-sizing:border-box;width:100%;max-width:none;margin-inline:auto;padding:0;
 }
-body.remux-page main.tool-page-main .remux-workspace{padding:0}
+body.remux-page main.tool-page-main .remux-workspace{padding:0!important;background:none}
 @media(min-width:901px){
   body:is(.convert-page,.remux-page):has(#siteBottomNav){position:relative;padding-top:95px}
   body:is(.convert-page,.remux-page) #siteBottomNav .bottom-bar{position:absolute}
