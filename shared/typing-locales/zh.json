@@ -305,5 +305,13 @@
   "The room is now full.": "房间现在已经满了。",
   "You are not in this room.": "你不在这个房间里。",
   "Passwords must have 10–128 characters.": "密码必须包含 10–128 个字符。",
-  "Your display name, account ID and optional profile picture are public.": "您的显示名称、帐户 ID 和可选的个人资料图片都是公开的。"
+  "Your display name, account ID and optional profile picture are public.": "您的显示名称、帐户 ID 和可选的个人资料图片都是公开的。",
+  "play again": "再玩一次",
+  "my match history": "我的对战记录",
+  "match history": "对战记录",
+  "previous encounters": "历史交锋",
+  "mode": "模式",
+  "result": "结果",
+  "cancel rematch request": "取消再战请求",
+  "opponent wants a rematch · accept": "对手希望再战 · 接受"
 }

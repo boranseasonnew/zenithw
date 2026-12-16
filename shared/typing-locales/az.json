@@ -305,5 +305,13 @@
   "The room is now full.": "Otaq indi doludur.",
   "You are not in this room.": "Sən bu otaqda deyilsən.",
   "Passwords must have 10–128 characters.": "Parollar 10-128 simvoldan ibarət olmalıdır.",
-  "Your display name, account ID and optional profile picture are public.": "Görünən adınız, hesab ID-si və əlavə profil şəkliniz ictimaidir."
+  "Your display name, account ID and optional profile picture are public.": "Görünən adınız, hesab ID-si və əlavə profil şəkliniz ictimaidir.",
+  "play again": "yenidən oyna",
+  "my match history": "oyun tarixçəm",
+  "match history": "oyun tarixçəsi",
+  "previous encounters": "əvvəlki görüşlər",
+  "mode": "rejim",
+  "result": "nəticə",
+  "cancel rematch request": "təkrar oyun sorğusunu ləğv et",
+  "opponent wants a rematch · accept": "rəqib təkrar oynamaq istəyir · qəbul et"
 }

@@ -84,8 +84,8 @@
     "sha256": "abac6d0a72e0597cd30c97a84055cb7e696aa9ded95c0cf8f5e89813472c93d9"
   },
   "typing-i18n.js": {
-    "url": "/cache-assets/typing-i18n.c0aa0ab679c3.js",
-    "sha256": "c0aa0ab679c3ec1d02467e6eb082576bd894d49d4bf14d64fe99dd2fc2dd76f8"
+    "url": "/cache-assets/typing-i18n.543c481b4b93.js",
+    "sha256": "543c481b4b93dff8e153b5ad357b19d91bf7436309be9dbe81e636e5445ded9b"
   },
   "typing-badges.js": {
     "url": "/cache-assets/typing-badges.777c147ec29e.js",
@@ -264,8 +264,8 @@
     "sha256": "6da8b2eb2e8c52176837ed1648252f7e1089640ecf9f5961b44c3d59d9536fa1"
   },
   "locales/es.json": {
-    "url": "/cache-assets/es.9cbf6585afdb.json",
-    "sha256": "9cbf6585afdb58283b88cd98c9942f37ab1f9b57b07c17c942ac64ad0950a2f8"
+    "url": "/cache-assets/es.2bc42f1e2d7b.json",
+    "sha256": "2bc42f1e2d7bdf29d467befa869c1f35be562420e979ba6564c7d854836de8ab"
   },
   "locales/hi.json": {
     "url": "/cache-assets/hi.a097dba00920.json",
@@ -280,8 +280,8 @@
     "sha256": "0ac25ddfc869e926c250dcc24137051a716543d81451e3f3edd9e476b304fbaa"
   },
   "site-language.js": {
-    "url": "/cache-assets/site-language.6e4314a5d1a3.js",
-    "sha256": "6e4314a5d1a31ac5acf427a3960a49407b6cdb2ae1f58948414dc68bfb00571e"
+    "url": "/cache-assets/site-language.d80c684c5658.js",
+    "sha256": "d80c684c565832dee97b6fe76c87ee061fbc319356fc28ec8e0cf0b21e9c3aaf"
   },
   "fonts/GeistMono-Variable.woff2": {
     "url": "/cache-assets/GeistMono-Variable.afaacc4c5fbb.woff2",

@@ -36,13 +36,22 @@ test('all generated localized pages have self-canonicals, complete reciprocal hr
   assert.ok(html.includes('property="og:url" content="'+expected+'"'));
   assert.ok(html.includes('name="twitter:title"'));
   const graph=JSON.parse(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/.exec(html)[1])['@graph'];
+  if(route==='/'){
+   const nav=html.match(/<noscript>([\s\S]*?)<\/noscript>/)[1];
+   for(const path of [languagePath('/guides',lang),languagePath('/downloads',lang)+'#linux','/image-convert'])
+    assert.equal(nav.split('href="'+path+'"').length,2,localized+' '+path);
+  }
+  if(route==='/downloads'){
+   assert.match(title,/Linux/);
+   assert.equal(graph.find(item=>item['@id']===expected+'#linux-app').softwareVersion,config.linux.version);
+  }
   assert.equal(graph.find(item=>['WebPage','TechArticle'].includes(item['@type'])).inLanguage,lang==='zh'?'zh-CN':lang);
  }
 });
 
-test('home share metadata defaults to English and platform and format names remain untranslated',()=>{
+test('home metadata matches the static Turkish page and platform and format names remain untranslated',()=>{
  const rootHome=read('frontend/index.html');
- for(const selector of ['<title>','property="og:title" content="','name="twitter:title" content="'])assert.ok(rootHome.includes(selector+'Free Video Downloader: TikTok, Instagram | ZenithW'));
+ for(const selector of ['<title>','property="og:title" content="','name="twitter:title" content="'])assert.ok(rootHome.includes(selector+'Ücretsiz Video İndirici: TikTok, Instagram | ZenithW'));
  for(const lang of languages){
   const prefix=lang==='tr'?'':lang+'/';
   const home=read(`frontend/${prefix}index.html`),converter=read(`frontend/${prefix}convert.html`);

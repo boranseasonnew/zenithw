@@ -1,52 +1,52 @@
 {
   "/downloads": {
     "tr": [
-      "Video İndirici Uygulamasını İndir: Android ve Windows | ZenithW",
-      "Android için imzalı APK veya Windows için kurulum ve taşınabilir sürümü indir. Ücretsiz, açık kaynak ve reklamsız ZenithW ile video ve ses kaydet."
+      "ZenithW İndir | Windows, Linux, Android",
+      "Android APK, Windows x64 veya ARM64 ve Linux x86_64 için DEB ya da RPM paketini indir."
     ],
     "en": [
-      "Download Video Downloader for Android & Windows | ZenithW",
-      "Get the signed Android APK or the Windows installer and portable app. Download video and audio with ZenithW, free, open source and ad-free."
+      "Download ZenithW | Windows, Linux, Android",
+      "Get the Android APK, a Windows x64 or ARM64 installer, or a Linux x86_64 DEB or RPM package."
     ],
     "de": [
-      "Video-Downloader für Android und Windows herunterladen | ZenithW",
-      "Lade die signierte Android-APK, den Windows-Installer oder die portable App herunter. Videos und Audio mit ZenithW speichern: kostenlos, quelloffen und werbefrei."
+      "ZenithW herunterladen | Windows, Linux, Android",
+      "Android-APK, Windows-Installer für x64 oder ARM64 und Linux-Pakete für x86_64 (DEB oder RPM)."
     ],
     "fr": [
-      "Télécharger le téléchargeur vidéo Android et Windows | ZenithW",
-      "Téléchargez l’APK Android signé, le programme Windows ou sa version portable. Enregistrez vidéos et audio avec ZenithW, gratuit, libre et sans publicité."
+      "Télécharger ZenithW | Windows, Linux, Android",
+      "Choisissez l’APK Android, le programme Windows x64 ou ARM64 ou un paquet Linux x86_64 (DEB ou RPM)."
     ],
     "ru": [
-      "Скачать загрузчик видео для Android и Windows | ZenithW",
-      "Скачайте подписанный APK для Android, установщик Windows или переносную версию. Сохраняйте видео и аудио с ZenithW: бесплатно, без рекламы, с открытым кодом."
+      "Скачать ZenithW | Windows, Linux, Android",
+      "Выберите APK для Android, установщик Windows x64 или ARM64 либо пакет DEB или RPM для Linux x86_64."
     ],
     "vi": [
-      "Tải ứng dụng tải video cho Android và Windows | ZenithW",
-      "Tải APK Android có chữ ký, bộ cài Windows hoặc bản di động. Lưu video và âm thanh bằng ZenithW miễn phí, mã nguồn mở và không quảng cáo."
+      "Tải ZenithW | Windows, Linux, Android",
+      "Chọn APK Android, bộ cài Windows x64 hoặc ARM64 hay gói DEB hoặc RPM cho Linux x86_64."
     ],
     "zh": [
-      "下载 Android 和 Windows 视频下载器 | ZenithW",
-      "下载已签名的 Android APK、Windows 安装程序或便携版。使用免费、开源且无广告的 ZenithW 保存视频和音频，查看设备要求、版本和校验文件。"
+      "下载 ZenithW | Windows, Linux, Android",
+      "选择 Android APK、Windows x64 或 ARM64 安装程序，或 Linux x86_64 的 DEB 或 RPM 软件包。"
     ],
     "ja": [
-      "Android・Windows 動画ダウンローダーをダウンロード | ZenithW",
-      "署名済み Android APK、Windows インストーラー、ポータブル版をダウンロード。無料・オープンソース・広告なしの ZenithW で動画と音声を保存。動作要件と検証用ファイルも確認できます。"
+      "ZenithW をダウンロード | Windows, Linux, Android",
+      "Android APK、Windows x64・ARM64 インストーラー、Linux x86_64 用 DEB・RPM パッケージから選択できます。"
     ],
     "es": [
-      "Descargue el Descargador de videos para Android y Windows | ZenithW",
-      "Obtenga el Android firmado APK o el instalador y la aplicación portátil de Windows. Descarga vídeo y audio con ZenithW, gratis, de código abierto y sin publicidad."
+      "Descargar ZenithW | Windows, Linux, Android",
+      "Elige el APK de Android, el instalador de Windows x64 o ARM64 o el paquete DEB o RPM para Linux x86_64."
     ],
     "az": [
-      "Android & Windows üçün Video Yükləyicisini yükləyin | ZenithW",
-      "İmzalanmış Android APK və ya Windows quraşdırıcısı və portativ proqramı əldə edin. Pulsuz, açıq mənbə və reklamsız ZenithW ilə video və audio yükləyin."
+      "ZenithW yüklə | Windows, Linux, Android",
+      "Android APK, Windows x64 və ya ARM64 quraşdırıcısı, yaxud Linux x86_64 üçün DEB və ya RPM paketi seçin."
     ],
     "hi": [
-      "एंड्रॉइड और विंडोज़ के लिए वीडियो डाउनलोडर डाउनलोड करें | ZenithW",
-      "हस्ताक्षरित एंड्रॉइड APK या विंडोज इंस्टॉलर और पोर्टेबल ऐप प्राप्त करें। ZenithW से वीडियो और ऑडियो डाउनलोड करें, मुफ़्त, खुला स्रोत और विज्ञापन-मुक्त।"
+      "ZenithW डाउनलोड करें | Windows, Linux, Android",
+      "Android APK, Windows x64 या ARM64 इंस्टॉलर या Linux x86_64 के लिए DEB या RPM पैकेज चुनें।"
     ],
     "pt-BR": [
-      "Baixe o downloader de vídeo para Android e Windows | ZenithW",
-      "Obtenha o Android assinado APK ou o instalador e aplicativo portátil do Windows. Baixe vídeo e áudio com ZenithW, gratuito, de código aberto e sem anúncios."
+      "Baixar ZenithW | Windows, Linux, Android",
+      "Escolha o APK Android, o instalador Windows x64 ou ARM64 ou um pacote DEB ou RPM para Linux x86_64."
     ]
   },
   "/support": {
@@ -147,6 +147,106 @@
     "pt-BR": [
       "ZenithW Comunidade: código-fonte, notícias e atualizações",
       "Explore o código-fonte ZenithW, anúncios de lançamento e canais oficiais da comunidade. Siga o downloader de vídeo de código aberto e contribua para o seu desenvolvimento."
+    ]
+  },
+  "/about/credit": {
+    "tr": [
+      "Emeği Geçenler ve Lisanslar — ZenithW",
+      "ZenithW ekibini, katkıda bulunanları ve kullanılan açık kaynak araçların lisanslarını incele."
+    ],
+    "en": [
+      "Contributors and Licenses — ZenithW",
+      "Meet the people behind ZenithW and review the open-source tools and licenses used in the project."
+    ],
+    "de": [
+      "Mitwirkende und Lizenzen – ZenithW",
+      "Lerne die Mitwirkenden kennen und informiere dich über die Open-Source-Werkzeuge und Lizenzen von ZenithW."
+    ],
+    "fr": [
+      "Contributeurs et licences — ZenithW",
+      "Découvrez les contributeurs de ZenithW, les outils open source et leurs licences."
+    ],
+    "ru": [
+      "Участники и лицензии — ZenithW",
+      "Участники проекта ZenithW, используемые инструменты с открытым кодом и их лицензии."
+    ],
+    "vi": [
+      "Người đóng góp và giấy phép — ZenithW",
+      "Tìm hiểu về những người đóng góp cho ZenithW, công cụ nguồn mở và giấy phép."
+    ],
+    "zh": [
+      "贡献者和许可证 — ZenithW",
+      "了解 ZenithW 的贡献者、使用的开源工具及其许可证。"
+    ],
+    "ja": [
+      "寄稿者とライセンス — ZenithW",
+      "ZenithW の開発協力者と使用しているオープンソースツール、ライセンスを紹介します。"
+    ],
+    "es": [
+      "Colaboradores y licencias — ZenithW",
+      "Conoce a los colaboradores de ZenithW y consulta las herramientas de código abierto y sus licencias."
+    ],
+    "az": [
+      "Töhfəçilər və Lisenziyalar — ZenithW",
+      "ZenithW layihəsinə töhfə verənlər, açıq mənbəli alətlər və onların lisenziyaları ilə tanış olun."
+    ],
+    "hi": [
+      "योगदानकर्ता और लाइसेंस - ZenithW",
+      "ZenithW के योगदानकर्ताओं, ओपन सोर्स टूल और उनके लाइसेंस के बारे में जानें।"
+    ],
+    "pt-BR": [
+      "Colaboradores e licenças — ZenithW",
+      "Conheça os colaboradores do ZenithW e confira as ferramentas de código aberto e suas licenças."
+    ]
+  },
+  "/": {
+    "tr": [
+      "Ücretsiz Video İndirici: TikTok, Instagram | ZenithW",
+      "TikTok, Instagram ve X gibi desteklenen sitelerden video veya ses indir. Web araçlarını ve Windows, Linux, Android uygulamalarını keşfet."
+    ],
+    "az": [
+      "Pulsuz Video Yükləyici: TikTok, Instagram | ZenithW",
+      "TikTok, Instagram, X və digər dəstəklənən mənbələrdən video və ya audio yükləyin. ZenithW veb alətlərini, Android, Linux və Windows proqramlarını araşdırın."
+    ],
+    "de": [
+      "Kostenloser Video-Downloader: TikTok, Instagram | ZenithW",
+      "Laden Sie Video oder Audio von TikTok, Instagram, X und anderen unterstützten Quellen herunter. Entdecken Sie die ZenithW-Webtools sowie die Apps für Android, Linux und Windows."
+    ],
+    "en": [
+      "Free Video Downloader: TikTok, Instagram | ZenithW",
+      "Download video or audio from TikTok, Instagram, X and other supported sources. Explore the ZenithW web tools, Android, Linux and Windows apps."
+    ],
+    "es": [
+      "Descargador de vídeos gratuito: TikTok, Instagram | ZenithW",
+      "Descargue video o audio desde TikTok, Instagram, X y otras fuentes compatibles. Explore las herramientas web ZenithW y las aplicaciones de Android, Linux y Windows."
+    ],
+    "fr": [
+      "Téléchargeur vidéo gratuit : TikTok, Instagram | ZenithW",
+      "Téléchargez de la vidéo ou de l'audio à partir de TikTok, Instagram, X et d'autres sources prises en charge. Explorez les outils Web ZenithW, les applications Android, Linux et Windows."
+    ],
+    "hi": [
+      "मुफ़्त वीडियो डाउनलोडर: TikTok, Instagram | ZenithW",
+      "TikTok, Instagram, एक्स और अन्य समर्थित स्रोतों से वीडियो या ऑडियो डाउनलोड करें। ZenithW वेब टूल, Android, Linux और Windows ऐप्स का अन्वेषण करें।"
+    ],
+    "ja": [
+      "無料ビデオダウンローダー: TikTok、Instagram | ZenithW",
+      "TikTok、Instagram、X、およびその他のサポートされているソースからビデオまたはオーディオをダウンロードします。 ZenithW Web ツール、Android、Linux、Windows アプリを探索してください。"
+    ],
+    "pt-BR": [
+      "Downloader de vídeo gratuito: TikTok, Instagram | ZenithW",
+      "Baixe vídeo ou áudio de TikTok, Instagram, X e outras fontes suportadas. Explore as ferramentas da web ZenithW, aplicativos Android, Linux e Windows."
+    ],
+    "ru": [
+      "Бесплатный загрузчик видео: TikTok, Instagram | ZenithW",
+      "Загрузите видео или аудио из TikTok, Instagram, X и других поддерживаемых источников. Изучите веб-инструменты ZenithW, приложения Android, Linux и Windows."
+    ],
+    "vi": [
+      "Trình tải xuống video miễn phí: TikTok, Instagram | ZenithW",
+      "Tải xuống video hoặc âm thanh từ TikTok, Instagram, X và các nguồn được hỗ trợ khác. Khám phá các công cụ web ZenithW, ứng dụng Android, Linux và Windows."
+    ],
+    "zh": [
+      "免费视频下载器：TikTok、Instagram | ZenithW",
+      "从 TikTok、Instagram、X 和其他支持的源下载视频或音频。探索 ZenithW Web 工具、Android、Linux 和 Windows 应用程序。"
     ]
   }
 }

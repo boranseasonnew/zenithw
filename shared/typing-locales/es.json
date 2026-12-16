@@ -305,5 +305,13 @@
   "The room is now full.": "La sala ya está llena.",
   "You are not in this room.": "No estás en esta habitación.",
   "Passwords must have 10–128 characters.": "Las contraseñas deben tener entre 10 y 128 caracteres.",
-  "Your display name, account ID and optional profile picture are public.": "Su nombre para mostrar, ID de cuenta y foto de perfil opcional son públicos."
+  "Your display name, account ID and optional profile picture are public.": "Su nombre para mostrar, ID de cuenta y foto de perfil opcional son públicos.",
+  "play again": "volver a jugar",
+  "my match history": "mi historial de partidas",
+  "match history": "historial de partidas",
+  "previous encounters": "encuentros anteriores",
+  "mode": "modo",
+  "result": "resultado",
+  "cancel rematch request": "cancelar solicitud de revancha",
+  "opponent wants a rematch · accept": "tu rival quiere la revancha · aceptar"
 }

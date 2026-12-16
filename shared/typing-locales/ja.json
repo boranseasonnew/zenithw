@@ -305,5 +305,13 @@
   "The room is now full.": "現在、お部屋は満室となっております。",
   "You are not in this room.": "あなたはこの部屋にはいません。",
   "Passwords must have 10–128 characters.": "パスワードは 10 ～ 128 文字にする必要があります。",
-  "Your display name, account ID and optional profile picture are public.": "あなたの表示名、アカウント ID、およびオプションのプロフィール写真は公開されます。"
+  "Your display name, account ID and optional profile picture are public.": "あなたの表示名、アカウント ID、およびオプションのプロフィール写真は公開されます。",
+  "play again": "もう一度プレイ",
+  "my match history": "自分の対戦履歴",
+  "match history": "対戦履歴",
+  "previous encounters": "過去の対戦",
+  "mode": "モード",
+  "result": "結果",
+  "cancel rematch request": "再戦リクエストを取り消す",
+  "opponent wants a rematch · accept": "相手が再戦を希望しています · 承諾"
 }

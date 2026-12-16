@@ -305,5 +305,13 @@
   "The room is now full.": "Căn phòng bây giờ đã đầy.",
   "You are not in this room.": "Bạn không ở trong phòng này.",
   "Passwords must have 10–128 characters.": "Mật khẩu phải có 10–128 ký tự.",
-  "Your display name, account ID and optional profile picture are public.": "Tên hiển thị, ID tài khoản và ảnh hồ sơ tùy chọn của bạn được công khai."
+  "Your display name, account ID and optional profile picture are public.": "Tên hiển thị, ID tài khoản và ảnh hồ sơ tùy chọn của bạn được công khai.",
+  "play again": "chơi lại",
+  "my match history": "lịch sử trận đấu của tôi",
+  "match history": "lịch sử trận đấu",
+  "previous encounters": "các lần đối đầu trước",
+  "mode": "chế độ",
+  "result": "kết quả",
+  "cancel rematch request": "hủy yêu cầu tái đấu",
+  "opponent wants a rematch · accept": "đối thủ muốn tái đấu · chấp nhận"
 }

@@ -114,11 +114,6 @@ def metadata(source,route,lang):
     heading=body_text(re.search(r'<h1[^>]*>(.*?)</h1>',source,re.S)[1])
     if route in SEO_METADATA:
         title,description=SEO_METADATA[route][lang]
-    elif route=='/' and lang=='tr':
-        # The root URL is the shareable English entry point; other localized
-        # home routes keep their own language metadata.
-        title='Free Video Downloader: TikTok, Instagram | ZenithW'
-        description='Download video or audio from TikTok, Instagram, X and other supported sources. Explore the ZenithW web tools, Android and Windows apps.'
     elif route.startswith('/updates'):
         version=re.search(r'id="updBadge"[^>]*>(.*?)</span>',source,re.S)
         post=re.search(r'id="updPostTitle"[^>]*>(.*?)</h2>',source,re.S)
@@ -147,7 +142,7 @@ def metadata(source,route,lang):
         crumbs.append({'@type':'ListItem','position':len(crumbs)+1,'name':heading,'item':canonical})
         graph.append({'@type':'BreadcrumbList','itemListElement':crumbs})
     if route=='/downloads':
-        for platform in ['windows','android']:
+        for platform in ['windows','linux','android']:
             graph.append({'@type':'SoftwareApplication','@id':canonical+'#'+platform+'-app','name':'ZenithW '+platform.title(),'url':canonical+'#'+platform,'operatingSystem':CONFIG[platform]['requirements'],'softwareVersion':CONFIG[platform]['version'],'applicationCategory':'MultimediaApplication','isAccessibleForFree':True,'offers':{'@type':'Offer','price':'0','priceCurrency':'USD'},'publisher':{'@id':org['@id']}})
     elif route in ['/','/convert','/remux','/audio-separator']:
         graph.append({'@type':'WebApplication','name':'ZenithW','url':canonical,'operatingSystem':'Web browser','applicationCategory':'MultimediaApplication','isAccessibleForFree':True,'offers':{'@type':'Offer','price':'0','priceCurrency':'USD'}})
@@ -192,9 +187,30 @@ def navigation(source,lang):
         return attr+'="'+html.escape(result,quote=True)+'"'
     return re.sub(r'\b(href|src|poster)="([^"]*)"',replace,source)
 
+# The image tool has a single public URL. Keep its link outside language prefixes.
+HOME_LINKS = {
+    'tr': ('Rehberler', 'Görsel dönüştürücü'), 'en': ('Guides', 'Image converter'),
+    'de': ('Anleitungen', 'Bildkonverter'), 'fr': ('Guides', 'Convertisseur d’images'),
+    'ru': ('Руководства', 'Конвертер изображений'), 'vi': ('Hướng dẫn', 'Chuyển đổi hình ảnh'),
+    'zh': ('指南', '图片转换器'), 'ja': ('ガイド', '画像変換'),
+    'es': ('Guías', 'Conversor de imágenes'), 'az': ('Bələdçilər', 'Şəkil çeviricisi'),
+    'hi': ('गाइड', 'इमेज कन्वर्टर'), 'pt-BR': ('Guias', 'Conversor de imagens'),
+}
+
+def home_links(source, lang):
+    guides, images = HOME_LINKS[lang]
+    links = ('<!-- static tool links -->'
+             f'<a href="{language_path("/downloads",lang)}#linux">Linux</a> '
+             f'<a href="{language_path("/guides",lang)}">{guides}</a> '
+             f'<a href="/image-convert">{images}</a><!-- end static tool links -->')
+    return re.sub(r'(<noscript>\s*<nav\b[^>]*>)', lambda m: m[1]+links, source, count=1)
+
+sources['/'] = re.sub(r'<!-- static tool links -->.*?<!-- end static tool links -->', '', sources['/'], flags=re.S)
+
 for route,source in sources.items():
     for lang in LANGUAGES:
         parser=Translation(source,lang);parser.feed(source);output=metadata(navigation(parser.result(),lang),route,lang)
+        if route=='/':output=home_links(output,lang)
         filename=('index.html' if route=='/' else route[1:]+'.html')
         if route.endswith('/'):filename=route[1:]+'index.html'
         destination=FRONTEND/(filename if lang=='tr' else lang+'/'+filename)

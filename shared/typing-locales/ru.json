@@ -305,5 +305,13 @@
   "The room is now full.": "Комната теперь заполнена.",
   "You are not in this room.": "Тебя нет в этой комнате.",
   "Passwords must have 10–128 characters.": "Пароли должны иметь длину от 10 до 128 символов.",
-  "Your display name, account ID and optional profile picture are public.": "Ваше отображаемое имя, идентификатор учетной записи и дополнительное изображение профиля являются общедоступными."
+  "Your display name, account ID and optional profile picture are public.": "Ваше отображаемое имя, идентификатор учетной записи и дополнительное изображение профиля являются общедоступными.",
+  "play again": "сыграть ещё раз",
+  "my match history": "моя история матчей",
+  "match history": "история матчей",
+  "previous encounters": "прошлые встречи",
+  "mode": "режим",
+  "result": "результат",
+  "cancel rematch request": "отменить запрос на реванш",
+  "opponent wants a rematch · accept": "соперник хочет реванш · принять"
 }

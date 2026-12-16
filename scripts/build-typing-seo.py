@@ -11,6 +11,8 @@ ORIGIN = json.loads((ROOT / 'shared/site-config.json').read_text(encoding='utf-8
 COPY = json.loads((ROOT / 'shared/typing-seo.json').read_text(encoding='utf-8'))
 runtime = (FRONTEND / 'typing-i18n.js').read_text(encoding='utf-8')
 ENGLISH, _ = json.JSONDecoder().raw_decode(runtime.split('const english=', 1)[1])
+additional, _ = json.JSONDecoder().raw_decode(runtime.split('const additionalEnglish=', 1)[1])
+ENGLISH.update(additional)
 
 
 class EnglishHTML(HTMLParser):
@@ -82,7 +84,10 @@ for language in LANGUAGES:
     terms = {} if language in ('tr', 'en') else json.loads((ROOT / 'shared/typing-locales' / (language + '.json')).read_text(encoding='utf-8'))
     ENGLISH = {k: v.replace(v.strip(), terms.get(v.strip(), v.strip())) for k, v in base.items()}
     copy = COPY[language]
-    output = source
+    # Ranking and duel panels are sections within the typing page.
+    output = source.replace('h1{font-size:clamp(28px', 'h1,.page-heading h2{font-size:clamp(28px')
+    output = output.replace('.page-heading h1{', '.page-heading h2{')
+    output = re.sub(r'(<div class="page-heading">)<h1>(.*?)</h1>', r'\1<h2>\2</h2>', output)
     if language != 'tr':
         parser = EnglishHTML(output)
         parser.feed(output)
@@ -104,6 +109,8 @@ for language in LANGUAGES:
     metadata += '\n<link rel="alternate" hreflang="x-default" href="' + ORIGIN + COPY['en']['path'] + '">'
     for key, value in [('og:type', 'website'), ('og:title', copy['title']), ('og:description', copy['description']), ('og:url', canonical), ('og:locale', dict(zip('tr en de fr ru vi zh ja es az hi pt-BR'.split(), 'tr_TR en_US de_DE fr_FR ru_RU vi_VN zh_CN ja_JP es_ES az_AZ hi_IN pt_BR'.split()))[language]), ('og:image', ORIGIN + '/zenithw.png')]:
         metadata += '\n<meta property="' + key + '" content="' + html.escape(value, quote=True) + '">'
+    for key, value in [('card', 'summary'), ('title', copy['title']), ('description', copy['description']), ('image', ORIGIN + '/zenithw.png')]:
+        metadata += '\n<meta name="twitter:' + key + '" content="' + html.escape(value, quote=True) + '">'
     metadata += '\n<script type="application/ld+json">' + json.dumps(graph, ensure_ascii=False).replace('<', '\\u003c') + '</script>\n<!-- end generated typing SEO -->\n'
     metadata = metadata.replace('<!-- end generated typing SEO -->', '<script type="application/json" id="type-translations">' + json.dumps(terms, ensure_ascii=False).replace('<', '\\u003c') + '</script>\n<!-- end generated typing SEO -->')
     output = head.rstrip() + metadata + output[end:]

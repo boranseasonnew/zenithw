@@ -305,5 +305,13 @@
   "The room is now full.": "कमरा अब भर गया है.",
   "You are not in this room.": "आप इस कमरे में नहीं हैं.",
   "Passwords must have 10–128 characters.": "पासवर्ड में 10-128 अक्षर होने चाहिए।",
-  "Your display name, account ID and optional profile picture are public.": "आपका प्रदर्शन नाम, खाता आईडी और वैकल्पिक प्रोफ़ाइल चित्र सार्वजनिक हैं।"
+  "Your display name, account ID and optional profile picture are public.": "आपका प्रदर्शन नाम, खाता आईडी और वैकल्पिक प्रोफ़ाइल चित्र सार्वजनिक हैं।",
+  "play again": "फिर से खेलें",
+  "my match history": "मेरे मैचों का इतिहास",
+  "match history": "मैचों का इतिहास",
+  "previous encounters": "पिछले मुकाबले",
+  "mode": "मोड",
+  "result": "नतीजा",
+  "cancel rematch request": "दोबारा खेलने का अनुरोध रद्द करें",
+  "opponent wants a rematch · accept": "प्रतिद्वंद्वी फिर से खेलना चाहता है · स्वीकार करें"
 }

@@ -18,6 +18,18 @@ test('Type has static localized content, self-canonicals and reciprocal sitemap 
   assert.equal([...html.matchAll(/rel="canonical"/g)].length,1);
   assert.ok(html.includes('rel="canonical" href="'+origin+path+'"'));
   assert.ok(html.includes(copy[lang].heading));
+  assert.equal([...html.matchAll(/<h1\b/g)].length,1);
+  assert.ok(html.includes('name="twitter:card"'));
+  if(!['tr','en'].includes(lang)){
+   const terms=JSON.parse(read('shared/typing-locales/'+lang+'.json'));
+   for(const key of ['my match history','previous encounters','play again','match history','mode','result'])
+    assert.ok(terms[key] && decoded.includes('>'+terms[key]+'<'),lang+' '+key);
+  }
+  if(lang==='en'){
+   for(const label of ['my match history','previous encounters','play again','match history','mode','result','· resets in:'])
+    assert.ok(decoded.includes(label),label);
+   assert.doesNotMatch(decoded,/>(maç geçmişim?|geçmiş karşılaşmalar|tekrar oyna|mod|sonuç)<|sıfırlanmaya:/);
+  }
   assert.ok(decoded.includes(copy[lang].steps));
   assert.ok(decoded.includes(copy[lang].formula));
   assert.doesNotMatch(html,/<meta name="robots"[^>]*noindex/);
