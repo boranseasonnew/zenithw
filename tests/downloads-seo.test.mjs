@@ -82,7 +82,11 @@ test('release archives contain translated content and their real per-version can
 
 test('the sitemap includes every real localized route and excludes aliases, private UI and nonexistent translations',()=>{
  const sitemap=read('frontend/sitemap.xml'), urls=[...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>decode(m[1]));
- assert.equal(new Set(urls).size,urls.length);
+ const urlSet=new Set(urls);
+ assert.equal(urlSet.size,urls.length);
+ for(const link of sitemap.matchAll(/<xhtml:link[^>]+href="([^"]+)"/g)){
+  assert.ok(urlSet.has(decode(link[1])),link[1]);
+ }
  for(const url of urls){
   const path=new URL(url).pathname;assert.ok(existsSync(join(root,fileFor(path))),url);
   assert.doesNotMatch(path,/(?:^|\/)(app|pc-app|settings|history|maintenance)(?:\/|$)/);
