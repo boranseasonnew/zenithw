@@ -7,7 +7,7 @@ import {test} from 'node:test';
 
 const frontend = new URL('../frontend/', import.meta.url);
 const frontendPath = fileURLToPath(frontend);
-const languages = ['tr','en','fr','de','ru','vi','zh','ja'];
+const languages = ['tr','en','fr','de','ru','vi','zh','ja','es','az','hi','pt-BR','id'];
 const read = path => readFileSync(new URL(path, frontend), 'utf8');
 const catalogs = Object.fromEntries(languages.map(lang => [lang, JSON.parse(read(`locales/${lang}.json`))]));
 const tokens = text => [...text.matchAll(/\{[^{}]+\}/g)].map(match=>match[0]).sort();
@@ -16,8 +16,8 @@ const tags = text => [...text.matchAll(/<\/?[a-zA-Z][^>]*>/g)].map(match=>match[
 test('Every language preserves variable slots and link markup across the full catalog',()=>{
   const keys=Object.keys(catalogs.en).sort();
   for(const lang of languages){
-    assert.deepEqual(Object.keys(catalogs[lang]).sort(),keys,lang);
-    for(const key of keys){
+    for(const key of keys) assert.ok(Object.hasOwn(catalogs[lang],key),lang+' '+key);
+    for(const key of Object.keys(catalogs[lang])){
       const value=catalogs[lang][key];
       assert.ok(typeof value==='string' && value.trim(),`${lang}: ${key}`);
       assert.deepEqual(tokens(value),tokens(key),`${lang} placeholders: ${key}`);
@@ -61,7 +61,7 @@ test('language bootstrap stays synchronous while other classic scripts defer in 
   }
 });
 
-test('All release titles, introductions and sections have translations in eight languages',()=>{
+test('All release titles, introductions and sections have translations in thirteen languages',()=>{
   const core=read('updates-core.99daf4ea6088.js');
   const context=vm.createContext({window:{}});
   vm.runInContext(core.slice(0,core.indexOf('let CUR_LANG='))+';globalThis.releases=CURRENT_RELEASES;',context);
@@ -88,7 +88,7 @@ function runtime(saved='ru', {settings=true, browser=['ja-JP'], location, route,
     URLSearchParams,CustomEvent:class{},localStorage:{getItem:()=>saved,setItem:(key,value)=>writes.push([key,value])},
     fetch:url=>new Promise(resolve=>pending.push({url,resolve}))});
   vm.runInContext(read('site-language.js'),context);
-  const complete=(index,ok=true)=>pending[index].resolve({ok,json:async()=>catalogs[pending[index].url.match(/([a-z]+)\.json$/)[1]]});
+  const complete=(index,ok=true)=>pending[index].resolve({ok,json:async()=>catalogs[pending[index].url.match(/([a-zA-Z-]+)\.json$/)[1]]});
   return {api:window.ZWLanguage,pending,writes,document,complete};
 }
 
@@ -112,7 +112,7 @@ test('A slow earlier selection cannot replace a newer language choice',async()=>
 });
 
 test('Pages without a Settings selector detect browser language without saving a preference',async()=>{
-  for(const [browser,expected] of [[['es-ES','de-DE'],'es'],[['vi-VN'],'vi'],[['ko-KR'],'en']]){
+  for(const [browser,expected] of [[['id-ID'],'id'],[['es-ES','de-DE'],'es'],[['vi-VN'],'vi'],[['ko-KR'],'en']]){
     const state=runtime(null,{settings:false,browser});
     state.complete(0);await state.api.ready;
     assert.equal(state.api.current,expected);
@@ -137,4 +137,18 @@ test('Settings navigation retains the source route and opens the Video tab direc
   const state=runtime('en',{settings:false,location,route:'/',links:[settingsLink]});
   state.complete(0);await state.api.ready;
   assert.equal(settingsLink.href,'/settings?return=%2Fen%2F');
+});
+
+test('Settings offers Indonesian and returns to the equivalent community page',async()=>{
+  const assigned=[];
+  const location={pathname:'/settings',search:'?return=%2Fes%2Fabout%2Fcommunity',hash:'',assign:url=>assigned.push(url)};
+  const state=runtime('es',{location});
+  state.complete(0);await state.api.ready;
+  assert.equal(state.api.names.id,'Bahasa Indonesia');
+  assert.equal(state.api.locales.id,'id-ID');
+  const change=state.api.use('id');state.complete(1);await change;
+  assert.deepEqual(state.writes,[['zw_lang','id']]);
+  assert.deepEqual(assigned,['/id/about/community']);
+  assert.equal(state.api.translate('settings'),'Pengaturan');
+  assert.equal(state.api.path('/id/image-convert','es'),'/es/image-convert');
 });

@@ -12,7 +12,7 @@ const root=fileURLToPath(new URL('../',import.meta.url));
 const read=path=>readFileSync(join(root,path),'utf8');
 const config=JSON.parse(read('shared/site-config.json'));
 const routes=JSON.parse(read('shared/localized-routes.json'));
-const languages=['tr','en','de','fr','ru','vi','zh','ja','es','az','hi','pt-BR'];
+const languages=['tr','en','de','fr','ru','vi','zh','ja','es','az','hi','pt-BR','id'];
 const catalogs=Object.fromEntries(languages.map(lang=>[lang,JSON.parse(read(`frontend/locales/${lang}.json`))]));
 const languagePath=(route,lang)=>lang==='tr'?route:'/'+lang+(route==='/'?'/':route);
 const fileFor=route=>'frontend/'+(route.endsWith('/')?route.slice(1)+'index.html':route.slice(1)+'.html');
@@ -38,7 +38,7 @@ test('all generated localized pages have self-canonicals, complete reciprocal hr
   const graph=JSON.parse(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/.exec(html)[1])['@graph'];
   if(route==='/'){
    const nav=html.match(/<noscript>([\s\S]*?)<\/noscript>/)[1];
-   for(const path of [languagePath('/guides',lang),languagePath('/downloads',lang)+'#linux','/image-convert'])
+   for(const path of [languagePath('/guides',lang),languagePath('/downloads',lang)+'#linux',languagePath('/image-convert',lang)])
     assert.equal(nav.split('href="'+path+'"').length,2,localized+' '+path);
   }
   if(route==='/downloads'){
@@ -266,7 +266,7 @@ test('platform guides link to the matching downloader and tools in every locale'
 
 test('tool descriptions and structured data describe the specific app', () => {
   for (const lang of languages) {
-    for (const path of ['/convert','/remux','/audio-separator', ...(lang === 'tr' ? ['/image-convert'] : [])]) {
+    for (const path of ['/convert','/remux','/audio-separator', '/image-convert']) {
       const route = languagePath(path,lang);
       const html = read(fileFor(route));
       const graph = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'];

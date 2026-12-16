@@ -6,10 +6,10 @@ import {test} from 'node:test';
 const frontend=new URL('../frontend/',import.meta.url);
 const read=path=>readFileSync(new URL(path,frontend),'utf8');
 const files=['about.html','about/community.html','about/credit.html','about/privacy.html','about/terms.html'];
-const languages=['tr','en','fr','de','ru','vi','zh','ja','az','es','hi','pt-BR'];
+const languages=['tr','en','fr','de','ru','vi','zh','ja','az','es','hi','pt-BR','id'];
 const decode=text=>text.replaceAll('&quot;','"').replaceAll('&#x27;',"'").replaceAll('&lt;','<').replaceAll('&gt;','>').replaceAll('&amp;','&');
 
-test('Every About section uses the current static copy and translates in all twelve languages',async()=>{
+test('Every About section uses the current static copy and translates in all thirteen languages',async()=>{
   for(const file of files){
     const html=read(file);
     assert.doesNotMatch(html,/about-locales|info-page\.[a-f0-9]+\.js|const COPY\s*=/,file);
@@ -47,7 +47,7 @@ test('language controls stay in Settings and the localized Downloads hub',()=>{
       else if(path.endsWith('.html')){
         const html=read(path);
         assert.doesNotMatch(html,/langSwitch|legalLangToggle/,path);
-        const hasLanguageControl=path==='settings.html'||/^(?:(?:en|de|fr|ru|vi|zh|ja|az|es|hi|pt-BR)\/)?downloads\.html$/.test(path);
+        const hasLanguageControl=path==='settings.html'||/^(?:(?:en|de|fr|ru|vi|zh|ja|az|es|hi|id|pt-BR)\/)?downloads\.html$/.test(path);
         if(hasLanguageControl)assert.match(html,/id="langSelect"/,path);
         else {
           assert.doesNotMatch(html,/id="langSelect"/,path);
@@ -60,3 +60,14 @@ test('language controls stay in Settings and the localized Downloads hub',()=>{
   for(const source of ['updates-core.99daf4ea6088.js','status.html'])assert.doesNotMatch(read(source),/localStorage\.setItem\('zw_lang'/,source);
 });
 
+
+test('Community shows localized posting notes and the official TikTok profile',()=>{
+  const copy=JSON.parse(read('support-copy.json'));
+  for(const lang of languages){
+    const page=decode(read((lang==='tr'?'':lang+'/')+'about/community.html'));
+    assert.equal(page.split('href="https://www.tiktok.com/@zenithwspace"').length,2,lang);
+    for(const key of ['communityLead','communityX','communityTikTok','communityTelegram']){
+      assert.ok(copy[lang][key] && page.includes(copy[lang][key]),lang+' '+key);
+    }
+  }
+});

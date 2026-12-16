@@ -13,7 +13,7 @@ const repeatLabels:Record<string,string>={
   vi: "Phát lặp lại",
   zh: "循环播放",
   ja: "リピート再生",
-  es: "Repetir", az: "Təkrarla", hi: "दोहराएँ", "pt-BR": "Repetir"
+  es: "Repetir", id: "Ulangi", az: "Təkrarla", hi: "दोहराएँ", "pt-BR": "Repetir"
 };
 const audioLocale=document.documentElement.dataset.staticLanguage||document.documentElement.lang?.slice(0,2)||'en';
 strings.repeat=repeatLabels[audioLocale]??ENGLISH.repeat;

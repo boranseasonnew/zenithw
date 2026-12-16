@@ -155,5 +155,18 @@
     "formula": "Palavras por minuto (WPM) é o número de caracteres corretos dividido por cinco e pelo tempo decorrido em minutos. A precisão é responsável por cada pressionamento de tecla, incluindo erros que você corrige posteriormente.",
     "practice": "Pratique as teclas que você mais erra, palavras ou seu próprio texto. Nenhuma conta é necessária para um teste local; depois que a página é carregada, os testes locais também funcionam offline. As classificações mundiais e os duelos online requerem uma conta e uma ligação à Internet.",
     "home": "Página inicial do ZenithW"
+  },
+  "id": {
+    "path": "/id/typing",
+    "title": "Tes kecepatan mengetik gratis – WPM dan akurasi | Zenith Type",
+    "description": "Uji kecepatan mengetik dalam bahasa Inggris atau Turki. Ukur WPM dan akurasi, latih tombol yang sulit atau ikuti duel mengetik daring.",
+    "heading": "Tes kecepatan mengetik",
+    "lead": "Ketik dalam bahasa Inggris atau Turki. Ukur kecepatan dan akurasi Anda, lalu berlatih sesuai kemampuan Anda.",
+    "help": "Bagaimana cara mengikuti tes?",
+    "steps": "Pilih bahasa dan durasi di Pengaturan. Tes dimulai saat Anda menekan tombol pertama. Lihat WPM dan akurasi setelah 15, 30, 60 atau 120 detik. Anda juga bisa menentukan durasi sendiri.",
+    "measurement": "Apa itu WPM?",
+    "formula": "Kata per menit (WPM) dihitung dengan membagi jumlah karakter yang benar dengan lima, lalu dengan waktu yang berlalu dalam menit. Akurasi memperhitungkan semua penekanan tombol, termasuk kesalahan yang Anda perbaiki.",
+    "practice": "Berlatihlah dengan tombol yang sulit, kata-kata atau teks Anda sendiri. Tes lokal dapat dilakukan tanpa akun dan tanpa koneksi internet setelah halaman dimuat. Peringkat dunia dan duel daring memerlukan akun dan koneksi internet.",
+    "home": "Beranda ZenithW"
   }
 }

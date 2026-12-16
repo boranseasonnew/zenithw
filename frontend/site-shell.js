@@ -23,6 +23,7 @@
   // Short labels keep the compact navigation readable on phones.
   const compactLabels = {
     es: {updates:'Novedades', tools:'Herramientas'},
+    id: {updates:'Pembaruan', tools:'Alat', settings:'Pengaturan', support:'Dukung'},
     'pt-BR': {updates:'Novidades', settings:'Ajustes', support:'Apoiar'},
     az: {updates:'Yeniliklər', settings:'Ayarlar', support:'Dəstək'}
   };

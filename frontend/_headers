@@ -114,42 +114,6 @@
 /local-media.js
   Cache-Control: public, max-age=3600, must-revalidate
 
-/locales/az.json
-  Cache-Control: public, max-age=3600, must-revalidate
-
-/locales/de.json
-  Cache-Control: public, max-age=3600, must-revalidate
-
-/locales/en.json
-  Cache-Control: public, max-age=3600, must-revalidate
-
-/locales/es.json
-  Cache-Control: public, max-age=3600, must-revalidate
-
-/locales/fr.json
-  Cache-Control: public, max-age=3600, must-revalidate
-
-/locales/hi.json
-  Cache-Control: public, max-age=3600, must-revalidate
-
-/locales/ja.json
-  Cache-Control: public, max-age=3600, must-revalidate
-
-/locales/pt-BR.json
-  Cache-Control: public, max-age=3600, must-revalidate
-
-/locales/ru.json
-  Cache-Control: public, max-age=3600, must-revalidate
-
-/locales/tr.json
-  Cache-Control: public, max-age=3600, must-revalidate
-
-/locales/vi.json
-  Cache-Control: public, max-age=3600, must-revalidate
-
-/locales/zh.json
-  Cache-Control: public, max-age=3600, must-revalidate
-
 /media-guidance.css
   Cache-Control: public, max-age=3600, must-revalidate
 
@@ -290,6 +254,9 @@
   Cache-Control: public, max-age=3600, must-revalidate
 
 /zenithw.png
+  Cache-Control: public, max-age=3600, must-revalidate
+
+/locales/*
   Cache-Control: public, max-age=3600, must-revalidate
 
 /brands/*

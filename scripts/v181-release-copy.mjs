@@ -1,4 +1,16 @@
 export const notes = {
+  id: [
+    "16 Desember 2026",
+    "Tampilan baru ZenithW",
+    "Maaf, akhir-akhir ini kami terlalu sering mengubah desain. Kami tahu betapa menjengkelkannya harus mencari lagi tombol yang biasa Anda gunakan setiap kali ada pembaruan. Kami harap desain ini bisa bertahan lama.",
+    "Di mana menunya?",
+    "Menu ada di bagian atas pada komputer dan di bagian bawah pada ponsel. Ketuk sekali untuk membuka riwayat atau pengaturan. Di ponsel, buka Lainnya untuk melihat dukungan dan pembaruan.",
+    "Alat baru untuk mengolah berkas",
+    "Buka Alat untuk memisahkan vokal dengan AI atau mengonversi gambar, video, dan audio. Di layar lebar, Remux menampilkan berkas dan pengaturan keluaran secara berdampingan.",
+    "Menemukan masalah?",
+    "Beri tahu kami melalui email. Kami membaca setiap pesan. Sebutkan halaman dan perangkat yang Anda gunakan serta tindakan terakhir sebelum masalah terjadi.",
+    "Terima kasih atas kesabaran dan masukan Anda."
+  ],
   "tr": [
     "16 Aralık 2026",
     "ZenithW’nin yeni görünümü",

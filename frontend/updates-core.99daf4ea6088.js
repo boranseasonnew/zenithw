@@ -848,7 +848,7 @@ async function jumpTo(ver){
 async function render(){
   const t=window.ZWLanguage?ZWLanguage.copy(TX,CUR_LANG):TX[CUR_LANG];
   const hashCandidate=decodeURIComponent((location.hash||'').replace('#',''));
-  const hash=UPDATE_VERSIONS.includes(hashCandidate)?hashCandidate:(location.pathname.replace(/^\/(en|de|fr|ru|vi|zh|ja|es|az|hi|pt-BR)(?=\/)/,'').match(/^\/updates\/(v[0-9.]+)\/?$/)?.[1]||'');
+  const hash=UPDATE_VERSIONS.includes(hashCandidate)?hashCandidate:(location.pathname.replace(/^\/(en|de|fr|ru|vi|zh|ja|es|az|hi|id|pt-BR)(?=\/)/,'').match(/^\/updates\/(v[0-9.]+)\/?$/)?.[1]||'');
   if(hash&&hash!==LATEST_UPDATE.ver&&UPDATE_VERSIONS.includes(hash)&&findIndex(hash)===-1){
     try{await loadUpdateArchive();}catch(e){console.error('update archive load failed',e);}
   }

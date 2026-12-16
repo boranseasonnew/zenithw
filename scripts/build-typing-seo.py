@@ -78,6 +78,7 @@ source = re.sub(r'\s*<!-- generated typing help -->[\s\S]*?<!-- end generated ty
 LANGUAGES = [key for key in COPY if key != 'updated']
 NAMES = dict(tr='Türkçe', en='English', de='Deutsch', fr='Français', ru='Русский', vi='Tiếng Việt', zh='中文', ja='日本語', es='Español', az='Azərbaycanca', hi='हिन्दी')
 NAMES['pt-BR'] = 'Português'
+NAMES['id'] = 'Bahasa Indonesia'
 links = ' · '.join(f'<a href="{COPY[k]["path"]}" lang="{k}" hreflang="{k}">{NAMES[k]}</a>' for k in LANGUAGES)
 base = ENGLISH
 for language in LANGUAGES:
@@ -107,7 +108,7 @@ for language in LANGUAGES:
              'operatingSystem': 'Web browser', 'isAccessibleForFree': True}
     metadata = '\n<!-- generated typing SEO -->\n<link rel="stylesheet" href="/typing-seo.css">\n<link rel="canonical" href="' + canonical + '">\n' + alternates
     metadata += '\n<link rel="alternate" hreflang="x-default" href="' + ORIGIN + COPY['en']['path'] + '">'
-    for key, value in [('og:type', 'website'), ('og:title', copy['title']), ('og:description', copy['description']), ('og:url', canonical), ('og:locale', dict(zip('tr en de fr ru vi zh ja es az hi pt-BR'.split(), 'tr_TR en_US de_DE fr_FR ru_RU vi_VN zh_CN ja_JP es_ES az_AZ hi_IN pt_BR'.split()))[language]), ('og:image', ORIGIN + '/zenithw.png')]:
+    for key, value in [('og:type', 'website'), ('og:title', copy['title']), ('og:description', copy['description']), ('og:url', canonical), ('og:locale', dict(zip('tr en de fr ru vi zh ja es az hi pt-BR id'.split(), 'tr_TR en_US de_DE fr_FR ru_RU vi_VN zh_CN ja_JP es_ES az_AZ hi_IN pt_BR id_ID'.split()))[language]), ('og:image', ORIGIN + '/zenithw.png')]:
         metadata += '\n<meta property="' + key + '" content="' + html.escape(value, quote=True) + '">'
     for key, value in [('card', 'summary'), ('title', copy['title']), ('description', copy['description']), ('image', ORIGIN + '/zenithw.png')]:
         metadata += '\n<meta name="twitter:' + key + '" content="' + html.escape(value, quote=True) + '">'

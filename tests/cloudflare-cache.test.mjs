@@ -45,6 +45,7 @@ test('only verified content-hashed copies are immutable; ordinary assets have bo
     assert.equal(headers.get('/cache-assets/*')['cache-control'], 'public, max-age=31536000, immutable');
     let sourceRule = '/' + source;
     if (/^typing-[^/]+\.js$/.test(source)) sourceRule = '/typing-*.js';
+    if (source.startsWith('locales/')) sourceRule = '/locales/*';
     if (source.startsWith('brands/')) sourceRule = '/brands/*';
     if (sourceDirectory(source) !== 'frontend/') {
       assert.ok(readFileSync(join(root, sourceDirectory(source), source)).length);

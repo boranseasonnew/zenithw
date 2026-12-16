@@ -1,6 +1,18 @@
 // Each entry provides the date, title, introduction, web heading, web, Android,
 // Windows, Linux, closing line and download link label in that order.
 export const notes = {
+  id: [
+    "15 Desember 2026",
+    "Amber dan dukungan Linux",
+    "ZenithW kini tersedia di Linux. Situs kami menggunakan warna hitam hangat dan krem yang mungkin Anda kenal dari halaman pembaruan.",
+    "Apa yang berubah di situs?",
+    "Amber kini menjadi tema bawaan. Pengaturan tidak lagi langsung membuka tab Video. Kami menyederhanakan halaman Tentang, pemberitahuan hak cipta dan riwayat. Kami juga memperbaiki unduhan dan mengutamakan pemilihan berkas di alat konversi, remux dan gambar. Pemisah audio membedakan warna vokal dan musik. Penambahan bahasa Spanyol, Azerbaijan, Hindi dan Portugis Brasil membuat jumlah bahasa menjadi 12.",
+    "Unduhan dikelompokkan berdasarkan jenis media, format dan kualitas. Jika penyimpanan gagal, Anda bisa menggunakan kembali pratinjau dan menyimpan berkas lokal. Remux dan Konversi memiliki panel terpisah. Ubah ukuran gambar di ponsel dan simpan sebagai PNG, JPEG atau WebP.",
+    "Pratinjau media dan pilih kualitas dalam satu dialog. Unduhan dan Riwayat memiliki tata letak baru. Tersedia 10 tema termasuk Mist, Aurora, Ocean, Sakura, Sunset, Pumpkin, Christmas, Witcher, Cat dan Dog. Remux, Konversi dan Pengubah Ukuran Gambar kini terintegrasi, termasuk ukuran khusus seperti 3000 × 3000. Penginstal MSI mendukung x64 dan ARM64.",
+    "Versi Linux pertama kami sudah tersedia. Untuk x86_64, pilih DEB di Ubuntu atau Debian dan RPM di Fedora. Lihat daftar distribusi dan penginstal yang didukung di halaman Unduhan.",
+    "Versi web, Android, dan desktop memiliki nomor versi masing-masing.",
+    "Unduhan"
+  ],
   tr: [
     "15 Aralık 2026", "Amber ve Linux desteği",
     "ZenithW artık Linux’ta da çalışıyor. Web’de ilk fark edeceğin değişiklik ise Güncellemeler sayfasından tanıdığın sıcak siyah zemin ve krem renkli başlıklar.",

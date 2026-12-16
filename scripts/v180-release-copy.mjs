@@ -1,4 +1,16 @@
 export const notes = {
+  id: [
+    "16 Desember 2026",
+    "Konversi massal dan kompresi video",
+    "ZenithW Web 18.0 memungkinkan Anda mengantrekan berkas, menentukan ukuran target video dan memeriksa media sebelum diproses.",
+    "Periksa berkas sebelum mengonversi",
+    "Periksa kodek, resolusi, laju bingkai, bitrate dan saluran audio di Konversi dan Remux. Buka berkas yang didukung di alat lain tanpa memilihnya lagi. Perkiraan ukuran keluaran tergantung pada format dan isi berkas.",
+    "Antrekan hingga 20 berkas",
+    "Pilih WebM, MP4 atau WAV di bagian konversi massal. Perangkat memproses berkas satu per satu. Jika video melebihi ukuran target, ZenithW akan mencoba sekali lagi dengan bitrate lebih rendah. Unduh setiap hasil yang berhasil secara terpisah.",
+    "Kontrol audio dan riwayat yang lebih lengkap",
+    "Atur volume vokal dan musik secara terpisah. Perbesar tampilan gelombang suara 2× atau 4×. Telusuri riwayat berdasarkan tanggal, tandai favorit atau hapus entri tertentu. Warna Amber kini lebih lembut, halaman Tentang lebih sederhana dan pemberitahuan hak cipta memiliki tautan ke tiap bagian.",
+    "Batas setiap berkas dalam antrean lokal adalah 64 MiB di komputer atau 24 MiB di ponsel dan perangkat dengan memori terbatas. Durasi maksimal 30 menit per berkas. Dukungan kodek bergantung pada peramban. Jika pemrosesan gagal, berkas tidak diunggah ke server."
+  ],
   "tr": [
     "16 Aralık 2026",
     "Toplu dönüşüm ve video sıkıştırma",

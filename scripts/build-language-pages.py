@@ -8,11 +8,11 @@ FRONTEND=ROOT/'frontend'
 CONFIG=json.loads((ROOT/'shared/site-config.json').read_text(encoding='utf-8'))
 ORIGIN=CONFIG['origin']
 SEO_METADATA=json.loads((ROOT/'shared/seo-metadata.json').read_text(encoding='utf-8'))
-LANGUAGES=['tr','en','de','fr','ru','vi','zh','ja','es','az','hi','pt-BR']
+LANGUAGES=['tr','en','de','fr','ru','vi','zh','ja','es','az','hi','pt-BR','id']
 CATALOGS={lang:json.loads((FRONTEND/f'locales/{lang}.json').read_text(encoding='utf-8')) for lang in LANGUAGES}
 SUPPORT_COPY=json.loads((FRONTEND/'support-copy.json').read_text(encoding='utf-8'))
 HTML_LANG=lambda lang:'zh-CN' if lang=='zh' else lang
-LOCALES={'tr':'tr_TR','en':'en_US','de':'de_DE','fr':'fr_FR','ru':'ru_RU','vi':'vi_VN','zh':'zh_CN','ja':'ja_JP','es':'es_ES','az':'az_AZ','hi':'hi_IN','pt-BR':'pt_BR'}
+LOCALES={'tr':'tr_TR','en':'en_US','de':'de_DE','fr':'fr_FR','ru':'ru_RU','vi':'vi_VN','zh':'zh_CN','ja':'ja_JP','es':'es_ES','az':'az_AZ','hi':'hi_IN','pt-BR':'pt_BR','id':'id_ID'}
 VOID={'area','base','br','col','embed','hr','img','input','link','meta','param','source','track','wbr'}
 BLOCKED={'script','style','svg','code','pre'}
 def write(path,content):
@@ -30,7 +30,7 @@ def translate(value,lang):
     return value if result is None else value[:len(value)-len(value.lstrip())]+result+value[len(value.rstrip()):]
 def markup_key(value):
     value=re.sub(r'\sdata-l10n="[^"]*"','',value)
-    value=re.sub(r'href="/(?:en/|de/|fr/|ru/|vi/|zh/|ja/|es/|az/|hi/|pt-BR/)?downloads#(android|windows)"',lambda m:'href="/'+('app' if m[1]=='android' else 'pc-app')+'"',value)
+    value=re.sub(r'href="/(?:en/|de/|fr/|ru/|vi/|zh/|ja/|es/|az/|hi/|id/|pt-BR/)?downloads#(android|windows)"',lambda m:'href="/'+('app' if m[1]=='android' else 'pc-app')+'"',value)
     value=re.sub(r'(href="/(?:app|pc-app))\.html(?=")',r'\1',value)
     return html.unescape(value).strip()
 MARKUP_CATALOGS={lang:{markup_key(key):(key,value) for key,value in catalog.items() if '<a ' in key and key==key.strip()} for lang,catalog in CATALOGS.items()}
@@ -130,7 +130,7 @@ def metadata(source,route,lang):
     head=re.sub(r'\s*<script\s+type="application/ld\+json">.*?</script>','',head,flags=re.S)
     alternates='\n'.join(f'<link rel="alternate" hreflang="{HTML_LANG(other)}" href="{ORIGIN+language_path(route,other)}">' for other in LANGUAGES)
     alternates+=f'\n<link rel="alternate" hreflang="x-default" href="{ORIGIN+route}">'
-    org={'@type':'Organization','@id':ORIGIN+'/#organization','name':'ZenithW','url':ORIGIN+'/','logo':ORIGIN+'/zenithw.png','sameAs':['https://github.com/boranseasonnew/zenithw','https://www.instagram.com/zenithwonline/']+([CONFIG['telegram']] if CONFIG['telegram'] else [])}
+    org={'@type':'Organization','@id':ORIGIN+'/#organization','name':'ZenithW','url':ORIGIN+'/','logo':ORIGIN+'/zenithw.png','sameAs':['https://github.com/boranseasonnew/zenithw','https://www.instagram.com/zenithwonline/','https://www.tiktok.com/@zenithwspace']+([CONFIG['telegram']] if CONFIG['telegram'] else [])}
     website={'@type':'WebSite','@id':ORIGIN+'/#website','name':'ZenithW','url':ORIGIN+'/','inLanguage':[HTML_LANG(l) for l in LANGUAGES],'publisher':{'@id':org['@id']}}
     page={'@type':'TechArticle' if route.startswith('/guides/') else 'WebPage','@id':canonical+'#webpage','name':title,'description':description,'url':canonical,'inLanguage':HTML_LANG(lang),'isPartOf':{'@id':website['@id']}}
     if route.startswith('/guides/'):
@@ -147,7 +147,7 @@ def metadata(source,route,lang):
     if route=='/downloads':
         for platform in ['windows','linux','android']:
             graph.append({'@type':'SoftwareApplication','@id':canonical+'#'+platform+'-app','name':'ZenithW '+platform.title(),'url':canonical+'#'+platform,'operatingSystem':CONFIG[platform]['requirements'],'softwareVersion':CONFIG[platform]['version'],'applicationCategory':'MultimediaApplication','isAccessibleForFree':True,'offers':{'@type':'Offer','price':'0','priceCurrency':'USD'},'publisher':{'@id':org['@id']}})
-    elif route in ['/','/convert','/remux','/audio-separator']:
+    elif route in ['/','/convert','/remux','/audio-separator','/image-convert']:
         app_name = 'ZenithW' if route=='/' else title.split(' | ')[0]
         graph.append({'@type':'WebApplication','@id':canonical+'#app','name':app_name,'description':description,'publisher':{'@id':org['@id']},'inLanguage':HTML_LANG(lang),'url':canonical,'operatingSystem':'Web browser','applicationCategory':'MultimediaApplication','isAccessibleForFree':True,'offers':{'@type':'Offer','price':'0','priceCurrency':'USD'}})
     data=json.dumps({'@context':'https://schema.org','@graph':graph},ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')
@@ -158,7 +158,7 @@ def metadata(source,route,lang):
     return head.rstrip()+seo+source[head_end:]
 
 # Legal terms are intentionally excluded until their translations receive a legal review.
-BASE_ROUTES=['/','/downloads','/audio-separator','/about','/about/community','/about/credit','/support','/updates','/guides','/convert','/remux']
+BASE_ROUTES=['/','/downloads','/audio-separator','/about','/about/community','/about/credit','/support','/updates','/guides','/convert','/remux','/image-convert','/vs-y2mate','/vs-savefrom','/vs-cobalt-tools']
 sources={}
 for route in BASE_ROUTES:
     path=FRONTEND/('index.html' if route=='/' else route[1:]+'.html');sources[route]=path.read_text(encoding='utf-8')
@@ -179,7 +179,7 @@ def navigation(source,lang):
         # Asset URLs must be rooted on pages below a language prefix.
         if attr in ['src','poster'] or (attr=='href' and re.search(r'\.(?:css|js|png|svg|ico|woff2?)(?:\?|$)',value)):
             return attr+'="'+('/'+value.lstrip('/') if value else value)+'"'
-        parsed=urlsplit('/'+value.lstrip('/'));path=re.sub(r'^/(?:en|de|fr|ru|vi|zh|ja|es|az|hi|pt-BR)(?=/|$)','',parsed.path) or '/'
+        parsed=urlsplit('/'+value.lstrip('/'));path=re.sub(r'^/(?:en|de|fr|ru|vi|zh|ja|es|az|hi|id|pt-BR)(?=/|$)','',parsed.path) or '/'
         path=re.sub(r'\.html$','',path)
         if path=='/media-tools':path='/audio-separator'
         if path in ['/app','/pc-app']:
@@ -191,8 +191,8 @@ def navigation(source,lang):
         return attr+'="'+html.escape(result,quote=True)+'"'
     return re.sub(r'\b(href|src|poster)="([^"]*)"',replace,source)
 
-# The image tool has a single public URL. Keep its link outside language prefixes.
 HOME_LINKS = {
+    'id': ('Panduan', 'Konverter gambar'),
     'tr': ('Rehberler', 'Görsel dönüştürücü'), 'en': ('Guides', 'Image converter'),
     'de': ('Anleitungen', 'Bildkonverter'), 'fr': ('Guides', 'Convertisseur d’images'),
     'ru': ('Руководства', 'Конвертер изображений'), 'vi': ('Hướng dẫn', 'Chuyển đổi hình ảnh'),
@@ -206,7 +206,7 @@ def home_links(source, lang):
     links = ('<!-- static tool links -->'
              f'<a href="{language_path("/downloads",lang)}#linux">Linux</a> '
              f'<a href="{language_path("/guides",lang)}">{guides}</a> '
-             f'<a href="/image-convert">{images}</a><!-- end static tool links -->')
+             f'<a href="{language_path("/image-convert",lang)}">{images}</a><!-- end static tool links -->')
     return re.sub(r'(<noscript>\s*<nav\b[^>]*>)', lambda m: m[1]+links, source, count=1)
 
 sources['/'] = re.sub(r'<!-- static tool links -->.*?<!-- end static tool links -->', '', sources['/'], flags=re.S)
@@ -214,6 +214,7 @@ sources['/'] = re.sub(r'<!-- static tool links -->.*?<!-- end static tool links 
 # Keep historical versions one link away from the updates hub. The client
 # replaces updRecent at runtime, so the archive must be a separate sibling.
 ARCHIVE_LABELS = {
+    'id': 'Versi sebelumnya',
     'tr': 'Eski sürümler', 'en': 'Older releases', 'de': 'Ältere Versionen',
     'fr': 'Anciennes versions', 'ru': 'Предыдущие версии', 'vi': 'Các phiên bản cũ',
     'zh': '历史版本', 'ja': '過去のバージョン', 'es': 'Versiones anteriores',
@@ -296,7 +297,7 @@ for path in FRONTEND.rglob('*.html'):
     match=re.search(r'rel="canonical"\s+href="([^"]+)"',source)
     if not match or match[1]!=ORIGIN+route:continue
     url=match[1];entry=f'  <url><loc>{html.escape(url)}</loc>'
-    base_route=re.sub(r'^/(?:en|de|fr|ru|vi|zh|ja|es|az|hi|pt-BR)(?=/)', '', route)
+    base_route=re.sub(r'^/(?:en|de|fr|ru|vi|zh|ja|es|az|hi|id|pt-BR)(?=/)', '', route)
     modified=CONFIG.get('contentLastModified',{}).get(base_route,dates.get(url))
     if modified:entry+='<lastmod>'+modified+'</lastmod>'
     for lang,destination in re.findall(r'<link rel="alternate" hreflang="([^"]+)" href="([^"]+)"',source):entry+=f'<xhtml:link rel="alternate" hreflang="{lang}" href="{html.escape(destination,quote=True)}"/>'

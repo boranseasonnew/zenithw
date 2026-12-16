@@ -47,6 +47,10 @@
     "pt-BR": [
       "Baixar ZenithW | Windows, Linux, Android",
       "Escolha o APK Android, o instalador Windows x64 ou ARM64 ou um pacote DEB ou RPM para Linux x86_64."
+    ],
+    "id": [
+      "Unduh ZenithW untuk Android, Windows dan Linux",
+      "Dapatkan ZenithW untuk Android, Windows atau Linux. Pilih versi yang sesuai dengan perangkat Anda dan lihat panduan pemasangan."
     ]
   },
   "/support": {
@@ -97,6 +101,10 @@
     "pt-BR": [
       "ZenithW Suporte: relatar problemas, entrar em contato e contribuir",
       "Encontre ZenithW relatórios de problemas, contato do projeto e links da comunidade. Ajude a melhorar as ferramentas de vídeo e áudio de código aberto ou apoie seu desenvolvimento."
+    ],
+    "id": [
+      "Dukung ZenithW | Donasi",
+      "Bantu ZenithW tetap gratis dan bebas iklan. Pelajari cara ikut membiayai perpanjangan domain melalui GitHub Sponsors."
     ]
   },
   "/about/community": {
@@ -147,6 +155,10 @@
     "pt-BR": [
       "ZenithW Comunidade: código-fonte, notícias e atualizações",
       "Explore o código-fonte ZenithW, anúncios de lançamento e canais oficiais da comunidade. Siga o downloader de vídeo de código aberto e contribua para o seu desenvolvimento."
+    ],
+    "id": [
+      "Komunitas ZenithW | Media sosial",
+      "Ikuti ZenithW di TikTok, Instagram, Telegram dan X untuk mendapatkan kabar terbaru dari komunitas."
     ]
   },
   "/about/credit": {
@@ -197,6 +209,10 @@
     "pt-BR": [
       "Colaboradores e licenças — ZenithW",
       "Conheça os colaboradores do ZenithW e confira as ferramentas de código aberto e suas licenças."
+    ],
+    "id": [
+      "Kontributor dan kredit | ZenithW",
+      "Kenali para kontributor dan proyek sumber terbuka yang membantu pengembangan ZenithW."
     ]
   },
   "/": {
@@ -247,6 +263,10 @@
     "zh": [
       "免费视频下载器：TikTok、Instagram | ZenithW",
       "从 TikTok、Instagram、X 和其他支持的源下载视频或音频。探索 ZenithW Web 工具、Android、Linux 和 Windows 应用程序。"
+    ],
+    "id": [
+      "ZenithW – Pengunduh video dan audio gratis tanpa iklan",
+      "Unduh video dan audio dari tautan yang didukung. Pilih format dan kualitas, konversi berkas atau pisahkan vokal secara gratis di ZenithW."
     ]
   }
 }

@@ -13,7 +13,10 @@
     "cta": "Domain paramı öde",
     "telegramDetail": "Güncellemeler ve projeden haberler",
     "telegramJoin": "kanala katıl",
-    "communityTelegram": "Yeni sürümler, güncellemeler ve ZenithW'den haberler."
+    "communityTelegram": "Telegram’da daha seyrek paylaşım yapıyoruz.",
+    "communityLead": "Bizi sosyal medya hesaplarımızdan takip edin.",
+    "communityX": "Haberiniz olsun, X’i pek kullanmıyorum.",
+    "communityTikTok": "Kısa videolar ve editler."
   },
   "en": {
     "kicker": "a little support, a lot of love",
@@ -29,7 +32,10 @@
     "cta": "Cover my domain fee",
     "telegramDetail": "Updates and project news",
     "telegramJoin": "join the channel",
-    "communityTelegram": "New releases, updates and news from ZenithW."
+    "communityTelegram": "We post less often on Telegram.",
+    "communityLead": "Follow us on social media.",
+    "communityX": "Just a heads-up, I rarely use X.",
+    "communityTikTok": "Short videos and edits."
   },
   "de": {
     "kicker": "kleine Hilfe, große Freude",
@@ -45,7 +51,10 @@
     "cta": "Übernimm meine Domainkosten",
     "telegramDetail": "Updates und Neuigkeiten zum Projekt",
     "telegramJoin": "Kanal beitreten",
-    "communityTelegram": "Neue Versionen, Updates und Neuigkeiten von ZenithW."
+    "communityTelegram": "Auf Telegram posten wir seltener.",
+    "communityLead": "Folgt uns in den sozialen Medien.",
+    "communityX": "Zur Info, ich nutze X nur selten.",
+    "communityTikTok": "Kurzvideos und Edits."
   },
   "fr": {
     "kicker": "un petit geste, beaucoup de cœur",
@@ -61,7 +70,10 @@
     "cta": "Finance mon nom de domaine",
     "telegramDetail": "Mises à jour et actualités du projet",
     "telegramJoin": "rejoindre le canal",
-    "communityTelegram": "Nouvelles versions, mises à jour et actualités de ZenithW."
+    "communityTelegram": "Nous publions moins souvent sur Telegram.",
+    "communityLead": "Suivez-nous sur les réseaux sociaux.",
+    "communityX": "Pour info, j’utilise rarement X.",
+    "communityTikTok": "Vidéos courtes et montages."
   },
   "ru": {
     "kicker": "немного поддержки, много тепла",
@@ -77,7 +89,10 @@
     "cta": "Оплати мой домен",
     "telegramDetail": "Обновления и новости проекта",
     "telegramJoin": "подписаться на канал",
-    "communityTelegram": "Новые версии, обновления и новости ZenithW."
+    "communityTelegram": "В Telegram мы публикуем новости реже.",
+    "communityLead": "Подписывайтесь на нас в соцсетях.",
+    "communityX": "Кстати, я редко пользуюсь X.",
+    "communityTikTok": "Короткие видео и эдиты."
   },
   "vi": {
     "kicker": "một chút ủng hộ, thật nhiều yêu thương",
@@ -93,7 +108,10 @@
     "cta": "Trả phí tên miền giúp mình",
     "telegramDetail": "Cập nhật và tin tức dự án",
     "telegramJoin": "tham gia kênh",
-    "communityTelegram": "Phiên bản mới, cập nhật và tin tức từ ZenithW."
+    "communityTelegram": "Chúng tôi ít đăng bài trên Telegram hơn.",
+    "communityLead": "Theo dõi chúng tôi trên mạng xã hội.",
+    "communityX": "Mình ít dùng X, bạn lưu ý nhé.",
+    "communityTikTok": "Video ngắn và các bản dựng."
   },
   "zh": {
     "kicker": "一点支持，一份温暖",
@@ -109,7 +127,10 @@
     "cta": "帮我付域名费",
     "telegramDetail": "版本更新与项目动态",
     "telegramJoin": "加入频道",
-    "communityTelegram": "在这里了解 ZenithW 的新版本、更新和最新动态。"
+    "communityTelegram": "我们在 Telegram 上更新得比较少。",
+    "communityLead": "在社交媒体上关注我们吧。",
+    "communityX": "提醒一下，我很少用 X。",
+    "communityTikTok": "短视频和剪辑作品。"
   },
   "ja": {
     "kicker": "小さな応援、大きなありがとう",
@@ -125,7 +146,10 @@
     "cta": "ドメイン代を支援する",
     "telegramDetail": "アップデートとプロジェクトのお知らせ",
     "telegramJoin": "チャンネルに参加",
-    "communityTelegram": "ZenithW の新バージョン、アップデート、最新情報をお届けします。"
+    "communityTelegram": "Telegramでの更新は少なめです。",
+    "communityLead": "SNSでフォローしてください。",
+    "communityX": "ちなみに、Xはあまり使っていません。",
+    "communityTikTok": "ショート動画や編集作品。"
   },
   "es": {
     "kicker": "un poco de apoyo, mucho amor",
@@ -141,7 +165,10 @@
     "cta": "Paga mi dominio",
     "telegramDetail": "Actualizaciones y novedades del proyecto.",
     "telegramJoin": "únete al canal",
-    "communityTelegram": "Nuevos lanzamientos, actualizaciones y noticias de ZenithW."
+    "communityTelegram": "Publicamos con menos frecuencia en Telegram.",
+    "communityLead": "Síguenos en nuestras redes sociales.",
+    "communityX": "Por si acaso, apenas uso X.",
+    "communityTikTok": "Vídeos cortos y montajes."
   },
   "az": {
     "kicker": "bir az dəstək, çox sevgi",
@@ -157,7 +184,10 @@
     "cta": "Domen haqqımı ödə",
     "telegramDetail": "Yeniləmələr və layihə xəbərləri",
     "telegramJoin": "kanala qoşulun",
-    "communityTelegram": "ZenithW-dən yeni buraxılışlar, yeniləmələr və xəbərlər."
+    "communityTelegram": "Telegram-da daha az paylaşım edirik.",
+    "communityLead": "Bizi sosial şəbəkələrdə izləyin.",
+    "communityX": "Məlumat üçün, X-dən nadir hallarda istifadə edirəm.",
+    "communityTikTok": "Qısa videolar və montajlar."
   },
   "hi": {
     "kicker": "थोड़ा सा समर्थन, ढेर सारा प्यार",
@@ -173,7 +203,10 @@
     "cta": "मेरे डोमेन का खर्च उठाएँ",
     "telegramDetail": "अद्यतन और परियोजना समाचार",
     "telegramJoin": "चैनल से जुड़ें",
-    "communityTelegram": "ZenithW से नई रिलीज़, अपडेट और समाचार।"
+    "communityTelegram": "हम Telegram पर कम पोस्ट करते हैं।",
+    "communityLead": "सोशल मीडिया पर हमें फ़ॉलो करें।",
+    "communityX": "बता दूँ कि मैं X का इस्तेमाल कम करता हूँ।",
+    "communityTikTok": "छोटे वीडियो और एडिट्स।"
   },
   "pt-BR": {
     "kicker": "um pouco de apoio, muito amor",
@@ -189,6 +222,28 @@
     "cta": "Pague meu domínio",
     "telegramDetail": "Atualizações e novidades do projeto",
     "telegramJoin": "entre no canal",
-    "communityTelegram": "Novos lançamentos, atualizações e notícias de ZenithW."
+    "communityTelegram": "Publicamos com menos frequência no Telegram.",
+    "communityLead": "Siga a gente nas redes sociais.",
+    "communityX": "Só para avisar, quase não uso o X.",
+    "communityTikTok": "Vídeos curtos e edições."
+  },
+  "id": {
+    "kicker": "dukungan kecil yang sangat berarti",
+    "line1": "ZenithW untuk semua.",
+    "line2": "Dukungan selalu sukarela.",
+    "lead": "Anda bebas menggunakan ZenithW tanpa mendaftar, berlangganan, atau membayar. Jika ingin membantu, kami sangat menghargainya.",
+    "title": "Sedikit bantuan sangat berarti.",
+    "body": "Saya memperpanjang domain ZenithW setiap tahun. Anda bisa membantu menanggung biayanya melalui GitHub Sponsors.",
+    "note": "Terima kasih sudah menggunakan ZenithW, dengan atau tanpa donasi. 💗",
+    "promise1": "Tanpa wajib daftar",
+    "promise2": "Tanpa langganan",
+    "promise3": "Tanpa kewajiban membayar",
+    "cta": "Bantu bayar domain saya",
+    "telegramDetail": "Pembaruan dan kabar proyek",
+    "telegramJoin": "gabung ke kanal",
+    "communityTelegram": "Kami lebih jarang memposting di Telegram.",
+    "communityLead": "Ikuti kami di media sosial.",
+    "communityX": "Sekadar info, saya jarang menggunakan X.",
+    "communityTikTok": "Video pendek dan hasil editan."
   }
 }

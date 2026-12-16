@@ -28,12 +28,12 @@ test('restored Turkish content is stored as valid UTF-8 text', () => {
     const html = read(page);
     assert.doesNotMatch(html, /(?:Ã[¼¶§]|Ä[±°Ÿ]|Å[žŸ]|â€)/, page);
   }
-  assert.match(read('community.html'), /topluluk \/ açık geliştirme/);
+  assert.match(read('community.html'), /Bizi sosyal medya hesaplarımızdan takip edin/);
   assert.match(read('credit.html'), /Emeği geçenler ve lisanslar/);
 });
 
 test('web 18.1 is the latest release and preserves v17.2, v17.1 and v17.0 as archives', () => {
-  const languages=['tr','en','de','fr','ru','vi','zh','ja','es','az','hi','pt-BR'];
+  const languages=['tr','en','de','fr','ru','vi','zh','ja','es','az','hi','pt-BR','id'];
   for(const [index,language] of languages.entries()){
     const prefix=language==='tr'?'':language+'/';
     const latest=read(prefix+'updates.html');
@@ -106,7 +106,7 @@ test('every canonical release is linked from its own language hub without JavaSc
   const routes = JSON.parse(readFileSync(new URL('../shared/localized-routes.json', import.meta.url), 'utf8'));
   const archived = routes.filter(path => path.startsWith('/updates/'));
   assert.ok(archived.length > 8);
-  for (const lang of ['tr','en','de','fr','ru','vi','zh','ja','es','az','hi','pt-BR']) {
+  for (const lang of ['tr','en','de','fr','ru','vi','zh','ja','es','az','hi','pt-BR','id']) {
     const prefix = lang === 'tr' ? '' : lang + '/';
     const page = read(prefix + 'updates.html');
     const links = [...page.matchAll(/<a\b[^>]*href="([^"]+)"/g)].map(m => m[1]);

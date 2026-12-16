@@ -1030,6 +1030,7 @@ var repeatLabels = {
   zh: "\u5FAA\u73AF\u64AD\u653E",
   ja: "\u30EA\u30D4\u30FC\u30C8\u518D\u751F",
   es: "Repetir",
+  id: "Ulangi",
   az: "T\u0259krarla",
   hi: "\u0926\u094B\u0939\u0930\u093E\u090F\u0901",
   "pt-BR": "Repetir"
