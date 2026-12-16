@@ -1,4 +1,5 @@
 // ZenithW input; built into the existing classic-script entry point.
+import {stopDribble, tryDribble} from './dribble.mjs';
 import {YOUTUBE_WEB_ENABLED} from './api.mjs';
 import {fetchBulkVideos} from './bulk.mjs';
 import {t} from './language.mjs';
@@ -61,6 +62,7 @@ function addBulkInputActions(textarea){
 }
 
 export function toggleBulkMode(){
+  stopDribble();
   state.BULK_MODE=!state.BULK_MODE;
   const form=document.querySelector('.url-form');
   const toggle=document.getElementById('bulkToggle');
@@ -165,6 +167,7 @@ export function onInput(){
   hideQR();state.videoInfo={};
   document.getElementById('urlSpinWrap').innerHTML='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="color:var(--text3)"><circle cx="12" cy="12" r="10"/></svg>';
   const trimmed=v.trim();
+  if(!state.BULK_MODE&&tryDribble(trimmed))return;
   if(trimmed&&isValidUrl(trimmed)&&trimmed!==state.lastRadarUrl){state.lastRadarUrl=trimmed;fireRadar();}
   if(!trimmed)state.lastRadarUrl='';
 }

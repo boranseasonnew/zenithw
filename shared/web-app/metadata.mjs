@@ -1,4 +1,5 @@
 // ZenithW metadata; built into the existing classic-script entry point.
+import {tryDribble} from './dribble.mjs';
 import {API} from './api.mjs';
 import {showPublicError} from './errors.mjs';
 import {handleYoutubeAppRequired, hideQR, isValidUrl, shouldRouteYoutubeToApps, showQR, showYoutubeAppRequired} from './input.mjs';
@@ -15,6 +16,7 @@ export async function fetchVideo(opts){
   // Her denemede eski sonucu temizle — bulk'ta fail olan link bir önceki
   // videoyu tekrar indirmesin / başarı sayılmasın.
   state.videoInfo={};
+  if(!state.BULK_MODE&&!opts.silent&&tryDribble(url))return false;
   if(!url){if(!opts.silent)toast(t('enterLink'),'#ed4245');return false;}
   if(!isValidUrl(url)){if(!opts.silent)showPublicError({error_code:'invalid_url'},400,url,true);return false;}
   if(shouldRouteYoutubeToApps(url)){showYoutubeAppRequired();return false;}

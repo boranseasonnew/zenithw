@@ -52,6 +52,7 @@ export const STATIC_ASSET_PATHS = new Set([
   "/cache-assets/app.856929438b8d.js",
   "/cache-assets/app.8db075c6a15c.js",
   "/cache-assets/app.92a2eed5ae77.js",
+  "/cache-assets/app.9fa52a071692.js",
   "/cache-assets/app.a769e4ec016c.js",
   "/cache-assets/app.a9318a7de684.js",
   "/cache-assets/app.b267fc862614.js",
