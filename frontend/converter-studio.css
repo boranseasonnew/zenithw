@@ -40,4 +40,4 @@
   .convert-page .conv-chips{gap:5px;}
   .convert-page .conv-chips .chip{min-width:40px;padding:7px;}
 }
-@media(prefers-reduced-motion:reduce){.convert-page .conv-chips .chip{transition:none;}.convert-page .conv-chips .chip:hover{transform:none;}}
+@media (prefers-reduced-motion: reduce) and (not (pointer: fine)){.convert-page .conv-chips .chip{transition:none;}.convert-page .conv-chips .chip:hover{transform:none;}}

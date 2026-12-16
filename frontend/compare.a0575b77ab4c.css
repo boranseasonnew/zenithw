@@ -474,7 +474,7 @@ body.comparison-page::before {
   .compare-footer { flex-direction: column; justify-content: center; gap: 13px; margin-top: 54px; }
 }
 
-@media (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: reduce) and (not (pointer: fine)) {
   body.comparison-page *, body.comparison-page *::before, body.comparison-page *::after { transition-duration: .01ms !important; }
 }
 

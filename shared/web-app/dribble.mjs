@@ -14,7 +14,7 @@ export function tryDribble(value) {
   if (cancel) return true;
 
   const field = document.querySelector('.url-form');
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reduced = document.documentElement.classList.contains('zw-reduce-motion') || window.matchMedia('(prefers-reduced-motion: reduce) and (not (pointer: fine))').matches;
   const stage = document.createElement('div');
   stage.setAttribute('aria-hidden', 'true');
   stage.style.cssText = 'position:fixed;pointer-events:none;z-index:9999;direction:ltr;isolation:isolate';

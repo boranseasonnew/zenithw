@@ -6,6 +6,7 @@
   let accent = 'default';
   try {
     const saved = JSON.parse(localStorage.getItem('zw_s') || '{}');
+    if (saved?.reduceMotion) root.classList?.add('zw-reduce-motion');
     if (saved?.appearanceVersion === 2 && palettes.includes(saved.accent)) accent = saved.accent;
   } catch {}
   function applyPalette(_mode, scheme) {

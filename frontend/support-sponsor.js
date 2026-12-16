@@ -24,7 +24,7 @@
   const stage = card?.querySelector('.sponsor-friends');
   const layer = card?.querySelector('.sponsor-particles');
   if (!button || !stage || !layer) return;
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce) and (not (pointer: fine))');
   const motionOff = () => reduced.matches || document.documentElement.classList.contains('zw-reduce-motion');
   const fine = matchMedia('(any-pointer: fine)');
   const eyes = [...stage.querySelectorAll('.friend-eye')];
@@ -125,7 +125,7 @@
     hovering = true;
     updateMood(); jump(); burst();
     clearInterval(hoverTimer);
-    if (!reduced.matches) hoverTimer = setInterval(() => burst(4), 650);
+    if (!motionOff()) hoverTimer = setInterval(() => burst(4), 650);
   }
   function endHover() {
     hovering = false;

@@ -41,9 +41,9 @@
 
   const pauseMotion=()=>document.body.classList.toggle('page-paused',document.hidden);
   document.addEventListener('visibilitychange',pauseMotion);pauseMotion();
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce) and (not (pointer: fine))');
   const nativeMotion = CSS.supports('animation-timeline: view()') && CSS.supports('animation-range: 0% 100%');
-  if (!reduced.matches && !nativeMotion && 'IntersectionObserver' in window) {
+  if (!reduced.matches && !document.documentElement.classList.contains('zw-reduce-motion') && !nativeMotion && 'IntersectionObserver' in window) {
     // Small one-shot fallback, without scroll handlers or a motion library.
     const observer = new IntersectionObserver(entries => {
       entries.forEach(entry => {

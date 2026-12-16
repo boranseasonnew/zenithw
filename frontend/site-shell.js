@@ -266,9 +266,9 @@
     updateBar();
     const wave=document.querySelector('.home-ambient svg');
     if(wave){
-      const motion=matchMedia('(pointer:fine) and (prefers-reduced-motion:no-preference)');
+      const motion=matchMedia('(pointer:fine)');
       document.addEventListener('pointermove',event=>{
-        if(motion.matches)wave.style.transform='translateY('+((event.clientY/innerHeight-.5)*30)+'px)';
+        if(motion.matches && !document.documentElement.classList.contains('zw-reduce-motion'))wave.style.transform='translateY('+((event.clientY/innerHeight-.5)*30)+'px)';
       },{passive:true});
     }
   }

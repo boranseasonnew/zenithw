@@ -54,7 +54,7 @@ function initializeTutorial() {
     player.replaceChildren(); // Stop immediately, before the exit animation.
     dialog.setAttribute('data-closing', '');
     const finish = () => { dialog.close(); cleanup(); button.focus({preventScroll: true}); };
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) finish();
+    if (document.documentElement.classList.contains('zw-reduce-motion') || matchMedia('(prefers-reduced-motion: reduce) and (not (pointer: fine))').matches) finish();
     else closeTimer = window.setTimeout(finish, 160);
   }
   button.addEventListener('click', () => {

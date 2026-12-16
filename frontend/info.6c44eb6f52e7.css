@@ -882,7 +882,7 @@ body.info-page::before {
   .status-live { display: none; }
 }
 
-@media (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: reduce) and (not (pointer: fine)) {
   body.info-page *, body.info-page *::before, body.info-page *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
   .status-orbit .status-indicator { animation: none; }
 }
@@ -1063,7 +1063,7 @@ body.info-page::before {
 .credit-license .cta-row{margin-top:20px;}
 @media(max-width:900px){.about-page .about-shell{width:min(calc(100% - 32px),760px);padding-top:24px;}.about-layout{display:block;}.about-section-nav{position:static;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin-bottom:32px;padding:14px;}.about-section-nav h2{grid-column:1/-1;margin:0 0 8px;}.about-language{grid-column:1/-1;}.about-page .about-story-section{grid-template-columns:105px minmax(0,1fr);column-gap:20px;}}
 @media(max-width:600px){.about-page .about-shell{width:min(calc(100% - 28px),560px);}.about-section-nav a{min-height:42px;padding:4px 5px;}.about-section-nav a b{font-size:10px;}.about-page .info-hero h1{font-size:clamp(31px,9vw,40px);}.about-page .info-lead{font-size:14px;}.about-page .about-story-section{display:block;}.about-page .info-section{padding:27px 0;}.about-page .info-section h2{font-size:19px;}.about-page .info-section p,.about-page .info-section li{font-size:13px;}.credit-intro,.credit-section-head{grid-template-columns:1fr;gap:13px;}.credit-intro{padding:20px;}.credit-intro p{font-size:14px;}.credit-section h2{font-size:23px;}.credit-section-head p{font-size:13px;}.credit-people-grid,.credit-tool-grid,.credit-license-grid{grid-template-columns:1fr;}.credit-tool{min-height:0;}.credit-story{gap:27px;}}
-@media(prefers-reduced-motion:reduce){.about-page .about-section-nav a{transition:none;}}
+@media (prefers-reduced-motion: reduce) and (not (pointer: fine)){.about-page .about-section-nav a{transition:none;}}
 
 /* About suite typography — Cormorant Garamond Light (300) scoped strictly to .about-page and subpages. */
 .about-page {

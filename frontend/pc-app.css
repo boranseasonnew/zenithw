@@ -105,7 +105,7 @@ figcaption { font-size: 13px; color: #a8a8b2; margin: 15px 0 0; }
 /* Native scroll timelines where supported. Text stays visible without motion. */
 @keyframes section-arrive { from { opacity: .15; transform: translateY(32px); } to { opacity: 1; transform: none; } }
 @supports ((animation-timeline: view()) and (animation-range: 0% 100%)) {
-  @media (prefers-reduced-motion: no-preference) {
+  @media (prefers-reduced-motion: no-preference), (pointer: fine) {
     [data-reveal] { animation: section-arrive auto linear both; animation-timeline: view(); animation-range: entry 0% entry 85%; }
   }
 }
@@ -154,7 +154,7 @@ figcaption { font-size: 13px; color: #a8a8b2; margin: 15px 0 0; }
   .hero-links { gap: 18px; }
   .phone-frame { width: 278px; }
 }
-@media (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: reduce) and (not (pointer: fine)) {
   html { scroll-behavior: auto; }
   [data-reveal], .reveal-pending { opacity: 1; transform: none; animation: none; transition: none; }
   button, .download-button { transition: none; }
@@ -180,4 +180,4 @@ body{isolation:isolate;background:#131419;font-family:"Segoe UI Variable",-apple
 .phone-frame{border-color:#353946;border-radius:42px;background:#17191f;box-shadow:0 35px 100px #0005,0 0 0 1px #afb9d422}.phone-url{border-radius:17px}.phone-continue{border-radius:16px;background:linear-gradient(125deg,#e4e9f7,#bfcbe8);box-shadow:0 7px 18px #0002}.phone-chips>*{border-radius:11px;padding:7px 13px}.phone-nav{background:#ffffff03}.phone-brand b{font-weight:600;letter-spacing:-.3px}
 .settings-card{padding:26px;background:linear-gradient(135deg,#25272f,#191b21);border:1px solid #cbd4e524;border-radius:28px;box-shadow:0 25px 70px #0003;max-width:510px;width:100%;justify-self:center}.settings-card-head{display:flex;gap:12px;align-items:center;margin-bottom:24px}.settings-card-head img{border-radius:12px}.settings-card-head b{display:block;font-size:21px;font-weight:600}.settings-card-head small{color:#a3aabc;font-size:12px}.settings-card-head>span{margin-left:auto;color:#a6aec2}.settings-tile{display:flex;align-items:center;gap:14px;background:#ffffff04;border:1px solid #ffffff09;border-radius:18px;padding:16px;margin:9px 0}.settings-tile>span{display:grid;place-items:center;width:40px;height:40px;background:#d7e0fa09;border-radius:12px;font-size:21px;color:#c6d1eb}.settings-tile b{font-size:15px;font-weight:550}.settings-tile small{display:block;font-size:12px;color:#aab0c1;margin-top:2px}.settings-tile i{margin-left:auto;font-style:normal;color:#8e98b0;font-size:25px}.terminal-line{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:11px;display:flex;gap:9px;margin-top:20px;padding:13px;background:#0d0f1466;border-radius:12px;color:#cbd4e5}.terminal-line span{color:#788399}.terminal-line b{font-weight:400;color:#b9cbbf}.terminal-line i{margin-left:auto;color:#9caaca;font-style:normal}
 @media(max-width:800px){.hero{gap:38px;padding-top:30px}.detail-section{padding:60px 0;gap:32px}.download-section{padding:27px;margin-top:35px}.feature-columns article,.mobile-features article{padding:24px}.settings-card{padding:20px}.site-header nav{gap:0}.site-header nav a{padding:7px 10px}}
-@media(prefers-reduced-motion:reduce){.ambient::before{animation:none}.download-button:hover{transform:none}}
+@media (prefers-reduced-motion: reduce) and (not (pointer: fine)){.ambient::before{animation:none}.download-button:hover{transform:none}}

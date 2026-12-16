@@ -9,13 +9,13 @@
 #studio .export-dialog{max-width:480px;width:calc(100% - 32px);background:#1b1723;color:var(--text);border:1px solid #665278;border-radius:20px;padding:25px;box-shadow:0 24px 90px #0008;animation:panel-in .18s ease-out}#studio .export-dialog::backdrop{background:#050509c9}#studio .modal-heading{display:flex;align-items:center;gap:10px;justify-content:space-between}#studio .modal-heading h2{font-size:20px;margin:0}#studio .dialog-close{padding:6px;width:38px;min-height:38px;font-size:24px;background:transparent}#studio .export-target{display:block;font-size:13px;color:var(--accent);margin-top:20px}#studio .export-dialog p{font-size:12px;color:var(--muted);line-height:1.7}#studio .format-grid{display:grid;gap:9px;margin:20px 0 0}#studio .format-choice{display:flex;justify-content:space-between;align-items:center;text-align:left;gap:14px;min-height:60px;padding:14px 16px;background:#110e1870}#studio .format-choice strong{font-size:14px;letter-spacing:.03em}#studio .format-choice small{font-size:11px}#studio .export-status{min-height:20px;margin:12px 0 0}
 footer{max-width:1240px;margin:auto;padding:24px 36px;border-top:1px solid var(--line);font-size:11px;color:var(--muted);line-height:1.7}[hidden]{display:none!important}@keyframes panel-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:760px){.site-header{padding:20px}.brand span{display:none}main{padding:0 16px;margin-top:24px}.intro h1{font-size:40px}.intro>p:last-child{font-size:13px}#studio .audio-workspace{padding:20px;border-radius:19px}#studio h2{font-size:20px}#studio .drop-area{padding:25px 16px;min-height:260px}#studio .track-strip{flex-wrap:wrap;padding:13px}#studio .track-strip button{margin-left:55px}#studio .stem-card{flex-direction:column;align-items:stretch;gap:12px;padding:14px}#studio .stem-mixer-strip{width:100%;justify-content:space-between}#studio .stem-actions{align-self:flex-end;margin-top:-44px}#studio .master-transport-bar{flex-direction:column;align-items:center;gap:14px;padding:14px}#studio .transport-right{width:100%;justify-content:center}#studio .master-download-btn,#studio .btn-both{flex:1;justify-content:center}#studio .cache-bar{align-items:start}#studio .format-choice{align-items:start;flex-direction:column;gap:5px}#studio .range-action{width:100%}}
-@media(prefers-reduced-motion:reduce){#studio *,#studio *:before{animation:none!important;transition:none!important}#studio button:hover,#studio button:active{transform:none}}
+@media (prefers-reduced-motion: reduce) and (not (pointer: fine)){#studio *,#studio *:before{animation:none!important;transition:none!important}#studio button:hover,#studio button:active{transform:none}}
 
 @media(max-width:760px){#studio .track-strip>div{flex-basis:calc(100% - 55px)}#studio .track-strip button{flex-basis:100%;margin-left:0;width:100%}}
 
 .audio-tools-page .site-header a{color:var(--text);text-decoration:none}.tools-switch{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:32px;font-size:12px}.tools-switch a{color:var(--muted);text-decoration:none;padding:9px 14px;border:1px solid transparent;border-radius:9px}.tools-switch [aria-current]{color:var(--text);border-color:var(--line);background:#211a2d}.separator-future{display:flex;align-items:flex-start;gap:7px;font-size:12px;line-height:1.6;color:#918698;margin-top:28px}.separator-future svg{flex:none;margin-top:3px}.audio-tools-page .credits{font-size:11px;color:#9887a8}.audio-tools-page .credits a{color:inherit}.audio-tools-page .intro h1{font-size:clamp(40px,6.4vw,72px)}
 
-.engine-info{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(230px,1fr);gap:36px;border:1px solid var(--line);border-radius:22px;padding:30px;margin-top:38px;background:linear-gradient(135deg,#241b312f,#14131b)}.engine-info h2{font-size:22px;letter-spacing:-.025em;line-height:1.3;margin:12px 0 18px}.engine-info p{color:var(--muted);font-size:12px;line-height:1.8;margin:12px 0}.engine-info .engine-label{display:flex;flex-wrap:wrap;align-items:center;gap:12px;font-size:10px;letter-spacing:.05em;color:var(--accent);margin:0}.engine-label span{padding:3px 8px;border:1px solid #584563;border-radius:6px;font-size:10px}.engine-info .engine-license{font-size:11px;color:#998da5}.engine-info-links{display:flex;flex-direction:column;gap:10px;justify-content:center}.engine-info-links a{display:flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;color:var(--text);font-size:12px;border:1px solid #4a3a58;min-height:42px;padding:10px 12px;border-radius:10px;transition:transform .18s,background .18s}.engine-info-links a:hover{background:#372744;transform:translateY(-1px)}.engine-info-links a:focus-visible{outline:2px solid var(--accent);outline-offset:4px}.engine-info-links .engine-source{background:#30253e}.engine-info-links .engine-support{color:#d5b4e7}.engine-info-links .engine-support span{font-size:18px}.engine-info-links p{font-size:11px;margin:4px 0 0}.engine-info-links img{flex:none}.engine-info-copy{min-width:0}.engine-info a{overflow-wrap:anywhere}@media(max-width:760px){.engine-info{grid-template-columns:1fr;gap:20px;padding:24px 22px}.engine-info h2{font-size:20px}.engine-info-links{gap:9px}}@media(prefers-reduced-motion:reduce){.engine-info-links a{transition:none}.engine-info-links a:hover{transform:none}}
+.engine-info{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(230px,1fr);gap:36px;border:1px solid var(--line);border-radius:22px;padding:30px;margin-top:38px;background:linear-gradient(135deg,#241b312f,#14131b)}.engine-info h2{font-size:22px;letter-spacing:-.025em;line-height:1.3;margin:12px 0 18px}.engine-info p{color:var(--muted);font-size:12px;line-height:1.8;margin:12px 0}.engine-info .engine-label{display:flex;flex-wrap:wrap;align-items:center;gap:12px;font-size:10px;letter-spacing:.05em;color:var(--accent);margin:0}.engine-label span{padding:3px 8px;border:1px solid #584563;border-radius:6px;font-size:10px}.engine-info .engine-license{font-size:11px;color:#998da5}.engine-info-links{display:flex;flex-direction:column;gap:10px;justify-content:center}.engine-info-links a{display:flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;color:var(--text);font-size:12px;border:1px solid #4a3a58;min-height:42px;padding:10px 12px;border-radius:10px;transition:transform .18s,background .18s}.engine-info-links a:hover{background:#372744;transform:translateY(-1px)}.engine-info-links a:focus-visible{outline:2px solid var(--accent);outline-offset:4px}.engine-info-links .engine-source{background:#30253e}.engine-info-links .engine-support{color:#d5b4e7}.engine-info-links .engine-support span{font-size:18px}.engine-info-links p{font-size:11px;margin:4px 0 0}.engine-info-links img{flex:none}.engine-info-copy{min-width:0}.engine-info a{overflow-wrap:anywhere}@media(max-width:760px){.engine-info{grid-template-columns:1fr;gap:20px;padding:24px 22px}.engine-info h2{font-size:20px}.engine-info-links{gap:9px}}@media (prefers-reduced-motion: reduce) and (not (pointer: fine)){.engine-info-links a{transition:none}.engine-info-links a:hover{transform:none}}
 
 
 /* ZenithW studio mixer redesign: presentation and player controls only. */
@@ -164,7 +164,7 @@ footer{max-width:1240px;margin:auto;padding:24px 36px;border-top:1px solid var(-
   #studio .master-digital-clock { font-size:11px; padding:6px; }
   #studio .stem-time-badge { font-size:10px; }
 }
-@media(prefers-reduced-motion:reduce) {
+@media (prefers-reduced-motion: reduce) and (not (pointer: fine)) {
   #studio .stem-play-btn, #studio .stem-card, #studio .waveform-wrap { transition:none; }
 }
 
@@ -402,7 +402,7 @@ footer{max-width:1240px;margin:auto;padding:24px 36px;border-top:1px solid var(-
   #studio .workspace-top:after {display:none;}
   #studio .drop-area {padding:16px 12px;}
 }
-@media(prefers-reduced-motion:reduce) {
+@media (prefers-reduced-motion: reduce) and (not (pointer: fine)) {
   .audio-separator-studio-page .tools-switch a,#studio .drop-area{transition:none;}
 }
 
@@ -774,7 +774,7 @@ footer{max-width:1240px;margin:auto;padding:24px 36px;border-top:1px solid var(-
   .audio-separator-studio-page .zw-engine-aside {padding:22px 20px;}
   .audio-separator-studio-page .zw-engine .engine-info-links a {font-size:12px;}
 }
-@media (prefers-reduced-motion:reduce) {
+@media (prefers-reduced-motion: reduce) and (not (pointer: fine)) {
   .audio-separator-studio-page .zw-guide-step,
   .audio-separator-studio-page .zw-engine .engine-info-links a {transition:none;}
 }

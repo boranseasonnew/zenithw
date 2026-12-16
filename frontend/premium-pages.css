@@ -153,4 +153,4 @@
   .about-hero-layout{gap:27px;}.about-hero-copy h1{font-size:40px;}.about-system-card{padding:14px;}
   .premium-info-page .info-card{padding:0}.premium-info-page .info-section{padding:24px 18px;}
 }
-@media(prefers-reduced-motion:reduce){.premium-tool-page *,.premium-info-page *{transition-duration:.01ms!important;}}
+@media (prefers-reduced-motion: reduce) and (not (pointer: fine)){.premium-tool-page *,.premium-info-page *{transition-duration:.01ms!important;}}

@@ -203,6 +203,6 @@
   .youtube-handoff-card .app-popup-link { grid-template-columns:24px minmax(0,1fr);gap:6px;padding-inline:7px; }
   .youtube-handoff-card .app-popup-link > svg { display:none; }
 }
-@media (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: reduce) and (not (pointer: fine)) {
   .overlay.app-popup, .app-popup-link { transition: none; }
 }

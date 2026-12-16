@@ -92,7 +92,7 @@
  .image-file-icon{width:34px;height:34px}
  .image-file-result{grid-column:2;justify-content:flex-start}
 }
-@media(prefers-reduced-motion:reduce){
+@media (prefers-reduced-motion: reduce) and (not (pointer: fine)){
  .image-dropzone,.image-convert-button{transition:none}
  .image-engine-status[data-state=working] .status-dot{animation:none}
  .image-file-row{animation:none}
@@ -166,7 +166,7 @@
  .image-modal-footer{align-items:stretch;flex-direction:column}
  .image-modal-footer .image-convert-button{width:100%}
 }
-@media(prefers-reduced-motion:reduce){.image-dropzone,.image-drop-glow,.image-modal.open,.image-modal-panel{animation:none!important;transition:none!important}}
+@media (prefers-reduced-motion: reduce) and (not (pointer: fine)){.image-dropzone,.image-drop-glow,.image-modal.open,.image-modal-panel{animation:none!important;transition:none!important}}
 
 .image-file-row.selected{border-color:rgba(255,255,255,.34);background:rgba(255,255,255,.055)}
 .image-file-row:focus-visible{outline:2px solid rgba(255,255,255,.55);outline-offset:2px}

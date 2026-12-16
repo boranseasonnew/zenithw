@@ -124,7 +124,8 @@ html[data-palette=christmas] .zw-brand .zw-santa,
 html[data-palette=witcher] .zw-brand .zw-witch,
 html[data-palette=pumpkin] .zw-brand .zw-squash{display:inline}
 @keyframes zw-blink{0%,94%,98%,100%{transform:scaleY(1)}96%{transform:scaleY(.08)}}
-@media(prefers-reduced-motion:no-preference){
+/* Fine pointers use the ZenithW motion switch. Touch-only screens also follow the OS. */
+@media (prefers-reduced-motion: no-preference), (pointer: fine){
   html:not(.zw-reduce-motion) .zw-eyes{transform-box:fill-box;transform-origin:center;animation:zw-blink 6s infinite}
   html:not(.zw-reduce-motion) .zw-brand{transition:transform .28s var(--zw-ease)}
   html:not(.zw-reduce-motion) .zw-brand:is(:hover,:focus-visible){transform:translateY(-1px) rotate(-4deg) scale(1.05)}
@@ -218,7 +219,7 @@ body.home-page .mode-row .mode-btn:hover{
 @keyframes zw-wave-reveal{from{opacity:0}to{opacity:1}}
 @keyframes zw-pop{from{opacity:0;scale:.96}}
 @keyframes zw-out{to{opacity:0}}
-@media(prefers-reduced-motion:no-preference){
+@media (prefers-reduced-motion: no-preference), (pointer: fine){
   @view-transition{navigation:auto}
   ::view-transition-old(root){animation:zw-out .16s ease-in both}
   ::view-transition-new(root){animation:zw-enter .32s var(--zw-ease) both}
@@ -242,7 +243,7 @@ body.home-page .mode-row .mode-btn:hover{
     body :is(.guide-card,.platform,.download-button,.url-go-btn):hover{transform:translateY(-2px)}
   }
 }
-@media(prefers-reduced-motion:reduce){
+@media (prefers-reduced-motion: reduce) and (not (pointer: fine)){
   #siteBottomNav *,body :is(.guide-card,.platform,.mode-btn,.url-go-btn,.download-button){transition:none!important;animation:none!important}
 }
 
@@ -449,7 +450,7 @@ body.updates-page .upd-article h3{font:680 22px var(--zw-face);color:var(--text)
   body.about-page .about-section-nav a b{white-space:normal}
   body.updates-page .upd-page-intro h1{font-size:clamp(26px,8vw,38px)}
 }
-@media(prefers-reduced-motion:no-preference){
+@media (prefers-reduced-motion: no-preference), (pointer: fine){
   .about-page .about-hero-layout:after,.updates-page .upd-page-intro:after{animation:zw-pop .95s var(--zw-ease) .18s backwards}
   body :is(.about-section-nav,.upd-contents,.info-section,.upd-article,.image-workspace,.remux-drop-card,.st-modal-layout,.image-modal-panel,.credit-section){
     animation:zw-enter .62s var(--zw-ease) .1s backwards
@@ -493,7 +494,7 @@ body.home-page .page:has(.playlist-card.show,.bulk-mode){overflow-y:auto;justify
 @media(max-width:480px){
   body .guide-header,body .downloads-header,body .compare-nav,body:is(.mobile-page,.desktop-page) .site-header{padding:10px 12px;gap:9px;flex-wrap:wrap}
 }
-@media(prefers-reduced-motion:no-preference){
+@media (prefers-reduced-motion: no-preference), (pointer: fine){
   body.audio-tools-page .audio-workspace,.updates-page .upd-section,.about-page .about-section-nav a{animation:zw-enter .55s var(--zw-ease) backwards}
   .about-page .about-section-nav a:nth-child(2){animation-delay:.06s}
   .about-page .about-section-nav a:nth-child(3){animation-delay:.12s}
@@ -581,6 +582,7 @@ body.dmca-page .info-section h2[id]{scroll-margin-top:115px}
   body.support-page main .sponsor-card .sponsor-promises{grid-column:1}
   body.support-page .tool-page-main .tool-page-panel{border:none;box-shadow:none}
 }
+html.zw-reduce-motion::view-transition-group(*),html.zw-reduce-motion::view-transition-old(*),html.zw-reduce-motion::view-transition-new(*){animation:none!important}
 html.zw-reduce-motion body *,html.zw-reduce-motion body *::before,html.zw-reduce-motion body *::after{
   animation-duration:.01ms!important;animation-iteration-count:1!important;animation-delay:0s!important;transition-duration:.01ms!important
 }
@@ -715,7 +717,7 @@ html[data-palette=witcher] .zenith-mark::after {
   clip-path:polygon(50% 0,60% 21%,60% 64%,79% 64%,79% 78%,59% 78%,59% 100%,41% 100%,41% 78%,21% 78%,21% 64%,40% 64%,40% 21%);
 }
 @keyframes zw-weather-fall { to {transform:translate3d(0,100dvh,0)} }
-@media(prefers-reduced-motion:no-preference) {
+@media (prefers-reduced-motion: no-preference), (pointer: fine) {
   html:is([data-palette=christmas],[data-palette=pumpkin],[data-palette=witcher]):not(.zw-reduce-motion) body.home-page .page::before {
     display:block;content:"";position:fixed;inset:-100dvh auto auto 0;
     width:3px;height:3px;border-radius:50%;background:currentColor;mask-image:none;
@@ -946,7 +948,7 @@ html[data-palette=pumpkin] .dl-traveller i:nth-child(4){width:19px;height:19px;a
     background:url(/happy.png) left bottom/18px no-repeat,url(/lantern.png) center bottom/24px no-repeat,url(/grumpy.png) right bottom/18px no-repeat
   }
 }
-@media(prefers-reduced-motion:no-preference){
+@media (prefers-reduced-motion: no-preference), (pointer: fine){
   html:not(.zw-reduce-motion) :is(.dl-journey,#dlBarFill,.dl-traveller i){transition:transform .42s cubic-bezier(.22,.65,.32,1)}
   html[data-palette=pumpkin]:not(.zw-reduce-motion) .dl-traveller i{transform:rotate(var(--roll))}
   html[data-palette=purple]:not(.zw-reduce-motion) .dl-traveller{transform:rotate(var(--roll));transition:transform .42s ease}

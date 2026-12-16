@@ -195,7 +195,7 @@ function sound(wrong){
 }
 function animateKey(index,wrong){
  const span=chars[index];if(!span)return;
- if(state.effect!=='none'&&!state.motion&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+ if(state.effect!=='none'&&!state.motion&&!matchMedia('(prefers-reduced-motion: reduce) and (not (pointer: fine))').matches){
   span.classList.remove('just-typed');void span.offsetWidth;span.classList.add('just-typed');
   if(state.effect==='particles'){
    const rect=span.getBoundingClientRect(),bounds=viewport.getBoundingClientRect();
