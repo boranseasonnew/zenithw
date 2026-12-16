@@ -115,8 +115,20 @@ body :is(.download-button,.url-go-btn,.convert-primary-btn,.pl-dl-btn):not(:disa
 #siteBottomNav .tools-list b{margin-left:auto}
 #siteBottomNav :is(.tools-list,.more-item) svg{color:var(--accent)}
 #siteBottomNav .more-popup,#siteBottomNav .more-item[href*="history"]{display:none}
-.zw-brand{font:830 22px var(--zw-face);letter-spacing:-1.35px;color:var(--text);text-decoration:none;margin:0 16px 0 10px}
-.zw-brand span{color:var(--accent)}
+.zw-brand{display:grid;place-items:center;flex:none;margin:0 13px 0 4px;border-radius:11px}
+.zw-brand svg{display:block;width:44px;height:44px}
+.zw-brand:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.zw-brand .zw-cap,
+html:is([data-palette=christmas],[data-palette=witcher],[data-palette=pumpkin]) .zw-brand .zw-tuft{display:none}
+html[data-palette=christmas] .zw-brand .zw-santa,
+html[data-palette=witcher] .zw-brand .zw-witch,
+html[data-palette=pumpkin] .zw-brand .zw-squash{display:inline}
+@keyframes zw-blink{0%,94%,98%,100%{transform:scaleY(1)}96%{transform:scaleY(.08)}}
+@media(prefers-reduced-motion:no-preference){
+  html:not(.zw-reduce-motion) .zw-eyes{transform-box:fill-box;transform-origin:center;animation:zw-blink 6s infinite}
+  html:not(.zw-reduce-motion) .zw-brand{transition:transform .28s var(--zw-ease)}
+  html:not(.zw-reduce-motion) .zw-brand:is(:hover,:focus-visible){transform:translateY(-1px) rotate(-4deg) scale(1.05)}
+}
 @media(max-width:900px){
   #siteBottomNav .zw-brand,#siteBottomNav .bottom-bar:not(.info-bottom-bar) :is([href*="support"],[href*="updates"],[href*="about"]){display:none}
   #siteBottomNav .more-popup.open{display:block}
@@ -221,8 +233,6 @@ body.home-page .mode-row .mode-btn:hover{
   .home-page .url-field-wrap,body:not(.home-page) :is(.download-button,.guide-card:nth-child(2),.platform:nth-child(2)){animation-delay:.16s}
   .home-page .mode-row,body:not(.home-page) :is(.guide-card:nth-child(3),.platform:nth-child(3)){animation-delay:.23s}
   .tools-popover,.more-popup.open{animation:zw-pop .22s var(--zw-ease)}
-  .zw-brand{transition:transform .38s var(--zw-ease)}
-  .zw-brand:hover{transform:scale(1.05) rotate(-2deg)}
   body :is(.download-button,.url-go-btn,.convert-primary-btn,.pl-dl-btn):not(:disabled):after{
     content:"";position:absolute;inset:0;pointer-events:none;transform:translateX(-120%);
     background:linear-gradient(110deg,transparent 30%,#fff6,transparent 70%);transition:transform .75s var(--zw-ease)
@@ -676,9 +686,6 @@ html[data-palette]:is([data-palette=christmas],[data-palette=pumpkin],[data-pale
   --btn-bg:var(--season-accent);--btn-color:var(--season-bg);
   color:var(--text);
   background:radial-gradient(ellipse 52rem 30rem at 50% 12%,rgba(var(--season-rgb),.1),transparent),var(--bg)!important;
-}
-html[data-palette]:is([data-palette=christmas],[data-palette=pumpkin],[data-palette=witcher]) .zw-brand span {
-  color:var(--accent);
 }
 .home-page .home-ambient { position:fixed;inset:0;width:100vw;height:100dvh;max-width:none }
 .home-page .home-ambient svg { display:block;width:100%;height:100%;stroke-dasharray:none }

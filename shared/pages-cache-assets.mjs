@@ -174,6 +174,7 @@ export const STATIC_ASSET_PATHS = new Set([
   "/cache-assets/lavender.3dc1611d0f88.css",
   "/cache-assets/lavender.4be2a62d3e29.css",
   "/cache-assets/lavender.5ac42613d737.css",
+  "/cache-assets/lavender.6c1a535c0df3.css",
   "/cache-assets/lavender.79ffdd4dc1f5.css",
   "/cache-assets/lavender.7f92e92dfd9e.css",
   "/cache-assets/lavender.a980991f654d.css",

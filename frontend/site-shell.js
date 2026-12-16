@@ -53,13 +53,56 @@
     status:'<path d="M4 19V9M10 19V5M16 19v-7M22 19V3"/>'
   };
   const svg=name=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor">${icon[name]}</svg>`;
+  const brandLogo = `<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="44" height="44" viewBox="0 0 224 224" stroke-linecap="round" stroke-linejoin="round">
+    <defs>
+    <linearGradient id="zw-lilac" x1=".08" y1="0" x2=".88" y2="1">
+    <stop stop-color="#e6e1ff"/>
+    <stop offset=".6" stop-color="#d0c4fa"/>
+    <stop offset="1" stop-color="#b7aaf0"/>
+    </linearGradient>
+    </defs>
+    <rect rx="48" width="224" height="224" fill="url(#zw-lilac)"/>
+    <g transform="translate(30 34)">
+    <path d="M31 59C44 55 71 47 85 46C93 45 97 52 92 59C77 78 46 107 27 127C49 118 76 109 93 107C102 106 104 116 96 118C73 122 40 133 17 145C7 150 0 143 6 135C24 111 57 79 74 60C60 63 44 68 34 71C25 74 22 62 31 59Z" fill="#322959"/>
+    <path d="M147 9C150 1 164 6 160 16C147 44 135 72 129 96C127 104 116 102 118 94C123 69 135 35 147 9Z" fill="#322959"/>
+    <g transform="translate(123 134) rotate(-8) scale(1.17)">
+    <path class="zw-tuft" d="M-2 -15Q-3 -20 -7 -21M-1 -15Q0 -20 5 -22" stroke="#322959" stroke-width="5" fill="none"/>
+    <path d="M-18 2C-18 -9 -11 -16 0 -16C11 -16 18 -9 18 2C18 12 10 17 0 17C-10 17 -18 12 -18 2Z" fill="#ffe17c"/>
+    <path d="M-18 2C-18 -9 -11 -16 0 -16C11 -16 18 -9 18 2C18 12 10 17 0 17C-10 17 -18 12 -18 2Z" stroke="#322959" stroke-width="3.4" fill="none"/>
+    <g class="zw-eyes">
+    <circle cx="-7" cy="0" r="3.2" fill="#322959"/>
+    <circle cx="7" cy="0" r="3.2" fill="#322959"/>
+    </g>
+    <path d="M-4 4Q0 1 4 4Q1 8 0 8Q-1 8 -4 4Z" fill="#322959"/>
+    <path d="M-12 5L-10 5M10 5L12 5" stroke="#e77941" stroke-width="2.25" fill="none"/>
+      <g class="zw-cap zw-santa" stroke="#322959" stroke-width="2.6">
+        <path d="M-18-10Q-5-39 14-28Q23-24 24-15L15-20L15-10Z" fill="#f15259"/>
+        <circle cx="24" cy="-15" r="5" fill="#fff9ed"/>
+        <path d="M-16-10Q0-18 16-10" stroke-width="11"/>
+        <path d="M-16-10Q0-18 16-10" stroke="#fff9ed" stroke-width="6"/>
+      </g>
+      <g class="zw-cap zw-witch" fill="#442364" stroke="#322959" stroke-width="2.4">
+        <path d="M-14-13Q-3-38 20-30Q9-27 14-12Z"/>
+        <path d="M-9-18L12-19" stroke="#f99849" stroke-width="5"/>
+        <path d="M-20-10Q1-16 21-12" stroke-width="7"/>
+      </g>
+      <g class="zw-cap zw-squash" stroke="#322959" stroke-width="2.6">
+        <path d="M1-24Q1-32 7-32" fill="none" stroke="#396746" stroke-width="6"/>
+        <path fill="#ff8a31" d="M-19-9Q-24-23-12-23Q-7-30 0-26Q9-30 15-22Q23-19 18-9Q0-16-19-9Z"/>
+        <path d="M-4-24Q-9-21-7-14M5-24Q10-20 8-14" fill="none" stroke="#ae4826"/>
+      </g>
+    </g>
+    </g>
+    </svg>`;
   if(host){
     if(host.dataset.mode==='info'){
       const infoItems=[['about','/about'],['support','/about/community'],['privacy','/about/privacy'],['terms','/about/terms'],['credits','/about/credit'],['status','/status']];
       host.innerHTML=`<nav class="bottom-bar info-bottom-bar" aria-label="ZenithW bilgi sayfaları">${infoItems.map(([name,href])=>`<a class="bar-btn ${active===name?'active':''}" href="${href}" aria-current="${active===name?'page':'false'}">${svg(name)}<span data-info-label="${name}"></span></a>`).join('')}</nav>`;
     }else{host.innerHTML=`
       <nav class="bottom-bar" aria-label="ZenithW">
-        <a class="zw-brand" href="/">Zenith<span>W</span></a>
+        <a class="zw-brand" href="/" aria-label="ZenithW">
+          ${brandLogo}
+        </a>
         <a class="bar-btn ${active==='home'?'active':''}" href="/" aria-current="${active==='home'?'page':'false'}">${svg('home')}<span id="bbSave"></span></a>
         <button class="bar-btn ${['remux','convert','audio-separator','image-convert','typing'].includes(active)?'active':''}" type="button" id="toolsNavButton" popovertarget="siteToolsMenu" aria-controls="siteToolsMenu">${svg('tools')}<span id="bbTools"></span></button>
         <a class="bar-btn ${active==='settings'?'active':''}" href="/settings.html" aria-current="${active==='settings'?'page':'false'}">${svg('settings')}<span id="bbSettings"></span></a>
