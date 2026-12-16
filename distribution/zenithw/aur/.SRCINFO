@@ -1,0 +1,21 @@
+pkgbase = zenithw-bin
+	pkgdesc = ZenithW desktop media downloader and converter
+	pkgver = 5.1.0
+	pkgrel = 1
+	url = https://zenithw.space
+	arch = x86_64
+	license = AGPL-3.0-only
+	depends = aria2
+	depends = ffmpeg
+	depends = gtk3
+	depends = libayatana-appindicator
+	depends = webkit2gtk-4.1
+	provides = zenithw=5.1.0
+	conflicts = zenithw
+	options = !strip
+	options = !debug
+	noextract = Zenith-5.1.0-Linux-x64.deb
+	source = https://github.com/boranseasonnew/zenithw/releases/download/v5.1.0/Zenith-5.1.0-Linux-x64.deb
+	sha256sums = 59f03e63cbd653570cfa64392ab8df52a241258a47b55e91c2f5c15c9294c026
+
+pkgname = zenithw-bin

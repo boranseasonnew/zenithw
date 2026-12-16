@@ -1,0 +1,32 @@
+# Maintainer: ZenithW <https://github.com/boranseasonnew/zenithw/issues>
+pkgname=zenithw-bin
+pkgver=5.1.0
+pkgrel=1
+pkgdesc='ZenithW desktop media downloader and converter'
+arch=('x86_64')
+url='https://zenithw.space'
+license=('AGPL-3.0-only')
+depends=('aria2' 'ffmpeg' 'gtk3' 'libayatana-appindicator' 'webkit2gtk-4.1')
+provides=("zenithw=$pkgver")
+conflicts=('zenithw')
+options=('!strip' '!debug')
+_archive="Zenith-${pkgver}-Linux-x64.deb"
+source=("https://github.com/boranseasonnew/zenithw/releases/download/v${pkgver}/${_archive}")
+noextract=("${_archive}")
+sha256sums=('59f03e63cbd653570cfa64392ab8df52a241258a47b55e91c2f5c15c9294c026')
+
+package() {
+  bsdtar -xOf "${srcdir}/${_archive}" data.tar.gz > "${srcdir}/zenithw-data.tar.gz"
+  bsdtar -xf "${srcdir}/zenithw-data.tar.gz" -C "${pkgdir}" --no-same-owner
+
+  sed -i -e 's/^Categories=$/Categories=AudioVideo;Video;/' \
+    -e 's/^Name=Zenith$/Name=ZenithW/' \
+    "${pkgdir}/usr/share/applications/Zenith.desktop"
+
+  install -Dm644 "${pkgdir}/usr/lib/Zenith/LICENSE" \
+    "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
+  install -Dm644 "${pkgdir}/usr/lib/Zenith/THIRD_PARTY_NOTICES.md" \
+    "${pkgdir}/usr/share/licenses/${pkgname}/THIRD_PARTY_NOTICES.md"
+  install -Dm644 "${pkgdir}/usr/lib/Zenith/bin/THIRD_PARTY_MEDIA.txt" \
+    "${pkgdir}/usr/share/licenses/${pkgname}/THIRD_PARTY_MEDIA.txt"
+}
