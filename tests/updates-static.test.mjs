@@ -101,3 +101,20 @@ test('v15.3–v15.9 notes have static content and accessible archive links', () 
   assert.match(read('updates.html'), /v15.9/);
   assert.match(read('updates/v15.2/index.html'), /Yeni uygulamalar, yeni sayfalar ve daha fazla dil/);
 });
+
+test('every canonical release is linked from its own language hub without JavaScript', () => {
+  const routes = JSON.parse(readFileSync(new URL('../shared/localized-routes.json', import.meta.url), 'utf8'));
+  const archived = routes.filter(path => path.startsWith('/updates/'));
+  assert.ok(archived.length > 8);
+  for (const lang of ['tr','en','de','fr','ru','vi','zh','ja','es','az','hi','pt-BR']) {
+    const prefix = lang === 'tr' ? '' : lang + '/';
+    const page = read(prefix + 'updates.html');
+    const links = [...page.matchAll(/<a\b[^>]*href="([^"]+)"/g)].map(m => m[1]);
+    assert.equal(page.match(/id="olderReleases"/g)?.length, 1);
+    for (const path of archived) {
+      const target = '/' + prefix + path.slice(1);
+      assert.ok(links.includes(target), target);
+      assert.ok(read(target.slice(1) + 'index.html').includes('rel="canonical" href="https://zenithw.space' + target + '"'), target);
+    }
+  }
+});

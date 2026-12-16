@@ -207,10 +207,46 @@ def home_links(source, lang):
 
 sources['/'] = re.sub(r'<!-- static tool links -->.*?<!-- end static tool links -->', '', sources['/'], flags=re.S)
 
+# Keep historical versions one link away from the updates hub. The client
+# replaces updRecent at runtime, so the archive must be a separate sibling.
+ARCHIVE_LABELS = {
+    'tr': 'Eski sürümler', 'en': 'Older releases', 'de': 'Ältere Versionen',
+    'fr': 'Anciennes versions', 'ru': 'Предыдущие версии', 'vi': 'Các phiên bản cũ',
+    'zh': '历史版本', 'ja': '過去のバージョン', 'es': 'Versiones anteriores',
+    'az': 'Əvvəlki versiyalar', 'hi': 'पुराने संस्करण', 'pt-BR': 'Versões anteriores',
+}
+sources['/updates'] = re.sub(r'<!-- release archive -->.*?<!-- end release archive -->',
+                             '', sources['/updates'], flags=re.S)
+
+def release_archive(source, lang):
+    recent = re.search(r'<nav [^>]*id="updRecent"[^>]*>.*?</nav>\s*</details>', source, re.S)
+    if not recent:
+        raise ValueError('Missing recent releases in updates template')
+    linked = set(re.findall(r'href="([^"]+)"', recent[0]))
+    versions = [route for route in routes if route.startswith('/updates/')
+                and language_path(route, lang) not in linked]
+    def version_key(route):
+        return tuple(map(int, route.split('/')[2].removeprefix('v').split('.')))
+    links = []
+    for route in sorted(versions, key=version_key, reverse=True):
+        version = route.split('/')[2]
+        url = language_path(route, lang)
+        heading = re.search(r'<h2 [^>]*id="updPostTitle"[^>]*>(.*?)</h2>', sources[route], re.S)
+        title = html.escape(translate(html.unescape(heading[1]), lang)) if heading else ''
+        links.append(f'<a href="{url}"><span>{version}</span><span class="upd-archive-title">{title}</span></a>')
+    if not links:
+        return source
+    archive = ('<!-- release archive --><details class="upd-archive">'
+               f'<summary class="upd-contents-heading" id="olderReleases">{ARCHIVE_LABELS[lang]}</summary>'
+               '<nav class="upd-recent" aria-labelledby="olderReleases">' + ''.join(links)
+               + '</nav></details><!-- end release archive -->')
+    return source[:recent.end()] + archive + source[recent.end():]
+
 for route,source in sources.items():
     for lang in LANGUAGES:
         parser=Translation(source,lang);parser.feed(source);output=metadata(navigation(parser.result(),lang),route,lang)
         if route=='/':output=home_links(output,lang)
+        if route=='/updates':output=release_archive(output,lang)
         filename=('index.html' if route=='/' else route[1:]+'.html')
         if route.endswith('/'):filename=route[1:]+'index.html'
         destination=FRONTEND/(filename if lang=='tr' else lang+'/'+filename)
