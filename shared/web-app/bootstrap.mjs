@@ -1,3 +1,4 @@
+import {initReZero} from './rezero.mjs';
 // ZenithW bootstrap; built into the existing classic-script entry point.
 import {renderHomeActivity} from './history.mjs';
 import {applyLang, detectLang} from './language.mjs';
@@ -10,6 +11,7 @@ export function initializeApplication(){
 (function init(){
   loadSt();
   try{const sl=localStorage.getItem('zw_lang');if(sl)state.LANG=sl;else state.LANG=detectLang();}catch(e){state.LANG=detectLang();}
+  initReZero(setAccent);
   applyStUI();
   setTheme();
   setAccent(S.accent||'default');

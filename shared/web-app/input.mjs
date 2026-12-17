@@ -1,3 +1,4 @@
+import {playThemeEvent} from './rezero.mjs';
 // ZenithW input; built into the existing classic-script entry point.
 import {stopDribble, tryDribble} from './dribble.mjs';
 import {YOUTUBE_WEB_ENABLED} from './api.mjs';
@@ -70,6 +71,7 @@ export function toggleBulkMode(){
   form.classList.toggle('bulk-mode',state.BULK_MODE);
   toggle.classList.toggle('active',state.BULK_MODE);
   toggle.setAttribute('aria-pressed',String(state.BULK_MODE));
+
   const vimeoHint=document.getElementById('vimeoAuthHint');
   if(vimeoHint){
     const urlInput=document.getElementById('urlInput');
@@ -151,6 +153,11 @@ export function onInput(){
   state.infoSequence++;
   const urlInput=document.getElementById('urlInput');
   const v=urlInput.value;
+  const field=urlInput.closest('.url-field');
+  if(field && !state.BULK_MODE){
+    if(!v.trim() && field.classList.contains('rz-filled'))playThemeEvent('reset');
+    field.classList.toggle('rz-filled',!!v.trim());
+  }
   const vimeoHint=document.getElementById('vimeoAuthHint');
   if(vimeoHint){
     const showHint=!state.BULK_MODE&&isVimeo(v.trim());

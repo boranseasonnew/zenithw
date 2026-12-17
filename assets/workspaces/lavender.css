@@ -42,7 +42,7 @@
 html:not([data-theme]),html[data-theme=dark] {
   --font-sans:var(--zw-face);
 }
-html:is(:not([data-theme]),[data-theme=dark]):not(.light,.zw-amber,[data-palette=purple],[data-palette=christmas],[data-palette=pumpkin],[data-palette=witcher]) body:not(.light,.theme-amber,.theme-pink,.theme-purple,.theme-cobalt,.theme-gray) {
+html:is(:not([data-theme]),[data-theme=dark]):not(.light,.zw-amber,[data-palette=purple],[data-palette=christmas],[data-palette=pumpkin],[data-palette=witcher],[data-palette=rem],[data-palette=subaru],[data-palette=echidna]) body:not(.light,.theme-amber,.theme-pink,.theme-purple,.theme-cobalt,.theme-gray) {
   --bg:var(--zw-canvas,#17161b); --theme-bg-start:#1e1b23; --theme-bg-end:#17161b;
   --surface:var(--zw-panel); --surface2:#302c35; --modal-bg:var(--zw-panel);
   --nav-bg:rgba(36,33,40,.95); --chip-hover:#d7baff16;
@@ -675,11 +675,11 @@ html[data-palette=witcher] {
   --season-text:#eef3e5;--season-muted:#c2ccbb;--season-accent:#bdcea3;
   --season-rgb:189,206,163;--season-detail:#d1a082;--wave-voice:#bdcea3;--wave-music:#c6a480;
 }
-html[data-palette]:is([data-palette=christmas],[data-palette=pumpkin],[data-palette=witcher]) {
+html[data-palette]:is([data-palette=christmas],[data-palette=pumpkin],[data-palette=witcher],[data-palette=rem],[data-palette=subaru],[data-palette=echidna]) {
   color-scheme:dark;
   background:var(--season-bg);
 }
-html[data-palette]:is([data-palette=christmas],[data-palette=pumpkin],[data-palette=witcher]) body {
+html[data-palette]:is([data-palette=christmas],[data-palette=pumpkin],[data-palette=witcher],[data-palette=rem],[data-palette=subaru],[data-palette=echidna]) body {
   --bg:var(--season-bg);--theme-bg-start:var(--season-panel);--theme-bg-end:var(--season-bg);--surface:var(--season-panel);--surface2:var(--season-raised);
   --modal-bg:var(--surface);--nav-bg:var(--season-panel);--chip-bg:var(--surface2);
   --chip-hover:rgba(var(--season-rgb),.12);--border:rgba(var(--season-rgb),.19);--border2:rgba(var(--season-rgb),.34);
@@ -999,4 +999,17 @@ body.remux-page main.tool-page-main .remux-workspace{padding:0!important;backgro
   body:is(.convert-page,.remux-page):has(#siteBottomNav){position:relative;padding-top:95px}
   body:is(.convert-page,.remux-page) #siteBottomNav .bottom-bar{position:absolute}
   body:is(.convert-page,.remux-page) #siteBottomNav .tools-popover{position:absolute}
+}
+
+html[data-palette=rem]{--season-bg:#071329;--season-panel:#10213c;--season-raised:#1b3354;--season-text:#eefaff;--season-muted:#c1d7f0;--season-accent:#87cfff;--season-rgb:135,207,255}
+html[data-palette=subaru]{--season-bg:#0c0d10;--season-panel:#191a1e;--season-raised:#302723;--season-text:#fff8eb;--season-muted:#e1cec0;--season-accent:#ff9028;--season-rgb:255,144,40}
+html[data-palette=echidna]{--season-bg:#100f15;--season-panel:#211f2a;--season-raised:#322e3c;--season-text:#fffafa;--season-muted:#d9d2e3;--season-accent:#ebe8f6;--season-rgb:235,232,246}
+
+/* Reserve the top of the URL field for the walking character. */
+html:not(.zw-reduce-motion) body.rezero .page .home-intro{margin-bottom:94px}
+@media(max-width:600px),(max-height:640px){
+  html:not(.zw-reduce-motion) body.rezero .page .home-intro{margin-bottom:68px}
+}
+@media(max-height:520px){
+  html:not(.zw-reduce-motion) body.rezero .page .home-intro{display:none}
 }

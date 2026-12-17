@@ -1,7 +1,7 @@
 /* Site-owned copy only. Media titles, filenames, URLs and visitor data are never translated. */
 (() => {
   'use strict';
-  const palettes = ['default', 'purple', 'amber', 'christmas', 'pumpkin', 'witcher'];
+  const palettes = ['default', 'purple', 'amber', 'christmas', 'pumpkin', 'witcher', 'rem', 'subaru', 'echidna'];
   const root = document.documentElement;
   let accent = 'default';
   try {

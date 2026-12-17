@@ -1,3 +1,4 @@
+import {playThemeEvent} from './rezero.mjs';
 // ZenithW save; built into the existing classic-script entry point.
 import {waitForNativeTransfer} from './api.mjs';
 import {t} from './language.mjs';
@@ -12,6 +13,7 @@ export const CONFETTI_COLORS=['#3bba64','#ff4a97','#f59e0b','#5b8def','#ffffff']
 
 
 export function fireConfetti(){
+  if(playThemeEvent('victory'))return;
   const host=document.createElement('div');
   host.className='confetti-host';
   document.body.appendChild(host);

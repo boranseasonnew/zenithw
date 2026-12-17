@@ -789,7 +789,7 @@ button:active,.services-chip:active,.mode-btn:active,.btn-paste:active,.vc-dl:ac
 
 /* REDUCED MOTION — respected everywhere; strips ambient/decorative animation, keeps state changes instant */
 @media (prefers-reduced-motion: reduce) and (not (pointer: fine)){
-  *,*::before,*::after{animation-duration:0.001ms!important;animation-iteration-count:1!important;transition-duration:0.001ms!important;scroll-behavior:auto!important;}
+  :where(*:not(.rz-hero,.rz-hero *,.rz-fx,.rz-fx *)),:where(*:not(.rz-hero,.rz-hero *,.rz-fx,.rz-fx *))::before,:where(*:not(.rz-hero,.rz-hero *,.rz-fx,.rz-fx *))::after{animation-duration:0.001ms!important;animation-iteration-count:1!important;transition-duration:0.001ms!important;scroll-behavior:auto!important;}
   .radar-ring.fire{animation:none;opacity:0;}
 
   .overlay .modal-sheet>*,.overlay .save-modal>*,.overlay .remux-modal>*,.overlay .conv-modal>*,.overlay .st-modal>*,.overlay .upd-modal>*,.overlay .don-modal>*,.overlay .about-modal>*{opacity:1!important;transform:none!important;}
@@ -1057,3 +1057,268 @@ button:active,.services-chip:active,.mode-btn:active,.btn-paste:active,.vc-dl:ac
 }
 
 .save-btn{text-decoration:none;text-align:center}.save-btn:disabled{opacity:.45;cursor:not-allowed}#saveFilename{overflow-wrap:anywhere}#saveStatus:empty{display:none}
+
+/* Re:Zero — each third of the cover sheet is a separate panorama. */
+#rz-special{margin-top:14px;border:1px solid var(--border2);border-radius:13px;background:var(--chip-bg)}
+#rz-special summary{display:flex;align-items:center;gap:10px;cursor:pointer;list-style:none;padding:14px;font:650 14px/1.4 var(--font,sans-serif);color:var(--text)}
+#rz-special summary::-webkit-details-marker{display:none}
+#rz-special summary::before{content:"✦";color:var(--accent);font-size:18px}
+#rz-special summary::after{content:"";width:8px;height:8px;border:solid var(--text2);border-width:0 2px 2px 0;transform:rotate(45deg);margin:-4px 4px 0 auto}
+#rz-special[open] summary::after{transform:rotate(225deg);margin-top:4px}
+#rz-special:has(.active){border-color:var(--accent)}
+#rz-special .rz-cards{padding:0 10px 10px}
+@media(max-width:420px){#rz-special .rz-cards{grid-template-columns:1fr}}
+.rz-cards{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.rz-cover[data-v=rem],body.theme-rem{--row:0%;--tone:135,207,255;--pair:94,140,242;--night:#071329;--day:#edf8ff;--ink:16,87,163;--tip:#a8efff}
+.rz-cover[data-v=subaru],body.theme-subaru{--row:50%;--tone:255,144,40;--pair:210,102,22;--night:#0c0d10;--day:#fff5e9;--ink:154,55,8;--tip:#ffc06d}
+.rz-cover[data-v=echidna],body.theme-echidna{--row:100%;--tone:235,232,246;--pair:144,135,177;--night:#100f15;--day:#f6f5f8;--ink:54,47,68;--tip:#fffefa}
+#rz-special .rz-cover{
+  display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:1px;
+  min-width:0;height:114px;padding:9px;isolation:isolate;overflow:hidden;color:white;
+  background:#10101c;border:1px solid rgba(var(--tone),.35);border-radius:12px;
+}
+.rz-cover::before{content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(0deg,#080919 0%,rgba(9,8,22,.78) 19%,transparent 56%),
+    url('/rezero/covers.webp') center var(--row)/auto 300% no-repeat}
+.rz-cover small{font:600 9px var(--font);color:rgb(var(--tone));letter-spacing:.09em;text-transform:uppercase}
+.rz-cover strong{font:700 14px var(--font)}
+.rz-cover i{display:none;position:absolute;right:6px;top:6px;background:rgb(var(--tone));color:#10101c;border-radius:50%;width:19px;height:19px;font:900 13px/19px sans-serif;text-align:center}
+#rz-special .rz-cover:is(:hover,.active,:focus-visible){border-color:rgb(var(--tone));box-shadow:0 0 0 1px rgb(var(--tone)),0 4px 18px rgba(var(--tone),.2)}
+.rz-cover.active i{display:block}
+body.rezero{
+  --accent-rgb:var(--tone);--accent:rgb(var(--accent-rgb));--accent-secondary-rgb:var(--pair);
+  --btn-bg:linear-gradient(120deg,var(--tip),rgb(var(--tone)));--btn-color:#100c18;
+  --bg:var(--night);--theme-bg-start:var(--bg);--theme-bg-end:var(--bg);--nav-bg:var(--bg);
+  --modal-bg:color-mix(in srgb,var(--bg) 95%,var(--accent));--surface:color-mix(in srgb,var(--bg) 91%,var(--accent));
+  --surface2:color-mix(in srgb,var(--bg) 86%,var(--accent));--border:rgba(var(--accent-rgb),.18);
+  --border2:rgba(var(--accent-rgb),.4);--chip-bg:rgba(var(--accent-rgb),.065);--chip-hover:rgba(var(--accent-rgb),.14);
+  background:radial-gradient(ellipse at 24% 42%,rgba(var(--pair),.16),transparent 53%),radial-gradient(ellipse at 88% 90%,rgba(var(--tone),.1),transparent 50%),var(--bg)
+}
+body.rezero.light{--bg:var(--day);--accent-rgb:var(--ink);--btn-bg:linear-gradient(120deg,rgb(var(--ink)),color-mix(in srgb,rgb(var(--ink)) 75%,black));--btn-color:white}
+.rezero .home-ambient svg path{stroke:rgba(var(--accent-rgb),.2)}
+.rezero .home-wordmark span{color:var(--accent)}
+body.theme-subaru .url-field{--surface:#191a1e;--border2:#ae6427}
+body.theme-subaru.light .url-field{--surface:#fffdf9}
+body.rezero .url-field,body.rezero .mode-row{background:var(--surface);border-color:var(--border2);box-shadow:0 16px 55px rgba(var(--pair),.13)}
+body.rezero .url-field:is(:focus-within,.rz-filled){border-color:var(--accent);box-shadow:0 0 0 4px var(--chip-bg),0 8px 48px rgba(var(--pair),.22)}
+body.rezero .url-field .url-go-btn,body.rezero #dlBtn,body.rezero .dl-bar-fill{background:var(--btn-bg);color:var(--btn-color);box-shadow:0 5px 22px rgba(var(--accent-rgb),.18);border-color:transparent}
+body.rezero .mode-row :is(#modeAuto,#modeAudio,#modeMute,.mode-btn,.bulk-toggle).active{background:var(--chip-hover);color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+body.rezero .url-field :is(.url-input,.home-paste),body.rezero .mode-row button{color:var(--text)}
+body.rezero .url-field #urlInput::placeholder{color:color-mix(in srgb,var(--text) 68%,transparent)}
+body.rezero .bottom-bar{background:var(--nav-bg)}
+body.rezero .bar-btn{color:var(--text)}
+body.rezero .bar-btn:is(.active,:hover){color:var(--accent);background:var(--chip-hover)}
+@media(max-width:900px){body.rezero .logo-wrap{justify-content:flex-end}}
+.rz-hero,.rz-fx{display:none}
+.rezero .rz-hero,.rezero .rz-fx,.rezero .dl-bar-fill::before{
+  display:block;position:absolute;pointer-events:none;left:16px;bottom:100%;width:76px;height:76px;z-index:2
+}
+.rezero .rz-hero,.rezero .dl-bar-fill::before{
+  background:url('/rezero/companions.webp') left bottom/200% 100% no-repeat;image-rendering:pixelated;
+  filter:drop-shadow(0 0 12px rgba(var(--tone),.35))
+}
+.theme-echidna .rz-hero,.theme-echidna .dl-bar-fill::before{background-position:right bottom}
+.theme-subaru .rz-hero,.theme-subaru .dl-bar-fill::before{background-image:url('/rezero/subaru.webp');background-size:300% 100%;width:60px;left:24px}
+.rezero .dl-bar-fill{position:relative}
+body.rezero .progress-active .dl-bar-fill::before{content:"";width:32px;height:32px;left:auto;right:-12px}
+body.theme-subaru .progress-active .dl-bar-fill::before{width:25px}
+.rezero .rz-fx{z-index:1}
+@media(max-width:600px),(max-height:640px){
+  .rezero .rz-hero,.rezero .rz-fx{width:52px;height:52px;left:8px}
+  .theme-subaru .rz-hero{width:41px;left:14px}
+  #rz-special .rz-cover{height:94px;padding:6px}
+  .rz-cover strong{font-size:12px}
+}
+@media(max-height:450px){.rezero .rz-hero,.rezero .rz-fx{height:34px;width:34px}.theme-subaru .rz-hero{width:27px}}
+@media all{
+  html:not(.zw-reduce-motion) .theme-subaru .url-field:has(.rz-search) .rz-hero{animation:rz-cheer .65s steps(1) 2}
+
+  .theme-echidna .rz-fx::before{content:"";position:absolute;inset:0;border-radius:50%}
+  .rz-fx i{position:absolute;left:50%;top:50%;width:7px;height:7px;background:var(--tip);animation:rz-spark 1s calc(var(--n)*45ms) ease-out both}
+  .rz-search i{animation-direction:reverse}
+  .rz-victory i{width:11px;height:11px;background:rgb(var(--tone));clip-path:polygon(50% 0,65% 35%,100% 50%,65% 65%,50% 100%,35% 65%,0 50%,35% 35%)}
+  .theme-rem .rz-victory i:nth-child(odd){background:#ff9fc6}
+  .theme-rem .rz-reset i{animation-name:rz-thaw}
+  .theme-echidna .rz-reset i{animation:rz-return 1.15s calc(var(--n)*49ms) ease-in-out both}
+  .theme-rem .rz-search i{animation:rz-ice .95s calc(var(--n)*55ms) ease-out both}
+  .theme-subaru .rz-search i{animation:rz-ember .95s calc(var(--n)*55ms) ease-out both;background:#ff9628}
+  .theme-rem .rz-victory i{animation-name:rz-snow}
+  .theme-subaru .rz-victory i{animation-name:rz-burst}
+  .theme-rem .rz-fx i{height:20px;background:linear-gradient(90deg,white 50%,#52baff 50%);clip-path:polygon(50% 0,100% 60%,50% 100%,0 60%)}
+  .theme-echidna .rz-fx i{width:16px;height:14px;clip-path:polygon(0 0,35% 12%,50% 43%,65% 12%,100% 0,92% 46%,72% 55%,90% 78%,67% 100%,50% 68%,33% 100%,10% 78%,28% 55%,8% 46%)}
+  .theme-echidna .rz-fx::before{border:0;background:radial-gradient(ellipse,rgba(225,206,255,.72),transparent 70%);animation:rz-steam 1.35s ease-out both}
+
+
+}
+@keyframes rz-thaw{from{transform:translateX(calc(var(--n)*10px - 40px)) translateY(-40px);opacity:1}to{transform:translateX(calc(var(--n)*18px - 72px)) translateY(35px) rotate(85deg) scale(.2);opacity:0}}
+
+@keyframes rz-cheer{0%,95%{background-position:0 0}15%,66%{background-position:50% 0}40%,80%{background-position:100% 0}}
+
+
+@keyframes rz-spark{from{opacity:0;transform:rotate(calc(var(--n)*40deg)) translateY(-16px)}30%{opacity:1}to{opacity:0;transform:rotate(calc(var(--n)*40deg)) translateY(-75px) rotate(125deg)}}
+
+@keyframes rz-steam{from{transform:scale(.25);opacity:0}40%{opacity:1}to{transform:translate(15px,-64px) scale(.8,1.5);opacity:0}}
+/* Subaru's pixel speech bubble appears only on a completed download. */
+.theme-subaru .rz-victory{z-index:3}
+.rz-bubble{
+  position:absolute;left:91%;top:2px;padding:4px 6px;color:#17151a;background:#fff9ed;
+  font:900 11px/1 "Courier New",monospace;letter-spacing:.025em;text-shadow:1px 1px #ffb259;
+  box-shadow:0 -2px #17151a,0 2px #17151a,-2px 0 #17151a,2px 0 #17151a,2px 4px #f68b27;
+}
+.rz-bubble::after{content:"";position:absolute;top:100%;left:9px;width:6px;height:6px;background:#fff9ed;
+  box-shadow:6px 0 #fff9ed,0 6px #fff9ed,-3px 6px #17151a,0 9px #17151a,3px 6px #17151a,6px 3px #17151a}
+@media all{
+  html:not(.zw-reduce-motion) .rz-bubble{animation:rz-pop 2.55s steps(4) both;transform-origin:left bottom}
+  html.zw-reduce-motion .rz-fx::before{display:none}
+}
+@keyframes rz-pop{0%,100%{opacity:0;transform:scale(.55)}9%,90%{opacity:1;transform:scale(1)}}
+/* Keep the raised arm (middle frame) for the lifetime of the speech bubble. */
+.theme-subaru .url-field:has(.rz-victory) .rz-hero{background-position:50% 0}
+.theme-echidna .rz-idle .rz-hero{
+  filter:none;width:auto;aspect-ratio:3/2;background:url('/rezero/tea.webp') center bottom/contain no-repeat
+}
+@media all{
+  html:not(.zw-reduce-motion) .theme-echidna .rz-idle .rz-hero{animation:rz-tea 1.5s steps(20) both}
+  html:not(.zw-reduce-motion) .theme-echidna .rz-idle .rz-hero::after{
+    content:"";position:absolute;bottom:58%;left:52%;width:4px;height:10px;
+    border-left:2px solid #eee7ff;border-radius:50%;animation:rz-vapor 2.4s 1.45s infinite backwards
+  }
+  html:not(.zw-reduce-motion) .theme-echidna .rz-idle .rz-hero::before{
+    content:"✦";position:absolute;bottom:12%;left:4%;color:#fff;
+    text-shadow:18px -6px #ffe0fa,8px -23px #b8a5ff,41px 6px white;
+    animation:rz-summon 1.45s ease-out both
+  }
+  html:not(.zw-reduce-motion) .theme-rem .rz-idle .rz-hero::before{
+    content:"✦";position:absolute;left:100%;bottom:0;color:#b7eeff;text-shadow:12px -9px 0 #75c7ff;
+    animation:rz-clean 1.6s infinite
+  }
+  html:not(.zw-reduce-motion) .theme-subaru .rz-idle .rz-hero{
+    background:none;animation:rz-patrol calc(var(--duration) * 2) linear infinite
+  }
+  html:not(.zw-reduce-motion) .theme-subaru :is(.rz-idle,.rz-follow:not(:has(.rz-fx))) .rz-hero::before{
+    content:"";position:absolute;inset:0;background:url('/rezero/subaru.webp') left bottom/300% 100% no-repeat;
+    clip-path:inset(0 0 30% 0);animation:rz-bob .42s steps(2) infinite
+  }
+  html:not(.zw-reduce-motion) .rezero :is(.rz-idle,.rz-follow:not(:has(.rz-fx))) .rz-strip{
+    position:absolute;inset:0;display:block;overflow:hidden
+  }
+  html:not(.zw-reduce-motion) .theme-rem .rz-idle .rz-strip{width:123.077%}
+  .rz-strip svg{display:block;width:800%;height:100%;animation:rz-frames .84s steps(8) infinite}
+  .theme-rem .rz-strip svg{animation-duration:1.6s}
+}
+.rz-strip{display:none}
+@keyframes rz-frames{to{transform:translateX(-100%)}}
+@keyframes rz-patrol{
+  0%{transform:translateX(0) scaleX(1)}
+  49.99%{transform:translateX(var(--distance)) scaleX(1)}
+  50%{transform:translateX(var(--distance)) scaleX(-1)}
+  100%{transform:translateX(0) scaleX(-1)}
+}
+@keyframes rz-bob{0%,100%{translate:0 0}25%{translate:0 1px}75%{translate:0 -1px}}
+@keyframes rz-clean{0%,34%,80%,100%{opacity:0;translate:0 0}55%{opacity:1;translate:5px -8px}}
+@keyframes rz-tea{
+  0%{clip-path:inset(100% 0 0);filter:brightness(3)}
+  38%{clip-path:inset(46% 0 0);filter:brightness(1.8)}
+  75%{clip-path:inset(0);filter:brightness(1.4)}
+  100%{clip-path:inset(0);filter:none}
+}
+@keyframes rz-summon{0%{opacity:0}25%,60%{opacity:1}100%{opacity:0;translate:48px -50px}}
+@keyframes rz-vapor{from{opacity:0}30%{opacity:.85}to{opacity:0;translate:4px -14px}}
+@keyframes rz-return{
+  0%{opacity:0;transform:translate(calc(45px + 21px * var(--n)),35px) scale(.2)}
+  30%{opacity:1;transform:translate(calc(38px + 14px * var(--n)),-18px) scaleX(.5)}
+  60%{transform:translate(40px,-42px) rotate(-24deg)}
+  100%{opacity:0;transform:translate(-4px,0) scale(.15)}
+}
+@keyframes rz-ember{from{opacity:0;transform:translate(0,26px)}28%{opacity:1}to{opacity:0;transform:translate(calc(16px + var(--n)*12px),-44px) rotate(160deg) scale(.25)}}
+@keyframes rz-ice{from{opacity:0;transform:translate(calc(32px + var(--n)*17px),32px) scaleY(.1)}36%{opacity:1}to{opacity:0;transform:translate(calc(32px + var(--n)*17px),-12px) scale(.4)}}
+@keyframes rz-snow{from{opacity:0;transform:translate(calc(var(--n)*12px - 38px),-66px)}32%{opacity:1}to{opacity:0;transform:translate(calc(var(--n)*12px - 26px),22px) rotate(140deg) scale(.4)}}
+@keyframes rz-burst{from{opacity:0;transform:translate(0,12px)}32%{opacity:1}to{opacity:0;transform:translate(calc(var(--n)*14px - 48px),-65px) rotate(110deg) scale(.4)}}
+
+/* An empty field is Subaru's checkpoint. Only the local accessibility
+   switch suppresses these optional character scenes. */
+html.zw-reduce-motion body.rezero :is(.rz-hero,.rz-fx),
+html.zw-reduce-motion body.rezero .dl-bar-fill::before{display:none}
+.theme-subaru .url-field{--return-distance:clamp(86px,18vw,196px)}
+.rezero .url-field:not(.rz-idle) :is(.rz-hero,.rz-fx:not(.rz-reset)){translate:var(--rz-x,0px) 0}
+.rezero .rz-follow:not(:has(.rz-fx)) .rz-hero{background:none}
+.rezero .rz-follow.rz-left .rz-hero{transform:scaleX(-1)}
+.rezero .rz-follow .rz-strip svg{animation-duration:.39s}
+.theme-subaru .rz-reset::after{
+  content:"";position:absolute;z-index:1;
+  animation:rz-death 2.1s steps(12) both;transform-origin:50% 98%
+}
+.theme-subaru .rz-reset::after,.theme-subaru .rz-reset i{
+  inset:0 auto auto 10%;height:100%;width:79%;image-rendering:pixelated;
+  background:url('/rezero/subaru.webp') left bottom/300% 100% no-repeat;
+}
+.theme-subaru .rz-reset i{
+  filter:brightness(0) drop-shadow(1px 0 1px #cc84ff);
+  animation:rz-echo .63s calc(.52s + var(--n)*.1s) steps(8) both
+}
+.theme-subaru .rz-reset::before{
+  content:"";position:absolute;bottom:0;left:0;width:calc(100% + var(--return-distance));height:86%;
+  background:linear-gradient(0deg,#0a0314 5%,#301545e0 36%,#140b2200 100%);
+  clip-path:polygon(0 100%,6% 35%,12% 71%,21% 5%,32% 63%,48% 20%,60% 65%,72% 0,83% 44%,92% 12%,100% 100%);
+  animation:rz-shadow 1.55s steps(16) both;transform-origin:bottom right
+}
+.rz-checkpoint{
+  position:absolute;left:95%;bottom:16%;white-space:nowrap;font:700 13px/1.3 sans-serif;
+  letter-spacing:2px;color:#fff2ff;text-shadow:0 0 6px #b068ff;padding:3px 6px;
+  background:#190f22;border-left:2px solid #dd95ff;animation:rz-mark 2.1s steps(8) both
+}
+@keyframes rz-death{
+  0%,12%{transform:translateX(var(--return-distance));filter:grayscale(1) contrast(1.5)}
+  29%{transform:translateX(var(--return-distance)) rotate(52deg);filter:brightness(0);opacity:1}
+  34%{transform:translateX(var(--return-distance)) rotate(72deg);opacity:0}
+  58%{transform:translateX(0);opacity:0;filter:brightness(0)}
+  65%{transform:translateY(0);opacity:1;filter:brightness(1.7) drop-shadow(0 0 6px #ddaaff)}
+  73%{transform:translateY(-4px)}
+  85%,100%{transform:none;filter:none;opacity:1}
+}
+@keyframes rz-echo{
+  0%{opacity:0;transform:translateX(var(--return-distance))}
+  20%{opacity:.74}
+  100%{opacity:0;transform:translateX(0)}
+}
+@keyframes rz-shadow{
+  0%{transform:scale(.05,0);opacity:0}
+  35%{transform:scale(.35,1);opacity:.95}
+  66%{transform:scale(1,.8)}
+  100%{transform:scale(1,0);opacity:0}
+}
+@keyframes rz-mark{0%,59%,100%{opacity:0}66%,90%{opacity:1}}
+
+:is(.theme-subaru,.theme-echidna) .url-field:has(.rz-reset) .rz-hero{visibility:hidden}
+.theme-echidna .rz-reaction{
+  position:absolute;inset:0;z-index:1;image-rendering:pixelated;
+  background:url('/rezero/companions.webp') right bottom/200% 100% no-repeat;
+  animation:rz-startle 1.35s steps(5) both;transform-origin:50% 100%
+}
+.theme-echidna .rz-reset{z-index:3}
+.theme-echidna .rz-reset::before{display:none}
+.theme-echidna .rz-reset i{animation-delay:calc(.18s + var(--n)*42ms)}
+.rz-gasp{position:absolute;inset:0;width:100%;height:100%;z-index:1}
+.rz-mouth{transform-origin:46px 34px;animation:rz-cry .31s steps(2) 4}
+@keyframes rz-startle{
+  0%,100%{transform:none}
+  14%{transform:translateY(-21%) rotate(-7deg)}
+  29%{transform:translateY(0) rotate(3deg)}
+  39%,63%,87%{transform:translate(-2%,-4%) rotate(-4deg)}
+  51%,75%{transform:translate(2%,0) rotate(2deg)}
+}
+.theme-echidna .rz-gasp{animation:rz-expression 1.35s steps(5) both}
+@keyframes rz-expression{0%,89%{opacity:1}96%,100%{opacity:0}}
+@keyframes rz-cry{0%,100%{transform:scaleY(.55)}50%{transform:scaleY(1.12)}}
+/* Walking companions keep their upper bodies above the leg frames. */
+:is(.theme-rem,.theme-echidna) .rz-follow:not(:has(.rz-fx)) .rz-hero::before{
+  content:"";position:absolute;inset:0;z-index:1;
+  background:url('/rezero/companions.webp') left bottom/200% 100% no-repeat;
+  clip-path:inset(0 0 15% 0);animation:rz-bob .195s steps(2) infinite
+}
+.theme-echidna .rz-follow:not(:has(.rz-fx)) .rz-hero::before{
+  background-position:right bottom;clip-path:none;bottom:6%
+}
+.theme-rem .rz-follow.rz-left .rz-hero,.theme-echidna .rz-follow.rz-left .rz-hero{transform:none}
+.theme-rem .rz-follow:not(.rz-left) .rz-hero,.theme-echidna .rz-follow:not(.rz-left) .rz-hero{transform:scaleX(-1)}
+.theme-rem .rz-follow .rz-strip,.theme-echidna .rz-follow .rz-strip{transform:scaleX(-1)}

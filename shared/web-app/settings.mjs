@@ -68,6 +68,7 @@ export function loadSt(){try{const r=localStorage.getItem('zw_s');if(r)Object.as
 
 export function applyAccessibilityPrefs(){
   document.documentElement.classList.toggle('zw-reduce-motion',!!S.reduceMotion);
+  if(S.reduceMotion)document.querySelector('.home-page .url-field')?.dispatchEvent(new Event('rz-silence'));
   document.documentElement.classList.toggle('zw-reduce-transparency',!!S.reduceTransparency);
 }
 
@@ -98,7 +99,7 @@ export function applyStUI(){
     chip.classList.toggle('active',selected);
     chip.setAttribute('aria-pressed',String(selected));
   });
-  document.querySelectorAll('#stAccentChips .accent-option').forEach(option=>{
+  document.querySelectorAll('#stAccentChips .accent-option, #rz-special .accent-option').forEach(option=>{
     const selected=option.dataset.v===(S.accent||'default');
     option.classList.toggle('active',selected);
     option.setAttribute('aria-pressed',String(selected));
@@ -125,23 +126,28 @@ export function setTheme(){
 }
 
 export function setAccent(accent){
-  const palettes=window.ZWAppearance?.palettes||['default','purple','amber','christmas','pumpkin','witcher'];
+  const palettes=window.ZWAppearance?.palettes||['default','purple','amber','christmas','pumpkin','witcher','rem','subaru','echidna'];
   const palette=palettes.includes(accent)?accent:'default';
   S.accent=palette;
   saveSt();
   window.ZWAppearance?.applyPalette('dark',palette);
-  document.querySelectorAll('#stAccentChips .accent-option').forEach(option=>{
+  document.querySelectorAll('#stAccentChips .accent-option, #rz-special .accent-option').forEach(option=>{
     const selected=option.dataset.v===palette;
     option.classList.toggle('active',selected);
     option.setAttribute('aria-pressed',String(selected));
   });
   document.body.classList.remove(...palettes.map(name=>'theme-'+name),'theme-gray','theme-pink','theme-cobalt');
   document.body.classList.add('theme-'+palette);
+  document.body.classList.toggle('rezero',['rem','subaru','echidna'].includes(palette));
+  const field=document.querySelector('.home-page .url-field');
+  field?.querySelector('.rz-fx')?.remove();
+  field?.dispatchEvent(new Event('rz-silence'));
+  field?.dispatchEvent(new Event('rz-activity'));
   syncBrowserThemeColor();
 }
 
 export function syncBrowserThemeColor(){
-  const colors={default:'#17161b',purple:'#0b0410',amber:'#16130f',christmas:'#141a20',pumpkin:'#201819',witcher:'#161b18'};
+  const colors={default:'#17161b',purple:'#0b0410',amber:'#16130f',christmas:'#141a20',pumpkin:'#201819',witcher:'#161b18',rem:'#071329',subaru:'#0c0d10',echidna:'#100f15'};
   const meta=document.querySelector('meta[name="theme-color"]');
   if(meta)meta.content=colors[S.accent]||colors.default;
 }
