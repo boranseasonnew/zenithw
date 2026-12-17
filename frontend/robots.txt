@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
 
+# Documentation: /llms.txt and /llms-full.txt
 Sitemap: https://zenithw.space/sitemap.xml

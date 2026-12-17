@@ -1,3 +1,4 @@
+import './build-ai-docs.mjs';
 import { writeFileWithRetry as writeFileSync } from '../shared/build-files.mjs';
 import { readFileSync, readdirSync, mkdirSync, existsSync } from 'node:fs';
 import { join, dirname, relative } from 'node:path';
@@ -205,5 +206,5 @@ const entries = [...sitemapPages].sort(([a], [b]) => a.localeCompare(b)).map(([u
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries.join('\n')}\n</urlset>\n`);
 // The crawler must be able to see noindex on private UI and inspect legitimate assets.
 // Keep API/transfer restrictions on the separate backend, not as a site-wide robots block.
-write('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${origin}/sitemap.xml\n`);
+write('robots.txt', `User-agent: *\nAllow: /\n\n# Documentation: /llms.txt and /llms-full.txt\nSitemap: ${origin}/sitemap.xml\n`);
 console.log(`SEO HTML generated: ${sitemapPages.size} canonical URLs, ${guides.length * 2} articles, 2 guide hubs; existing private pages remain noindex.`);

@@ -1,6 +1,6 @@
 import { PAGES_CSP } from "../shared/pages-security.mjs";
 import { TYPING_CSP } from "../shared/typing-security.mjs";
-import { STATIC_ASSET_PATHS } from "../shared/pages-cache-assets.mjs";
+import { STATIC_ASSET_PATHS, PUBLIC_HTML } from "../shared/pages-cache-assets.mjs";
 import { AUDIO_WORKER_CSP, AUDIO_WORKER_PATH, AUDIO_EXPORT_WORKER_PATH, AUDIO_EXPORT_WORKER_CSP } from "../shared/audio-separator-security.mjs";
 
 import { legacyDownloadRoute } from "../shared/download-routes.mjs";
@@ -107,8 +107,48 @@ async function maintenancePage(context, config, previewOnly = false) {
   });
 }
 
+// Cache only the deployment's unpersonalized HTML. Maintenance and the CSP
+// nonce are evaluated for every request, including hits and HEAD requests.
+async function staticPage(context) {
+  const { request } = context;
+  const url = new URL(request.url);
+  const revision = PUBLIC_HTML.get(url.pathname);
+  const cache = globalThis.caches?.default;
+  if (!cache || !revision || url.search || !["GET", "HEAD"].includes(request.method) ||
+      ["Authorization", "Cookie", "Range", "If-None-Match", "If-Modified-Since",
+       "If-Match", "If-Unmodified-Since", "If-Range"].some(h => request.headers.has(h)) ||
+      /no-store|no-cache/i.test(request.headers.get("Cache-Control") || "")) {
+    return { response: await context.next(), state: "BYPASS" };
+  }
+  const key = new Request(url.origin + "/__zenith_html/" + revision + url.pathname);
+  try {
+    const cached = await cache.match(key);
+    if (cached) return { response: cached, state: "HIT" };
+  } catch {
+    return { response: await context.next(), state: "BYPASS" };
+  }
+  // Fetch a canonical GET without forwarding request headers or query data.
+  const response = await context.env.ASSETS.fetch(new Request(url.href, {redirect:"manual"}));
+  const h = response.headers;
+  if (response.status !== 200 || !/^text\/html\b/i.test(h.get("Content-Type") || "") ||
+      h.has("Set-Cookie") || h.has("Content-Range") ||
+      /private|no-store/i.test(h.get("Cache-Control") || "") ||
+      (h.get("Vary") || "").split(",").some(v => v.trim() && v.trim().toLowerCase() !== "accept-encoding")) {
+    return { response, state: "BYPASS" };
+  }
+  const entry = new Response(response.clone().body, response);
+  entry.headers.set("Cache-Control", "public, max-age=300");
+  entry.headers.delete("CDN-Cache-Control");
+  entry.headers.delete("Cloudflare-CDN-Cache-Control");
+  entry.headers.delete("Content-Security-Policy");
+  const save = cache.put(key, entry).catch(() => console.warn("Public HTML cache write failed"));
+  if (context.waitUntil) context.waitUntil(save);
+  else await save;
+  return { response, state: "MISS" };
+}
+
 async function pageResponse(context) {
-  const response = await context.next();
+  const { response, state } = await staticPage(context);
   const headers = new Headers(response.headers);
   const isHtml = (headers.get("Content-Type") || "").includes("text/html");
   const isPrivate =
@@ -124,11 +164,11 @@ async function pageResponse(context) {
   headers.set("Cache-Control", isPrivate || response.status >= 400 || !isHtml
     ? NO_STORE
     : "public, max-age=0, must-revalidate");
-  // Never let a custom zone HTML cache hide the live maintenance decision.
-  // Pages still serves the underlying static HTML from its internal asset cache.
+  // Only the inner template is shared. Never replay a finished CSP nonce.
+  headers.set("X-ZenithW-Cache", state);
   headers.set("CDN-Cache-Control", "no-store");
   headers.set("Cloudflare-CDN-Cache-Control", "no-store");
-  return new Response(response.body, {
+  return new Response(context.request.method === "HEAD" ? null : response.body, {
     status: response.status,
     statusText: response.statusText,
     headers,

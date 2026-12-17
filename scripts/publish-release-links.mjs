@@ -12,7 +12,7 @@ const config = JSON.parse(readFileSync('shared/site-config.json'));
 const { windows, android } = config;
 const changed = git('diff','--name-only','HEAD').split('\n');
 const paths = new Set(changed.filter(p =>
-  /^(shared\/site-config\.json|README(?:\.[a-zA-Z-]+)?\.md|frontend\/(?:version\.js|pc-app\.html|settings\.html|sitemap\.xml|(?:[a-zA-Z-]+\/)?(?:downloads|index)\.html))$/.test(p)));
+  /^(shared\/(?:site-config\.json|pages-cache-assets\.mjs)|README(?:\.[a-zA-Z-]+)?\.md|frontend\/(?:llms(?:-full)?\.txt|version\.js|pc-app\.html|settings\.html|sitemap\.xml|(?:[a-zA-Z-]+\/)?(?:downloads|index)\.html))$/.test(p)));
 assert.ok(paths.has('shared/site-config.json'));
 for (const name of ['linux','windows']) {
   const badge = 'assets/' + name + '-v' + windows.version + '.svg';

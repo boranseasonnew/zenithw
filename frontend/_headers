@@ -108,6 +108,12 @@
 /info.6c44eb6f52e7.css
   Cache-Control: public, max-age=3600, must-revalidate
 
+/llms-full.txt
+  Cache-Control: public, max-age=0, s-maxage=300, must-revalidate
+
+/llms.txt
+  Cache-Control: public, max-age=0, s-maxage=300, must-revalidate
+
 /local-media.css
   Cache-Control: public, max-age=3600, must-revalidate
 
