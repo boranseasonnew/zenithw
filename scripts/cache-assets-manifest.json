@@ -232,60 +232,60 @@
     "sha256": "c080613f17b5c4d2a27345b301f311d55f2d2f78372278d1b2bb60c96ae63ce8"
   },
   "locales/tr.json": {
-    "url": "/cache-assets/tr.0497a411191b.json",
-    "sha256": "0497a411191b40a2026b49a08de96959a017cfbfcafa5499e37b89fbb1254171"
+    "url": "/cache-assets/tr.82c45b52c32c.json",
+    "sha256": "82c45b52c32caffba02d0de5c2b3492a6943f516658656577ca5d7ce2aca6a97"
   },
   "locales/en.json": {
-    "url": "/cache-assets/en.e75dd9fc141c.json",
-    "sha256": "e75dd9fc141c6fbc98014118743d7a841b45883eb8d86ded160edb465d28fa1f"
+    "url": "/cache-assets/en.cc6a67f83c86.json",
+    "sha256": "cc6a67f83c865c81569a08219b42a45b311cd62626f0ff767838e8987fd7c090"
   },
   "locales/fr.json": {
-    "url": "/cache-assets/fr.673edd1c4d8d.json",
-    "sha256": "673edd1c4d8d8930fe9118bc1e1d0a99b9018ab22836222577fbdaa620d9aed5"
+    "url": "/cache-assets/fr.2e8a10b1a737.json",
+    "sha256": "2e8a10b1a7373a7b2180821478423ee52d915a440ece652f815c524bf2dcd788"
   },
   "locales/de.json": {
-    "url": "/cache-assets/de.c11a2cd282a0.json",
-    "sha256": "c11a2cd282a0b5dfe545ec94680c56ad455a19cbb815bc8e994ca85010314914"
+    "url": "/cache-assets/de.6683b6ed7e50.json",
+    "sha256": "6683b6ed7e5022cfb755cb830c2c12cd159e315195af919794f2e4bcc4e5fd48"
   },
   "locales/ru.json": {
-    "url": "/cache-assets/ru.1bc53731e5b3.json",
-    "sha256": "1bc53731e5b3cb9b77165205fbcda75fcb532489b4c23ea5661dec048649f63d"
+    "url": "/cache-assets/ru.6cff252507f7.json",
+    "sha256": "6cff252507f74a4608af2df5a859b0283c6194f2224b9958960f78a4d20b2af1"
   },
   "locales/vi.json": {
-    "url": "/cache-assets/vi.4005fab2bfcb.json",
-    "sha256": "4005fab2bfcbbafac33300b0a7c0b6acab9c6dcdd580431843698a2ec0625122"
+    "url": "/cache-assets/vi.8d8c0c36b8bf.json",
+    "sha256": "8d8c0c36b8bf976afd39007093cba659203c8b2001a5bcbe1085d12d3d67f247"
   },
   "locales/zh.json": {
-    "url": "/cache-assets/zh.661f703c33fa.json",
-    "sha256": "661f703c33fa3ece7979a46e1e5120fd6595e2596d78f515edc6e54664f931ad"
+    "url": "/cache-assets/zh.1ad8c9f035eb.json",
+    "sha256": "1ad8c9f035eb34ea21e16069a2cd34a85a91767887482e77e882cb80c337ceae"
   },
   "locales/ja.json": {
-    "url": "/cache-assets/ja.7555d743f5ae.json",
-    "sha256": "7555d743f5ae92c3b67f23062bfc2e1db81ca48b9c0d04c652a70cc6872697da"
+    "url": "/cache-assets/ja.b3f92bed9c68.json",
+    "sha256": "b3f92bed9c6885701dc1a04bfa4c25395f7948f1e3b0345670aa60770f0e0801"
   },
   "locales/es.json": {
-    "url": "/cache-assets/es.3999d9e30067.json",
-    "sha256": "3999d9e30067fc922a3337757a094ee04f090b72c9fd82842d097a9de0b8f6bb"
+    "url": "/cache-assets/es.e4574a445251.json",
+    "sha256": "e4574a4452510dd0a6f84dde00019c4cd188c0842d6336d0e1e3a8b731b5e69d"
   },
   "locales/id.json": {
-    "url": "/cache-assets/id.dc38899ea78b.json",
-    "sha256": "dc38899ea78b83501279768f8620c5b2c5152dc664aa7fc85786334321f8dd30"
+    "url": "/cache-assets/id.4c6ca8398bb8.json",
+    "sha256": "4c6ca8398bb8c038b7fda0b69ab813bfa9ea78bc84d4335b40d75bfdac70a54c"
   },
   "locales/hi.json": {
-    "url": "/cache-assets/hi.53974677cc36.json",
-    "sha256": "53974677cc36bf59ad23d4e81a3ea56135a64fd7269c54ff3c9fe218339347fa"
+    "url": "/cache-assets/hi.faf1c3025995.json",
+    "sha256": "faf1c30259959805dd3a461c850459df60447de993a837ecab7c9a9bae68b7bd"
   },
   "locales/pt-BR.json": {
-    "url": "/cache-assets/pt-BR.e4afa8980b92.json",
-    "sha256": "e4afa8980b9226007862f3381f44aac3df12315fb157a6c6f6edab68916d6587"
+    "url": "/cache-assets/pt-BR.8b36ecc792e9.json",
+    "sha256": "8b36ecc792e95a9f42d3eaffc6eb7ad2c94e6cf8e7ea8e56b9923f065486e0d5"
   },
   "locales/az.json": {
-    "url": "/cache-assets/az.8c2d6ca0fe12.json",
-    "sha256": "8c2d6ca0fe12dcc19650a273d0d2fe763bf38853410caa389e849cf398eb4040"
+    "url": "/cache-assets/az.db737cbefa33.json",
+    "sha256": "db737cbefa33058273960283ef1608948af125d8a9ae5c868a7eaa0816be6417"
   },
   "site-language.js": {
-    "url": "/cache-assets/site-language.e8112513dd0d.js",
-    "sha256": "e8112513dd0d48be6873fbe21a6644d28765b06168643f0847ac1b567c9b4ddd"
+    "url": "/cache-assets/site-language.88f15cf47109.js",
+    "sha256": "88f15cf471090574b0e5d3b920115db7c92568a26be8796bbb4b7ba621cc1272"
   },
   "fonts/GeistMono-Variable.woff2": {
     "url": "/cache-assets/GeistMono-Variable.afaacc4c5fbb.woff2",

@@ -1,66 +1,67 @@
 {
   "tr": [
+    "/cache-assets/tr.82c45b52c32c.json",
     "/cache-assets/tr.0497a411191b.json",
-    "/cache-assets/tr.d5cdbda886af.json",
-    "/cache-assets/tr.0365c1467ac0.json"
+    "/cache-assets/tr.d5cdbda886af.json"
   ],
   "en": [
+    "/cache-assets/en.cc6a67f83c86.json",
     "/cache-assets/en.e75dd9fc141c.json",
-    "/cache-assets/en.62af6aa0d451.json",
-    "/cache-assets/en.0e5fd4ded19a.json"
+    "/cache-assets/en.62af6aa0d451.json"
   ],
   "fr": [
+    "/cache-assets/fr.2e8a10b1a737.json",
     "/cache-assets/fr.673edd1c4d8d.json",
-    "/cache-assets/fr.17fa60287136.json",
-    "/cache-assets/fr.f650f06476ef.json"
+    "/cache-assets/fr.17fa60287136.json"
   ],
   "de": [
+    "/cache-assets/de.6683b6ed7e50.json",
     "/cache-assets/de.c11a2cd282a0.json",
-    "/cache-assets/de.4053f9f259c8.json",
-    "/cache-assets/de.155c8e1d60e4.json"
+    "/cache-assets/de.4053f9f259c8.json"
   ],
   "ru": [
+    "/cache-assets/ru.6cff252507f7.json",
     "/cache-assets/ru.1bc53731e5b3.json",
-    "/cache-assets/ru.8bd04da388de.json",
-    "/cache-assets/ru.16f34434ed43.json"
+    "/cache-assets/ru.8bd04da388de.json"
   ],
   "vi": [
+    "/cache-assets/vi.8d8c0c36b8bf.json",
     "/cache-assets/vi.4005fab2bfcb.json",
-    "/cache-assets/vi.af5de9657e9b.json",
-    "/cache-assets/vi.fed47d094c2d.json"
+    "/cache-assets/vi.af5de9657e9b.json"
   ],
   "zh": [
+    "/cache-assets/zh.1ad8c9f035eb.json",
     "/cache-assets/zh.661f703c33fa.json",
-    "/cache-assets/zh.e35062be49de.json",
-    "/cache-assets/zh.e7826fea7568.json"
+    "/cache-assets/zh.e35062be49de.json"
   ],
   "ja": [
+    "/cache-assets/ja.b3f92bed9c68.json",
     "/cache-assets/ja.7555d743f5ae.json",
-    "/cache-assets/ja.7f10b2fd286f.json",
-    "/cache-assets/ja.3a785ec825d5.json"
+    "/cache-assets/ja.7f10b2fd286f.json"
   ],
   "es": [
+    "/cache-assets/es.e4574a445251.json",
     "/cache-assets/es.3999d9e30067.json",
-    "/cache-assets/es.5c1d5c76b3c9.json",
-    "/cache-assets/es.9d1b5bc8e57d.json"
+    "/cache-assets/es.5c1d5c76b3c9.json"
   ],
   "id": [
+    "/cache-assets/id.4c6ca8398bb8.json",
     "/cache-assets/id.dc38899ea78b.json",
     "/cache-assets/id.a63d4447d444.json"
   ],
   "hi": [
+    "/cache-assets/hi.faf1c3025995.json",
     "/cache-assets/hi.53974677cc36.json",
-    "/cache-assets/hi.589e70a60052.json",
-    "/cache-assets/hi.73d63f309f34.json"
+    "/cache-assets/hi.589e70a60052.json"
   ],
   "pt-BR": [
+    "/cache-assets/pt-BR.8b36ecc792e9.json",
     "/cache-assets/pt-BR.e4afa8980b92.json",
-    "/cache-assets/pt-BR.e711d1a02ddb.json",
-    "/cache-assets/pt-BR.8fe0b31ffd02.json"
+    "/cache-assets/pt-BR.e711d1a02ddb.json"
   ],
   "az": [
+    "/cache-assets/az.db737cbefa33.json",
     "/cache-assets/az.8c2d6ca0fe12.json",
-    "/cache-assets/az.3237476b4679.json",
-    "/cache-assets/az.4e4408d19f3b.json"
+    "/cache-assets/az.3237476b4679.json"
   ]
 }
