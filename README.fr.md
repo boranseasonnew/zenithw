@@ -21,7 +21,7 @@
 </p>
 
 <p align="center">
-  <a href="https://zenithw.space"><img src="assets/tour/readme-18.1/fr.gif" width="900" alt="ZenithW · Web, Windows, Linux, Android"></a>
+  <a href="https://zenithw.space/fr/updates#releaseArticle"><img src="assets/tour/readme-18.2/fr.gif" width="800" alt="ZenithW 18.2 · Les thèmes Re:Zero arrivent sur ZenithW"></a>
 </p>
 
 <p align="center">
@@ -35,6 +35,17 @@
 Collez un lien pris en charge, choisissez un format et téléchargez le fichier. Les formats disponibles dépendent de la source.
 
 [Si ZenithW vous est utile, pensez à lui donner une étoile sur GitHub. Cela aide davantage de personnes à découvrir le projet.](https://github.com/boranseasonnew/zenithw)
+
+## Nouveautés du Web 18.2
+
+Subaru, Rem et Echidna accompagnent vos téléchargements. Saisissez un lien sur la page d’accueil et le personnage en pixel art suit votre curseur.
+
+Dans Paramètres → Apparence → Thèmes spéciaux, choisissez un portrait. Sélectionnez une couleur classique pour revenir au thème précédent.
+
+- **Téléchargements et paramètres** — Le panneau accueille des animations en pixel art. Nous avons corrigé la sélection par lot. Sur mobile, parcourez les catégories et copiez le lien d’un onglet pour y revenir.
+- **Langues et applications** — Avec l’indonésien, le site propose 13 langues. Les guides TikTok et Instagram ont été actualisés. Retrouvez Obtainium et le dépôt ZenithW pour Android ainsi que la version 5.1.1 pour Windows et Linux dans Téléchargements.
+
+[▶ Voir la vidéo · 0:19](https://zenithw.space/fr/updates#releaseArticle) · [Voir les thèmes](https://zenithw.space/settings#appearance) · [Les thèmes Re:Zero arrivent sur ZenithW · 18.2](https://zenithw.space/fr/updates)
 
 ## Fonctionnalités
 
@@ -62,13 +73,7 @@ Copiez `.env.example` vers `.env`, puis définissez `SECRET_KEY` avec une valeur
 docker compose up -d --build
 ```
 
-Ouvrez `http://localhost:8080` dans votre navigateur :
-
-## Nouveautés du Web 18.2
-
-Subaru, Rem et Echidna accompagnent vos téléchargements. Saisissez un lien sur la page d’accueil et le personnage en pixel art suit votre curseur. Dans Paramètres → Apparence → Thèmes spéciaux, choisissez un portrait. Sélectionnez une couleur classique pour revenir au thème précédent.
-
-[Les thèmes Re:Zero arrivent sur ZenithW · 18.2](https://zenithw.space/fr/updates)
+Ouvrez `http://localhost:8080` dans votre navigateur .
 
 ## Projet
 

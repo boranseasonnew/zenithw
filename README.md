@@ -21,7 +21,7 @@
 </p>
 
 <p align="center">
-  <a href="https://zenithw.space"><img src="assets/tour/readme-18.1/en.gif" width="900" alt="ZenithW · Web, Windows, Linux, Android"></a>
+  <a href="https://zenithw.space/en/updates#releaseArticle"><img src="assets/tour/readme-18.2/en.gif" width="800" alt="ZenithW 18.2 · Re:Zero themes come to ZenithW"></a>
 </p>
 
 <p align="center">
@@ -35,6 +35,17 @@
 Paste a supported link, choose a format and download the file. Available formats depend on the source.
 
 [If ZenithW is useful to you, consider giving it a star on GitHub. It helps more people discover the project.](https://github.com/boranseasonnew/zenithw)
+
+## What’s new in web 18.2
+
+Subaru, Rem and Echidna have joined the download screen. Start typing a link on the home page and your pixel companion walks along with the cursor.
+
+Open Settings → Appearance → Special themes and pick a character cover. These three themes have their own section. Select a regular accent color to switch back.
+
+- **Downloads and settings** — We added animated pixel art to the download panel and fixed selection in batch downloads. On mobile, browse settings by category and copy a tab link to return directly to it.
+- **Language and app links** — Indonesian brings the site to 13 languages. We updated the TikTok and Instagram guides. Downloads now lists Obtainium and the ZenithW repository for Android, plus version 5.1.1 for Windows and Linux.
+
+[▶ Watch the edit · 0:19](https://zenithw.space/en/updates#releaseArticle) · [Explore themes](https://zenithw.space/settings#appearance) · [Re:Zero themes come to ZenithW · 18.2](https://zenithw.space/en/updates)
 
 ## Features
 
@@ -60,13 +71,7 @@ Copy `.env.example` to `.env`, then set `SECRET_KEY` to a strong random value.
 docker compose up -d --build
 ```
 
-Open `http://localhost:8080` in your browser:
-
-## What’s new in web 18.2
-
-Subaru, Rem and Echidna have joined the download screen. Start typing a link on the home page and your pixel companion walks along with the cursor. Open Settings → Appearance → Special themes and pick a character cover. These three themes have their own section. Select a regular accent color to switch back.
-
-[Re:Zero themes come to ZenithW · 18.2](https://zenithw.space/en/updates)
+Open `http://localhost:8080` in your browser.
 
 ## Project
 

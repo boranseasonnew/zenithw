@@ -21,7 +21,7 @@
 </p>
 
 <p align="center">
-  <a href="https://zenithw.space/hi/"><img src="assets/tour/readme-18.1/hi.gif" width="900" alt="ZenithW · Web, Windows, Linux, Android"></a>
+  <a href="https://zenithw.space/hi/updates#releaseArticle"><img src="assets/tour/readme-18.2/hi.gif" width="800" alt="ZenithW 18.2 · ZenithW पर Re:Zero थीम"></a>
 </p>
 
 <p align="center">
@@ -35,6 +35,17 @@
 समर्थित लिंक पेस्ट करें, फ़ॉर्मैट चुनें और फ़ाइल डाउनलोड करें। उपलब्ध फ़ॉर्मैट स्रोत पर निर्भर करते हैं।
 
 [अगर ZenithW आपके काम आता है, तो आप इसे GitHub पर स्टार दे सकते हैं। इससे और लोगों को इस प्रोजेक्ट के बारे में पता चलेगा।](https://github.com/boranseasonnew/zenithw)
+
+## वेब संस्करण 18.2 में नया क्या है?
+
+अब डाउनलोड स्क्रीन पर सुबारू, रेम और एकिडना मिलेंगे। होम पेज पर लिंक टाइप करते समय पिक्सेल किरदार कर्सर के साथ चलता है।
+
+सेटिंग्स → रूप → विशेष थीम में किसी किरदार का कवर चुनें। वापस जाने के लिए सामान्य रंग चुनें।
+
+- **डाउनलोड और सेटिंग्स** — डाउनलोड पैनल में पिक्सेल एनीमेशन जोड़े और बैच डाउनलोड में चयन की समस्या ठीक की। फ़ोन पर श्रेणी चुनकर सेटिंग्स के टैब का लिंक कॉपी कर सकते हैं।
+- **भाषाएँ और ऐप** — इंडोनेशियाई के साथ अब साइट 13 भाषाओं में उपलब्ध है। TikTok और Instagram गाइड अपडेट की हैं। डाउनलोड पेज पर Android के लिए Obtainium और ZenithW रिपॉज़िटरी और Windows व Linux के लिए 5.1.1 उपलब्ध हैं।
+
+[▶ वीडियो देखें · 0:19](https://zenithw.space/hi/updates#releaseArticle) · [थीम खोलें](https://zenithw.space/settings#appearance) · [ZenithW पर Re:Zero थीम · 18.2](https://zenithw.space/hi/updates)
 
 ## सुविधाएँ
 
@@ -61,12 +72,6 @@ docker compose up -d --build
 ```
 
 अपने ब्राउज़र में `http://localhost:8080` खोलें।
-
-## वेब संस्करण 18.2 में नया क्या है?
-
-अब डाउनलोड स्क्रीन पर सुबारू, रेम और एकिडना मिलेंगे। होम पेज पर लिंक टाइप करते समय पिक्सेल किरदार कर्सर के साथ चलता है। सेटिंग्स → रूप → विशेष थीम में किसी किरदार का कवर चुनें। वापस जाने के लिए सामान्य रंग चुनें।
-
-[ZenithW पर Re:Zero थीम · 18.2](https://zenithw.space/hi/updates)
 
 ## प्रोजेक्ट
 

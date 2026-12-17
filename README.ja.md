@@ -21,7 +21,7 @@
 </p>
 
 <p align="center">
-  <a href="https://zenithw.space"><img src="assets/tour/readme-18.1/ja.gif" width="900" alt="ZenithW · Web, Windows, Linux, Android"></a>
+  <a href="https://zenithw.space/ja/updates#releaseArticle"><img src="assets/tour/readme-18.2/ja.gif" width="800" alt="ZenithW 18.2 · ZenithW に Re:Zero テーマが登場"></a>
 </p>
 
 <p align="center">
@@ -35,6 +35,17 @@
 対応するリンクを貼り付け、形式を選んでダウンロードします。利用できる形式は配信元によって異なります。
 
 [ZenithW が役に立ったら、GitHub でスターを付けてみませんか。より多くの人にプロジェクトを知ってもらうきっかけになります。](https://github.com/boranseasonnew/zenithw)
+
+## Web 18.2 の更新内容
+
+ダウンロード画面にスバル、レム、エキドナが登場。ホームでリンクを入力すると、ドット絵のキャラクターがカーソルを追いかけます。
+
+設定 → 外観 → 特別テーマで好きな表紙を選んでください。通常の色を選べば元に戻せます。
+
+- **ダウンロードと設定** — ダウンロード画面にドットアニメを追加し、一括選択の不具合を修正。スマホでは設定をカテゴリ別に開き、タブのリンクをコピーできます。
+- **言語とアプリ** — インドネシア語を加え全13言語に対応。TikTok と Instagram のガイドを更新しました。ダウンロードページから Android 用の Obtainium と ZenithW リポジトリ、Windows・Linux 版 5.1.1 を確認できます。
+
+[▶ 動画を見る · 0:19](https://zenithw.space/ja/updates#releaseArticle) · [テーマを開く](https://zenithw.space/settings#appearance) · [ZenithW に Re:Zero テーマが登場 · 18.2](https://zenithw.space/ja/updates)
 
 ## 機能
 
@@ -63,12 +74,6 @@ docker compose up -d --build
 ```
 
 ブラウザで `http://localhost:8080` を開きます：
-
-## Web 18.2 の更新内容
-
-ダウンロード画面にスバル、レム、エキドナが登場。ホームでリンクを入力すると、ドット絵のキャラクターがカーソルを追いかけます。 設定 → 外観 → 特別テーマで好きな表紙を選んでください。通常の色を選べば元に戻せます。
-
-[ZenithW に Re:Zero テーマが登場 · 18.2](https://zenithw.space/ja/updates)
 
 ## プロジェクト
 

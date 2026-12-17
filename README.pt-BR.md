@@ -21,7 +21,7 @@
 </p>
 
 <p align="center">
-  <a href="https://zenithw.space/pt-BR/"><img src="assets/tour/readme-18.1/pt-BR.gif" width="900" alt="ZenithW · Web, Windows, Linux, Android"></a>
+  <a href="https://zenithw.space/pt-BR/updates#releaseArticle"><img src="assets/tour/readme-18.2/pt-BR.gif" width="800" alt="ZenithW 18.2 · Temas de Re:Zero no ZenithW"></a>
 </p>
 
 <p align="center">
@@ -35,6 +35,17 @@
 Cole um link compatível, escolha o formato e baixe o arquivo. Os formatos disponíveis dependem da fonte.
 
 [Se o ZenithW é útil para você, considere dar uma estrela ao projeto no GitHub. Isso ajuda mais pessoas a conhecer o ZenithW.](https://github.com/boranseasonnew/zenithw)
+
+## Novidades da versão web 18.2
+
+Subaru, Rem e Echidna chegaram à tela de downloads. Ao digitar um link na página inicial, o personagem em pixel art segue o cursor.
+
+Abra Configurações → Aparência → Temas especiais e escolha uma capa. Para voltar, selecione uma cor comum.
+
+- **Downloads e configurações** — Adicionamos animações em pixel art ao painel e corrigimos a seleção de downloads em lote. No celular, navegue por categoria e copie o link de cada aba.
+- **Idiomas e aplicativos** — Com o indonésio, são 13 idiomas. Atualizamos os guias do TikTok e Instagram. Em Downloads há o Obtainium e o repositório ZenithW para Android, além da versão 5.1.1 para Windows e Linux.
+
+[▶ Assistir ao vídeo · 0:19](https://zenithw.space/pt-BR/updates#releaseArticle) · [Ver temas](https://zenithw.space/settings#appearance) · [Temas de Re:Zero no ZenithW · 18.2](https://zenithw.space/pt-BR/updates)
 
 ## Recursos
 
@@ -61,12 +72,6 @@ docker compose up -d --build
 ```
 
 Abra `http://localhost:8080` no navegador.
-
-## Novidades da versão web 18.2
-
-Subaru, Rem e Echidna chegaram à tela de downloads. Ao digitar um link na página inicial, o personagem em pixel art segue o cursor. Abra Configurações → Aparência → Temas especiais e escolha uma capa. Para voltar, selecione uma cor comum.
-
-[Temas de Re:Zero no ZenithW · 18.2](https://zenithw.space/pt-BR/updates)
 
 ## Projeto
 

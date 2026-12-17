@@ -21,7 +21,7 @@
 </p>
 
 <p align="center">
-  <a href="https://zenithw.space"><img src="assets/tour/readme-18.1/zh.gif" width="900" alt="ZenithW · Web, Windows, Linux, Android"></a>
+  <a href="https://zenithw.space/zh/updates#releaseArticle"><img src="assets/tour/readme-18.2/zh.gif" width="800" alt="ZenithW 18.2 · Re:Zero 主题登陆 ZenithW"></a>
 </p>
 
 <p align="center">
@@ -35,6 +35,17 @@
 粘贴支持的链接，选择格式，然后下载文件。可用格式取决于来源。
 
 [如果 ZenithW 对你有帮助，欢迎在 GitHub 上给项目点个星，让更多人发现它。](https://github.com/boranseasonnew/zenithw)
+
+## 网页版 18.2 更新
+
+下载页迎来了昴、蕾姆和艾姬多娜。在首页输入链接时，像素角色会跟着光标走。
+
+打开设置 → 外观 → 特别主题，选择角色封面。选择普通配色即可切换回来。
+
+- **下载与设置** — 下载面板新增像素动画，修复了批量下载的选择问题。手机上可按类别浏览设置并复制选项卡链接。
+- **语言与应用** — 新增印尼语，现已支持13种语言。我们更新了 TikTok 和 Instagram 指南。下载页提供 Android 的 Obtainium 和 ZenithW 仓库，以及 Windows 和 Linux 版 5.1.1。
+
+[▶ 观看视频 · 0:19](https://zenithw.space/zh/updates#releaseArticle) · [打开主题](https://zenithw.space/settings#appearance) · [Re:Zero 主题登陆 ZenithW · 18.2](https://zenithw.space/zh/updates)
 
 ## 功能
 
@@ -63,12 +74,6 @@ docker compose up -d --build
 ```
 
 在浏览器中打开 `http://localhost:8080`：
-
-## 网页版 18.2 更新
-
-下载页迎来了昴、蕾姆和艾姬多娜。在首页输入链接时，像素角色会跟着光标走。 打开设置 → 外观 → 特别主题，选择角色封面。选择普通配色即可切换回来。
-
-[Re:Zero 主题登陆 ZenithW · 18.2](https://zenithw.space/zh/updates)
 
 ## 项目
 

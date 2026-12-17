@@ -21,7 +21,7 @@
 </p>
 
 <p align="center">
-  <a href="https://zenithw.space/es/"><img src="assets/tour/readme-18.1/es.gif" width="900" alt="ZenithW · Web, Windows, Linux, Android"></a>
+  <a href="https://zenithw.space/es/updates#releaseArticle"><img src="assets/tour/readme-18.2/es.gif" width="800" alt="ZenithW 18.2 · Los temas de Re:Zero llegan a ZenithW"></a>
 </p>
 
 <p align="center">
@@ -35,6 +35,17 @@
 Pega un enlace compatible, elige el formato y descarga el archivo. Los formatos disponibles dependen de la fuente.
 
 [Si ZenithW te resulta útil, puedes darle una estrella en GitHub. Así ayudas a que más personas descubran el proyecto.](https://github.com/boranseasonnew/zenithw)
+
+## Novedades de la versión web 18.2
+
+Subaru, Rem y Echidna te acompañan en las descargas. Al escribir un enlace en el inicio, tu personaje pixelado sigue al cursor.
+
+En Ajustes → Apariencia → Temas especiales, elige una portada. Para volver, selecciona un color normal.
+
+- **Descargas y ajustes** — El panel incluye animaciones pixeladas. Corregimos la selección de descargas por lotes. En el móvil puedes explorar categorías y copiar el enlace de cada pestaña.
+- **Idiomas y aplicaciones** — Con el indonesio ya son 13 idiomas. Actualizamos las guías de TikTok e Instagram. En Descargas encontrarás Obtainium y el repositorio ZenithW para Android, además de la versión 5.1.1 para Windows y Linux.
+
+[▶ Ver el vídeo · 0:19](https://zenithw.space/es/updates#releaseArticle) · [Ver temas](https://zenithw.space/settings#appearance) · [Los temas de Re:Zero llegan a ZenithW · 18.2](https://zenithw.space/es/updates)
 
 ## Funciones
 
@@ -61,12 +72,6 @@ docker compose up -d --build
 ```
 
 Abre `http://localhost:8080` en el navegador.
-
-## Novedades de la versión web 18.2
-
-Subaru, Rem y Echidna te acompañan en las descargas. Al escribir un enlace en el inicio, tu personaje pixelado sigue al cursor. En Ajustes → Apariencia → Temas especiales, elige una portada. Para volver, selecciona un color normal.
-
-[Los temas de Re:Zero llegan a ZenithW · 18.2](https://zenithw.space/es/updates)
 
 ## Proyecto
 

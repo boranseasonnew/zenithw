@@ -21,7 +21,7 @@
 </p>
 
 <p align="center">
-  <a href="https://zenithw.space/az/"><img src="assets/tour/readme-18.1/az.gif" width="900" alt="ZenithW · Web, Windows, Linux, Android"></a>
+  <a href="https://zenithw.space/az/updates#releaseArticle"><img src="assets/tour/readme-18.2/az.gif" width="800" alt="ZenithW 18.2 · ZenithW-də Re:Zero mövzuları"></a>
 </p>
 
 <p align="center">
@@ -35,6 +35,17 @@
 Dəstəklənən keçidi yapışdır, formatı seç və faylı yüklə. Mövcud formatlar mənbədən asılıdır.
 
 [ZenithW işinə yarayırsa, GitHub-da layihəyə ulduz verə bilərsən. Bu, daha çox insanın layihəni kəşf etməsinə kömək edir.](https://github.com/boranseasonnew/zenithw)
+
+## Veb versiyası 18.2-də nə yenidir?
+
+Subaru, Rem və Echidna endirmə ekranındadır. Ana səhifədə keçid yazanda piksel personajı kursoru izləyir.
+
+Ayarlar → Görünüş → Xüsusi mövzular bölməsində personajın şəklini seç. Geri qayıtmaq üçün adi rəng seç.
+
+- **Endirmələr və ayarlar** — Endirmə panelinə piksel animasiyası əlavə etdik və toplu seçim xətasını düzəltdik. Telefonda ayarları kateqoriya üzrə açıb bölmənin keçidini kopyalaya bilərsən.
+- **Dillər və tətbiqlər** — İndoneziya dili ilə sayt 13 dilə çatdı. TikTok və Instagram təlimatlarını yenilədik. Endirmələrdə Android üçün Obtainium və ZenithW deposu, Windows və Linux üçün 5.1.1 var.
+
+[▶ Videoya bax · 0:19](https://zenithw.space/az/updates#releaseArticle) · [Mövzuları aç](https://zenithw.space/settings#appearance) · [ZenithW-də Re:Zero mövzuları · 18.2](https://zenithw.space/az/updates)
 
 ## İmkanlar
 
@@ -61,12 +72,6 @@ docker compose up -d --build
 ```
 
 Brauzerində `http://localhost:8080` ünvanını aç.
-
-## Veb versiyası 18.2-də nə yenidir?
-
-Subaru, Rem və Echidna endirmə ekranındadır. Ana səhifədə keçid yazanda piksel personajı kursoru izləyir. Ayarlar → Görünüş → Xüsusi mövzular bölməsində personajın şəklini seç. Geri qayıtmaq üçün adi rəng seç.
-
-[ZenithW-də Re:Zero mövzuları · 18.2](https://zenithw.space/az/updates)
 
 ## Layihə
 

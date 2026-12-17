@@ -21,7 +21,7 @@
 </p>
 
 <p align="center">
-  <a href="https://zenithw.space"><img src="assets/tour/readme-18.1/de.gif" width="900" alt="ZenithW · Web, Windows, Linux, Android"></a>
+  <a href="https://zenithw.space/de/updates#releaseArticle"><img src="assets/tour/readme-18.2/de.gif" width="800" alt="ZenithW 18.2 · Re:Zero-Designs für ZenithW"></a>
 </p>
 
 <p align="center">
@@ -35,6 +35,17 @@
 Unterstützten Link einfügen, Format wählen und Datei herunterladen. Verfügbare Formate hängen von der Quelle ab.
 
 [Wenn dir ZenithW hilft, kannst du dem Projekt auf GitHub einen Stern geben. So entdecken es mehr Menschen.](https://github.com/boranseasonnew/zenithw)
+
+## Neu in Web 18.2
+
+Subaru, Rem und Echidna begleiten dich beim Herunterladen. Wenn du auf der Startseite einen Link eintippst, folgt die Pixelfigur dem Cursor.
+
+Öffne Einstellungen → Darstellung → Spezielle Designs und wähle ein Charakterbild. Mit einer normalen Akzentfarbe wechselst du zurück.
+
+- **Downloads und Einstellungen** — Das Downloadfenster zeigt animierte Pixelgrafiken. Die Stapelauswahl wurde korrigiert. Auf dem Handy kannst du Einstellungen nach Kategorien durchsuchen und Tabs direkt verlinken.
+- **Sprache und Apps** — Mit Indonesisch gibt es 13 Sprachen. Die TikTok- und Instagram-Anleitungen wurden aktualisiert. Unter Downloads findest du Obtainium und das ZenithW-Repository für Android sowie Version 5.1.1 für Windows und Linux.
+
+[▶ Video ansehen · 0:19](https://zenithw.space/de/updates#releaseArticle) · [Designs öffnen](https://zenithw.space/settings#appearance) · [Re:Zero-Designs für ZenithW · 18.2](https://zenithw.space/de/updates)
 
 ## Funktionen
 
@@ -62,13 +73,7 @@ cp .env.example .env
 docker compose up -d --build
 ```
 
-Öffne `http://localhost:8080` im Browser:
-
-## Neu in Web 18.2
-
-Subaru, Rem und Echidna begleiten dich beim Herunterladen. Wenn du auf der Startseite einen Link eintippst, folgt die Pixelfigur dem Cursor. Öffne Einstellungen → Darstellung → Spezielle Designs und wähle ein Charakterbild. Mit einer normalen Akzentfarbe wechselst du zurück.
-
-[Re:Zero-Designs für ZenithW · 18.2](https://zenithw.space/de/updates)
+Öffne `http://localhost:8080` im Browser.
 
 ## Projekt
 

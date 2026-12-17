@@ -21,7 +21,7 @@
 </p>
 
 <p align="center">
-  <a href="https://zenithw.space/id/"><img src="assets/tour/readme-18.1/en.gif" width="900" alt="ZenithW · Web, Windows, Linux, Android"></a>
+  <a href="https://zenithw.space/id/updates#releaseArticle"><img src="assets/tour/readme-18.2/id.gif" width="800" alt="ZenithW 18.2 · Tema Re:Zero hadir di ZenithW"></a>
 </p>
 
 <p align="center">
@@ -35,6 +35,17 @@
 Tempel tautan dari sumber yang didukung, pilih format, lalu unduh berkas. Format yang tersedia bergantung pada sumbernya.
 
 [Jika ZenithW bermanfaat bagi Anda, beri bintang di GitHub agar lebih banyak orang dapat menemukannya.](https://github.com/boranseasonnew/zenithw)
+
+## Yang baru di ZenithW Web 18.2
+
+Subaru, Rem, dan Echidna menemani unduhanmu. Saat kamu mengetik tautan di beranda, karakter piksel mengikuti kursor.
+
+Buka Pengaturan → Tampilan → Tema spesial dan pilih sampul karakter. Pilih warna biasa untuk kembali.
+
+- **Unduhan dan pengaturan** — Panel unduhan kini memiliki animasi piksel. Kami memperbaiki pilihan unduhan massal. Di ponsel, jelajahi kategori dan salin tautan tab pengaturan.
+- **Bahasa dan aplikasi** — Bahasa Indonesia menjadikan total 13 bahasa. Panduan TikTok dan Instagram diperbarui. Halaman unduhan menyediakan Obtainium dan repositori ZenithW untuk Android serta versi 5.1.1 untuk Windows dan Linux.
+
+[▶ Tonton video · 0:19](https://zenithw.space/id/updates#releaseArticle) · [Buka tema](https://zenithw.space/settings#appearance) · [Tema Re:Zero hadir di ZenithW · 18.2](https://zenithw.space/id/updates)
 
 ## Fitur
 
@@ -61,12 +72,6 @@ docker compose up -d --build
 ```
 
 Buka `http://localhost:8080` di peramban.
-
-## Yang baru di ZenithW Web 18.2
-
-Subaru, Rem, dan Echidna menemani unduhanmu. Saat kamu mengetik tautan di beranda, karakter piksel mengikuti kursor. Buka Pengaturan → Tampilan → Tema spesial dan pilih sampul karakter. Pilih warna biasa untuk kembali.
-
-[Tema Re:Zero hadir di ZenithW · 18.2](https://zenithw.space/id/updates)
 
 ## Proyek
 

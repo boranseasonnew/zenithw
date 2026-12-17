@@ -21,7 +21,7 @@
 </p>
 
 <p align="center">
-  <a href="https://zenithw.space"><img src="assets/tour/readme-18.1/vi.gif" width="900" alt="ZenithW · Web, Windows, Linux, Android"></a>
+  <a href="https://zenithw.space/vi/updates#releaseArticle"><img src="assets/tour/readme-18.2/vi.gif" width="800" alt="ZenithW 18.2 · Chủ đề Re:Zero đến với ZenithW"></a>
 </p>
 
 <p align="center">
@@ -35,6 +35,17 @@
 Dán liên kết được hỗ trợ, chọn định dạng rồi tải tệp. Các định dạng có sẵn phụ thuộc vào nguồn.
 
 [Nếu ZenithW hữu ích với bạn, hãy cân nhắc tặng dự án một sao trên GitHub. Điều này giúp nhiều người biết đến dự án hơn.](https://github.com/boranseasonnew/zenithw)
+
+## Có gì mới trong web 18.2
+
+Subaru, Rem và Echidna xuất hiện trên màn hình tải xuống. Khi bạn nhập liên kết ở trang chủ, nhân vật pixel sẽ đi theo con trỏ.
+
+Mở Cài đặt → Giao diện → Chủ đề đặc biệt và chọn ảnh bìa. Chọn màu thông thường để quay lại.
+
+- **Tải xuống và cài đặt** — Bảng tải xuống có hoạt ảnh pixel và đã sửa lỗi chọn khi tải hàng loạt. Trên điện thoại, bạn có thể xem theo danh mục và sao chép liên kết thẻ.
+- **Ngôn ngữ và ứng dụng** — Với tiếng Indonesia, trang web có 13 ngôn ngữ. Hướng dẫn TikTok và Instagram đã được cập nhật. Trang tải xuống có Obtainium và kho ZenithW cho Android cùng bản 5.1.1 cho Windows và Linux.
+
+[▶ Xem video · 0:19](https://zenithw.space/vi/updates#releaseArticle) · [Mở chủ đề](https://zenithw.space/settings#appearance) · [Chủ đề Re:Zero đến với ZenithW · 18.2](https://zenithw.space/vi/updates)
 
 ## Tính năng
 
@@ -62,13 +73,7 @@ Sao chép `.env.example` thành `.env`, sau đó đặt `SECRET_KEY` thành mộ
 docker compose up -d --build
 ```
 
-Mở `http://localhost:8080` trong trình duyệt:
-
-## Có gì mới trong web 18.2
-
-Subaru, Rem và Echidna xuất hiện trên màn hình tải xuống. Khi bạn nhập liên kết ở trang chủ, nhân vật pixel sẽ đi theo con trỏ. Mở Cài đặt → Giao diện → Chủ đề đặc biệt và chọn ảnh bìa. Chọn màu thông thường để quay lại.
-
-[Chủ đề Re:Zero đến với ZenithW · 18.2](https://zenithw.space/vi/updates)
+Mở `http://localhost:8080` trong trình duyệt.
 
 ## Dự án
 

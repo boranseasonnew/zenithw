@@ -21,7 +21,7 @@
 </p>
 
 <p align="center">
-  <a href="https://zenithw.space"><img src="assets/tour/readme-18.1/tr.gif" width="900" alt="ZenithW · Web, Windows, Linux, Android"></a>
+  <a href="https://zenithw.space/updates#releaseArticle"><img src="assets/tour/readme-18.2/tr.gif" width="800" alt="ZenithW 18.2 · Re:Zero temaları ZenithW’de"></a>
 </p>
 
 <p align="center">
@@ -35,6 +35,17 @@
 Desteklenen bağlantıyı yapıştır, formatı seç ve dosyayı indir. Kullanılabilir formatlar kaynağa bağlıdır.
 
 [ZenithW işine yarıyorsa GitHub’da bir yıldız vermeyi düşünebilirsin. Böylece daha fazla kişi projeyi keşfedebilir.](https://github.com/boranseasonnew/zenithw)
+
+## Web 18.2 ile neler değişti?
+
+Subaru, Rem ve Echidna artık indirme ekranında. Ana sayfada bir bağlantı yazmaya başladığında seçtiğin karakter, metin imlecini piksel adımlarla takip ediyor.
+
+Ayarlar → Görünüm → Özel temalar bölümünü aç ve bir karakterin kapağını seç. Üç tema burada ayrı duruyor. Eski görünümüne dönmek için normal renklerden birini seçmen yeterli.
+
+- **İndirme ve ayarlar** — İndirme penceresine hareketli piksel çizimleri ekledik ve toplu indirmede seçim sorununu düzelttik. Telefonda ayarları kategoriye göre gezebilir, bir sekmenin bağlantısını kopyalayıp doğrudan o bölüme dönebilirsin.
+- **Yeni dil ve uygulama bağlantıları** — Endonezce ile birlikte site 13 dilde kullanılabiliyor. TikTok ve Instagram rehberlerini yeniledik. İndirmeler sayfasında Android için Obtainium ve ZenithW deposunu, Windows ve Linux için de 5.1.1 sürümünü bulabilirsin.
+
+[▶ Videoyu izle · 0:19](https://zenithw.space/updates#releaseArticle) · [Temaları aç](https://zenithw.space/settings#appearance) · [Re:Zero temaları ZenithW’de · 18.2](https://zenithw.space/updates)
 
 ## Özellikler
 
@@ -62,13 +73,7 @@ cp .env.example .env
 docker compose up -d --build
 ```
 
-Tarayıcında `http://localhost:8080` adresini aç:
-
-## Web 18.2 ile neler değişti?
-
-Subaru, Rem ve Echidna artık indirme ekranında. Ana sayfada bir bağlantı yazmaya başladığında seçtiğin karakter, metin imlecini piksel adımlarla takip ediyor. Ayarlar → Görünüm → Özel temalar bölümünü aç ve bir karakterin kapağını seç. Üç tema burada ayrı duruyor. Eski görünümüne dönmek için normal renklerden birini seçmen yeterli.
-
-[Re:Zero temaları ZenithW’de · 18.2](https://zenithw.space/updates)
+Tarayıcında `http://localhost:8080` adresini aç.
 
 ## Proje
 
