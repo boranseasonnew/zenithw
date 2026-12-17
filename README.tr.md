@@ -10,12 +10,12 @@
 
 <p align="center">
   <a href="https://zenithw.space"><img src="assets/web-v18.1.svg" width="116" height="24" alt="ZenithW Web v18.1"></a>
-  <a href="https://zenithw.space/downloads#windows"><img src="assets/windows-v5.1.0.svg" width="142" height="24" alt="ZenithW Windows v5.1.0"></a>
-  <a href="https://zenithw.space/downloads#linux"><img src="assets/linux-v5.1.0.svg" width="120" height="24" alt="ZenithW Linux v5.1.0"></a>
+  <a href="https://zenithw.space/downloads#windows"><img src="assets/windows-v5.1.1.svg" width="142" height="24" alt="ZenithW Windows v5.1.1"></a>
+  <a href="https://zenithw.space/downloads#linux"><img src="assets/linux-v5.1.1.svg" width="120" height="24" alt="ZenithW Linux v5.1.1"></a>
 </p>
 
 <p align="center">
-  <a href="https://zenithw.space/downloads#android"><img src="https://img.shields.io/badge/Android-v3.1.2-eac994" height="24" alt="Android v3.1.2"></a>
+  <a href="https://zenithw.space/downloads#android"><img src="https://img.shields.io/badge/Android-v3.1.3-eac994" height="24" alt="Android v3.1.3"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0--only-eac994" alt="AGPL-3.0-only"></a>
   <a href="https://github.com/boranseasonnew/zenithw/releases"><img src="https://img.shields.io/github/v/release/boranseasonnew/zenithw?label=Releases&amp;color=eac994" alt="Releases"></a>
 </p>
@@ -25,12 +25,12 @@
 </p>
 
 <p align="center">
-  <a href="https://zenithw.space">ZenithW Web</a> · <a href="https://zenithw.space/downloads">Windows / Linux / Android</a> · <a href="https://zenithw.space/downloads#windows">WinGet</a> · <a href="https://zenithw.space/downloads#linux">Cloudsmith</a>
+  <a href="https://zenithw.space">ZenithW Web</a> · <a href="https://zenithw.space/downloads">Windows / Linux / Android</a> · <a href="https://zenithw.space/downloads#windows">WinGet</a> · <a href="https://zenithw.space/downloads#linux">Arch Linux</a>
 </p>
 
 <p align="center"><strong><a href="why_zenithw.md">✦ ZenithW neden var? Hikâyemizi oku</a></strong></p>
 
-[English](README.md) · [Türkçe](README.tr.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Русский](README.ru.md) · [Tiếng Việt](README.vi.md) · [简体中文](README.zh.md) · [日本語](README.ja.md) · [Azərbaycanca](README.az.md) · [Español](README.es.md) · [हिन्दी](README.hi.md) · [Português (Brasil)](README.pt-BR.md)
+[English](README.md) · [Türkçe](README.tr.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Русский](README.ru.md) · [Tiếng Việt](README.vi.md) · [简体中文](README.zh.md) · [日本語](README.ja.md) · [Azərbaycanca](README.az.md) · [Español](README.es.md) · [हिन्दी](README.hi.md) · [Português (Brasil)](README.pt-BR.md) · [Bahasa Indonesia](README.id.md)
 
 Desteklenen bağlantıyı yapıştır, formatı seç ve dosyayı indir. Kullanılabilir formatlar kaynağa bağlıdır.
 
@@ -69,20 +69,6 @@ Tarayıcında `http://localhost:8080` adresini aç:
 Bilgisayarda menü üstte, telefonda altta. Geçmiş ve ayarlar tek dokunuş uzağınızda. Telefonda destek ve güncellemeleri Diğer menüsünde bulabilirsiniz. Araçlar menüsünden yapay zekâyla vokal ayırabilir, görsel, video ve ses dosyalarını dönüştürebilirsiniz. Remux’ta dosya ve çıktı ayarları geniş ekranlarda yan yana.
 
 [ZenithW’nin yeni görünümü · 18.1](https://zenithw.space/updates)
-
-## Web 18.0 ile neler değişti?
-
-ZenithW Web 18.0 ile dosyalarını sıraya alabilir, videolar için bir hedef boyut belirleyebilir ve işlemden önce medya bilgilerini görebilirsin.
-
-Dönüştür ekranındaki toplu işlem bölümünde WebM, MP4 veya WAV seç. Dosyalar sırayla cihazında işlenir. Video hedefi aşılırsa daha düşük bit hızıyla bir kez daha denenir. Başarılı çıktıları ayrı ayrı indirebilirsin.
-
-- **[Android 3.1.2](https://zenithw.space/downloads#android)** Dosya türü, biçim ve kalite indirme ekranında bir arada. Hazır önizlemeler yeniden kullanılıyor. Kaydetme başarısız olursa yerel dosya korunuyor. Remux ve Dönüştür ayrı panellere taşındı. Görselleri telefonda boyutlandırıp PNG, JPEG veya WebP olarak kaydedebilirsin.
-- **[Windows 5.1.0](https://zenithw.space/downloads#windows)** İndirme penceresinde önizleme ve kaliteyi birlikte görüyorsun. İndirmeler ve geçmiş yenilendi. Mist, Aurora, Ocean, Sakura ve Sunset ile birlikte çizimli Pumpkin, Christmas, Witcher, Cat ve Dog temaları geldi. Remux, Dönüştür ve Image Separator ile 3000 × 3000 kapak hazırlama gibi işler artık uygulamada. x64 ve ARM64 için MSI paketleri hazır.
-- **[Linux 5.1.0](https://zenithw.space/downloads#linux)** İlk Linux sürümünü yayınladık. x86_64 için Ubuntu ve Debian’da DEB, Fedora’da RPM paketini seç. İndirmeler sayfasında dağıtım bilgilerini ve her platformun kurulum dosyalarını bulabilirsin.
-
-[Toplu dönüşüm ve video sıkıştırma · 18.0](https://zenithw.space/updates)
-
-Windows ve Linux aynı masaüstü sürümünü kullanıyor (5.1.0). Web ve Android sürümleri ayrı numaralandırılıyor.
 
 ## Proje
 

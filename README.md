@@ -10,12 +10,12 @@
 
 <p align="center">
   <a href="https://zenithw.space"><img src="assets/web-v18.1.svg" width="116" height="24" alt="ZenithW Web v18.1"></a>
-  <a href="https://zenithw.space/en/downloads#windows"><img src="assets/windows-v5.1.0.svg" width="142" height="24" alt="ZenithW Windows v5.1.0"></a>
-  <a href="https://zenithw.space/en/downloads#linux"><img src="assets/linux-v5.1.0.svg" width="120" height="24" alt="ZenithW Linux v5.1.0"></a>
+  <a href="https://zenithw.space/en/downloads#windows"><img src="assets/windows-v5.1.1.svg" width="142" height="24" alt="ZenithW Windows v5.1.1"></a>
+  <a href="https://zenithw.space/en/downloads#linux"><img src="assets/linux-v5.1.1.svg" width="120" height="24" alt="ZenithW Linux v5.1.1"></a>
 </p>
 
 <p align="center">
-  <a href="https://zenithw.space/en/downloads#android"><img src="https://img.shields.io/badge/Android-v3.1.2-eac994" height="24" alt="Android v3.1.2"></a>
+  <a href="https://zenithw.space/en/downloads#android"><img src="https://img.shields.io/badge/Android-v3.1.3-eac994" height="24" alt="Android v3.1.3"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0--only-eac994" alt="AGPL-3.0-only"></a>
   <a href="https://github.com/boranseasonnew/zenithw/releases"><img src="https://img.shields.io/github/v/release/boranseasonnew/zenithw?label=Releases&amp;color=eac994" alt="Releases"></a>
 </p>
@@ -25,12 +25,12 @@
 </p>
 
 <p align="center">
-  <a href="https://zenithw.space">ZenithW Web</a> · <a href="https://zenithw.space/en/downloads">Windows / Linux / Android</a> · <a href="https://zenithw.space/en/downloads#windows">WinGet</a> · <a href="https://zenithw.space/en/downloads#linux">Cloudsmith</a>
+  <a href="https://zenithw.space">ZenithW Web</a> · <a href="https://zenithw.space/en/downloads">Windows / Linux / Android</a> · <a href="https://zenithw.space/en/downloads#windows">WinGet</a> · <a href="https://zenithw.space/en/downloads#linux">Arch Linux</a>
 </p>
 
 <p align="center"><strong><a href="why_zenithw.md">✦ Why ZenithW? Read our story</a></strong></p>
 
-[English](README.md) · [Türkçe](README.tr.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Русский](README.ru.md) · [Tiếng Việt](README.vi.md) · [简体中文](README.zh.md) · [日本語](README.ja.md) · [Azərbaycanca](README.az.md) · [Español](README.es.md) · [हिन्दी](README.hi.md) · [Português (Brasil)](README.pt-BR.md)
+[English](README.md) · [Türkçe](README.tr.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Русский](README.ru.md) · [Tiếng Việt](README.vi.md) · [简体中文](README.zh.md) · [日本語](README.ja.md) · [Azərbaycanca](README.az.md) · [Español](README.es.md) · [हिन्दी](README.hi.md) · [Português (Brasil)](README.pt-BR.md) · [Bahasa Indonesia](README.id.md)
 
 Paste a supported link, choose a format and download the file. Available formats depend on the source.
 
@@ -67,20 +67,6 @@ Open `http://localhost:8080` in your browser:
 The menu is at the top on desktop and at the bottom on phones. History and settings are one tap away. On phones, open More for support and updates. Open Tools to separate vocals with AI or convert images, video and audio. Remux puts the file and output settings side by side on wide screens.
 
 [A new look for ZenithW · 18.1](https://zenithw.space/en/updates)
-
-## What’s new in web 18.0
-
-ZenithW Web 18.0 lets you queue files, set a target size for videos and inspect media before processing.
-
-Choose WebM, MP4 or WAV in the batch section of Convert. Files run one at a time on your device. If a video exceeds its target size, ZenithW retries once at a lower bitrate. Download each successful result separately.
-
-- **[Android 3.1.2](https://zenithw.space/en/downloads#android)** The download sheet groups media type, format and quality. Downloads reuse previews and keep the local file if saving fails. Remux and Convert have separate panels. Resize images on your phone and save them as PNG, JPEG or WebP.
-- **[Windows 5.1.0](https://zenithw.space/en/downloads#windows)** Preview media and choose quality in one dialog. Downloads and History have new layouts. Ten themes include Mist, Aurora, Ocean, Sakura, Sunset and the illustrated Pumpkin, Christmas, Witcher, Cat and Dog. Remux, Convert and Image Separator are built in, including custom sizes such as 3000 × 3000. MSI installers support x64 and ARM64.
-- **[Linux 5.1.0](https://zenithw.space/en/downloads#linux)** Our first Linux release is here. For x86_64, choose DEB on Ubuntu or Debian and RPM on Fedora. The downloads page lists supported distributions and installers for each platform.
-
-[Batch conversion and video compression · 18.0](https://zenithw.space/en/updates)
-
-Windows and Linux share desktop version 5.1.0. The web and Android apps have separate release numbers.
 
 ## Project
 

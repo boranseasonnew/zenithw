@@ -8,7 +8,7 @@ const frontend = join(root,'frontend');
 const config = JSON.parse(readFileSync(join(root,'shared/site-config.json'),'utf8'));
 const escape = value => String(value).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const write = (file, text) => { const path=join(frontend,file); if(existsSync(path)&&readFileSync(path,'utf8')===text)return; mkdirSync(dirname(path),{recursive:true});writeFileSync(path,text); };
-for(const value of [config.telegram,config.windows.release,config.windows.installer.url,config.windows.installerArm64.url,config.android.release,...config.android.apks.map(apk=>apk.url),config.linux.deb,config.linux.cloudsmith,config.linux.archRecipe].filter(Boolean)) {
+for(const value of [config.telegram,config.windows.release,config.windows.installer.url,config.windows.installerArm64.url,config.android.release,...config.android.apks.map(apk=>apk.url),config.linux.deb,config.linux.rpm,config.linux.arch,config.linux.checksums].filter(Boolean)) {
  const url=new URL(value);if(url.protocol!=='https:')throw new Error('Downloads require HTTPS URLs');
 }
 for(const platform of ['windows','android'])for(const store of Object.values(config[platform].stores)) {
@@ -72,33 +72,19 @@ const otherApks=`<details class="file-picker"><summary>${icon('device')}<span ${
 
 const uptodown=`<details class="channel-details uptodown-rejected"><summary>${rowHeading('Uptodown','uptodown-icon.svg',config.android.stores.uptodown.status)}</summary><div class="channel-content">${text('p','Uptodown declined to list ZenithW, citing concerns that the app may be used to download copyrighted or other third-party-protected content.')}${text('p','That description does not reflect what ZenithW is. ZenithW is an open-source media workspace, not a piracy service. Downloading is one part of the project, alongside media conversion, remuxing, audio separation, GIF creation and other media tools. ZenithW does not distribute copyrighted media.')}${text('p','We disagree with this characterization, but we respect Uptodown’s decision and will not appeal it. The Android release remains available directly from GitHub.')}${external(config.android.release,'Download Android from GitHub Releases')}</div></details>`;
 const android=`<section class="platform" id="android" aria-labelledby="android-title">${heading('Android','android','android.svg')}<div class="primary-download"><a class="download-primary" href="${escape(config.android.apks[0].url)}">${icon('download')}<span ${label('Download for Android')}>${t('Download for Android')}</span></a><p>APK · ${escape(config.android.apks[0].abi)} · ${size(config.android.apks[0].bytes)}</p>${otherApks}</div><div class="channel-group">${text('p','Alternative download sources','class="channel-label"')}${storeRow('F-Droid',config.android.stores.fdroid,'f-droid-icon.svg')}${uptodown}${github(config.android)}</div>${features('android')}</section>`;
-const archCommand = "git clone --depth 1 --filter=blob:none --sparse https://github.com/boranseasonnew/zenithw.git\ncd zenithw\ngit sparse-checkout set desktop/packaging/arch\ncd desktop/packaging/arch\nmakepkg -si";
-const cloudsmithAptCommand = "curl -fsSL https://dl.cloudsmith.io/public/zenithw/linux/cfg/setup/bash.deb.sh | sudo bash\nsudo apt update\nsudo apt install zenith";
-const cloudsmithDnfCommand = "sudo dnf install -y https://mirrors.rpmfusion.org/free/fedora/rpmfusion-free-release-43.noarch.rpm\ncurl -fsSL https://dl.cloudsmith.io/public/zenithw/linux/cfg/setup/bash.rpm.sh | sudo bash\nsudo dnf install zenith";
+const archCommand = "sudo pacman -U ./" + new URL(config.linux.arch).pathname.split("/").pop();
 const linuxDistributionLinks = `
   <div class="linux-channels">
-    ${external(config.linux.cloudsmith,'Cloudsmith packages','download-secondary')}
-    ${text('p','Cloudsmith targets')}
-    <details class="channel-details">
-      <summary>${text('span','Install from Cloudsmith')}${icon('chevron')}</summary>
-      <div class="channel-content">
-        ${text('p','Run the commands for your distribution')}
-        <h3>Debian 13 · APT</h3>
-        <pre class="install-command"><code>${escape(cloudsmithAptCommand)}</code></pre>
-        <h3>Fedora 43 · DNF</h3>
-        <pre class="install-command"><code>${escape(cloudsmithDnfCommand)}</code></pre>
-      </div>
-    </details>
     <details class="channel-details">
       <summary>${text('span','Install on Arch Linux')}${icon('chevron')}</summary>
       <div class="channel-content">
-        ${text('p','Arch recipe instructions')}
+        ${text('p','Arch package instructions')}
         <pre class="install-command"><code>${escape(archCommand)}</code></pre>
-        ${external(config.linux.archRecipe,'View Arch recipe on GitHub')}
+        <a class="download-action" href="${escape(config.linux.checksums)}">SHA256SUMS.txt</a>
       </div>
     </details>
   </div>`;
-const linux=`<section class="platform linux-platform" id="linux" aria-labelledby="linux-title">${heading('Linux','linux','linux.svg')}<div class="primary-download"><a class="download-primary" href="${escape(config.linux.deb)}">${icon('download')}<span>Debian 13 / Ubuntu 24.04 · DEB</span></a><a class="download-secondary" href="https://github.com/boranseasonnew/zenithw/releases/download/v${config.linux.version}/Zenith-${config.linux.version}-Linux-x64.rpm">${icon('download')}<span>Fedora 43 · RPM</span></a></div>${linuxDistributionLinks}<details class="download-details"><summary>${icon('settings')}<span ${label('Features and requirements')}>${t('Features and requirements')}</span><span class="details-plus" aria-hidden="true">+</span></summary><div class="details-content"><div class="linux-intro"><p ${label('Linux distros introduction')}>${t('Linux distros introduction')}</p></div><div class="linux-distros" aria-label="${t('Supported distributions')}"><span>Debian 13</span><span>Ubuntu 24.04</span><span>Fedora 43</span></div><div class="linux-note">${icon('settings')}${text('p','Linux runtime requirements')}</div>${text('p','Linux 510 compatibility')}${external('https://rpmfusion.org/Configuration','Enable RPM Fusion Free')}${featureList('windows')}</div></details></section>`;
+const linux=`<section class="platform linux-platform" id="linux" aria-labelledby="linux-title">${heading('Linux','linux','linux.svg')}<div class="primary-download"><a class="download-primary" href="${escape(config.linux.deb)}">${icon('download')}<span>Debian 13 / Ubuntu 24.04 · DEB</span></a><a class="download-secondary" href="${escape(config.linux.rpm)}">${icon('download')}<span>Fedora 43 · RPM</span></a><a class="download-secondary" href="${escape(config.linux.arch)}">${icon('download')}<span>Arch Linux · .pkg.tar.zst</span></a></div>${linuxDistributionLinks}<details class="download-details"><summary>${icon('settings')}<span ${label('Features and requirements')}>${t('Features and requirements')}</span><span class="details-plus" aria-hidden="true">+</span></summary><div class="details-content"><div class="linux-intro"><p ${label('Linux distros introduction')}>${t('Linux distros introduction')}</p></div><div class="linux-distros" aria-label="${t('Supported distributions')}"><span>Debian 13</span><span>Ubuntu 24.04</span><span>Fedora 43</span><span>Arch Linux</span></div><div class="linux-note">${icon('settings')}${text('p','Linux runtime requirements')}</div>${text('p','Linux package compatibility')}${external('https://rpmfusion.org/Configuration','Enable RPM Fusion Free')}${featureList('windows')}</div></details></section>`;
 
 const languages={tr:'Türkçe',en:'English',de:'Deutsch',fr:'Français',ru:'Русский',vi:'Tiếng Việt',zh:'中文',ja:'日本語',es:'Español',id:'Bahasa Indonesia',az:'Azərbaycanca',hi:'हिन्दी','pt-BR':'Português (Brasil)'};
 const languageSelect=`<label class="downloads-language"><span class="sr-only" data-l10n="{&quot;text:0&quot;:&quot;Language&quot;}">Dil</span><select id="langSelect" data-site-language aria-label="Dil" data-l10n="{&quot;aria-label&quot;:&quot;Language&quot;}">${Object.entries(languages).map(([id,name])=>`<option value="${id}">${id.toUpperCase()} · ${name}</option>`).join('')}</select></label>`;
