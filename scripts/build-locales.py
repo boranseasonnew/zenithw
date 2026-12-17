@@ -79,7 +79,7 @@ for path in frontend.rglob('*.html'):
     # Keep shared appearance rules after route-specific styles, once per page.
     output=re.sub(r'<link rel="stylesheet" href="/(?:cache-assets/)?site-language(?:\.[a-f0-9]+)?\.css">\r?\n?', '', output)
     output=output.replace('</head>', '<link rel="stylesheet" href="/site-language.css">\n</head>', 1)
-    output=re.sub(r'-desktop5\.[0-9]+\.[0-9]+', '-desktop'+desktop_version, output)
+    output=re.sub(r'-desktop[0-9]+\.[0-9]+\.[0-9]+', '-desktop'+desktop_version, output)
     output=re.sub(r'version\.js\?v=[0-9.]+', 'version.js?v='+version, output)
     output=re.sub(r'src="/site-shell\.js(?:\?v=[^"]*)?"', 'src="/site-shell.js?v='+version+'-tools"', output)
     if output!=source:
