@@ -1,0 +1,38 @@
+@font-face {
+  font-family: Archivo;
+  src: url("Archivo.ttf") format("truetype");
+  font-weight: 100 900;
+  font-display: swap;
+}
+body,button,input,select,textarea {font-family:Archivo,"Segoe UI",system-ui,sans-serif}
+:root[data-theme=dark], :root[data-theme=system] {
+  --bg:#17161b; --surface:#242128; --panel:#201d25; --raised:#302c35;
+  --text:#fff3de; --muted:#c5bfc7; --field-border:#817889; --line:#fff1df25; --focus:#dfccff;
+}
+:root:is([data-theme=dark],[data-theme=system])[data-accent=lavender] {
+  --accent:#cdb2ff; --on-accent:#1b1226;
+}
+:root[data-theme=light][data-accent=lavender] {--accent:#644199; --on-accent:#fff}
+@media(prefers-color-scheme:light) {
+  :root[data-theme=system] {
+    --bg:#faf7ff; --surface:#fff; --panel:#f8f4fa; --raised:#efe9f8;
+    --text:#241d2d; --muted:#594e66; --field-border:#847a91; --line:#241d2d26; --focus:#644199;
+  }
+  :root[data-theme=system][data-accent=lavender] {--accent:#644199; --on-accent:#fff}
+}
+:root[data-theme=light] {--bg:#faf7ff; --raised:#efe9f8; --text:#241d2d; --muted:#594e66}
+:root[data-theme=dark] body {background:radial-gradient(ellipse 58rem 28rem at 50% 0,#cdb2ff12,transparent),var(--bg)}
+.brand {color:var(--text);font-weight:660;overflow:visible}
+.brand img {border-radius:0}
+.commandbar {gap:8px;border-radius:22px;padding:7px}
+.commandbar .primary,.media-bottom .primary,.settings-panel .soft {border-radius:14px;font-weight:650}
+.command-entry:focus-within {border-color:var(--focus)}
+#job-list .job-cover[src="brand.png"],#media-dialog #thumb[src="brand.png"] {
+  object-fit:contain;background:var(--raised);padding:8px;
+}
+:root.reduced-motion *, :root.reduced-motion *::before, :root.reduced-motion *::after,
+:root.reduced-motion dialog::backdrop {
+  animation:none!important; transition:none!important; scroll-behavior:auto!important;
+}
+:root.reduced-motion .launch-mark i {display:none}
+:root.reduced-motion #job-list .pending .progress::after {background:var(--ink)}

@@ -640,7 +640,7 @@ impl Engine {
         } else {
             write_json(
                 &job.work.join("failure.json"),
-                &json!({"version":"5.1.0","code":output.code,"detail":redact_diagnostic(&output.stderr)}),
+                &json!({"version":"5.1.1","code":output.code,"detail":redact_diagnostic(&output.stderr)}),
             )?;
             return Err(if output.stderr.trim().is_empty() {
                 "No verified media file was produced.".into()

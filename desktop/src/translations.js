@@ -1,5 +1,8 @@
 const translations = {
   "fr": {
+    "Animations": "Animations",
+    "Transitions and seasonal effects": "Transitions et effets saisonniers",
+    "Lavender": "Lavande",
     "Subtitle delay": "Retard des sous-titres",
     "Embed subtitles": "Intégrer des sous-titres",
     "Analysis retries": "Nouvelles tentatives d'analyse",
@@ -489,6 +492,9 @@ const translations = {
     "Minutes and seconds must be below 60.": "Les minutes et les secondes doivent être inférieures à 60."
   },
   "ja": {
+    "Animations": "アニメーション",
+    "Transitions and seasonal effects": "画面の切り替えと季節のエフェクト",
+    "Lavender": "ラベンダー",
     "Subtitle delay": "字幕の遅延",
     "Embed subtitles": "字幕を埋め込む",
     "Analysis retries": "分析の再試行",
@@ -978,6 +984,9 @@ const translations = {
     "Minutes and seconds must be below 60.": "分と秒は 60 未満である必要があります。"
   },
   "vi": {
+    "Animations": "Hiệu ứng động",
+    "Transitions and seasonal effects": "Chuyển cảnh và hiệu ứng theo mùa",
+    "Lavender": "Oải hương",
     "Subtitle delay": "Độ trễ phụ đề",
     "Embed subtitles": "Nhúng phụ đề",
     "Analysis retries": "Thử lại phân tích",
@@ -1467,6 +1476,9 @@ const translations = {
     "Minutes and seconds must be below 60.": "Phút và giây phải dưới 60."
   },
   "zh": {
+    "Animations": "动画",
+    "Transitions and seasonal effects": "过渡和季节特效",
+    "Lavender": "薰衣草",
     "Subtitle delay": "字幕延迟",
     "Embed subtitles": "嵌入字幕",
     "Analysis retries": "分析重试",
@@ -1956,6 +1968,9 @@ const translations = {
     "Minutes and seconds must be below 60.": "分钟和秒必须低于 60。"
   },
   "es": {
+    "Animations": "Animaciones",
+    "Transitions and seasonal effects": "Transiciones y efectos de temporada",
+    "Lavender": "Lavanda",
     "Subtitle delay": "Retraso de subtítulos",
     "Embed subtitles": "Insertar subtítulos",
     "Analysis retries": "Reintentos de análisis",
@@ -2445,6 +2460,9 @@ const translations = {
     "Minutes and seconds must be below 60.": "Los minutos y segundos deben ser inferiores a 60."
   },
   "az": {
+    "Animations": "Animasiyalar",
+    "Transitions and seasonal effects": "Keçidlər və mövsümi effektlər",
+    "Lavender": "Lavanda",
     "Subtitle delay": "Altyazı gecikməsi",
     "Embed subtitles": "Altyazıları yerləşdirin",
     "Analysis retries": "Analiz təkrarlanır",
@@ -2934,6 +2952,9 @@ const translations = {
     "Minutes and seconds must be below 60.": "Dəqiqələr və saniyələr 60-dan aşağı olmalıdır."
   },
   "hi": {
+    "Animations": "ऐनिमेशन",
+    "Transitions and seasonal effects": "ट्रांज़िशन और मौसमी इफ़ेक्ट",
+    "Lavender": "लैवेंडर",
     "Subtitle delay": "उपशीर्षक विलंब",
     "Embed subtitles": "उपशीर्षक एम्बेड करें",
     "Analysis retries": "विश्लेषण पुनः प्रयास",
@@ -3423,6 +3444,9 @@ const translations = {
     "Minutes and seconds must be below 60.": "मिनट और सेकंड 60 से कम होने चाहिए."
   },
   "pt-BR": {
+    "Animations": "Animações",
+    "Transitions and seasonal effects": "Transições e efeitos sazonais",
+    "Lavender": "Lavanda",
     "Subtitle delay": "Atraso de legenda",
     "Embed subtitles": "Incorporar legendas",
     "Analysis retries": "Novas tentativas de análise",

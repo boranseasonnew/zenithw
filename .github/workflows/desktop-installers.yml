@@ -2,7 +2,7 @@ name: Desktop installers
 on:
   workflow_dispatch:
   push:
-    branches: ['codex/desktop-5.1.0']
+    branches: ['codex/desktop-5.1.1']
     tags: ['v*.*.*']
 permissions:
   contents: read
@@ -61,6 +61,9 @@ jobs:
             Copy-Item -LiteralPath $files[0].FullName -Destination "desktop/dist/$name"
             "$((Get-FileHash "desktop/dist/$name").Hash)  $name" | Add-Content desktop/dist/SHA256SUMS.txt
           }
+      - name: Package and test Arch Linux x86_64
+        if: runner.os == 'Linux'
+        run: bash desktop/scripts/package-arch.sh
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: Zenith-${{ runner.os }}-${{ matrix.arch }}-installers

@@ -1,9 +1,5 @@
 'use strict';
 
-// The contour is decoration. Only native download events drive the progress bar and dial.
-const transferWaves = '<svg class="transfer-waves" viewBox="0 0 860 200" preserveAspectRatio="none" aria-hidden="true">'+
- Array.from({length:20},(_,i)=>`<path d="M-5 ${92+i*5} C160 ${10+i*7} 285 ${250-i*6} 478 ${146+i*2} S685 ${-28+i*9} 875 ${80+i*4}"/>`).join('')+'</svg>';
-
 function prepareTransferUi(){
   Object.assign(paths,{
     video:'M3 5h18v14H3zM10 9l5 3-5 3z',
@@ -14,7 +10,6 @@ function prepareTransferUi(){
     speed:'M3 17a10 10 0 1 1 18 0M12 14l5-6M12 14h.01'
   });
   $('#thumb').onerror=()=>{if($('#thumb').getAttribute('src')!=='brand.png')$('#thumb').src='brand.png';};
-  $('#empty-state').insertAdjacentHTML('afterbegin',transferWaves);
   $('.empty-emblem').innerHTML=icon('download');
 }
 
@@ -35,7 +30,6 @@ function transferCard(job,status,actions,stamp){
   const percent=Math.max(0,Math.min(100,Math.floor(Number(job.percent)||0)));
   const detail=live?(job.detail||'').replace(status+' · ',''):job.detail||status;
   return `<article class="job ${state}${busy?' pending':''}" data-job="${esc(job.id)}" style="--amount:${percent}">
-    ${live?transferWaves:''}
     <div class="cover-frame"><img class="job-cover" src="${esc(cover)}" alt="" loading="lazy" referrerpolicy="no-referrer">
       ${job.duration?'<time>'+esc(time(job.duration))+'</time>':''}
     </div>
@@ -55,7 +49,7 @@ function transferCard(job,status,actions,stamp){
 }
 function transferArrival(row,origin){
   row.scrollIntoView({block:'nearest'});
-  if(settings.reducedMotion||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  if(!animationsEnabled())return;
   row.classList.add('just-started');
   const cover=row.querySelector('.job-cover'), end=cover.getBoundingClientRect();
   if(!origin.width||!end.width)return;
@@ -66,5 +60,5 @@ function transferArrival(row,origin){
   document.body.append(floating);
   const from=`translate(${origin.x-end.x}px,${origin.y-end.y}px) scale(${origin.width/end.width},${origin.height/end.height})`;
   const motion=floating.animate([{transform:from},{transform:'none'}],{duration:490,easing:'cubic-bezier(.2,.8,.2,1)'});
-  motion.finished.finally(()=>floating.remove());
+  motion.onfinish=motion.oncancel=()=>floating.remove();
 }

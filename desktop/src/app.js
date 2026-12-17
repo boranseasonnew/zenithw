@@ -24,7 +24,7 @@ function syncEditorial(language){
  for(const [key,content] of Object.entries(copy)){
   $('#'+key+'-tab').textContent=content.label;
   $('#'+key+'-intro').textContent=content.intro;
-  if(content.title)$('#'+key+'-heading').textContent=content.title.replace('5.0','5.1.0');
+  if(content.title)$('#'+key+'-heading').textContent=content.title.replace('5.0','5.1.1');
   if(key==='news')$('#news-intro').textContent=[tr('navQueue'),tr('navHistory'),'Remux','MP4 / WebM / MP3','PNG / JPEG / WebP','3000 × 3000'].join(' · ');
   const sections=content.sections.map(({title,paragraphs})=>{
    const section=document.createElement('section'), heading=document.createElement('h4');
@@ -49,7 +49,7 @@ const bytes=n=>n?(n/1048576).toFixed(n>104857600?0:1)+' MB':'';
 function normalize(raw){const v=raw.trim();if(!v)throw Error(t('Bir bağlantı gir.','Enter a link.'));const u=new URL(/^[a-z][a-z0-9+.-]*:\/\//i.test(v)?v:'https://'+v);if(!['https:','http:'].includes(u.protocol)||u.username||u.password)throw Error(t('Geçerli bir bağlantı gir.','Enter a valid link.'));return u.href;}
 const previewSettings={downloadFolder:'Downloads / Zenith',naming:'%(title)s [%(id)s].%(ext)s',language:'tr',videoQuality:'1080',videoContainer:'mp4',audioFormat:'mp3',audioQuality:'192',cookieMode:'none',cookieBrowser:'firefox',cookieLoginUrl:'https://www.youtube.com/',ytDlpChannel:'nightly',embedMetadata:true,embedChapters:true,advancedMode:false,onboardingComplete:true};
 Object.assign(previewSettings,{videoCodec:'h264',subtitleLang:'tr,en',sponsorCategories:'sponsor,selfpromo,interaction',downloadArchive:true,concurrentFragments:4,retries:10,fragmentRetries:10,fileAccessRetries:3,aria2Connections:8,socketTimeout:20,speedLimit:'',throttleRate:'',proxyUrl:'',unavailableFragments:'skip',userAgent:'',refererUrl:'',playlistItems:'',extractorRetries:3,extractorArgs:'',sleepRequests:0,sleepInterval:0,maxSleepInterval:0,sleepSubtitles:0,fixupPolicy:'detect_or_warn',autoSubtitles:true,embedSubtitles:true,subtitleFormat:'best',playlistPolicy:'stop',sponsorAction:'remove',playlistRandom:false,playlistFolder:false,playlistNumber:false,lazyPlaylist:false,scriptBeforeEnabled:false,scriptAfterEnabled:false,scriptTimeout:60,scriptPolicy:'stop'});
-Object.assign(previewSettings,{theme:'dark',accentColor:'rose',maxDownloads:3,sponsorApi:'https://sponsor.ajay.app',concatPlaylist:'never',remuxVideo:'',recodeVideo:'',formatSort:'',sponsorMarkCategories:''});
+Object.assign(previewSettings,{theme:'dark',accentColor:'lavender',maxDownloads:3,sponsorApi:'https://sponsor.ajay.app',concatPlaylist:'never',remuxVideo:'',recodeVideo:'',formatSort:'',sponsorMarkCategories:''});
 const api=window.zenith||{settings:{get:async()=>previewSettings,save:async v=>Object.assign(previewSettings,v)},history:{get:async()=>[]},profiles:{list:async()=>[]},tools:async()=>({}),onDownload:()=>{},onCookiesUpdated:()=>{},onEngineUpdated:()=>{}};
 const requireNative=()=>{if(!native)throw Error(t('Bu işlem masaüstü uygulamasında kullanılabilir.','Available in the desktop app.'));};
 let selectedPlaylistItems=null, playlistResolver=null;
@@ -67,6 +67,24 @@ $('#playlist-none').onclick=()=>{$$('#playlist-entries input').forEach(n=>n.chec
 $('#playlist-confirm').onclick=()=>{const selected=$$('#playlist-entries input:checked').map(n=>n.value).join(',');if(!selected)return;const resolve=playlistResolver;playlistResolver=null;$('#playlist-dialog').close();resolve?.(selected);};
 $('#playlist-dialog').addEventListener('close',()=>{if(playlistResolver){playlistResolver(null);playlistResolver=null;}});
 function shortFolder(){return String(settings.downloadFolder||'Zenith').replaceAll('\\','/').split('/').filter(Boolean).slice(-2).join(' / ');}
+const systemMotion=matchMedia('(prefers-reduced-motion: reduce)');
+function animationsEnabled(){
+ // Existing installations may have explicitly enabled reduced motion before 5.1.1.
+ return settings.motionChosen ? !settings.reducedMotion : !settings.reducedMotion && !systemMotion.matches;
+}
+function syncMotion(){
+ const enabled=animationsEnabled();
+ document.documentElement.classList.toggle('reduced-motion',!enabled);
+ $('#animations').checked=enabled;
+ if(!enabled)for(const cover of $$('.flying-cover')){
+  for(const motion of cover.getAnimations())motion.cancel();
+  cover.remove();
+ }
+}
+systemMotion.addEventListener('change',syncMotion);
+$('#animations').onchange=guarded(async event=>{
+ await save({motionChosen:true,reducedMotion:!event.target.checked});
+});
 function syncSettings(preserveDraft=false){
  const languageChanged=document.documentElement.lang!==settings.language;
  $$('.settings-panel input[id],.settings-panel select[id]').forEach(n=>{
@@ -77,8 +95,8 @@ function syncSettings(preserveDraft=false){
  $$('[data-i18n]').forEach(n=>n.textContent=tr(n.dataset.i18n));document.documentElement.lang=settings.language||'tr';localizeUi(document.body,settings.language||'tr');syncEditorial(document.documentElement.lang);
  syncPalette();
  if(languageChanged)renderJobs();
- document.documentElement.classList.toggle('reduced-motion',!!settings.reducedMotion);document.body.classList.toggle('advanced-mode',!!settings.advancedMode);document.body.classList.toggle('hide-help',!!settings.hideHelp);
- document.documentElement.dataset.theme=settings.theme||'dark';document.documentElement.dataset.accent=settings.accentColor||'rose';
+ syncMotion();document.body.classList.toggle('advanced-mode',!!settings.advancedMode);document.body.classList.toggle('hide-help',!!settings.hideHelp);
+ document.documentElement.dataset.theme=settings.theme||'dark';document.documentElement.dataset.accent=settings.accentColor||'lavender';
  $('#folder-label').textContent=$('#media-folder').textContent=shortFolder();$('#folder-value').textContent=settings.downloadFolder;
  $('#quick-options').textContent=String(settings.videoContainer||'mp4').toUpperCase()+' · '+(settings.videoQuality||1080)+'p';$('#download-container').value=settings.videoContainer||'mp4';
  $('#browser-cookie-setting').classList.toggle('hidden-setting',settings.cookieMode!=='browser');
@@ -122,7 +140,7 @@ $('#settings-search').oninput=()=>{
   let matches=0;panel.querySelectorAll('.setting').forEach(row=>{row.hidden=!row.textContent.toLocaleLowerCase().includes(query);if(!row.hidden)matches++;});panel.classList.toggle('active',!!matches);
  });
 };
-const fields=['language','reducedMotion','ytDlpChannel','autoUpdateYtDlp','naming','playlist','downloadArchive','videoQuality','videoContainer','videoCodec','audioFormat','audioQuality','embedThumbnail','embedMetadata','embedChapters','subtitles','subtitleLang','sponsorBlock','sponsorCategories','ipMode','useAria2','aria2Connections','concurrentFragments','retries','fragmentRetries','fileAccessRetries','socketTimeout','speedLimit','throttleRate','proxyUrl','cookieMode','cookieBrowser','cookieLoginUrl','advancedMode','hideHelp','accurateTrim','keepFragments','unavailableFragments','userAgent','refererUrl','playlistItems'];
+const fields=['language','ytDlpChannel','autoUpdateYtDlp','naming','playlist','downloadArchive','videoQuality','videoContainer','videoCodec','audioFormat','audioQuality','embedThumbnail','embedMetadata','embedChapters','subtitles','subtitleLang','sponsorBlock','sponsorCategories','ipMode','useAria2','aria2Connections','concurrentFragments','retries','fragmentRetries','fileAccessRetries','socketTimeout','speedLimit','throttleRate','proxyUrl','cookieMode','cookieBrowser','cookieLoginUrl','advancedMode','hideHelp','accurateTrim','keepFragments','unavailableFragments','userAgent','refererUrl','playlistItems'];
 fields.push('playlistRandom','playlistFolder','playlistNumber','lazyPlaylist','scriptBeforeEnabled','scriptAfterEnabled','scriptTimeout','scriptPolicy');
 fields.push('extractorRetries','extractorArgs','sleepRequests','sleepInterval','maxSleepInterval','sleepSubtitles','splitChapters','keepOriginal','fixupPolicy','writeInfoJson','writeDescription','writeThumbnail','autoSubtitles','embedSubtitles','subtitleFormat','playlistReverse','playlistPolicy','breakOnExisting','sponsorAction');
 fields.push('theme','accentColor','maxDownloads','systemNotifications','preventSleep','trayEnabled','forceOverwrites','restrictFilenames','remuxVideo','recodeVideo','formatSort','sponsorApi','sponsorMarkCategories','concatPlaylist','promptPlaylist');
@@ -147,7 +165,7 @@ fields.forEach(id=>{
 async function refreshTools(){
  tools=await api.tools();$('#ytdlp-version').textContent=tools.ytDlpVersion||'—';$('#ffmpeg-version').textContent=tools.ffmpegVersion||'—';$('#aria2-version').textContent=tools.aria2Version||'—';
  $('#engine-state').innerHTML='<i></i>'+esc(native?(tools.ytDlp&&tools.ffmpeg?t('Yerel motor hazır','Local engine ready'):t('Motor eksik','Engine missing')):t('Arayüz önizlemesi','Interface preview'));
- $('#status-version').textContent='Zenith 5.1.0';
+ $('#status-version').textContent='Zenith 5.1.1';
  $('#cookie-status').textContent=tools.sessionCookies?t('Yerel cookie dosyası hazır','Local cookie file ready'):tools.cookieCount?tools.cookieCount+' cookie':t('Henüz çerez yok','No cookies yet');
 }
 async function analyze(keepTrim=false){
@@ -379,6 +397,7 @@ function setupTrimSliders(){
 }
 async function launchSplash(){
  const layer=$('#launch-splash');
+ if(!animationsEnabled()){layer?.remove();return;}
  // The shell is already usable: never wait for tool/network checks or a timer.
  await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
  layer?.classList.add('finished');setTimeout(()=>layer?.remove(),220);

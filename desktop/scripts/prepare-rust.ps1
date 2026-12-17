@@ -8,7 +8,7 @@ $ErrorActionPreference = 'Stop'
 $desktop = Split-Path $PSScriptRoot -Parent
 $ui = Join-Path $desktop 'ui'
 $renderer = @(
-    'app.html', 'app.css', 'app.js', 'brand.png', 'desktop-news.js', 'locales.js', 'native.js',
+    'app.html', 'app.css', 'app.js', 'brand.png', 'Archivo.ttf', 'Archivo-OFL.txt', 'lavender.css', 'desktop-news.js', 'locales.js', 'native.js',
     'premium.css', 'ui-copy.js', 'upgrade-copy.js', 'upgrade.css',
     'workspace-copy.js', 'workspace.css', 'translations.js', 'studio.js', 'studio.css', 'transfer.js', 'transfer.css', 'themes.css', 'themes.js', 'landscape.js', 'sheet.css'
 )

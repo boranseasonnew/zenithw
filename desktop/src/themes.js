@@ -49,13 +49,12 @@ function prepareThemes(){
 }
 function syncPalette(){
   document.documentElement.classList.toggle('special-theme',Object.hasOwn(themeNames,settings.theme));
-  const art=$('#scene');
+  const art=$('#library-scene');
   if(art.dataset.name!==settings.theme){
     art.dataset.name=settings.theme;
     const drawing=landscape(settings.theme);
-    art.innerHTML=drawing||transferWaves;
-    $('#library-scene').innerHTML=drawing;
-    $('#library-scene').hidden=!drawing;
+    art.innerHTML=drawing;
+    art.hidden=!drawing;
   }
   for(const button of $$('.theme-palette button')){
     const key=button.dataset.palette;

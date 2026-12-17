@@ -10,6 +10,7 @@ Mor neon|Purple neon|Неоновая фиолетовая|Neonviolett
 Sistem|System|Системная|System
 Vurgu rengi|Accent color|Цвет акцента|Akzentfarbe
 Düğmeler ve seçili seçenekler|Buttons and selected options|Кнопки и выбранные параметры|Schaltflächen und ausgewählte Optionen
+Lavanta|Lavender|Лаванда|Lavendel
 Pembe|Pink|Розовый|Rosa
 Mavi|Blue|Синий|Blau
 Mor|Purple|Фиолетовый|Violett

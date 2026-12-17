@@ -415,6 +415,22 @@ mod tests {
     }
 
     #[test]
+    fn reloads_explicit_motion_preferences() {
+        let dir = tempfile::tempdir().unwrap();
+        let defaults = load(dir.path()).unwrap();
+        assert!(!defaults.flag("motionChosen"));
+        for reduced in [true, false] {
+            let next = defaults.validate(&json!({
+                "reducedMotion": reduced, "motionChosen": true
+            })).unwrap();
+            write_json(&dir.path().join("settings.json"), &next.0).unwrap();
+            let restored = load(dir.path()).unwrap();
+            assert!(restored.flag("motionChosen"));
+            assert_eq!(restored.flag("reducedMotion"), reduced);
+        }
+    }
+
+    #[test]
     fn preserves_valid_legacy_settings_and_ignores_invalid_fields() {
         let data = tempfile::tempdir().unwrap();
         let folder = data.path().join("Downloads");

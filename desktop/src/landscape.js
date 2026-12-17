@@ -1,6 +1,6 @@
 'use strict';
 
-// Original layered artwork shared by the empty library and the download sheet.
+// Original layered artwork for the empty library.
 function landscape(theme) {
   const repeat=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
   const stars=repeat(40,i=>`<circle cx="${(i*73+7)%320}" cy="${(i*i*13+21)%118}" r="${.45+(i%4)*.26}" opacity="${.4+i%5*.12}"/>`);
@@ -28,7 +28,6 @@ function landscape(theme) {
       <path fill="#edceff" d="M9 74L11 79L16 81L11 82L9 88L7 82L2 81L7 79ZM-17 99L-15 103L-11 105L-15 106L-17 110L-19 106L-23 105L-19 103Z"/>
     </g></g>`;
   const pumpkin=(x,y,k)=>`<g transform="translate(${x} ${y}) scale(${k})"><path fill="#718956" d="M-3 0Q0 -9 -7 -13L2 -14L4 0Z"/><ellipse rx="29" ry="20" cy="13" fill="#bf4825"/><ellipse rx="20" ry="21" cy="13" fill="#f77921"/><ellipse rx="10" ry="22" cy="13" fill="#fd902d"/><path class="lantern" fill="#ffe484" d="M-20 10L-14 1L-6 12ZM6 12L14 1L20 10ZM-21 15L-11 20L-7 17L0 23L7 17L11 20L21 15Q3 39 -21 15Z"/></g>`;
-  const cabin=`<g transform="translate(111 92)"><path fill="#7c3941" d="M0 58V22L28 0L55 24V58ZM55 23H93V58H55Z"/><path fill="#502f43" d="M28 0H70L100 28H56Z"/><path stroke="#f6f7ee" stroke-width="6" fill="none" d="M-5 27L28 0H72L99 26H57L28 0"/><path fill="#ffd177" d="M18 23H33V35H18ZM63 33H74V44H63ZM78 33H89V44H78ZM20 42H31V57H20Z"/><path fill="#904841" d="M57 1V-12H67V1Z"/><path stroke="#fff" opacity=".5" stroke-width="4" fill="none" d="M62 -20Q48 -27 64 -33T56 -46"/></g>`;
   const pine=`<g transform="translate(231 55)"><path fill="#144e3c" d="M0 0L-25 41L-13 38L-35 66L-19 62L-45 97H45L19 62L35 66L13 38L25 41Z"/><path stroke="#ffc06f" stroke-width="2" fill="none" d="M-16 26Q0 45 20 33M-25 51Q0 70 29 57M-36 84Q10 92 31 78"/>${repeat(13,i=>`<circle fill="${['#ff667b','#ffe38a','#b3fff4'][i%3]}" cx="${(i*23)%38-18}" cy="${25+i*5}" r="2.6"/>`)}<path fill="#ffe590" d="M0 -12L3 -3L12 -3L5 3L7 11L0 6L-8 11L-5 3L-12 -3L-3 -3Z"/></g>`;
   const scenes={
     witcher:`${moon(168,75,54,'#fff1cf')}${forest('#48346e',153,0)}${forest('#211932',172,1)}
@@ -39,7 +38,7 @@ function landscape(theme) {
       <g transform="translate(57 42)">${bats}</g><g transform="translate(136 28) scale(.6)">${bats}</g><g transform="translate(222 51) scale(.7)">${bats}</g>
       ${forest('#21121e',179,0)}${pumpkin(53,140,.8)}${pumpkin(96,134,1.25)}${pumpkin(244,142,.85)}`,
     christmas:`${moon(96,58,29,'#fff2cf')}<path fill="#477581" d="M0 125L84 76L130 122L200 60L320 128V180H0Z"/>${forest('#184549',147,0)}
-      <path fill="#bcdadc" d="M0 145Q90 118 190 151T320 128V180H0Z"/>${cabin}${pine}
+      <path fill="#bcdadc" d="M0 145Q90 118 190 151T320 128V180H0Z"/>${pine}
       <path fill="#eff8f9" d="M0 159Q170 131 320 160V180H0Z"/><g class="snow" fill="white">${stars}</g>`,
     cat:`${moon(222,52,27,'#ffe2bc')}
       <path fill="#4a3d63" d="M0 92H39V72H69V124H99V104H124V82H166V115H208V99H232V76H265V113H290V69H320V180H0Z"/>

@@ -129,7 +129,7 @@ function contrast(first, second) {
 try {
   let { evaluate, request } = await connect();
   const call = (name, ...args) => evaluate('window.zenith.' + name + '(...' + JSON.stringify(args) + ')');
-  assert.equal((await call('appInfo')).version, '5.1.0');
+  assert.equal((await call('appInfo')).version, '5.1.1');
   assert.equal((await call('settings.get')).theme, 'light');
   await call('settings.save', { theme: 'dark', videoQuality: 720 });
   assert.equal(JSON.parse(await readFile(join(data, 'settings.json'), 'utf8')).videoQuality, 720);
@@ -217,10 +217,13 @@ try {
   await click('#hideHelp');
   await setting('hideHelp', false);
   await evaluate('document.querySelector("#naming").focus(); document.querySelector("#naming").value = "A draft filename"; true');
-  await click('#reducedMotion');
+  if(!await evaluate('document.querySelector("#animations").checked')) await click('#animations');
+  await setting('reducedMotion', false);
+  await click('#animations');
   await setting('reducedMotion', true);
+  await setting('motionChosen', true);
   assert.equal(await read('#naming'), 'A draft filename');
-  await evaluate('document.querySelector("#naming").value = settings.naming; document.querySelector("#reducedMotion").focus(); true');
+  await evaluate('document.querySelector("#naming").value = settings.naming; document.querySelector("#animations").focus(); true');
   await key(' ', 'Space', 32);
   await setting('reducedMotion', false);
   await tab('network-settings');

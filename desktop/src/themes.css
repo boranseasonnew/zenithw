@@ -38,7 +38,7 @@
 .theme-palette i::after {content:'';position:absolute;right:6px;bottom:6px;width:9px;height:9px;border-radius:50%;background:var(--accent)}
 .brand {position:relative}
 .brand .holiday {display:none;position:absolute;height:auto;stroke:none;pointer-events:none}
-[data-theme=christmas] .brand .hat {display:block;width:30px;left:-9px;top:-11px;transform:rotate(-22deg)}
+[data-theme=christmas] .brand .hat {display:block;width:25px;left:-2px;top:-9px;transform:rotate(-12deg);transform-origin:40% 75%;overflow:visible}
 [data-theme=pumpkin] .brand .pumpkin {display:block;width:24px;left:-10px;bottom:-6px;transform:rotate(-13deg)}
 [data-theme=christmas] .titlebar {background-image:radial-gradient(circle at center,#fff9 1px,transparent 1.6px),radial-gradient(circle at center,#fff5 1px,transparent 1.7px);background-size:79px 47px,107px 32px;background-position:7px -12px,25px 22px}
 [data-theme=christmas] .empty-emblem::after {content:'❄';position:absolute;right:-15px;top:-24px;color:#efffff;font-size:31px;transform:rotate(15deg)}
