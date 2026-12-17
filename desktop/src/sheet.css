@@ -72,7 +72,6 @@
  #media-dialog .quality {gap:7px;padding-inline:10px}
  #media-dialog .quality span,#media-dialog .quality small {font-size:11px}
 }
-@media(prefers-reduced-motion:no-preference){
  :root:not(.reduced-motion) #media-dialog[open] .poster {animation:unfold .36s ease-out}
  :root:not(.reduced-motion) .broom-flight {animation:soar 6s ease-in-out infinite}
  :root:not(.reduced-motion) .cat-tail {animation:sway 3.8s ease-in-out infinite;transform-origin:176px 148px}
@@ -81,7 +80,6 @@
  :root:not(.reduced-motion) .blink {animation:blink 5s linear infinite;transform-origin:160px 84px}
  :root:not(.reduced-motion) .snow {animation:snowfall 8s linear infinite}
  :root:not(.reduced-motion) .lantern {animation:glimmer 3s ease-in-out infinite}
-}
 @keyframes soar {0%,100%{transform:translate(-13px,3px) rotate(-1deg)}50%{transform:translate(13px,-6px) rotate(2deg)}}
 @keyframes sway {50%{transform:rotate(-18deg)}}
 @keyframes flop {0%,40%,60%,100%{transform:none}46%{transform:rotate(13deg)}53%{transform:rotate(-4deg)}}

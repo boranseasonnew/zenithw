@@ -10,8 +10,10 @@ work=$(mktemp -d)
 cp "dist/$deb" "$work/"
 sed -e "s/^pkgver=.*/pkgver=$version/" -e "s/^sha256sums=.*/sha256sums=('$digest')/" \
   packaging/arch/PKGBUILD > "$work/PKGBUILD"
-docker run --rm -v "$work:/build" -w /build archlinux:base-devel bash -euc '
+docker run --rm -e "HOST_OWNER=$(id -u):$(id -g)" -v "$work:/build" -w /build archlinux:base-devel bash -euc '
   useradd -m builder
+  restore_owner() { chown -R "$HOST_OWNER" /build; }
+  trap restore_owner EXIT
   chown -R builder:builder /build
   runuser -u builder -- makepkg --nodeps --noconfirm
   runuser -u builder -- makepkg --printsrcinfo > .SRCINFO

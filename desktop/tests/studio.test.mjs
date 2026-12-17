@@ -78,3 +78,23 @@ test('transfer display distinguishes pending, real progress, and history',()=>{
   assert.doesNotMatch(finished,/<progress/);
   assert.match(finished,/MP4/);
 });
+
+test('motion follows the OS until the user chooses and keeps legacy reduced motion',()=>{
+  const app=read('src/app.js');
+  const logic=app.slice(app.indexOf('function animationsEnabled()'),app.indexOf('function syncMotion()'));
+  for(const matches of [true,false]){
+    const settings=JSON.parse(read('native/defaults.json'));
+    const enabled=runInNewContext(logic+';animationsEnabled',{settings,systemMotion:{matches}});
+    assert.equal(enabled(),!matches);
+    settings.reducedMotion=true;
+    assert.equal(enabled(),false);
+    settings.motionChosen=true;
+    assert.equal(enabled(),false);
+    settings.reducedMotion=false;
+    assert.equal(enabled(),true);
+  }
+  assert.doesNotMatch(read('src/app.html'),/id="scene"/);
+  for(const id of ['open-folder','destination','download','trim-toggle','animations']){
+    assert.ok(read('src/app.html').includes('id="'+id+'"'));
+  }
+});

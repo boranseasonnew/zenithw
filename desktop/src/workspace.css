@@ -126,12 +126,10 @@ input[type=range]{accent-color:var(--accent)}select option{background:var(--surf
 @supports(appearance:base-select){select::picker(select){background:var(--surface);color:var(--text);border:1px solid var(--field-border);border-radius:6px;padding:4px}select option{border-radius:3px;padding:8px 10px;min-height:30px}select option:checked{background:var(--accent);color:var(--on-accent)}}
 #playlist-dialog{width:680px}#playlist-entries{max-height:360px;overflow:auto;margin-block:15px}.playlist-entry{display:flex;gap:12px;padding:11px 8px;border-block-end:1px solid var(--line);align-items:center;font-size:12px}.playlist-entry input{flex-shrink:0}.playlist-entry span{overflow-wrap:anywhere}.playlist-selection-actions{display:flex;gap:8px}
 @media(max-width:960px){.title-menu{gap:10px}.titlebar{gap:12px}.brand small{display:none}.settings-layout{grid-template-columns:160px minmax(0,1fr);gap:18px}.settings-tabs{width:auto}.setting select{width:165px;flex-basis:165px}.setting input:not([type=checkbox]){width:180px}.setting{gap:12px}.title-menu button{font-size:11px}}
-@media(prefers-reduced-motion:no-preference) {
   :root:not(.reduced-motion) :is(.command-entry,.primary,.soft,.icon-button,.tabs button,.segmented button,.settings-tabs button,.quality) {
     transition: background-color .17s ease, color .17s ease, border-color .17s ease, filter .17s ease, scale .13s ease-out;
   }
   :root:not(.reduced-motion) :is(.primary,.soft,.icon-button,.tabs button,.segmented button):active:not(:disabled) { scale: .97; }
-}
 @media(forced-colors:active){.settings-tabs button.active,.primary,.view-toggle .selected,.tabs button[aria-selected=true],.segmented .selected{background:Highlight;color:HighlightText}.switch input{appearance:auto}.switch input:after{display:none}}
 
 .release-editorial{min-width:0}

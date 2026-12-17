@@ -34,10 +34,19 @@ function prepareThemes(){
   }
   $('.brand').insertAdjacentHTML('beforeend',`
     <svg class="holiday hat" viewBox="0 0 48 36" aria-hidden="true">
-      <path fill="#ce2940" d="M6 27Q9 11 20 4Q30-3 42 17L34 14Q29 13 32 27Z"/>
+      <defs>
+        <linearGradient id="velvet" x2="0.9" y2="0.5">
+          <stop stop-color="#ff6771"/><stop offset=".55" stop-color="#d32143"/><stop offset="1" stop-color="#861833"/>
+        </linearGradient>
+        <linearGradient id="fur" x2="0" y2="1">
+          <stop stop-color="#fffefa"/><stop offset=".65" stop-color="#fff4ec"/><stop offset="1" stop-color="#c5aecf"/>
+        </linearGradient>
+      </defs>
+      <path fill="url(#velvet)" d="M6 27Q9 11 20 4Q30-3 42 17L34 14Q29 13 32 27Z"/>
       <path fill="#982241" d="M22 19Q26 6 38 14L32 14L33 26Z"/>
-      <path fill="#fff7ec" d="M6 22Q18 18 33 22C39 23 38 33 32 32Q18 29 6 32C0 34 0 23 6 22Z"/>
-      <circle fill="#fff7ec" cx="41" cy="18" r="5"/>
+      <path fill="#291a4980" d="M4 29Q21 20 37 30Q36 37 27 33Q16 30 6 35Z"/>
+      <path fill="url(#fur)" d="M5 22Q20 15 34 22C41 25 38 35 32 32Q20 26 7 32C0 35 -1 25 5 22Z"/>
+      <circle fill="url(#fur)" cx="41" cy="18" r="5.5"/>
     </svg>
     <svg class="holiday pumpkin" viewBox="0 0 60 52" aria-hidden="true">
       <path fill="#90b26d" d="M26 15Q30 5 23 3L34 2L32 15Z"/>

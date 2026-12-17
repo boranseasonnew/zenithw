@@ -64,12 +64,10 @@
  #job-list:not(.grid-view) .dial {width:62px}
  #job-list:not(.grid-view) .dial .percent {font-size:15px}
 }
-@media(prefers-reduced-motion:no-preference){
  :root:not(.reduced-motion) .pending .dial>svg:first-child {animation:turn 1.6s linear infinite}
  :root:not(.reduced-motion) .pending .progress::after {animation:scan 1.8s ease-in-out infinite}
  :root:not(.reduced-motion) .active .job-state i {animation:beacon 1.6s ease-in-out infinite}
  :root:not(.reduced-motion) #job-list .just-started {animation:unfold .52s cubic-bezier(.2,.8,.2,1)}
-}
 @keyframes turn {to{transform:rotate(270deg)}}
 @keyframes scan {from{transform:translateX(-100%)}to{transform:translateX(225%)}}
 @keyframes beacon {50%{opacity:.4}}
