@@ -701,3 +701,22 @@ downloadCopy.id = {
   "YouTube downloads are available in the Windows, Linux and Android apps. Age verification or sign-in may require session cookies. Use an eligible session for content you have permission to access. Results vary by source, network and session.": "YouTube unduhan tersedia dalam aplikasi Windows, Linux dan Android. Umur verifikasi atau tanda tangan-mungkin memerlukan cookie sesi. Gunakan sesi yang memenuhi syarat untuk isi Anda memiliki izin untuk mengakses. Hasil bervariasi oleh sumber, jaringan dan sesi.",
   "Choose video and audio formats, quality and download profiles. Manage browser sessions for supported sources and filename preferences in Settings.": "Pilih format video dan audio, kualitas dan profil unduh. Kelola sesi peramban bagi sumber yang didukung dan preferensi nama berkas dalam Pengaturan."
 };
+
+// Independent, developer-operated channel for the stable APKs.
+for (const [locale, title] of Object.entries({
+  "tr": "ZenithW deposu",
+  "en": "ZenithW repository",
+  "de": "ZenithW-Paketquelle",
+  "fr": "Dépôt ZenithW",
+  "ru": "Репозиторий ZenithW",
+  "vi": "Kho ZenithW",
+  "zh": "ZenithW 软件源",
+  "ja": "ZenithW リポジトリ",
+  "es": "Repositorio de ZenithW",
+  "az": "ZenithW deposu",
+  "hi": "ZenithW रिपॉज़िटरी",
+  "pt-BR": "Repositório ZenithW",
+  "id": "Repositori ZenithW"
+})) {
+  downloadCopy[locale]["ZenithW repository"] = title;
+}

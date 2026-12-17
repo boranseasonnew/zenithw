@@ -297,3 +297,17 @@ test('tool descriptions and structured data describe the specific app', () => {
     }
   }
 });
+
+test('Android distribution channels keep the independent index separate from the F-Droid request',()=>{
+ const {obtainium,communityRepo,stores}=config.android;
+ const deepLink=new URL(obtainium).searchParams.get('r');
+ assert.ok(deepLink.startsWith('obtainium://app/'));
+ const app=JSON.parse(deepLink.slice('obtainium://app/'.length));
+ assert.equal(app.id,'space.zenithw.app.stable');
+ assert.equal(app.url,'https://github.com/boranseasonnew/zenithw-android');
+ for(const lang of languages){
+   const html=read('frontend/'+(lang==='tr'?'':lang+'/')+'downloads.html');
+   for(const url of [obtainium,communityRepo,stores.fdroid.reviewUrl])assert.ok(html.includes('href="'+url+'"'),lang+' '+url);
+   assert.ok(html.includes(catalogs[lang]['ZenithW repository']),lang);
+ }
+});

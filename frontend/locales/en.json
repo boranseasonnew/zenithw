@@ -4097,5 +4097,7 @@
   "Linux package compatibility": "The DEB requires glibc 2.39 or later and does not run on Debian 12. On Fedora 43, enable RPM Fusion Free for FFmpeg before installing the RPM.",
   "DEB paketi glibc 2.39 veya üstünü gerektirir ve Debian 12’de çalışmaz. Fedora 43’te RPM’i kurmadan önce FFmpeg için RPM Fusion Free deposunu etkinleştir.": "The DEB requires glibc 2.39 or later and does not run on Debian 12. On Fedora 43, enable RPM Fusion Free for FFmpeg before installing the RPM.",
   "Arch package instructions": "Open a terminal in the folder where you downloaded the package and run this command.",
-  "Paketi indirdiğin klasörde bir terminal aç ve şu komutu çalıştır.": "Open a terminal in the folder where you downloaded the package and run this command."
+  "Paketi indirdiğin klasörde bir terminal aç ve şu komutu çalıştır.": "Open a terminal in the folder where you downloaded the package and run this command.",
+  "ZenithW repository": "ZenithW repository",
+  "ZenithW deposu": "ZenithW repository"
 }
