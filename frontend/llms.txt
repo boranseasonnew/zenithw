@@ -1,0 +1,27 @@
+# ZenithW
+
+> ZenithW is an open-source media downloader and converter for the web, Windows, Linux and Android. The public web service does not download YouTube videos. Platform features differ.
+
+## Official sources
+
+- [Website](https://zenithw.space/en/): public web application in English.
+- [Downloads](https://zenithw.space/en/downloads): official packages, system requirements and release checksums.
+- [Guides](https://zenithw.space/en/guides): supported workflows and limitations.
+- [Web updates](https://zenithw.space/en/updates): changes to the website.
+- [Source code](https://github.com/boranseasonnew/zenithw): web and desktop development, AGPL-3.0-only.
+- [Android source](https://github.com/boranseasonnew/zenithw-android): native Android client.
+- [Privacy](https://zenithw.space/about/privacy): data processing information.
+- [Terms](https://zenithw.space/about/terms): conditions of use.
+
+## Tools
+
+- [Convert](https://zenithw.space/en/convert): convert local video and audio.
+- [Remux](https://zenithw.space/en/remux): change compatible containers without re-encoding.
+- [Image converter](https://zenithw.space/en/image-convert): resize and export images.
+- [Audio separator](https://zenithw.space/en/audio-separator): separate vocals and accompaniment.
+
+## Optional
+
+- [Turkish homepage](https://zenithw.space/): original Turkish interface.
+- [Detailed overview](https://zenithw.space/llms-full.txt): platform differences and usage guidance.
+- [Sitemap](https://zenithw.space/sitemap.xml): canonical pages and language alternatives.

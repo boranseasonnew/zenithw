@@ -144,14 +144,20 @@ def metadata(source,route,lang):
         if parent:crumbs.append({'@type':'ListItem','position':2,'name':translate({'/guides':'Guides','/about':'About','/updates':'Updates'}[parent],lang),'item':ORIGIN+language_path(parent,lang)})
         crumbs.append({'@type':'ListItem','position':len(crumbs)+1,'name':heading,'item':canonical})
         graph.append({'@type':'BreadcrumbList','itemListElement':crumbs})
+    if route in ('/', '/downloads'):
+        page['relatedLink']=[ORIGIN+'/llms.txt', ORIGIN+'/llms-full.txt']
+        page['mainEntity']=[{'@id':canonical+'#'+p+'-app'} for p in ['windows','linux','android']] if route=='/downloads' else {'@id':canonical+'#app'}
+        seo_docs='<link rel="alternate" type="text/plain" href="/llms.txt" title="ZenithW documentation">\n'
+    else:
+        seo_docs=''
     if route=='/downloads':
         for platform in ['windows','linux','android']:
-            graph.append({'@type':'SoftwareApplication','@id':canonical+'#'+platform+'-app','name':'ZenithW '+platform.title(),'url':canonical+'#'+platform,'operatingSystem':CONFIG[platform]['requirements'],'softwareVersion':CONFIG[platform]['version'],'applicationCategory':'MultimediaApplication','isAccessibleForFree':True,'offers':{'@type':'Offer','price':'0','priceCurrency':'USD'},'publisher':{'@id':org['@id']}})
+            graph.append({'@type':'SoftwareApplication','downloadUrl':canonical+'#'+platform,'releaseNotes':CONFIG['android' if platform=='android' else 'windows']['release'],'license':'https://github.com/boranseasonnew/zenithw'+('-android' if platform=='android' else '')+'/blob/main/LICENSE','@id':canonical+'#'+platform+'-app','name':'ZenithW '+platform.title(),'url':canonical+'#'+platform,'operatingSystem':CONFIG[platform]['requirements'],'softwareVersion':CONFIG[platform]['version'],'applicationCategory':'MultimediaApplication','isAccessibleForFree':True,'offers':{'@type':'Offer','price':'0','priceCurrency':'USD'},'publisher':{'@id':org['@id']}})
     elif route in ['/','/convert','/remux','/audio-separator','/image-convert']:
         app_name = 'ZenithW' if route=='/' else title.split(' | ')[0]
         graph.append({'@type':'WebApplication','@id':canonical+'#app','name':app_name,'description':description,'publisher':{'@id':org['@id']},'inLanguage':HTML_LANG(lang),'url':canonical,'operatingSystem':'Web browser','applicationCategory':'MultimediaApplication','isAccessibleForFree':True,'offers':{'@type':'Offer','price':'0','priceCurrency':'USD'}})
     data=json.dumps({'@context':'https://schema.org','@graph':graph},ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')
-    seo=f'\n<!-- generated SEO metadata -->\n<link rel="canonical" href="{canonical}">\n{alternates}\n'
+    seo=f'\n<!-- generated SEO metadata -->\n{seo_docs}<link rel="canonical" href="{canonical}">\n{alternates}\n'
     for key,value in [('og:type','article' if route.startswith('/guides/') else 'website'),('og:title',title),('og:description',description),('og:url',canonical),('og:site_name','ZenithW'),('og:locale',LOCALES[lang]),('og:image',ORIGIN+'/zenithw.png'),('og:image:alt','ZenithW')]:seo+=f'<meta property="{key}" content="{html.escape(value,quote=True)}">\n'
     for key,value in [('twitter:card','summary'),('twitter:title',title),('twitter:description',description),('twitter:image',ORIGIN+'/zenithw.png')]:seo+=f'<meta name="{key}" content="{html.escape(value,quote=True)}">\n'
     seo+=f'<script type="application/ld+json">{data}</script>\n<!-- end generated SEO metadata -->\n'
