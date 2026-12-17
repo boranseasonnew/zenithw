@@ -7,6 +7,7 @@ root = Path(__file__).resolve().parents[1]
 frontend = root / 'frontend'
 catalog = json.loads((frontend / 'locales/en.json').read_text(encoding='utf-8'))
 version = re.search(r"ver:\s*'v([0-9.]+)'", (frontend / 'version.js').read_text(encoding='utf-8'))[1]
+desktop_version = json.loads((root / 'shared/site-config.json').read_text(encoding='utf-8'))['windows']['version']
 void = {'area','base','br','col','embed','hr','img','input','link','meta','param','source','track','wbr'}
 blocked = {'script','style','svg','code','pre'}
 class Markup(HTMLParser):
@@ -78,7 +79,7 @@ for path in frontend.rglob('*.html'):
     # Keep shared appearance rules after route-specific styles, once per page.
     output=re.sub(r'<link rel="stylesheet" href="/(?:cache-assets/)?site-language(?:\.[a-f0-9]+)?\.css">\r?\n?', '', output)
     output=output.replace('</head>', '<link rel="stylesheet" href="/site-language.css">\n</head>', 1)
-    output=output.replace('-desktop5.0.0', '-desktop5.1.0')
+    output=re.sub(r'-desktop5\.[0-9]+\.[0-9]+', '-desktop'+desktop_version, output)
     output=re.sub(r'version\.js\?v=[0-9.]+', 'version.js?v='+version, output)
     output=re.sub(r'src="/site-shell\.js(?:\?v=[^"]*)?"', 'src="/site-shell.js?v='+version+'-tools"', output)
     if output!=source:

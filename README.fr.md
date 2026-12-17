@@ -10,12 +10,12 @@
 
 <p align="center">
   <a href="https://zenithw.space"><img src="assets/web-v18.1.svg" width="116" height="24" alt="ZenithW Web v18.1"></a>
-  <a href="https://zenithw.space/fr/downloads#windows"><img src="assets/windows-v5.1.0.svg" width="142" height="24" alt="ZenithW Windows v5.1.0"></a>
-  <a href="https://zenithw.space/fr/downloads#linux"><img src="assets/linux-v5.1.0.svg" width="120" height="24" alt="ZenithW Linux v5.1.0"></a>
+  <a href="https://zenithw.space/fr/downloads#windows"><img src="assets/windows-v5.1.1.svg" width="142" height="24" alt="ZenithW Windows v5.1.1"></a>
+  <a href="https://zenithw.space/fr/downloads#linux"><img src="assets/linux-v5.1.1.svg" width="120" height="24" alt="ZenithW Linux v5.1.1"></a>
 </p>
 
 <p align="center">
-  <a href="https://zenithw.space/fr/downloads#android"><img src="https://img.shields.io/badge/Android-v3.1.2-eac994" height="24" alt="Android v3.1.2"></a>
+  <a href="https://zenithw.space/fr/downloads#android"><img src="https://img.shields.io/badge/Android-v3.1.3-eac994" height="24" alt="Android v3.1.3"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0--only-eac994" alt="AGPL-3.0-only"></a>
   <a href="https://github.com/boranseasonnew/zenithw/releases"><img src="https://img.shields.io/github/v/release/boranseasonnew/zenithw?label=Releases&amp;color=eac994" alt="Releases"></a>
 </p>
@@ -25,12 +25,12 @@
 </p>
 
 <p align="center">
-  <a href="https://zenithw.space">ZenithW Web</a> · <a href="https://zenithw.space/fr/downloads">Windows / Linux / Android</a> · <a href="https://zenithw.space/fr/downloads#windows">WinGet</a> · <a href="https://zenithw.space/fr/downloads#linux">Cloudsmith</a>
+  <a href="https://zenithw.space">ZenithW Web</a> · <a href="https://zenithw.space/fr/downloads">Windows / Linux / Android</a> · <a href="https://zenithw.space/fr/downloads#windows">WinGet</a> · <a href="https://zenithw.space/fr/downloads#linux">Arch Linux</a>
 </p>
 
 <p align="center"><strong><a href="why_zenithw.md">✦ Pourquoi ZenithW ? Découvrir son histoire (anglais)</a></strong></p>
 
-[English](README.md) · [Türkçe](README.tr.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Русский](README.ru.md) · [Tiếng Việt](README.vi.md) · [简体中文](README.zh.md) · [日本語](README.ja.md) · [Azərbaycanca](README.az.md) · [Español](README.es.md) · [हिन्दी](README.hi.md) · [Português (Brasil)](README.pt-BR.md)
+[English](README.md) · [Türkçe](README.tr.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Русский](README.ru.md) · [Tiếng Việt](README.vi.md) · [简体中文](README.zh.md) · [日本語](README.ja.md) · [Azərbaycanca](README.az.md) · [Español](README.es.md) · [हिन्दी](README.hi.md) · [Português (Brasil)](README.pt-BR.md) · [Bahasa Indonesia](README.id.md)
 
 Collez un lien pris en charge, choisissez un format et téléchargez le fichier. Les formats disponibles dépendent de la source.
 
@@ -69,20 +69,6 @@ Ouvrez `http://localhost:8080` dans votre navigateur :
 Le menu est en haut sur ordinateur et en bas sur mobile. Accédez directement à l’historique et aux réglages. Sur mobile, ouvrez Plus pour le support et les mises à jour. Dans Outils, isolez la voix avec l’IA ou convertissez vos images, vidéos et fichiers audio. Sur grand écran, Remux affiche le fichier et les options de sortie côte à côte.
 
 [Un nouveau visage pour ZenithW · 18.1](https://zenithw.space/fr/updates)
-
-## Nouveautés du Web 18.0
-
-Avec ZenithW Web 18.0, mettez vos fichiers en file d’attente, fixez une taille cible pour vos vidéos et consultez leurs caractéristiques avant le traitement.
-
-Choisissez WebM, MP4 ou WAV dans la section de traitement par lot de Convert. Les fichiers sont traités un par un sur votre appareil. Si une vidéo dépasse la taille cible, ZenithW réessaie une fois avec un débit inférieur. Téléchargez chaque résultat séparément.
-
-- **[Android 3.1.2](https://zenithw.space/fr/downloads#android)** Type, format et qualité sont regroupés. Les aperçus sont réutilisés et un échec de sauvegarde conserve le fichier local. Remux et Conversion ont chacun leur panneau. Redimensionnez les images en PNG, JPEG ou WebP.
-- **[Windows 5.1.0](https://zenithw.space/fr/downloads#windows)** Aperçu et qualité partagent une fenêtre. Téléchargements et historique ont été revus. Dix thèmes arrivent, dont Pumpkin, Christmas, Witcher, Cat et Dog illustrés. Remux, Convert et Image Separator permettent aussi de créer une pochette de 3000 × 3000. Les installateurs MSI couvrent x64 et ARM64.
-- **[Linux 5.1.0](https://zenithw.space/fr/downloads#linux)** Voici notre première version Linux x86_64. Choisissez DEB pour Ubuntu ou Debian et RPM pour Fedora. Les distributions sont détaillées sur la page de téléchargement.
-
-[Conversion par lot et compression vidéo · 18.0](https://zenithw.space/fr/updates)
-
-Windows et Linux partagent la version 5.1.0 de l’application de bureau. Les versions web et Android ont leur propre numérotation.
 
 ## Projet
 

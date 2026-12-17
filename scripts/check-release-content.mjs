@@ -14,7 +14,7 @@ assert.equal(pc.split(latestUrl).length-1,2,'Both Windows download buttons open 
 assert.ok(pc.includes(`Desktop ${ver.slice(1,-2)}`),'App page advertises the current desktop generation');
 assert.match(expectedUrl, /\/releases\/download\/v\d+\.\d+\.\d+\/Zenith-\d+\.\d+\.\d+-Windows-x64-Setup\.exe$/);
 assert.equal(asset, `Zenith-${ver.slice(1)}-Windows-x64-Setup.exe`);
-for (const file of ['README.md', 'README.tr.md', 'README.fr.md', 'README.de.md', 'README.ru.md', 'README.vi.md', 'README.zh.md', 'README.ja.md', 'README.es.md', 'README.hi.md', 'README.az.md', 'README.pt-BR.md']) {
+for (const file of ['README.md', 'README.tr.md', 'README.fr.md', 'README.de.md', 'README.ru.md', 'README.vi.md', 'README.zh.md', 'README.ja.md', 'README.es.md', 'README.hi.md', 'README.az.md', 'README.pt-BR.md', 'README.id.md']) {
   const readme = readFileSync(file, 'utf8');
   assert.ok(readme.includes('assets/windows-' + ver + '.svg'), file);
   assert.ok(readme.includes('assets/web-' + version.ver + '.svg'), file);

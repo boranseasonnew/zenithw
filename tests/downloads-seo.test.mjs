@@ -132,7 +132,23 @@ test('Settings loads the current web app bundle and exposes all seven deep-link 
  const app=read('shared/web-app/bootstrap.mjs');
  assert.ok(app.includes("candidate.dataset.page===tab"));
  const settings=read('shared/web-app/settings.mjs');
- assert.ok(settings.includes('location.pathname}${location.search}#${encodeURIComponent(el.dataset.page)}'));
+ assert.ok(app.includes("if(tab==='acc')tab='accessibility'"));
+ assert.ok(settings.includes("location.pathname}${location.search}#${encodeURIComponent(el.dataset.page==='accessibility'?'acc':el.dataset.page)}"));
+});
+
+test('every downloads page points to current Linux binaries and installs the downloaded Arch package',()=>{
+ const {deb,rpm,arch,checksums,version}=config.linux;
+ const base=`https://github.com/boranseasonnew/zenithw/releases/download/v${version}/`;
+ assert.equal(version,config.windows.version);
+ for(const url of [deb,rpm,arch,checksums])assert.ok(url.startsWith(base),url);
+ for(const lang of languages){
+  const html=read('frontend/'+(lang==='tr'?'':lang+'/')+'downloads.html');
+  const linux=html.split('id="linux"')[1].split('</section>')[0];
+  for(const url of [deb,rpm,arch,checksums])assert.ok(linux.includes('href="'+url+'"'),lang+' '+url);
+  assert.ok(linux.includes('sudo pacman -U ./'+arch.split('/').pop()),lang);
+  assert.ok(linux.includes(catalogs[lang]['Arch package instructions']),lang);
+  assert.doesNotMatch(linux,/cloudsmith|makepkg/i);
+ }
 });
 
 test('download choices use actual release assets, verified versions and honest pending-store labels',()=>{

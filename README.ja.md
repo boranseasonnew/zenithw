@@ -10,12 +10,12 @@
 
 <p align="center">
   <a href="https://zenithw.space"><img src="assets/web-v18.1.svg" width="116" height="24" alt="ZenithW Web v18.1"></a>
-  <a href="https://zenithw.space/ja/downloads#windows"><img src="assets/windows-v5.1.0.svg" width="142" height="24" alt="ZenithW Windows v5.1.0"></a>
-  <a href="https://zenithw.space/ja/downloads#linux"><img src="assets/linux-v5.1.0.svg" width="120" height="24" alt="ZenithW Linux v5.1.0"></a>
+  <a href="https://zenithw.space/ja/downloads#windows"><img src="assets/windows-v5.1.1.svg" width="142" height="24" alt="ZenithW Windows v5.1.1"></a>
+  <a href="https://zenithw.space/ja/downloads#linux"><img src="assets/linux-v5.1.1.svg" width="120" height="24" alt="ZenithW Linux v5.1.1"></a>
 </p>
 
 <p align="center">
-  <a href="https://zenithw.space/ja/downloads#android"><img src="https://img.shields.io/badge/Android-v3.1.2-eac994" height="24" alt="Android v3.1.2"></a>
+  <a href="https://zenithw.space/ja/downloads#android"><img src="https://img.shields.io/badge/Android-v3.1.3-eac994" height="24" alt="Android v3.1.3"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0--only-eac994" alt="AGPL-3.0-only"></a>
   <a href="https://github.com/boranseasonnew/zenithw/releases"><img src="https://img.shields.io/github/v/release/boranseasonnew/zenithw?label=Releases&amp;color=eac994" alt="Releases"></a>
 </p>
@@ -25,12 +25,12 @@
 </p>
 
 <p align="center">
-  <a href="https://zenithw.space">ZenithW Web</a> · <a href="https://zenithw.space/ja/downloads">Windows / Linux / Android</a> · <a href="https://zenithw.space/ja/downloads#windows">WinGet</a> · <a href="https://zenithw.space/ja/downloads#linux">Cloudsmith</a>
+  <a href="https://zenithw.space">ZenithW Web</a> · <a href="https://zenithw.space/ja/downloads">Windows / Linux / Android</a> · <a href="https://zenithw.space/ja/downloads#windows">WinGet</a> · <a href="https://zenithw.space/ja/downloads#linux">Arch Linux</a>
 </p>
 
 <p align="center"><strong><a href="why_zenithw.md">✦ ZenithW が生まれた理由（英語）</a></strong></p>
 
-[English](README.md) · [Türkçe](README.tr.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Русский](README.ru.md) · [Tiếng Việt](README.vi.md) · [简体中文](README.zh.md) · [日本語](README.ja.md) · [Azərbaycanca](README.az.md) · [Español](README.es.md) · [हिन्दी](README.hi.md) · [Português (Brasil)](README.pt-BR.md)
+[English](README.md) · [Türkçe](README.tr.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Русский](README.ru.md) · [Tiếng Việt](README.vi.md) · [简体中文](README.zh.md) · [日本語](README.ja.md) · [Azərbaycanca](README.az.md) · [Español](README.es.md) · [हिन्दी](README.hi.md) · [Português (Brasil)](README.pt-BR.md) · [Bahasa Indonesia](README.id.md)
 
 対応するリンクを貼り付け、形式を選んでダウンロードします。利用できる形式は配信元によって異なります。
 
@@ -69,20 +69,6 @@ docker compose up -d --build
 メニューはパソコンでは上部、スマホでは下部にあります。履歴と設定にはすぐにアクセスできます。スマホでは「その他」からサポートと更新情報を開けます。 ツールから AI によるボーカル分離や画像・動画・音声の変換ができます。広い画面では Remux のファイルと出力設定が横に並びます。
 
 [ZenithW の新しいデザイン · 18.1](https://zenithw.space/ja/updates)
-
-## Web 18.0 の更新内容
-
-ZenithW Web 18.0 ではファイルをキューに追加し、動画の目標サイズを指定して、処理前にメディア情報を確認できます。
-
-Convert の一括処理で WebM、MP4、WAV を選ぶと、端末内で順番に処理します。動画が目標サイズを超えた場合はビットレートを下げて一度だけ再試行します。処理済みのファイルは個別にダウンロードできます。
-
-- **[Android 3.1.2](https://zenithw.space/ja/downloads#android)** 種類、形式、画質をまとめて表示します。プレビューを再利用し、保存に失敗しても元のファイルは残ります。Remux と Convert は別々のパネルになりました。画像のサイズを変更して PNG、JPEG、WebP で保存できます。
-- **[Windows 5.1.0](https://zenithw.space/ja/downloads#windows)** プレビューと画質選択を一つの画面にまとめ、ダウンロードと履歴を刷新しました。イラスト付きの Pumpkin、Christmas、Witcher、Cat、Dog を含む10テーマを追加。Remux、Convert、Image Separator を搭載し、3000 × 3000 のカバーも作れます。x64 と ARM64 用の MSI を用意しました。
-- **[Linux 5.1.0](https://zenithw.space/ja/downloads#linux)** 初の Linux x86_64 版です。Ubuntu と Debian は DEB、Fedora は RPM を選択してください。詳細はダウンロードページにあります。
-
-[一括変換と動画圧縮 · 18.0](https://zenithw.space/ja/updates)
-
-Windows 版と Linux 版は共通のデスクトップ版 5.1.0 です。Web 版と Android 版にはそれぞれ独自のバージョン番号があります。
 
 ## プロジェクト
 
