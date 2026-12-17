@@ -17,6 +17,7 @@ const tourSources = new Set(['tour.webp', 'tour.webm', 'tour.mp4', 'product-tour
 const sourceDirectory = source => layoutSources.has(source) ? 'assets/workspaces/' :
   tourSources.has(source) ? 'assets/tour/' : 'frontend/';
 const manifest = JSON.parse(read('scripts/cache-assets-manifest.json'));
+const homeRuntimeUrl = read('frontend/index.html').match(/\/cache-assets\/site-language\.[a-f0-9]{12}\.js/)[0];
 const routes = JSON.parse(read('frontend/_routes.json'));
 const headersText = read('frontend/_headers');
 const headers = new Map();
@@ -104,8 +105,20 @@ test('every generated resource reference resolves and dependency fingerprints ar
   for (const page of walk(join(root, 'frontend')).filter(path => path.endsWith('.html'))) {
     const source = readFileSync(page, 'utf8');
     for (const match of source.matchAll(/\/cache-assets\/site-language\.[a-f0-9]{12}\.js/g)) {
-      assert.equal(match[0], languageRuntimeUrl, page + ': stale language runtime ' + match[0]);
+      const expected = source.includes('class="home-logo-image"') ? homeRuntimeUrl : languageRuntimeUrl;
+      assert.equal(match[0], expected, page + ': stale language runtime ' + match[0]);
     }
+  }
+  const homeRuntime = read('frontend' + homeRuntimeUrl);
+  assert.notEqual(homeRuntimeUrl, languageRuntimeUrl);
+  for (const source of Object.keys(manifest).filter(key => key.startsWith('locales/'))) {
+    const language = source.slice('locales/'.length, -5);
+    const url = homeRuntime.match(new RegExp('/cache-assets/home-' + language + '\\.[a-f0-9]{12}\\.json'))?.[0];
+    assert.ok(url, source);
+    const full = JSON.parse(read('frontend/' + source));
+    const home = JSON.parse(read('frontend' + url));
+    assert.ok(Object.keys(home).length > 0 && Object.keys(home).length < Object.keys(full).length);
+    for (const [key, value] of Object.entries(home)) assert.equal(value, full[key], source + ': ' + key);
   }
   const languageRuntime = read('frontend' + languageRuntimeUrl);
   for (const language of ['tr', 'en', 'fr', 'de', 'ru', 'vi', 'zh', 'ja']) {
@@ -198,7 +211,7 @@ test('cookie/auth responses, errors and API-shaped paths remain private without 
 test('source/dependency changes rotate URLs and retain old hashed copies for cached pages', () => {
   const fixture = mkdtempSync(join(tmpdir(), 'zenithw-cache-test-'));
   try {
-    for (const path of ['shared/build-files.mjs', 'scripts/build-cache-assets.mjs', 'scripts/update_csp.py', 'scripts/cache-assets-manifest.json',
+    for (const path of ['shared/web-app', 'frontend/site-shell.js', 'assets/workspaces/zenithw.webp', 'shared/build-files.mjs', 'scripts/build-cache-assets.mjs', 'scripts/update_csp.py', 'scripts/cache-assets-manifest.json',
       'frontend/_headers', 'frontend/index.html', 'frontend/about.html', 'frontend/cache-assets',
       ...Object.keys(manifest).map(source => sourceDirectory(source) + source)]) {
       const destination = join(fixture, path);
@@ -209,8 +222,9 @@ test('source/dependency changes rotate URLs and retain old hashed copies for cac
     for (const page of ['index.html', 'about.html']) {
       const pagePath = join(fixture, 'frontend', page);
       const html = readFileSync(pagePath, 'utf8');
-      assert.ok(html.includes(manifest['site-language.js'].url), page + ' fixture lacks the current runtime URL');
-      writeFileSync(pagePath, html.replaceAll(manifest['site-language.js'].url, staleLanguageUrl));
+      const current = page === 'index.html' ? homeRuntimeUrl : manifest['site-language.js'].url;
+      assert.ok(html.includes(current), page + ' fixture lacks the current runtime URL');
+      writeFileSync(pagePath, html.replaceAll(current, staleLanguageUrl));
     }
     const archive = join(fixture, 'frontend/updates-archive.07c744021db2.js');
     writeFileSync(archive, readFileSync(archive, 'utf8') + '\n// simulated content update\n');
@@ -225,7 +239,7 @@ test('source/dependency changes rotate URLs and retain old hashed copies for cac
     const html = readFileSync(join(fixture, 'frontend/index.html'), 'utf8');
     assert.ok(html.includes(updated['fonts.css'].url));
     assert.ok(!html.includes(manifest['fonts.css'].url));
-    assert.ok(html.includes(updated['site-language.js'].url));
+    assert.ok(html.includes(homeRuntimeUrl));
     assert.ok(!html.includes(staleLanguageUrl), 'Build left a stale language runtime reference in index.html');
     const aboutHtml = readFileSync(join(fixture, 'frontend/about.html'), 'utf8');
     assert.ok(aboutHtml.includes(updated['site-language.js'].url));
