@@ -36,8 +36,8 @@
     "sha256": "5312437287015bc787bc4705841b6b2ac00ee1053f7c55d3452050f196803be9"
   },
   "santa-hat.svg": {
-    "url": "/cache-assets/santa-hat.1201d808e8ef.svg",
-    "sha256": "1201d808e8ef56312138d55c5e36c97e610eddb9e996c2b23dffe3f453a0f601"
+    "url": "/cache-assets/santa-hat.0337dd8ba14a.svg",
+    "sha256": "0337dd8ba14a538ca1b61dc6168400f8cb1bca66b8739067c36e91c7b1ecd3e9"
   },
   "broom-flight.png": {
     "url": "/cache-assets/broom-flight.ace6338d0a00.png",
@@ -48,8 +48,8 @@
     "sha256": "406cb1d77da6de5e73bb407971efd8c913bbc376c02cca22e8b058ea1050c4d9"
   },
   "ridge.svg": {
-    "url": "/cache-assets/ridge.797273084f1b.svg",
-    "sha256": "797273084f1b37c4bf23379a8c89b3541b2c399d20e22ddc40f5bb6ff2c99339"
+    "url": "/cache-assets/ridge.6ce4ffc598ba.svg",
+    "sha256": "6ce4ffc598ba114aa0a43c086c6965846493e412aab3d894f20691e65a9fec38"
   },
   "happy.png": {
     "url": "/cache-assets/happy.5a811b791f01.png",
@@ -76,8 +76,8 @@
     "sha256": "332e6f66de84927cdffc60894e4e186ced783f5cb4b3e88200f45b7c1d306810"
   },
   "lavender.css": {
-    "url": "/cache-assets/lavender.bc4a7080cdb6.css",
-    "sha256": "bc4a7080cdb6fe928c0a3525dbf8cf3a8a7ea50c70508915358f1ac7c895d75a"
+    "url": "/cache-assets/lavender.59f9eb82a422.css",
+    "sha256": "59f9eb82a422b3e79475822c1ed52df97c502e677ca9a215d3e4654f7fe4e67f"
   },
   "alternativeto.svg": {
     "url": "/cache-assets/alternativeto.abac6d0a72e0.svg",
@@ -204,20 +204,20 @@
     "sha256": "3469baaeb858a96935ad0444a0d5fbb94128f369fd33f1980b1f78ff73045f38"
   },
   "brands/windows.svg": {
-    "url": "/cache-assets/windows.8a1145b921a4.svg",
-    "sha256": "8a1145b921a47cfc10f845516e2d12a86f257d61c1c3ec856f0c7bac020d506e"
+    "url": "/cache-assets/windows.98624cf71f83.svg",
+    "sha256": "98624cf71f83f2427ee8146503b35bd0dfb99eafaac249b80115d81eec8b3da2"
   },
   "brands/android.svg": {
     "url": "/cache-assets/android.5f05dae657da.svg",
     "sha256": "5f05dae657da9f31e5d4a09b7976f39881617f6b3e4d4562d9ee16295d250bdb"
   },
   "brands/linux.svg": {
-    "url": "/cache-assets/linux.11337538a6ac.svg",
-    "sha256": "11337538a6acdf0af722195f853b6487ee877df6c48dfbc16e49d73ef95e9080"
+    "url": "/cache-assets/linux.cd503ad510e1.svg",
+    "sha256": "cd503ad510e16ff2869f959cf57b892bb2175a6874ff696b495bd94fd7db9743"
   },
   "brands/github.svg": {
-    "url": "/cache-assets/github.788ecd868a39.svg",
-    "sha256": "788ecd868a399c773fbba916c137f9498159b17aefa8389c034edbffcaecf477"
+    "url": "/cache-assets/github.ccd84c89b105.svg",
+    "sha256": "ccd84c89b1056345608fc3489357f8acc7397e49a3cdc2d418b6c8016911d47b"
   },
   "brands/microsoft-store-icon.svg": {
     "url": "/cache-assets/microsoft-store-icon.9e3cbc5e931f.svg",
@@ -284,8 +284,8 @@
     "sha256": "3237476b467934abb3156ea06064b61b5b6af41e72c5dabea649bfcf4fba4c1d"
   },
   "site-language.js": {
-    "url": "/cache-assets/site-language.59affeddb27f.js",
-    "sha256": "59affeddb27fb66c193eb3a50648540319809af46f9910a54c482b55178f6fe5"
+    "url": "/cache-assets/site-language.afb776efecad.js",
+    "sha256": "afb776efecad8806edb80927289ae5ee76dedb4adc8b5b09e8535f3b196fd477"
   },
   "fonts/GeistMono-Variable.woff2": {
     "url": "/cache-assets/GeistMono-Variable.afaacc4c5fbb.woff2",
@@ -348,8 +348,8 @@
     "sha256": "8e195dbd3075850d27f1d06caa1a91a4b795cd5ba252f40fe05755b0e97c451d"
   },
   "app.d4596317c4a7.js": {
-    "url": "/cache-assets/app.85de998804fb.js",
-    "sha256": "85de998804fb45b4fb895cf93af2bb9e1fa9cc54805b6262297202f746f76359"
+    "url": "/cache-assets/app.2caf0106ac05.js",
+    "sha256": "2caf0106ac0565fd115641e0e27f81c72182445b33c022bbef8d09e32e922a19"
   },
   "style.487d49f0164d.css": {
     "url": "/cache-assets/style.8a709696212a.css",

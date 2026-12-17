@@ -158,6 +158,9 @@ const vimeoHint='Some Vimeo videos may not be downloadable because they require 
  await page.waitForFunction(()=>document.querySelector('.st-nav-btn.active')?.dataset.page==='appearance');
  await page.goto(base+'/settings?return=%2Fen%2F#video');
  await page.waitForFunction(()=>document.querySelector('.st-nav-btn.active')?.dataset.page==='video');
+ assert.equal(page.url(),base+'/settings#video');
+ await page.goto(base+'/settings#acc');
+ await page.waitForFunction(()=>document.querySelector('.st-nav-btn.active')?.dataset.page==='accessibility');
  await page.goto(base+'/settings#video');
  await page.waitForFunction(()=>document.querySelector('.st-nav-btn.active')?.dataset.page==='video');
  await page.goto(base+'/settings#audio');
@@ -166,16 +169,16 @@ const vimeoHint='Some Vimeo videos may not be downloadable because they require 
   await page.goto(base+'/settings/#'+tab);
   await page.waitForFunction(expected=>document.querySelector('.st-nav-btn.active')?.dataset.page===expected,tab);
   assert.equal(new URL(page.url()).pathname,'/settings','The slash form should normalize to /settings');
-  assert.equal(new URL(page.url()).hash,'#'+tab,'The browser should preserve the hash across the redirect');
+  assert.equal(new URL(page.url()).hash,tab==='accessibility'?'#acc':'#'+tab,'The browser should preserve the hash across the redirect');
   const tabButton=page.locator('.st-nav-btn[data-page="'+tab+'"]');
   if(!await tabButton.isVisible())await page.locator('#mobileSettingsBack').click();
   await tabButton.click();
-  assert.equal(new URL(page.url()).hash,'#'+tab,'Selecting a Settings tab should update its direct link');
+  assert.equal(new URL(page.url()).hash,tab==='accessibility'?'#acc':'#'+tab,'Selecting a Settings tab should update its direct link');
  }
  await page.goto(base+'/en/');
  await page.evaluate(()=>ZWLanguage.ready);
  const settingsHref=await page.locator('.bar-btn[href^="/settings"]').getAttribute('href');
- assert.equal(settingsHref,'/settings?return=%2Fen%2F','The sidebar Settings shortcut should open the Appearance tab');
+ assert.equal(settingsHref,'/settings','The sidebar Settings shortcut should open the Appearance tab');
  await page.goto(base+settingsHref);
  await page.waitForFunction(()=>document.querySelector('.st-nav-btn.active')?.dataset.page==='appearance');
 

@@ -131,12 +131,12 @@ test('changing locale preserves the current query and platform fragment',async()
   assert.deepEqual(assigned,['/de/downloads?source=navbar#windows']);
 });
 
-test('Settings navigation retains the source route and opens the Video tab directly',async()=>{
+test('Settings links stay clean on localized pages',async()=>{
   const settingsLink={href:'/settings.html',getAttribute(name){return name==='href'?this.href:null;},setAttribute(name,value){if(name==='href')this.href=value;}};
   const location={pathname:'/en/',search:'',hash:''};
   const state=runtime('en',{settings:false,location,route:'/',links:[settingsLink]});
   state.complete(0);await state.api.ready;
-  assert.equal(settingsLink.href,'/settings?return=%2Fen%2F');
+  assert.equal(settingsLink.href,'/settings');
 });
 
 test('Settings offers Indonesian and returns to the equivalent community page',async()=>{

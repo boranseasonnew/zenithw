@@ -27,9 +27,27 @@
   /* generated localized routes */
   const localizedRoutes = new Set(["/", "/about", "/about/community", "/about/credit", "/audio-separator", "/convert", "/downloads", "/guides", "/guides/convert-vs-remux", "/guides/instagram-reels-download", "/guides/tiktok-video-download", "/guides/youtube-web-and-apps", "/image-convert", "/remux", "/support", "/updates", "/updates/v10.0/", "/updates/v10.1/", "/updates/v10.2/", "/updates/v10.3/", "/updates/v10.4/", "/updates/v10.5/", "/updates/v10.6/", "/updates/v10.7/", "/updates/v10.8/", "/updates/v10.9/", "/updates/v11.0/", "/updates/v11.1/", "/updates/v11.2/", "/updates/v11.3/", "/updates/v11.4/", "/updates/v11.5/", "/updates/v11.6/", "/updates/v11.7/", "/updates/v12.0/", "/updates/v12.1/", "/updates/v12.2/", "/updates/v12.3/", "/updates/v12.4/", "/updates/v12.5/", "/updates/v12.6/", "/updates/v12.7/", "/updates/v12.8/", "/updates/v12.9/", "/updates/v13.0/", "/updates/v13.1/", "/updates/v13.2/", "/updates/v13.3/", "/updates/v13.4/", "/updates/v13.5/", "/updates/v13.6/", "/updates/v13.7/", "/updates/v13.8/", "/updates/v14.0/", "/updates/v14.1/", "/updates/v14.2/", "/updates/v14.3/", "/updates/v14.4/", "/updates/v15.0/", "/updates/v15.1/", "/updates/v15.2/", "/updates/v15.3/", "/updates/v15.4/", "/updates/v15.5/", "/updates/v15.6/", "/updates/v15.7/", "/updates/v15.8/", "/updates/v15.9/", "/updates/v16.0/", "/updates/v16.1/", "/updates/v17.0/", "/updates/v17.1/", "/updates/v17.2/", "/updates/v17.3/", "/updates/v17.4/", "/updates/v18.0/", "/updates/v4.0/", "/updates/v5.0/", "/updates/v5.1/", "/updates/v5.2/", "/updates/v5.3/", "/updates/v5.4/", "/updates/v5.5/", "/updates/v5.6/", "/updates/v6.0/", "/updates/v6.1/", "/updates/v7.0/", "/updates/v7.1/", "/updates/v7.2/", "/updates/v7.3/", "/updates/v8.0/", "/updates/v8.1/", "/updates/v9.0/", "/vs-cobalt-tools", "/vs-savefrom", "/vs-y2mate"]);
   const location = window.location;
-  const requestedReturn = location && new URLSearchParams(location.search || '').get('return');
-  const prefix = /^\/(en|de|fr|ru|vi|zh|ja|es|az|hi|id|pt-BR)(?:\/|$)/.exec(requestedReturn || location?.pathname || '')?.[1];
   const basePath = value => (String(value).replace(/^\/(en|de|fr|ru|vi|zh|ja|es|az|hi|id|pt-BR)(?=\/|$)/,'').replace(/\.html$/,'') || '/');
+  // Keep the return route on this history entry, never in shared Settings links.
+  function settingsReturn() {
+    if (!/^\/settings(?:\.html|\/)?$/.test(location?.pathname || '')) return null;
+    const params = new URLSearchParams(location.search);
+    let route = params.get('return') || window.history?.state?.settingsReturn;
+    if (!route && document.referrer) {
+      const from = new URL(document.referrer);
+      if (from.origin === location.origin) route = from.pathname + from.hash;
+    }
+    if (!route || !localizedRoutes.has(basePath(route.split(/[?#]/)[0]))) route = null;
+    if (params.has('return') || route) {
+      params.delete('return');
+      const query = params.toString();
+      window.history?.replaceState({...window.history.state, settingsReturn:route}, '',
+        '/settings' + (query ? '?' + query : '') + (location.hash || ''));
+    }
+    return route;
+  }
+  const requestedReturn = settingsReturn();
+  const prefix = /^\/(en|de|fr|ru|vi|zh|ja|es|az|hi|id|pt-BR)(?:\/|$)/.exec(requestedReturn || location?.pathname || '')?.[1];
   function path(value, language = current) {
     if (!names[language] || !String(value).startsWith('/') || String(value).startsWith('//')) return value;
     const parts=/^([^?#]*)(.*)$/.exec(String(value));
@@ -44,10 +62,7 @@
     document.querySelectorAll('a[href]').forEach(link => {
       const original=link.getAttribute('href');
       if (!original?.startsWith('/') || original.startsWith('//')) return;
-      let destination=path(original);
-      if (/^\/settings(?:\.html)?$/.test(original) && localizedRoutes.has(basePath(location.pathname))) {
-        destination='/settings?return='+encodeURIComponent(location.pathname+(location.hash||''));
-      }
+      const destination=path(original).replace(/^\/settings\.html(?=[?#]|$)/, '/settings');
       if (destination!==original) link.setAttribute('href',destination);
     });
   }
@@ -114,7 +129,7 @@
       if (ticket !== revision) return;
       current = language;
       try { localStorage.setItem('zw_lang',current); } catch {}
-      const returnRoute = location && new URLSearchParams(location.search || '').get('return');
+      const returnRoute = requestedReturn;
       const sourceRoute = returnRoute || document.documentElement.getAttribute?.('data-localized-route');
       if (location && sourceRoute && localizedRoutes.has(basePath(sourceRoute.split(/[?#]/)[0]))) {
         const suffix=returnRoute ? '' : (location.search||'')+(location.hash||'');

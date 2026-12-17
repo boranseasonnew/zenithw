@@ -20,6 +20,7 @@ export function initializeApplication(){
       let tab;
       try { tab=decodeURIComponent(location.hash.slice(1)).toLowerCase(); }
       catch { return; }
+      if(tab==='acc')tab='accessibility';
       const button=Array.from(document.querySelectorAll('.st-nav-btn')).find(candidate=>candidate.dataset.page===tab);
       if(button)button.click();
     };
