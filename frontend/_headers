@@ -265,6 +265,9 @@
 /locales/*
   Cache-Control: public, max-age=3600, must-revalidate
 
+/release-media/*
+  Cache-Control: public, max-age=86400, must-revalidate
+
 /brands/*
   Cache-Control: public, max-age=3600, must-revalidate
 

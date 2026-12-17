@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="https://zenithw.space/hi/"><img src="assets/web-v18.1.svg" width="116" height="24" alt="ZenithW Web v18.1"></a>
+  <a href="https://zenithw.space/hi/"><img src="assets/web-v18.2.svg" width="116" height="24" alt="ZenithW Web v18.2"></a>
   <a href="https://zenithw.space/hi/downloads#windows"><img src="assets/windows-v5.1.1.svg" width="142" height="24" alt="ZenithW Windows v5.1.1"></a>
   <a href="https://zenithw.space/hi/downloads#linux"><img src="assets/linux-v5.1.1.svg" width="120" height="24" alt="ZenithW Linux v5.1.1"></a>
 </p>
@@ -62,11 +62,11 @@ docker compose up -d --build
 
 अपने ब्राउज़र में `http://localhost:8080` खोलें।
 
-## वेब संस्करण 18.1 में नया क्या है?
+## वेब संस्करण 18.2 में नया क्या है?
 
-कंप्यूटर पर मेन्यू ऊपर और फ़ोन पर नीचे है। इतिहास और सेटिंग एक टैप में खुलते हैं। फ़ोन पर सहायता और अपडेट के लिए अधिक खोलें। टूल मेन्यू में एआई से आवाज़ अलग करें या चित्र, वीडियो और ऑडियो बदलें। बड़ी स्क्रीन पर Remux में फ़ाइल और आउटपुट सेटिंग साथ दिखती हैं।
+अब डाउनलोड स्क्रीन पर सुबारू, रेम और एकिडना मिलेंगे। होम पेज पर लिंक टाइप करते समय पिक्सेल किरदार कर्सर के साथ चलता है। सेटिंग्स → रूप → विशेष थीम में किसी किरदार का कवर चुनें। वापस जाने के लिए सामान्य रंग चुनें।
 
-[ZenithW का नया रूप · 18.1](https://zenithw.space/hi/updates)
+[ZenithW पर Re:Zero थीम · 18.2](https://zenithw.space/hi/updates)
 
 ## प्रोजेक्ट
 

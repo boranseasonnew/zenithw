@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="https://zenithw.space"><img src="assets/web-v18.1.svg" width="116" height="24" alt="ZenithW Web v18.1"></a>
+  <a href="https://zenithw.space"><img src="assets/web-v18.2.svg" width="116" height="24" alt="ZenithW Web v18.2"></a>
   <a href="https://zenithw.space/ja/downloads#windows"><img src="assets/windows-v5.1.1.svg" width="142" height="24" alt="ZenithW Windows v5.1.1"></a>
   <a href="https://zenithw.space/ja/downloads#linux"><img src="assets/linux-v5.1.1.svg" width="120" height="24" alt="ZenithW Linux v5.1.1"></a>
 </p>
@@ -64,11 +64,11 @@ docker compose up -d --build
 
 ブラウザで `http://localhost:8080` を開きます：
 
-## Web 18.1 の更新内容
+## Web 18.2 の更新内容
 
-メニューはパソコンでは上部、スマホでは下部にあります。履歴と設定にはすぐにアクセスできます。スマホでは「その他」からサポートと更新情報を開けます。 ツールから AI によるボーカル分離や画像・動画・音声の変換ができます。広い画面では Remux のファイルと出力設定が横に並びます。
+ダウンロード画面にスバル、レム、エキドナが登場。ホームでリンクを入力すると、ドット絵のキャラクターがカーソルを追いかけます。 設定 → 外観 → 特別テーマで好きな表紙を選んでください。通常の色を選べば元に戻せます。
 
-[ZenithW の新しいデザイン · 18.1](https://zenithw.space/ja/updates)
+[ZenithW に Re:Zero テーマが登場 · 18.2](https://zenithw.space/ja/updates)
 
 ## プロジェクト
 

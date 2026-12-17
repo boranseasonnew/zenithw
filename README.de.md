@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="https://zenithw.space"><img src="assets/web-v18.1.svg" width="116" height="24" alt="ZenithW Web v18.1"></a>
+  <a href="https://zenithw.space"><img src="assets/web-v18.2.svg" width="116" height="24" alt="ZenithW Web v18.2"></a>
   <a href="https://zenithw.space/de/downloads#windows"><img src="assets/windows-v5.1.1.svg" width="142" height="24" alt="ZenithW Windows v5.1.1"></a>
   <a href="https://zenithw.space/de/downloads#linux"><img src="assets/linux-v5.1.1.svg" width="120" height="24" alt="ZenithW Linux v5.1.1"></a>
 </p>
@@ -64,11 +64,11 @@ docker compose up -d --build
 
 Öffne `http://localhost:8080` im Browser:
 
-## Neu in Web 18.1
+## Neu in Web 18.2
 
-Am Computer ist das Menü oben, am Handy unten. Verlauf und Einstellungen sind direkt erreichbar. Hilfe und Updates stehen auf dem Handy unter Mehr. Unter Werkzeuge lassen sich Stimmen mit KI trennen und Bilder, Videos und Audiodateien umwandeln. Remux zeigt Datei und Ausgabeoptionen auf breiten Bildschirmen nebeneinander.
+Subaru, Rem und Echidna begleiten dich beim Herunterladen. Wenn du auf der Startseite einen Link eintippst, folgt die Pixelfigur dem Cursor. Öffne Einstellungen → Darstellung → Spezielle Designs und wähle ein Charakterbild. Mit einer normalen Akzentfarbe wechselst du zurück.
 
-[Ein neuer Look für ZenithW · 18.1](https://zenithw.space/de/updates)
+[Re:Zero-Designs für ZenithW · 18.2](https://zenithw.space/de/updates)
 
 ## Projekt
 

@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="https://zenithw.space/id/"><img src="assets/web-v18.1.svg" width="116" height="24" alt="ZenithW Web v18.1"></a>
+  <a href="https://zenithw.space/id/"><img src="assets/web-v18.2.svg" width="116" height="24" alt="ZenithW Web v18.2"></a>
   <a href="https://zenithw.space/id/downloads#windows"><img src="assets/windows-v5.1.1.svg" width="142" height="24" alt="ZenithW Windows v5.1.1"></a>
   <a href="https://zenithw.space/id/downloads#linux"><img src="assets/linux-v5.1.1.svg" width="120" height="24" alt="ZenithW Linux v5.1.1"></a>
 </p>
@@ -62,11 +62,11 @@ docker compose up -d --build
 
 Buka `http://localhost:8080` di peramban.
 
-## Yang baru di ZenithW Web 18.1
+## Yang baru di ZenithW Web 18.2
 
-Menu berada di bagian atas layar komputer dan di bagian bawah layar ponsel. Riwayat dan pengaturan dapat dibuka dengan sekali ketuk. Di ponsel, buka **Lainnya** untuk mengakses bantuan dan pembaruan. Buka **Alat** untuk memisahkan vokal dengan AI atau mengonversi gambar, video, dan audio. Di layar lebar, Remux menampilkan berkas dan pengaturan keluaran secara berdampingan.
+Subaru, Rem, dan Echidna menemani unduhanmu. Saat kamu mengetik tautan di beranda, karakter piksel mengikuti kursor. Buka Pengaturan → Tampilan → Tema spesial dan pilih sampul karakter. Pilih warna biasa untuk kembali.
 
-[Tampilan baru ZenithW · 18.1](https://zenithw.space/id/updates)
+[Tema Re:Zero hadir di ZenithW · 18.2](https://zenithw.space/id/updates)
 
 ## Proyek
 

@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="https://zenithw.space"><img src="assets/web-v18.1.svg" width="116" height="24" alt="ZenithW Web v18.1"></a>
+  <a href="https://zenithw.space"><img src="assets/web-v18.2.svg" width="116" height="24" alt="ZenithW Web v18.2"></a>
   <a href="https://zenithw.space/en/downloads#windows"><img src="assets/windows-v5.1.1.svg" width="142" height="24" alt="ZenithW Windows v5.1.1"></a>
   <a href="https://zenithw.space/en/downloads#linux"><img src="assets/linux-v5.1.1.svg" width="120" height="24" alt="ZenithW Linux v5.1.1"></a>
 </p>
@@ -62,11 +62,11 @@ docker compose up -d --build
 
 Open `http://localhost:8080` in your browser:
 
-## What’s new in web 18.1
+## What’s new in web 18.2
 
-The menu is at the top on desktop and at the bottom on phones. History and settings are one tap away. On phones, open More for support and updates. Open Tools to separate vocals with AI or convert images, video and audio. Remux puts the file and output settings side by side on wide screens.
+Subaru, Rem and Echidna have joined the download screen. Start typing a link on the home page and your pixel companion walks along with the cursor. Open Settings → Appearance → Special themes and pick a character cover. These three themes have their own section. Select a regular accent color to switch back.
 
-[A new look for ZenithW · 18.1](https://zenithw.space/en/updates)
+[Re:Zero themes come to ZenithW · 18.2](https://zenithw.space/en/updates)
 
 ## Project
 

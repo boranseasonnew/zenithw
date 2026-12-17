@@ -38,8 +38,61 @@ const UPDATE_V17_2 = {
   "outroEn": "Thanks for the feedback. This release also includes related refinements to keep supported-platform names and interface guidance consistent."
 };
 const LATEST_UPDATE = {
-  "ver": "v18.1",
+  "ver": "v18.2",
   "latest": true,
+  "dateTr": "17 Aralık 2026",
+  "dateEn": "December 17, 2026",
+  "cover": null,
+  "titleTr": "Re:Zero temaları ZenithW’de",
+  "titleEn": "Re:Zero themes come to ZenithW",
+  "introTr": [
+    "Subaru, Rem ve Echidna artık indirme ekranında. Ana sayfada bir bağlantı yazmaya başladığında seçtiğin karakter, metin imlecini piksel adımlarla takip ediyor.",
+    "Ayarlar → Görünüm → Özel temalar bölümünü aç ve bir karakterin kapağını seç. Üç tema burada ayrı duruyor. Eski görünümüne dönmek için normal renklerden birini seçmen yeterli."
+  ],
+  "introEn": [
+    "Subaru, Rem and Echidna have joined the download screen. Start typing a link on the home page and your pixel companion walks along with the cursor.",
+    "Open Settings → Appearance → Special themes and pick a character cover. These three themes have their own section. Select a regular accent color to switch back."
+  ],
+  "sections": [
+    {
+      "hTr": "Subaru ve Return by Death",
+      "hEn": "Subaru and Return by Death",
+      "pTr": "Siyah ve turuncu tonlar Subaru’nun eşofmanından geliyor. Adresi temizlediğinde Return by Death sesiyle birlikte Subaru başlangıç noktasına dönüyor. İndirme tamamlandığında elini kaldırıyor ve küçük bir Victory! balonu beliriyor.",
+      "pEn": "Subaru’s tracksuit inspired the black and orange palette. Clear the link to send him back to the start with the Return by Death sound. When a download finishes, he raises his hand and a small Victory! bubble appears."
+    },
+    {
+      "hTr": "Rem ve Echidna’nın bekleme sahneleri",
+      "hEn": "Rem and Echidna take a break",
+      "pTr": "Adres kutusunu boş bırakıp bekle. Mavi tonlu Rem temasında 9 saniye sonra Rem süpürgesini alıyor. Echidna’nın siyah ve gümüş tonlu temasında 20 saniye sonra masa, sandalye ve şemsiye beliriyor. Adresi silersen Echidna kısa bir sesle tepki veriyor.",
+      "pEn": "Leave the link field empty and wait. In the blue theme, Rem gets her broom after 9 seconds. In Echidna’s black and silver theme, a table, chair and parasol appear after 20 seconds. Clear a link to hear her surprised reaction."
+    },
+    {
+      "hTr": "Hareketleri nasıl kapatabilirsin?",
+      "hEn": "Motion controls",
+      "pTr": "Karakterleri gizleyip temanın renklerini kullanmaya devam etmek için Ayarlar → Erişilebilirlik bölümünde Hareketleri azalt seçeneğini aç. Adresi art arda temizlediğinde karakterin yüzü ve gövdesi artık birlikte hareket ediyor.",
+      "pEn": "Turn on Reduce motion under Settings → Accessibility to hide the characters while keeping the colors. The face and body now move together even when you clear several links in quick succession."
+    },
+    {
+      "hTr": "İndirme ve ayarlar",
+      "hEn": "Downloads and settings",
+      "pTr": "İndirme penceresine hareketli piksel çizimleri ekledik ve toplu indirmede seçim sorununu düzelttik. Telefonda ayarları kategoriye göre gezebilir, bir sekmenin bağlantısını kopyalayıp doğrudan o bölüme dönebilirsin.",
+      "pEn": "We added animated pixel art to the download panel and fixed selection in batch downloads. On mobile, browse settings by category and copy a tab link to return directly to it."
+    },
+    {
+      "hTr": "Yeni dil ve uygulama bağlantıları",
+      "hEn": "Language and app links",
+      "pTr": "Endonezce ile birlikte site 13 dilde kullanılabiliyor. TikTok ve Instagram rehberlerini yeniledik. İndirmeler sayfasında Android için Obtainium ve ZenithW deposunu, Windows ve Linux için de 5.1.1 sürümünü bulabilirsin.",
+      "pEn": "Indonesian brings the site to 13 languages. We updated the TikTok and Instagram guides. Downloads now lists Obtainium and the ZenithW repository for Android, plus version 5.1.1 for Windows and Linux."
+    }
+  ],
+  "outroTr": "Küçük bir ipucu daha. Ana sayfadaki adres kutusuna huss huss huss yazmayı dene.",
+  "outroEn": "One more hint. Try typing huss huss huss in the link field on the home page.",
+  "themeTr": "Temaları aç",
+  "themeEn": "Explore themes"
+};
+const UPDATE_V18_1 = {
+  "ver": "v18.1",
+  "latest": false,
   "dateTr": "16 Aralık 2026",
   "dateEn": "December 16, 2026",
   "cover": null,
@@ -799,8 +852,8 @@ sections:[
 outroTr:'Kısacası v14.1, yönetilen bir platformun rahatlığından kendi sunucumuzun kontrolüne geçiş sürümü. Daha fazla görünürlük ve özgürlük kazandık; karşılığında bakım, maliyet ve erişilebilirlik sorumluluğunu da üstlendik.',
 outroEn:'In short, v14.1 moves ZenithW from the convenience of a managed platform to the control of its own server. We gained visibility and freedom while taking on maintenance, cost, and availability responsibilities.'
 };
-const UPDATE_VERSIONS=['v18.1', 'v18.0', 'v17.4', 'v17.3', 'v17.2', 'v17.1', 'v17.0', 'v16.1', 'v16.0', 'v15.9', 'v15.8', 'v15.7', 'v15.6', 'v15.5', 'v15.4', 'v15.3', 'v15.2', 'v15.1', 'v15.0', 'v14.4', 'v14.3', 'v14.2', 'v14.1', 'v14.0', 'v13.8', 'v13.7', 'v13.6', 'v13.5', 'v13.4', 'v13.3', 'v13.2', 'v13.1', 'v13.0', 'v12.9', 'v12.8', 'v12.7', 'v12.6', 'v12.5', 'v12.4', 'v12.3', 'v12.2', 'v12.1', 'v12.0', 'v11.7', 'v11.6', 'v11.5', 'v11.4', 'v11.3', 'v11.2', 'v11.1', 'v11.0', 'v10.9', 'v10.8', 'v10.7', 'v10.6', 'v10.5', 'v10.4', 'v10.3', 'v10.2', 'v10.1', 'v10.0', 'v9.0', 'v8.1', 'v8.0', 'v7.3', 'v7.2', 'v7.1', 'v7.0', 'v6.1', 'v6.0', 'v5.6', 'v5.5', 'v5.4', 'v5.3', 'v5.2', 'v5.1', 'v5.0', 'v4.0'];
-const CURRENT_RELEASES=[LATEST_UPDATE,UPDATE_V18_0,UPDATE_V17_4,UPDATE_V17_3,UPDATE_V17_2,UPDATE_V17_1,UPDATE_V17_0,UPDATE_V16_1,UPDATE_V16_0,UPDATE_V15_9,UPDATE_V15_8,UPDATE_V15_7,UPDATE_V15_6,UPDATE_V15_5,UPDATE_V15_4,UPDATE_V15_3,UPDATE_V15_2,UPDATE_V15_1,UPDATE_V15_0,UPDATE_V14_4,UPDATE_V14_3,UPDATE_V14_2,UPDATE_V14_1];
+const UPDATE_VERSIONS=['v18.2', 'v18.1', 'v18.0', 'v17.4', 'v17.3', 'v17.2', 'v17.1', 'v17.0', 'v16.1', 'v16.0', 'v15.9', 'v15.8', 'v15.7', 'v15.6', 'v15.5', 'v15.4', 'v15.3', 'v15.2', 'v15.1', 'v15.0', 'v14.4', 'v14.3', 'v14.2', 'v14.1', 'v14.0', 'v13.8', 'v13.7', 'v13.6', 'v13.5', 'v13.4', 'v13.3', 'v13.2', 'v13.1', 'v13.0', 'v12.9', 'v12.8', 'v12.7', 'v12.6', 'v12.5', 'v12.4', 'v12.3', 'v12.2', 'v12.1', 'v12.0', 'v11.7', 'v11.6', 'v11.5', 'v11.4', 'v11.3', 'v11.2', 'v11.1', 'v11.0', 'v10.9', 'v10.8', 'v10.7', 'v10.6', 'v10.5', 'v10.4', 'v10.3', 'v10.2', 'v10.1', 'v10.0', 'v9.0', 'v8.1', 'v8.0', 'v7.3', 'v7.2', 'v7.1', 'v7.0', 'v6.1', 'v6.0', 'v5.6', 'v5.5', 'v5.4', 'v5.3', 'v5.2', 'v5.1', 'v5.0', 'v4.0'];
+const CURRENT_RELEASES=[LATEST_UPDATE,UPDATE_V18_1,UPDATE_V18_0,UPDATE_V17_4,UPDATE_V17_3,UPDATE_V17_2,UPDATE_V17_1,UPDATE_V17_0,UPDATE_V16_1,UPDATE_V16_0,UPDATE_V15_9,UPDATE_V15_8,UPDATE_V15_7,UPDATE_V15_6,UPDATE_V15_5,UPDATE_V15_4,UPDATE_V15_3,UPDATE_V15_2,UPDATE_V15_1,UPDATE_V15_0,UPDATE_V14_4,UPDATE_V14_3,UPDATE_V14_2,UPDATE_V14_1];
 let UPDATES=[...CURRENT_RELEASES];
 let archivePromise=null;
 let archiveLoaded=false;
@@ -867,6 +920,12 @@ async function render(){
 
   const intro=releaseText(u.introTr,u.introEn);
   document.getElementById('updIntro').innerHTML=intro.map(p=>`<p>${p}</p>`).join('');
+  const film=document.querySelector('.upd-film');
+  if(film){
+    film.hidden=!u.themeTr;
+    if(film.hidden)film.pause();
+    else document.getElementById('updIntro').insertAdjacentHTML('beforeend',`<p><a href="/settings#appearance">${releaseText(u.themeTr,u.themeEn)}</a> ↗</p>`);
+  }
   document.getElementById('updSections').innerHTML=u.sections.map((s,index)=>`
     <section class="upd-section" id="release-section-${index+1}">
       <h3>${releaseText(s.hTr,s.hEn)}</h3>

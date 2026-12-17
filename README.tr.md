@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="https://zenithw.space"><img src="assets/web-v18.1.svg" width="116" height="24" alt="ZenithW Web v18.1"></a>
+  <a href="https://zenithw.space"><img src="assets/web-v18.2.svg" width="116" height="24" alt="ZenithW Web v18.2"></a>
   <a href="https://zenithw.space/downloads#windows"><img src="assets/windows-v5.1.1.svg" width="142" height="24" alt="ZenithW Windows v5.1.1"></a>
   <a href="https://zenithw.space/downloads#linux"><img src="assets/linux-v5.1.1.svg" width="120" height="24" alt="ZenithW Linux v5.1.1"></a>
 </p>
@@ -64,11 +64,11 @@ docker compose up -d --build
 
 Tarayıcında `http://localhost:8080` adresini aç:
 
-## Web 18.1 ile neler değişti?
+## Web 18.2 ile neler değişti?
 
-Bilgisayarda menü üstte, telefonda altta. Geçmiş ve ayarlar tek dokunuş uzağınızda. Telefonda destek ve güncellemeleri Diğer menüsünde bulabilirsiniz. Araçlar menüsünden yapay zekâyla vokal ayırabilir, görsel, video ve ses dosyalarını dönüştürebilirsiniz. Remux’ta dosya ve çıktı ayarları geniş ekranlarda yan yana.
+Subaru, Rem ve Echidna artık indirme ekranında. Ana sayfada bir bağlantı yazmaya başladığında seçtiğin karakter, metin imlecini piksel adımlarla takip ediyor. Ayarlar → Görünüm → Özel temalar bölümünü aç ve bir karakterin kapağını seç. Üç tema burada ayrı duruyor. Eski görünümüne dönmek için normal renklerden birini seçmen yeterli.
 
-[ZenithW’nin yeni görünümü · 18.1](https://zenithw.space/updates)
+[Re:Zero temaları ZenithW’de · 18.2](https://zenithw.space/updates)
 
 ## Proje
 

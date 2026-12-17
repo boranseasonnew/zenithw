@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="https://zenithw.space"><img src="assets/web-v18.1.svg" width="116" height="24" alt="ZenithW Web v18.1"></a>
+  <a href="https://zenithw.space"><img src="assets/web-v18.2.svg" width="116" height="24" alt="ZenithW Web v18.2"></a>
   <a href="https://zenithw.space/zh/downloads#windows"><img src="assets/windows-v5.1.1.svg" width="142" height="24" alt="ZenithW Windows v5.1.1"></a>
   <a href="https://zenithw.space/zh/downloads#linux"><img src="assets/linux-v5.1.1.svg" width="120" height="24" alt="ZenithW Linux v5.1.1"></a>
 </p>
@@ -64,11 +64,11 @@ docker compose up -d --build
 
 在浏览器中打开 `http://localhost:8080`：
 
-## 网页版 18.1 更新
+## 网页版 18.2 更新
 
-电脑上的菜单在顶部，手机上的在底部。历史记录和设置可直接打开。在手机上点按「更多」查看支持和更新。 在工具菜单中可使用 AI 分离人声，或转换图片、视频和音频。在宽屏上，Remux 并排显示文件和输出设置。
+下载页迎来了昴、蕾姆和艾姬多娜。在首页输入链接时，像素角色会跟着光标走。 打开设置 → 外观 → 特别主题，选择角色封面。选择普通配色即可切换回来。
 
-[ZenithW 新界面 · 18.1](https://zenithw.space/zh/updates)
+[Re:Zero 主题登陆 ZenithW · 18.2](https://zenithw.space/zh/updates)
 
 ## 项目
 

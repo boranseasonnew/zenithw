@@ -1,3 +1,4 @@
+import {notes as notes182} from './v182-release-copy.mjs';
 import {notes as notes181} from './v181-release-copy.mjs';
 import { writeFileWithRetry as writeFileSync } from '../shared/build-files.mjs';
 import { readFileSync, mkdirSync } from 'node:fs';
@@ -13,7 +14,7 @@ const rows=[...v16Rows,...v161Rows,...v17Rows,...v172Rows,...v173Rows];
 const langs=['tr','en','de','fr','ru','vi','zh','ja'];
 for(let i=0;i<langs.length;i++){const p=new URL('../frontend/locales/'+langs[i]+'.json',import.meta.url),catalog=JSON.parse(readFileSync(p,'utf8'));for(const row of rows){if(row.length!==8)throw Error('Incomplete release translation');catalog[row[0]]=row[i];catalog[row[1]]=row[i];}writeFileSync(p,JSON.stringify(catalog,null,2)+'\n','utf8');}
 
-for (const notes of [notes174, notes180, notes181]) {
+for (const notes of [notes174, notes180, notes181, notes182]) {
   for (const [language, copy] of Object.entries(notes)) {
     const path = new URL('../frontend/locales/' + language + '.json', import.meta.url);
     const catalog = JSON.parse(readFileSync(path, 'utf8'));
@@ -56,6 +57,8 @@ const render = (release, index) => {
   const description = `ZenithW ${release.ver}: ${release.titleTr}. ${release.introTr[0]}`.slice(0, 220);
   const canonical = index === 0 ? 'https://zenithw.space/updates' : `https://zenithw.space/updates/${release.ver}/`;
   const intro = release.introTr.map(paragraph => `<p>${paragraph}</p>`).join('\n');
+  const video = "<video class=\"upd-film\" controls playsinline preload=\"none\" width=\"1080\" height=\"1920\" aria-label=\"ZenithW × Re:Zero · 0:19\" poster=\"/release-media/zenithw-182.webp\" src=\"/release-media/zenithw-182.mp4\"></video>";
+  const lead = release.themeTr ? `<div class="upd-feature"><div class="upd-intro" id="updIntro">${intro}<p><a href="/settings#appearance">${escape(release.themeTr)}</a> ↗</p></div>${video}</div>` : `<div class="upd-intro" id="updIntro">${intro}</div>`;
   const sections = release.sections.map((section, sectionIndex) => `<section class="upd-section" id="release-section-${sectionIndex + 1}"><h3>${escape(section.hTr)}</h3><p>${section.pTr}</p>${section.platform ? `<a class="release-download" href="/downloads#${section.platform}"><span>İndirmeler</span> · ${section.hEn} ↗</a>` : ""}</section>`).join('\n');
   const newer = index > 0 ? `<a class="upd-nav-link" href="${index === 1 ? '/updates' : '/updates/' + versions[index - 1] + '/'}"><span class="upd-nav-label">yeni sürüm</span>← ${versions[index - 1]}</a>` : '<span aria-hidden="true"></span>';
   const older = index < versions.length - 1 ? `<a class="upd-nav-link next" href="/updates/${versions[index + 1]}/"><span class="upd-nav-label">eski sürüm</span>${versions[index + 1]} →</a>` : '<span aria-hidden="true"></span>';
@@ -68,7 +71,7 @@ const render = (release, index) => {
     .replace(/(<span class="upd-top-date" id="updDate">).*?(<\/span>)/, `$1${escape(release.dateTr)}$2`)
     .replace('<select id="verPicker" aria-label="Sürüm seç" onchange="jumpTo(this.value)"></select>', `<select id="verPicker" aria-label="Sürüm seç" onchange="jumpTo(this.value)">${versions.map(version => `<option value="${version}"${version === release.ver ? ' selected' : ''}>${version}</option>`).join('')}</select>`)
     .replace('<h2 class="upd-post-title" id="updPostTitle"></h2>', `<h2 class="upd-post-title" id="updPostTitle">${escape(release.titleTr)}</h2>`)
-    .replace('<div class="upd-intro" id="updIntro"></div>', `<div class="upd-intro" id="updIntro">${intro}</div>`)
+    .replace('<div class="upd-intro" id="updIntro"></div>', lead)
     .replace('<nav class="upd-recent" id="updRecent" aria-label="Son sürümler"></nav>', `<nav class="upd-recent" id="updRecent" aria-label="Son sürümler">${current.slice(0,8).map(item => `<a href="${item.latest ? '/updates' : '/updates/' + item.ver + '/'}"${item.ver === release.ver ? ' aria-current="page"' : ''}><span>${item.ver}</span><span class="upd-archive-title">${escape(item.titleTr)}</span></a>`).join('')}</nav>`)
     .replace('<nav id="updContents" aria-label="Güncelleme bölümleri"></nav>', `<nav id="updContents" aria-label="Güncelleme bölümleri">${release.sections.map((section, sectionIndex) => `<a href="#release-section-${sectionIndex + 1}"><span aria-hidden="true">${String(sectionIndex + 1).padStart(2, '0')}</span>${escape(section.hTr)}</a>`).join('')}</nav>`)
     .replace('<div id="updSections"></div>', `<div id="updSections">${sections}</div>`)

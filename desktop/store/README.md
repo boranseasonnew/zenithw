@@ -2,7 +2,7 @@
 
 [Mağaza sayfası](https://apps.microsoft.com/store/detail/9NVWM7S7MJP7) · [Windows kaynak rehberi](../README.md)
 
-ZenithW Desktop **5.1.0** için Windows x64 MSIX paketi üretilir. Microsoft Store paketi sertifikasyon sonrasında imzalar. Store sürümünün güncellemeleri mevcut uygulama kaydı üzerinden dağıtılır.
+ZenithW Desktop **5.1.1** için Windows x64 MSIX paketi üretilir. Microsoft Store paketi sertifikasyon sonrasında imzalar. Store sürümünün güncellemeleri mevcut uygulama kaydı üzerinden dağıtılır.
 
 ## Hesaba bağlama
 
@@ -30,7 +30,7 @@ cargo build --locked --release --manifest-path desktop/native/Cargo.toml
 pwsh -File desktop/scripts/package-store.ps1 -ExePath desktop/native/target/release/zenithw-desktop.exe
 ```
 
-Paket `ZenithW-Builds/Microsoft-Store-Preparation/5.1.0/ZenithW-5.1.0-Store-x64.msix` yoluna yazılır. Aynı klasörde `SHA256SUMS.txt` bulunur.
+Paket `ZenithW-Builds/Microsoft-Store-Preparation/5.1.1/ZenithW-5.1.1-Store-x64.msix` yoluna yazılır. Aynı klasörde `SHA256SUMS.txt` bulunur.
 
 Hesap kimliği olmadan paketleme denemesi için `-Draft` kullan.
 

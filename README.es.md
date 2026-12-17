@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="https://zenithw.space/es/"><img src="assets/web-v18.1.svg" width="116" height="24" alt="ZenithW Web v18.1"></a>
+  <a href="https://zenithw.space/es/"><img src="assets/web-v18.2.svg" width="116" height="24" alt="ZenithW Web v18.2"></a>
   <a href="https://zenithw.space/es/downloads#windows"><img src="assets/windows-v5.1.1.svg" width="142" height="24" alt="ZenithW Windows v5.1.1"></a>
   <a href="https://zenithw.space/es/downloads#linux"><img src="assets/linux-v5.1.1.svg" width="120" height="24" alt="ZenithW Linux v5.1.1"></a>
 </p>
@@ -62,11 +62,11 @@ docker compose up -d --build
 
 Abre `http://localhost:8080` en el navegador.
 
-## Novedades de la versión web 18.1
+## Novedades de la versión web 18.2
 
-En el ordenador está arriba y en el móvil, abajo. El historial y los ajustes están a un toque. En el móvil, abre Más para ver el soporte y las novedades. En Herramientas puedes separar voces con IA y convertir imágenes, vídeo y audio. En pantallas grandes, Remux muestra el archivo y los ajustes de salida en paralelo.
+Subaru, Rem y Echidna te acompañan en las descargas. Al escribir un enlace en el inicio, tu personaje pixelado sigue al cursor. En Ajustes → Apariencia → Temas especiales, elige una portada. Para volver, selecciona un color normal.
 
-[Una nueva imagen para ZenithW · 18.1](https://zenithw.space/es/updates)
+[Los temas de Re:Zero llegan a ZenithW · 18.2](https://zenithw.space/es/updates)
 
 ## Proyecto
 

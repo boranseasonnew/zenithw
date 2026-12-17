@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="https://zenithw.space/az/"><img src="assets/web-v18.1.svg" width="116" height="24" alt="ZenithW Web v18.1"></a>
+  <a href="https://zenithw.space/az/"><img src="assets/web-v18.2.svg" width="116" height="24" alt="ZenithW Web v18.2"></a>
   <a href="https://zenithw.space/az/downloads#windows"><img src="assets/windows-v5.1.1.svg" width="142" height="24" alt="ZenithW Windows v5.1.1"></a>
   <a href="https://zenithw.space/az/downloads#linux"><img src="assets/linux-v5.1.1.svg" width="120" height="24" alt="ZenithW Linux v5.1.1"></a>
 </p>
@@ -62,11 +62,11 @@ docker compose up -d --build
 
 Brauzerində `http://localhost:8080` ünvanını aç.
 
-## Veb versiyası 18.1-də nə yenidir?
+## Veb versiyası 18.2-də nə yenidir?
 
-Menyu kompüterdə yuxarıda, telefonda aşağıdadır. Tarixçə və ayarlar bir toxunuş uzaqdadır. Telefonda dəstək və yeniliklər üçün Digər menyusunu açın. Alətlər menyusunda süni intellektlə vokalı ayıra, şəkil, video və səs fayllarını çevirə bilərsiniz. Geniş ekranda Remux faylı və çıxış ayarlarını yanaşı göstərir.
+Subaru, Rem və Echidna endirmə ekranındadır. Ana səhifədə keçid yazanda piksel personajı kursoru izləyir. Ayarlar → Görünüş → Xüsusi mövzular bölməsində personajın şəklini seç. Geri qayıtmaq üçün adi rəng seç.
 
-[ZenithW-nin yeni görünüşü · 18.1](https://zenithw.space/az/updates)
+[ZenithW-də Re:Zero mövzuları · 18.2](https://zenithw.space/az/updates)
 
 ## Layihə
 

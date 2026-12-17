@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="https://zenithw.space"><img src="assets/web-v18.1.svg" width="116" height="24" alt="ZenithW Web v18.1"></a>
+  <a href="https://zenithw.space"><img src="assets/web-v18.2.svg" width="116" height="24" alt="ZenithW Web v18.2"></a>
   <a href="https://zenithw.space/ru/downloads#windows"><img src="assets/windows-v5.1.1.svg" width="142" height="24" alt="ZenithW Windows v5.1.1"></a>
   <a href="https://zenithw.space/ru/downloads#linux"><img src="assets/linux-v5.1.1.svg" width="120" height="24" alt="ZenithW Linux v5.1.1"></a>
 </p>
@@ -64,11 +64,11 @@ docker compose up -d --build
 
 Откройте `http://localhost:8080` в браузере:
 
-## Что нового в веб-версии 18.1
+## Что нового в веб-версии 18.2
 
-На компьютере меню сверху, на телефоне — снизу. История и настройки доступны сразу. Поддержка и обновления на телефоне находятся в меню «Ещё». В меню инструментов можно отделить вокал с помощью ИИ и конвертировать изображения, видео и аудио. На широких экранах Remux показывает файл и настройки вывода рядом.
+Субару, Рем и Ехидна появились на экране загрузки. Начните вводить ссылку на главной странице, и пиксельный персонаж пойдёт за курсором. Откройте Настройки → Оформление → Особые темы и выберите обложку. Чтобы вернуться, выберите обычный цвет.
 
-[Новый облик ZenithW · 18.1](https://zenithw.space/ru/updates)
+[Темы Re:Zero в ZenithW · 18.2](https://zenithw.space/ru/updates)
 
 ## Проект
 

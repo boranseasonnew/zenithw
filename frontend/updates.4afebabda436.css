@@ -78,3 +78,8 @@ body.updates-page {
   .upd-section {margin-top:1.6rem;padding-top:1.6rem}
   .upd-pick {max-width:100%}
 }
+
+.upd-feature:has(.upd-film:not([hidden])) {display:grid;grid-template-columns:minmax(0,1fr) minmax(13rem,35%);gap:clamp(1.4rem,3vw,2.5rem);align-items:center}
+.upd-film {display:block;width:100%;max-width:19rem;height:auto;aspect-ratio:9/16;background:#020307;border-radius:1rem;box-shadow:0 0 0 1px #8799d655;justify-self:center}
+.upd-film[hidden] {display:none}
+@media(max-width:700px){.upd-feature:has(.upd-film:not([hidden])) {grid-template-columns:1fr}.upd-film{max-width:min(19rem,37svh)}}
