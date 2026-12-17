@@ -910,19 +910,23 @@ html[data-palette=amber] .dl-traveller{background:radial-gradient(circle at 36% 
 /* Each strip has 12 equal frames. Move the strip inside a single frame viewport.
    The parent journey independently follows real transfer progress. */
 html[data-palette=witcher]{
-  --sprite:url(/broom-flight.png);--sprite-w:132px;--sprite-h:88px;
+  --sprite:url(/broom-flight.png);--sprite-w:84px;--sprite-h:56px;
   --cycle:1.2s;--land:hue-rotate(-64deg) saturate(.72)
 }
 html[data-palette=christmas]{
-  --sprite:url(/reindeer-run.png);--sprite-w:196px;--sprite-h:84px;
+  --sprite:url(/reindeer-run.png);--sprite-w:126px;--sprite-h:54px;
   --cycle:.8s;--land:none
+}
+@media(max-width:519px){
+  html[data-palette=witcher]{--sprite-w:66px;--sprite-h:44px}
+  html[data-palette=christmas]{--sprite-w:98px;--sprite-h:42px}
 }
 html[data-palette=pumpkin]{--sprite-w:84px;--sprite-h:24px;--land:sepia(.98) saturate(1.75)}
 html:is([data-palette=christmas],[data-palette=pumpkin],[data-palette=witcher]) .dl-bar-track{
-  --size:var(--sprite-w);margin-top:114px;border-radius:4px
+  --size:var(--sprite-w);margin-top:86px;border-radius:4px
 }
 html:is([data-palette=christmas],[data-palette=pumpkin],[data-palette=witcher]) .dl-bar-track::before{
-  inset:-96px 0 8px;background:url(/ridge.svg) center bottom/488px 88px repeat-x;
+  inset:-72px 0 8px;background:url(/ridge.svg) center bottom/355px 64px repeat-x;
   filter:var(--land);image-rendering:pixelated;opacity:.72
 }
 html:is([data-palette=christmas],[data-palette=pumpkin],[data-palette=witcher]) .dl-traveller{

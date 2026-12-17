@@ -271,13 +271,26 @@ function idleStrip(hero,kind){
   hero.dataset.strip=kind;
   hero.replaceChildren();
   if(!kind)return;
-  const width=kind==='walk'?40:kind==='sweep'?64:52;
+  const width=kind==='walk'?40:(kind==='sweep'||kind==='clean')?64:52;
   const frames=stride.map((_,n)=>{
-    const pose=kind==='walk'?trouser((n+4)%8,false)+trouser(n,true):kind==='sweep'?sweep(n):dressStep(n,kind);
+    const pose=kind==='walk'?trouser((n+4)%8,false)+trouser(n,true):
+      kind==='clean'?dressStep(n,'rem')+sweep(n):kind==='sweep'?sweep(n):dressStep(n,kind);
     return `<g transform="translate(${n*width} 0)">${pose}</g>`;
   });
   const strip=document.createElement('span');
   strip.className='rz-strip';
   strip.innerHTML=`<svg viewBox="0 0 ${8*width} 52" preserveAspectRatio="none" shape-rendering="crispEdges" fill="none" stroke-linejoin="round" stroke-linecap="square">${frames.join('')}</svg>`;
   hero.append(strip);
+}
+
+export function syncDownloadCompanion(journey){
+  const theme=document.body.classList;
+  if(!theme.contains('rezero'))return;
+  let actor=journey.querySelector('.dl-actor');
+  if(!actor){
+    actor=document.createElement('span');
+    actor.className='dl-actor';
+    journey.append(actor);
+  }
+  idleStrip(actor,theme.contains('theme-rem')?'clean':theme.contains('theme-subaru')?'walk':'echidna');
 }

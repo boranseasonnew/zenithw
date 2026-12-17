@@ -1,4 +1,5 @@
 // ZenithW progress; built into the existing classic-script entry point.
+import {syncDownloadCompanion} from './rezero.mjs';
 import {isYT} from './input.mjs';
 import {t} from './language.mjs';
 import {S, activeDownloadProfile, getPlatformName, profileNameKey} from './settings.mjs';
@@ -87,6 +88,7 @@ function updateTrack(pct){
     journey.append(marker);
     track.append(journey);
   }
+  syncDownloadCompanion(journey);
   if(track.getAttribute('aria-valuenow')===String(pct))return;
   track.setAttribute('aria-valuenow',String(pct));
   fill.style.transform='scaleX('+pct/100+')';

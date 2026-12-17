@@ -1110,18 +1110,16 @@ body.rezero .bar-btn{color:var(--text)}
 body.rezero .bar-btn:is(.active,:hover){color:var(--accent);background:var(--chip-hover)}
 @media(max-width:900px){body.rezero .logo-wrap{justify-content:flex-end}}
 .rz-hero,.rz-fx{display:none}
-.rezero .rz-hero,.rezero .rz-fx,.rezero .dl-bar-fill::before{
+.rezero .rz-hero,.rezero .rz-fx{
   display:block;position:absolute;pointer-events:none;left:16px;bottom:100%;width:76px;height:76px;z-index:2
 }
-.rezero .rz-hero,.rezero .dl-bar-fill::before{
+.rezero .rz-hero{
   background:url('/rezero/companions.webp') left bottom/200% 100% no-repeat;image-rendering:pixelated;
   filter:drop-shadow(0 0 12px rgba(var(--tone),.35))
 }
-.theme-echidna .rz-hero,.theme-echidna .dl-bar-fill::before{background-position:right bottom}
-.theme-subaru .rz-hero,.theme-subaru .dl-bar-fill::before{background-image:url('/rezero/subaru.webp');background-size:300% 100%;width:60px;left:24px}
+.theme-echidna .rz-hero{background-position:right bottom}
+.theme-subaru .rz-hero{background-image:url('/rezero/subaru.webp');background-size:300% 100%;width:60px;left:24px}
 .rezero .dl-bar-fill{position:relative}
-body.rezero .progress-active .dl-bar-fill::before{content:"";width:32px;height:32px;left:auto;right:-12px}
-body.theme-subaru .progress-active .dl-bar-fill::before{width:25px}
 .rezero .rz-fx{z-index:1}
 @media(max-width:600px),(max-height:640px){
   .rezero .rz-hero,.rezero .rz-fx{width:52px;height:52px;left:8px}
@@ -1237,8 +1235,7 @@ body.theme-subaru .progress-active .dl-bar-fill::before{width:25px}
 
 /* An empty field is Subaru's checkpoint. Only the local accessibility
    switch suppresses these optional character scenes. */
-html.zw-reduce-motion body.rezero :is(.rz-hero,.rz-fx),
-html.zw-reduce-motion body.rezero .dl-bar-fill::before{display:none}
+html.zw-reduce-motion body.rezero :is(.rz-hero,.rz-fx){display:none}
 .theme-subaru .url-field{--return-distance:clamp(86px,18vw,196px)}
 .rezero .url-field:not(.rz-idle) :is(.rz-hero,.rz-fx:not(.rz-reset)){translate:var(--rz-x,0px) 0}
 .rezero .rz-follow:not(:has(.rz-fx)) .rz-hero{background:none}
@@ -1322,3 +1319,78 @@ html.zw-reduce-motion body.rezero .dl-bar-fill::before{display:none}
 .theme-rem .rz-follow.rz-left .rz-hero,.theme-echidna .rz-follow.rz-left .rz-hero{transform:none}
 .theme-rem .rz-follow:not(.rz-left) .rz-hero,.theme-echidna .rz-follow:not(.rz-left) .rz-hero{transform:scaleX(-1)}
 .theme-rem .rz-follow .rz-strip,.theme-echidna .rz-follow .rz-strip{transform:scaleX(-1)}
+
+/* Keep the full-size actor outside the scaled fill. Frame coordinates are
+   shared with the URL companions (52 px baseline). */
+.dl-actor,.rezero .dl-traveller{display:none}
+.rezero .dl-bar-track{--size:52px}
+.theme-subaru .dl-bar-track{--size:40px}
+.theme-rem .dl-bar-track{--size:64px}
+html:not(.zw-reduce-motion) .rezero .dl-actor{
+  display:block;position:absolute;bottom:0;left:0;width:var(--size);height:52px;
+  image-rendering:pixelated;--pace:.84s;--cut:15%;--art:url('/rezero/companions.webp');
+  --sheet:200%;--pose:left;--body:52px
+}
+html:not(.zw-reduce-motion) .theme-subaru .dl-actor{
+  --pace:.42s;--cut:30%;--art:url('/rezero/subaru.webp');--sheet:300%;--body:40px
+}
+html:not(.zw-reduce-motion) .theme-echidna .dl-actor{--pose:right;--pace:1s}
+.dl-actor::before{
+  content:"";position:absolute;inset:0 auto 0 0;width:var(--body);
+  background:var(--art) var(--pose) bottom/var(--sheet) 100% no-repeat;
+  clip-path:inset(0 0 var(--cut) 0);animation:rz-bob calc(var(--pace)/2) steps(2) infinite
+}
+.theme-echidna .dl-actor::before{transform:scaleX(-1)}
+.dl-actor .rz-strip{display:block;overflow:hidden;position:absolute;inset:0}
+.rezero .dl-actor .rz-strip svg{display:block;width:800%;height:100%;animation:rz-frames var(--pace) steps(8) infinite}
+.dl-actor::after{content:"";position:absolute;pointer-events:none}
+.theme-subaru .dl-actor::after{
+  left:8px;bottom:2px;width:4px;height:2px;background:#ffb249;box-shadow:5px -4px #fff1c2;
+  animation:dl-dust .42s steps(6) infinite
+}
+.theme-rem .dl-actor::after{
+  left:49px;bottom:2px;width:3px;height:3px;background:white;
+  box-shadow:0 3px #aeeaff,0 -3px #aeeaff,3px 0 #aeeaff,-3px 0 #aeeaff,6px -7px white;
+  animation:rz-clean var(--pace) steps(8) infinite
+}
+.theme-echidna .dl-actor::after{
+  top:9px;left:5px;width:10px;height:9px;background:linear-gradient(#fff,#ba92ff);
+  clip-path:polygon(0 0,40% 22%,50% 52%,60% 22%,100% 0,90% 49%,70% 56%,86% 91%,60% 100%,50% 70%,40% 100%,14% 91%,30% 56%,10% 49%);
+  animation:dl-wing .3s steps(3) infinite alternate,dl-orbit 3s ease-in-out infinite
+}
+@keyframes dl-dust{from{opacity:0}25%{opacity:1}to{opacity:0;transform:translate(-8px,-7px)}}
+@keyframes dl-wing{to{scale:.3 1}}
+@keyframes dl-orbit{0%,100%{translate:0 9px;rotate:-25deg}50%{translate:32px -10px;rotate:28deg}}
+[aria-valuenow="100"] .dl-actor .rz-strip{display:none}
+.rezero [aria-valuenow="100"] .dl-actor::before{clip-path:none;animation:none}
+.theme-subaru [aria-valuenow="100"] .dl-actor::before{background-position:center bottom}
+.theme-subaru [aria-valuenow="100"] .dl-actor::after{display:none}
+.theme-rem [aria-valuenow="100"] .dl-actor::before,
+.theme-rem .url-field:has(.rz-victory) .rz-hero{transform-origin:bottom center;animation:dl-curtsy .9s steps(8) both}
+@keyframes dl-curtsy{35%,58%{transform:rotate(7deg) scaleY(.91)}}
+.theme-echidna [aria-valuenow="100"] .dl-actor::before,
+.theme-echidna .url-field:has(.rz-victory) .rz-hero{
+  width:150%;left:-50%;background:url('/rezero/tea.webp') center bottom/contain no-repeat;
+  transform:none;animation:rz-tea .72s steps(12) both
+}
+.theme-echidna .url-field:has(.rz-victory) .rz-hero{left:8px;width:auto;aspect-ratio:3/2;filter:none}
+html:not(.zw-reduce-motion) .rezero{
+  --dl-art:url('/rezero/companions.webp') left bottom/200% 100% no-repeat;
+  --dl-portrait:44px
+}
+html:not(.zw-reduce-motion) .theme-echidna{--dl-art:url('/rezero/companions.webp') right bottom/200% 100% no-repeat}
+html:not(.zw-reduce-motion) .theme-subaru{
+  --dl-art:url('/rezero/subaru.webp') left bottom/300% 100% no-repeat;
+  --dl-portrait:34px
+}
+html:not(.zw-reduce-motion) .rezero .save-title>span:first-child{
+  flex:0 0 var(--dl-portrait);height:44px;font-size:0;background:var(--dl-art);image-rendering:pixelated
+}
+html:not(.zw-reduce-motion) .theme-subaru .save-title>span:first-child{background-position:center bottom}
+html:not(.zw-reduce-motion) .theme-echidna .save-title>span:first-child{flex-basis:66px;background:url('/rezero/tea.webp') center bottom/contain no-repeat}
+html:not(.zw-reduce-motion) .theme-rem #saveOverlay.open .save-title>span:first-child{animation:dl-curtsy .9s steps(8);transform-origin:bottom center}
+@media(min-width:520px){
+  html:not(.zw-reduce-motion) .rezero #dlPlanCard::before{
+    content:"";float:right;width:var(--dl-portrait);height:44px;image-rendering:pixelated;background:var(--dl-art)
+  }
+}
