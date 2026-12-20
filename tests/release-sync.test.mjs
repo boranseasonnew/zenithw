@@ -1,10 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { synchronize, writeChanges } from '../scripts/sync-releases.mjs';
+import { synchronize, writeChanges, plannedChanges, pages, updateDownloadPage } from '../scripts/sync-releases.mjs';
 
 const config = JSON.parse(readFileSync('shared/site-config.json'));
-import { fixture } from './release-fixture.mjs';
+import { fixture, previewFixture } from './release-fixture.mjs';
 const start = structuredClone(config);
 start.windows.version = '5.9.9';
 start.linux.version = '5.9.9';
@@ -41,4 +41,33 @@ for (const [reason,damage] of Object.entries({
 test('refuses rollbacks and preserves the site on API errors',()=>{
   assert.equal(synchronize(start,fixture('5.9.8','3.9.8').get).errors.length,2);
   assert.deepEqual(synchronize(start,()=>{throw Error('offline')}).next,start);
+});
+
+test('only verified download fields change across all locales, even for identical sizes', () => {
+  const { next, errors } = synchronize(config, previewFixture(config).get);
+  assert.deepEqual(errors, []);
+  const files = plannedChanges(config, next);
+  assert.equal(pages.length, 13);
+  assert.deepEqual([...files.keys()], [...pages, 'shared/site-config.json']);
+  for (const path of pages) {
+    const html = readFileSync(path, 'utf8');
+    const updated = files.get(path);
+    assert.equal(updateDownloadPage(updated, next, config), html, path);
+    assert.deepEqual(updated.match(/<link[^>]*>|<script[^>]*>/g), html.match(/<link[^>]*>|<script[^>]*>/g));
+    for (const apk of next.android.apks) assert.ok(updated.includes(apk.url));
+    assert.ok(updated.includes(next.linux.arch));
+  }
+});
+
+test('an Android release cannot change desktop sections or unrelated matching version strings', () => {
+  const { next } = synchronize(config, previewFixture(config).get);
+  next.windows = config.windows;
+  next.linux = config.linux;
+  const marker = '<!-- ' + config.android.version + ' -->';
+  const html = readFileSync(pages[0], 'utf8') + marker;
+  const updated = updateDownloadPage(html, config, next);
+  assert.ok(updated.endsWith(marker));
+  assert.equal(updated.split('id="windows"')[1].split('id="android"')[0],
+               html.split('id="windows"')[1].split('id="android"')[0]);
+  assert.throws(() => updateDownloadPage(html.replace(config.android.apks[0].url,'missing'),config,next));
 });

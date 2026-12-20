@@ -19,12 +19,16 @@ export function fixture(desktop = '6.0.0', android = '3.10.0') {
     get:(path, raw)=>raw ? responses[path] : JSON.stringify(responses[path])};
 }
 
+export function previewFixture(config) {
+  const bump = v => (Number(v.split('.')[0]) + 1) + '.0.10';
+  return fixture(bump(config.windows.version), bump(config.android.version));
+}
+
 if (process.argv.includes('--preview')) {
   const { readFileSync } = await import('node:fs');
   const { synchronize, writeChanges } = await import('../scripts/sync-releases.mjs');
   const config = JSON.parse(readFileSync('shared/site-config.json'));
-  const bump = v => (Number(v.split('.')[0]) + 1) + '.0.10';
-  const data = fixture(bump(config.windows.version), bump(config.android.version));
+  const data = previewFixture(config);
   const { next, errors } = synchronize(config, data.get);
   if (errors.length || !writeChanges(config, next)) throw Error('Could not stage a simulated release');
 }

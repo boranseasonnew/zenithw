@@ -3,25 +3,35 @@ import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
 
-const git = (...args) => execFileSync('git', args, {encoding: 'utf8'}).trim();
+import { plannedChanges, synchronize } from './sync-releases.mjs';
+
+const git = (...args) => execFileSync('git', args, {encoding:'utf8', maxBuffer: 8 * 1024 * 1024});
 const repo = 'boranseasonnew/zenithw';
 assert.equal(process.env.GITHUB_REPOSITORY, repo);
 const preview = process.env.PREVIEW !== 'false' || process.env.GITHUB_EVENT_NAME === 'push';
-const head = git('rev-parse','HEAD');
-const config = JSON.parse(readFileSync('shared/site-config.json'));
-const { windows, android } = config;
-const changed = git('diff','--name-only','HEAD').split('\n');
-const paths = new Set(changed.filter(p =>
-  /^(shared\/(?:site-config\.json|pages-cache-assets\.mjs)|README(?:\.[a-zA-Z-]+)?\.md|frontend\/(?:llms(?:-full)?\.txt|version\.js|pc-app\.html|settings\.html|sitemap\.xml|(?:[a-zA-Z-]+\/)?(?:downloads|index)\.html))$/.test(p)));
-assert.ok(paths.has('shared/site-config.json'));
-for (const name of ['linux','windows']) {
-  const badge = 'assets/' + name + '-v' + windows.version + '.svg';
-  if (!git('ls-files', '--', badge)) paths.add(badge);
+const head = git('rev-parse','HEAD').trim();
+const original = path => git('show', head + ':' + path);
+const config = JSON.parse(original('shared/site-config.json'));
+
+// Reproduce the exact permitted patch from the checked-out commit and verified releases.
+// Never publish arbitrary files from the build directory, even inside Downloads.
+let get;
+if (preview) {
+  const { previewFixture } = await import('../tests/release-fixture.mjs');
+  get = previewFixture(config).get;
 }
-const additions = [...paths].map(path => ({path, contents:readFileSync(path).toString('base64')}));
-assert.equal([...paths].filter(p=>p.endsWith('/downloads.html')).length,13);
-assert.equal([...paths].filter(p=>p.startsWith('README')).length,13);
-console.log(preview ? 'Previewing' : 'Publishing', paths.size, 'files based on', head);
+const { next } = synchronize(config, get);
+const { windows, android } = next;
+const expected = plannedChanges(config, next, original);
+assert.ok(expected.size, 'No verified update to publish');
+const changed = git('diff','--name-only','-z','HEAD').split('\0').filter(Boolean);
+assert.deepEqual(changed.sort(), [...expected.keys()].sort(), 'Unexpected files in release update');
+const additions = [...expected].map(([path, content]) => {
+  const actual = readFileSync(path, 'utf8').replaceAll('\r\n','\n');
+  assert.ok(actual === content, 'Unexpected content in ' + path);
+  return {path, contents:Buffer.from(content).toString('base64')};
+});
+console.log(preview ? 'Previewing' : 'Publishing', expected.size, 'files based on', head);
 const input = {
   branch: {repositoryNameWithOwner:repo, branchName:'main'},
   expectedHeadOid:head,

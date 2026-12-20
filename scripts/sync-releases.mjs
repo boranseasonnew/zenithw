@@ -1,7 +1,7 @@
 import { isDeepStrictEqual } from 'node:util';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 
 const repos = { desktop: 'boranseasonnew/zenithw', android: 'boranseasonnew/zenithw-android' };
@@ -101,34 +101,74 @@ export function synchronize(config, get = github) {
   return { next, errors };
 }
 
-export function writeChanges(config, next) {
-  if (isDeepStrictEqual(config, next)) return false;
-  const old = config.windows.version;
-  const desktop = next.windows.version;
-  const android = next.android.version;
-  if (old !== desktop) {
-    for (const platform of ['windows','linux']) {
-      const badge = 'assets/' + platform + '-v';
-      const svg = read(badge + old + '.svg');
-      assert.ok(svg.includes('>' + old + '</text>'));
-      writeFileSync(badge + desktop + '.svg', svg.replaceAll(old, desktop));
+export const pages = ['', 'az/', 'de/', 'en/', 'es/', 'fr/', 'hi/', 'id/', 'ja/', 'pt-BR/', 'ru/', 'vi/', 'zh/']
+  .map(dir => 'frontend/' + dir + 'downloads.html');
+
+const size = asset => (asset.bytes / 1e6).toFixed(1) + ' MB';
+
+// Patch complete release fields only. Never render templates or regenerate asset hashes.
+export function updateDownloadPage(html, before, after) {
+  function swap(oldText, newText, count = 1) {
+    const parts = html.split(oldText);
+    assert.equal(parts.length - 1, count, 'Unexpected download field: ' + oldText);
+    html = parts.join(newText);
+  }
+  const href = url => 'href="' + url + '"';
+  for (const os of ['windows', 'linux', 'android']) {
+    const label = v => 'id="' + os + '-title">' + (os === 'linux' ? 'Linux' : os === 'windows' ? 'Windows' : 'Android') + '</h2><p>v' + v + ' ·';
+    const schema = v => '#'+os+'","operatingSystem":"'+before[os].requirements+'","softwareVersion":"'+v+'"';
+    swap(label(before[os].version), label(after[os].version));
+    swap(schema(before[os].version), schema(after[os].version));
+  }
+  for (const os of ['windows', 'android']) {
+    const a = before[os], b = after[os];
+    swap('"releaseNotes":"'+a.release+'"', '"releaseNotes":"'+b.release+'"', os === 'windows' ? 2 : 1);
+    swap(href(a.release), href(b.release), os === 'windows' ? 1 : 2);
+    swap(href(a.checksums), href(b.checksums), os === 'windows' ? 2 : 1);
+  }
+  for (const name of ['installer','installerArm64'])
+    swap(href(before.windows[name].url), href(after.windows[name].url));
+  for (const name of ['deb','rpm','arch'])
+    swap(href(before.linux[name]), href(after.linux[name]));
+  const command = linux => 'sudo pacman -U ./' + linux.arch.split('/').pop();
+  swap(command(before.linux), command(after.linux));
+
+  for (const apk of before.android.apks) {
+    const next = after.android.apks.find(item => item.abi === apk.abi);
+    const primary = apk.abi === 'arm64-v8a';
+    if (primary) {
+      const summary = item => 'APK · arm64-v8a · ' + size(item) + '</p>';
+      swap(summary(apk), summary(next));
     }
-    const source = read('frontend/version.js');
-    const line = source.split('\n').find(l => l.includes('desktop: {'));
-    assert.ok(line?.includes("ver: 'v" + old + "'"));
-    writeFileSync('frontend/version.js', source.replace(line, line.replaceAll(old, desktop)));
-    const pc = 'frontend/pc-app.html';
-    writeFileSync(pc, read(pc).replaceAll('Desktop ' + old, 'Desktop ' + desktop)
-      .replaceAll('Windows · ' + old, 'Windows · ' + desktop));
+    // Match each size inside its own link, even when multiple APKs round to the same MB.
+    const start = html.lastIndexOf(href(apk.url));
+    const end = html.indexOf('</a>', start);
+    assert.ok(start >= 0 && end > start);
+    const link = html.slice(start,end);
+    const field = '<small>' + size(apk) + '<';
+    assert.equal(link.split(field).length, 2);
+    swap(link, link.replace(field, '<small>' + size(next) + '<'));
+    swap(href(apk.url), href(next.url), primary ? 2 : 1);
   }
-  for (const file of readdirSync('.').filter(f => /^README(?:\.[a-zA-Z-]+)?\.md$/.test(f))) {
-    const md = read(file).replace(/((?:windows-|linux-|Windows |Linux |Android-|Android )v)\d+\.\d+\.\d+/g,
-      (_, prefix) => prefix + (prefix.startsWith('Android') ? android : desktop));
-    writeFileSync(file, md);
+  return html;
+}
+
+export function plannedChanges(config, next, load = read) {
+  const files = new Map();
+  if (isDeepStrictEqual(config, next)) return files;
+  for (const path of pages) {
+    const html = load(path);
+    const updated = updateDownloadPage(html, config, next);
+    if (updated !== html) files.set(path, updated);
   }
-  next.contentLastModified['/downloads'] = new Date().toISOString().slice(0,10);
-  writeFileSync(configPath, JSON.stringify(next, null, 2) + '\n');
-  return true;
+  files.set(configPath, JSON.stringify(next, null, 2) + '\n');
+  return files;
+}
+
+export function writeChanges(config, next) {
+  const changes = plannedChanges(config, next);
+  for (const [path, content] of changes) writeFileSync(path, content);
+  return changes.size > 0;
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

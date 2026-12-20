@@ -43,28 +43,26 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           node --test tests/release-sync.test.mjs
-          status=0
-          node scripts/sync-releases.mjs || status=$?
-          if [ "$status" = 2 ]; then
-            echo 'deferred=true' >> "$GITHUB_OUTPUT"
-          elif [ "$status" != 0 ]; then
-            exit "$status"
-          fi
           if [ "$PREVIEW" = true ]; then
             node tests/release-fixture.mjs --preview
+          else
+            status=0
+            node scripts/sync-releases.mjs || status=$?
+            if [ "$status" = 2 ]; then
+              echo 'deferred=true' >> "$GITHUB_OUTPUT"
+            elif [ "$status" != 0 ]; then
+              exit "$status"
+            fi
           fi
           if ! git diff --quiet -- shared/site-config.json; then
             echo 'changed=true' >> "$GITHUB_OUTPUT"
           fi
-      - name: Build and test every localized download page
+      - name: Verify localized download links without rebuilding the site
         if: steps.releases.outputs.changed == 'true'
         run: |
-          npm install -g pnpm@12.29.0
-          pnpm install --frozen-lockfile
-          pnpm run build
-          node scripts/check-release-content.mjs
-          node --test tests/downloads-seo.test.mjs tests/typing-seo.test.mjs tests/cloudflare-cache.test.mjs
-          git diff --stat -- shared/site-config.json frontend/downloads.html README.md
+          node --test tests/downloads-seo.test.mjs
+          git diff --check
+          git diff --stat
       - name: Check publication scope without writing
         if: env.PREVIEW == 'true' && steps.releases.outputs.changed == 'true'
         run: node scripts/publish-release-links.mjs
