@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="https://zenithw.space"><img src="assets/web-v18.2.svg" width="116" height="24" alt="ZenithW Web v18.2"></a>
+  <a href="https://zenithw.space"><img src="assets/web-v18.3.svg" width="116" height="24" alt="ZenithW Web v18.3"></a>
   <a href="https://zenithw.space/en/downloads#windows"><img src="assets/windows-v5.1.1.svg" width="142" height="24" alt="ZenithW Windows v5.1.1"></a>
   <a href="https://zenithw.space/en/downloads#linux"><img src="assets/linux-v5.1.1.svg" width="120" height="24" alt="ZenithW Linux v5.1.1"></a>
 </p>
@@ -21,7 +21,7 @@
 </p>
 
 <p align="center">
-  <a href="https://zenithw.space/en/updates#releaseArticle"><img src="assets/tour/readme-18.2/en.gif" width="800" alt="ZenithW 18.2 · Re:Zero themes come to ZenithW"></a>
+  <a href="https://zenithw.space/en/updates/v18.2/#releaseArticle"><img src="assets/tour/readme-18.2/en.gif" width="800" alt="ZenithW 18.2 · Re:Zero themes come to ZenithW"></a>
 </p>
 
 <p align="center">
@@ -36,16 +36,17 @@ Paste a supported link, choose a format and download the file. Available formats
 
 [If ZenithW is useful to you, consider giving it a star on GitHub. It helps more people discover the project.](https://github.com/boranseasonnew/zenithw)
 
-## What’s new in web 18.2
+## What’s new in web 18.3
 
-Subaru, Rem and Echidna have joined the download screen. Start typing a link on the home page and your pixel companion walks along with the cursor.
+Open Create a CV in Tools. Switch between 15 templates without losing your text or section order.
 
-Open Settings → Appearance → Special themes and pick a character cover. These three themes have their own section. Select a regular accent color to switch back.
+- **[Build your CV](https://zenithw.space/en/cv)** — Enter your email, phone number and links separately. On mobile, switch between editing and preview. Save an A4 PDF from the browser print dialog.
+- **[Edit an image](https://zenithw.space/en/image-convert)** — Remove a solid background, adjust color tolerance and compare the result with the original. Download appears in the bottom bar when the transparent PNG is ready.
+- **Batch downloads and menus** — Adding a line keeps the selected link. Download changes to Cancel when the batch starts. We removed diagonal arrows from menus and links.
 
-- **Downloads and settings** — We added animated pixel art to the download panel and fixed selection in batch downloads. On mobile, browse settings by category and copy a tab link to return directly to it.
-- **Language and app links** — Indonesian brings the site to 13 languages. We updated the TikTok and Instagram guides. Downloads now lists Obtainium and the ZenithW repository for Android, plus version 5.1.1 for Windows and Linux.
+If you save a draft on this device, your name appears masked when you return. Confirm to fill in the fields. Photos stay out of drafts.
 
-[▶ Watch the edit · 0:19](https://zenithw.space/en/updates#releaseArticle) · [Explore themes](https://zenithw.space/settings#appearance) · [Re:Zero themes come to ZenithW · 18.2](https://zenithw.space/en/updates)
+[CV builder and image editing · 18.3](https://zenithw.space/en/updates)
 
 ## Features
 

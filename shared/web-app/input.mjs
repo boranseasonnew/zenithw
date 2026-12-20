@@ -37,13 +37,22 @@ function addBulkInputActions(textarea){
 
   const actions=document.createElement('div');
   actions.className='bulk-input-actions';
+  // Keep the mobile keyboard and the selection stable until click fires.
+  actions.addEventListener('pointerdown',event=>{
+    if(event.button===0 && document.activeElement===textarea && event.target.closest('button')){
+      event.preventDefault();
+    }
+  });
   const newLine=document.createElement('button');
   newLine.type='button';
   newLine.className='bulk-new-line';
   newLine.setAttribute('aria-controls',textarea.id);
   newLine.addEventListener('click',()=>{
-    textarea.setRangeText('\n',textarea.selectionStart,textarea.selectionEnd,'end');
-    textarea.focus();
+    if(textarea.disabled)return;
+    const end=textarea.selectionEnd;
+    textarea.focus({preventScroll:true});
+    textarea.setRangeText('\n',end,end,'end');
+    if(end+1===textarea.value.length)textarea.scrollTop=textarea.scrollHeight;
     textarea.dispatchEvent(new Event('input',{bubbles:true}));
   });
 
@@ -54,9 +63,11 @@ function addBulkInputActions(textarea){
   const localize=()=>{
     const label=text=>window.ZWLanguage?.translate(text)||text;
     newLine.textContent=label('Yeni satır');
-    download.textContent=label('Çoklu indirmeyi başlat');
+    newLine.disabled=textarea.disabled;
+    download.textContent=textarea.disabled?t('dlCancel'):label('Çoklu indirmeyi başlat');
   };
   localize();
+  new MutationObserver(localize).observe(textarea,{attributes:true,attributeFilter:['disabled']});
   window.addEventListener('zw-language-ready',localize);
   actions.append(newLine,download);
   textarea.after(actions);

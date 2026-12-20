@@ -112,7 +112,12 @@ def metadata(source,route,lang):
     title=body_text(re.search(r'<title[^>]*>(.*?)</title>',source,re.S)[1])
     description=html.unescape(re.search(r'<meta\b[^>]*name="description"[^>]*content="([^"]*)"',source)[1])
     heading=body_text(re.search(r'<h1[^>]*>(.*?)</h1>',source,re.S)[1])
-    if route in SEO_METADATA:
+    if route=='/cv':
+        heading=CATALOGS[lang]['cv.title']
+        title=heading+' | ZenithW'
+        description=heading+' · '+CATALOGS[lang]['cv.pdf']
+        source=re.sub(r'<h1.*?</h1>', '<h1>'+html.escape(heading)+'</h1>',source,count=1)
+    elif route in SEO_METADATA:
         title,description=SEO_METADATA[route][lang]
     elif route.startswith('/updates'):
         version=re.search(r'id="updBadge"[^>]*>(.*?)</span>',source,re.S)
@@ -164,7 +169,7 @@ def metadata(source,route,lang):
     return head.rstrip()+seo+source[head_end:]
 
 # Legal terms are intentionally excluded until their translations receive a legal review.
-BASE_ROUTES=['/','/downloads','/audio-separator','/about','/about/community','/about/credit','/support','/updates','/guides','/convert','/remux','/image-convert','/vs-y2mate','/vs-savefrom','/vs-cobalt-tools']
+BASE_ROUTES=['/','/cv','/downloads','/audio-separator','/about','/about/community','/about/credit','/support','/updates','/guides','/convert','/remux','/image-convert','/vs-y2mate','/vs-savefrom','/vs-cobalt-tools']
 sources={}
 for route in BASE_ROUTES:
     path=FRONTEND/('index.html' if route=='/' else route[1:]+'.html');sources[route]=path.read_text(encoding='utf-8')

@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="https://zenithw.space"><img src="assets/web-v18.2.svg" width="116" height="24" alt="ZenithW Web v18.2"></a>
+  <a href="https://zenithw.space"><img src="assets/web-v18.3.svg" width="116" height="24" alt="ZenithW Web v18.3"></a>
   <a href="https://zenithw.space/zh/downloads#windows"><img src="assets/windows-v5.1.1.svg" width="142" height="24" alt="ZenithW Windows v5.1.1"></a>
   <a href="https://zenithw.space/zh/downloads#linux"><img src="assets/linux-v5.1.1.svg" width="120" height="24" alt="ZenithW Linux v5.1.1"></a>
 </p>
@@ -21,7 +21,7 @@
 </p>
 
 <p align="center">
-  <a href="https://zenithw.space/zh/updates#releaseArticle"><img src="assets/tour/readme-18.2/zh.gif" width="800" alt="ZenithW 18.2 · Re:Zero 主题登陆 ZenithW"></a>
+  <a href="https://zenithw.space/zh/updates/v18.2/#releaseArticle"><img src="assets/tour/readme-18.2/zh.gif" width="800" alt="ZenithW 18.2 · Re:Zero 主题登陆 ZenithW"></a>
 </p>
 
 <p align="center">
@@ -36,16 +36,17 @@
 
 [如果 ZenithW 对你有帮助，欢迎在 GitHub 上给项目点个星，让更多人发现它。](https://github.com/boranseasonnew/zenithw)
 
-## 网页版 18.2 更新
+## 网页版 18.3 更新
 
-下载页迎来了昴、蕾姆和艾姬多娜。在首页输入链接时，像素角色会跟着光标走。
+在工具菜单中打开“制作简历”。切换 15 种模板时，文字和栏目顺序都会保留。
 
-打开设置 → 外观 → 特别主题，选择角色封面。选择普通配色即可切换回来。
+- **[编写简历](https://zenithw.space/zh/cv)** — 分别填写邮箱、电话和链接。在手机上可切换编辑和预览，并通过浏览器打印窗口保存为 A4 PDF。
+- **[编辑图片](https://zenithw.space/zh/image-convert)** — 移除纯色背景，调整颜色容差并与原图对比。透明 PNG 生成后，底栏会显示下载按钮。
+- **批量下载与菜单** — 换行时会保留选中的链接。开始下载后，下载按钮变为取消。菜单和链接中的斜箭头已移除。
 
-- **下载与设置** — 下载面板新增像素动画，修复了批量下载的选择问题。手机上可按类别浏览设置并复制选项卡链接。
-- **语言与应用** — 新增印尼语，现已支持13种语言。我们更新了 TikTok 和 Instagram 指南。下载页提供 Android 的 Obtainium 和 ZenithW 仓库，以及 Windows 和 Linux 版 5.1.1。
+如果在此设备保存草稿，再次访问时姓名会部分隐藏。确认后自动填入内容。草稿不保存照片。
 
-[▶ 观看视频 · 0:19](https://zenithw.space/zh/updates#releaseArticle) · [打开主题](https://zenithw.space/settings#appearance) · [Re:Zero 主题登陆 ZenithW · 18.2](https://zenithw.space/zh/updates)
+[制作简历与编辑图片 · 18.3](https://zenithw.space/zh/updates)
 
 ## 功能
 

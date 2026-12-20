@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="https://zenithw.space/hi/"><img src="assets/web-v18.2.svg" width="116" height="24" alt="ZenithW Web v18.2"></a>
+  <a href="https://zenithw.space/hi/"><img src="assets/web-v18.3.svg" width="116" height="24" alt="ZenithW Web v18.3"></a>
   <a href="https://zenithw.space/hi/downloads#windows"><img src="assets/windows-v5.1.1.svg" width="142" height="24" alt="ZenithW Windows v5.1.1"></a>
   <a href="https://zenithw.space/hi/downloads#linux"><img src="assets/linux-v5.1.1.svg" width="120" height="24" alt="ZenithW Linux v5.1.1"></a>
 </p>
@@ -21,7 +21,7 @@
 </p>
 
 <p align="center">
-  <a href="https://zenithw.space/hi/updates#releaseArticle"><img src="assets/tour/readme-18.2/hi.gif" width="800" alt="ZenithW 18.2 · ZenithW पर Re:Zero थीम"></a>
+  <a href="https://zenithw.space/hi/updates/v18.2/#releaseArticle"><img src="assets/tour/readme-18.2/hi.gif" width="800" alt="ZenithW 18.2 · ZenithW पर Re:Zero थीम"></a>
 </p>
 
 <p align="center">
@@ -36,16 +36,17 @@
 
 [अगर ZenithW आपके काम आता है, तो आप इसे GitHub पर स्टार दे सकते हैं। इससे और लोगों को इस प्रोजेक्ट के बारे में पता चलेगा।](https://github.com/boranseasonnew/zenithw)
 
-## वेब संस्करण 18.2 में नया क्या है?
+## वेब संस्करण 18.3 में नया क्या है?
 
-अब डाउनलोड स्क्रीन पर सुबारू, रेम और एकिडना मिलेंगे। होम पेज पर लिंक टाइप करते समय पिक्सेल किरदार कर्सर के साथ चलता है।
+टूल्स में सीवी बनाएँ खोलें। 15 टेम्पलेट बदलने पर भी आपका टेक्स्ट और अनुभागों का क्रम बना रहता है।
 
-सेटिंग्स → रूप → विशेष थीम में किसी किरदार का कवर चुनें। वापस जाने के लिए सामान्य रंग चुनें।
+- **[सीवी तैयार करें](https://zenithw.space/hi/cv)** — ईमेल, फ़ोन और लिंक अलग-अलग भरें। मोबाइल पर संपादन और पूर्वावलोकन के बीच जाएँ। ब्राउज़र की प्रिंट विंडो से A4 PDF सहेजें।
+- **[तस्वीर संपादित करें](https://zenithw.space/hi/image-convert)** — एक रंग की पृष्ठभूमि हटाएँ, रंग की सहनशीलता बदलें और मूल तस्वीर से तुलना करें। पारदर्शी PNG तैयार होने पर नीचे डाउनलोड बटन दिखता है।
+- **एक साथ कई डाउनलोड और मेनू** — नई पंक्ति जोड़ने पर चुना हुआ लिंक बना रहता है। डाउनलोड शुरू होते ही बटन रद्द करने का विकल्प देता है। मेनू और लिंक से तिरछे तीर हटा दिए गए हैं।
 
-- **डाउनलोड और सेटिंग्स** — डाउनलोड पैनल में पिक्सेल एनीमेशन जोड़े और बैच डाउनलोड में चयन की समस्या ठीक की। फ़ोन पर श्रेणी चुनकर सेटिंग्स के टैब का लिंक कॉपी कर सकते हैं।
-- **भाषाएँ और ऐप** — इंडोनेशियाई के साथ अब साइट 13 भाषाओं में उपलब्ध है। TikTok और Instagram गाइड अपडेट की हैं। डाउनलोड पेज पर Android के लिए Obtainium और ZenithW रिपॉज़िटरी और Windows व Linux के लिए 5.1.1 उपलब्ध हैं।
+इस डिवाइस पर ड्राफ़्ट सहेजने पर अगली बार नाम का कुछ हिस्सा छिपा दिखेगा। पुष्टि करने पर जानकारी भर जाएगी। ड्राफ़्ट में फ़ोटो नहीं सहेजी जाती।
 
-[▶ वीडियो देखें · 0:19](https://zenithw.space/hi/updates#releaseArticle) · [थीम खोलें](https://zenithw.space/settings#appearance) · [ZenithW पर Re:Zero थीम · 18.2](https://zenithw.space/hi/updates)
+[सीवी बनाना और तस्वीर संपादित करना · 18.3](https://zenithw.space/hi/updates)
 
 ## सुविधाएँ
 

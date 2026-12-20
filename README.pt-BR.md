@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="https://zenithw.space/pt-BR/"><img src="assets/web-v18.2.svg" width="116" height="24" alt="ZenithW Web v18.2"></a>
+  <a href="https://zenithw.space/pt-BR/"><img src="assets/web-v18.3.svg" width="116" height="24" alt="ZenithW Web v18.3"></a>
   <a href="https://zenithw.space/pt-BR/downloads#windows"><img src="assets/windows-v5.1.1.svg" width="142" height="24" alt="ZenithW Windows v5.1.1"></a>
   <a href="https://zenithw.space/pt-BR/downloads#linux"><img src="assets/linux-v5.1.1.svg" width="120" height="24" alt="ZenithW Linux v5.1.1"></a>
 </p>
@@ -21,7 +21,7 @@
 </p>
 
 <p align="center">
-  <a href="https://zenithw.space/pt-BR/updates#releaseArticle"><img src="assets/tour/readme-18.2/pt-BR.gif" width="800" alt="ZenithW 18.2 · Temas de Re:Zero no ZenithW"></a>
+  <a href="https://zenithw.space/pt-BR/updates/v18.2/#releaseArticle"><img src="assets/tour/readme-18.2/pt-BR.gif" width="800" alt="ZenithW 18.2 · Temas de Re:Zero no ZenithW"></a>
 </p>
 
 <p align="center">
@@ -36,16 +36,17 @@ Cole um link compatível, escolha o formato e baixe o arquivo. Os formatos dispo
 
 [Se o ZenithW é útil para você, considere dar uma estrela ao projeto no GitHub. Isso ajuda mais pessoas a conhecer o ZenithW.](https://github.com/boranseasonnew/zenithw)
 
-## Novidades da versão web 18.2
+## Novidades da versão web 18.3
 
-Subaru, Rem e Echidna chegaram à tela de downloads. Ao digitar um link na página inicial, o personagem em pixel art segue o cursor.
+Abra Criar currículo em Ferramentas. Alterne entre 15 modelos mantendo o texto e a ordem das seções.
 
-Abra Configurações → Aparência → Temas especiais e escolha uma capa. Para voltar, selecione uma cor comum.
+- **[Montar currículo](https://zenithw.space/pt-BR/cv)** — Preencha e-mail, telefone e links separadamente. No celular, alterne entre edição e visualização. Salve um PDF A4 pela janela de impressão do navegador.
+- **[Editar imagem](https://zenithw.space/pt-BR/image-convert)** — Remova o fundo de cor sólida, ajuste a tolerância de cor e compare com o original. Quando o PNG transparente estiver pronto, o botão de download aparecerá na barra inferior.
+- **Downloads em lote e menus** — Adicionar uma linha preserva o link selecionado. Baixar muda para Cancelar ao iniciar. Removemos as setas diagonais dos menus e links.
 
-- **Downloads e configurações** — Adicionamos animações em pixel art ao painel e corrigimos a seleção de downloads em lote. No celular, navegue por categoria e copie o link de cada aba.
-- **Idiomas e aplicativos** — Com o indonésio, são 13 idiomas. Atualizamos os guias do TikTok e Instagram. Em Downloads há o Obtainium e o repositório ZenithW para Android, além da versão 5.1.1 para Windows e Linux.
+Se salvar o rascunho neste dispositivo, seu nome ficará parcialmente oculto quando voltar. Confirme para preencher os campos. A foto fica fora do rascunho.
 
-[▶ Assistir ao vídeo · 0:19](https://zenithw.space/pt-BR/updates#releaseArticle) · [Ver temas](https://zenithw.space/settings#appearance) · [Temas de Re:Zero no ZenithW · 18.2](https://zenithw.space/pt-BR/updates)
+[Criação de currículos e edição de imagens · 18.3](https://zenithw.space/pt-BR/updates)
 
 ## Recursos
 

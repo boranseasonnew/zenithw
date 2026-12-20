@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="https://zenithw.space"><img src="assets/web-v18.2.svg" width="116" height="24" alt="ZenithW Web v18.2"></a>
+  <a href="https://zenithw.space"><img src="assets/web-v18.3.svg" width="116" height="24" alt="ZenithW Web v18.3"></a>
   <a href="https://zenithw.space/ru/downloads#windows"><img src="assets/windows-v5.1.1.svg" width="142" height="24" alt="ZenithW Windows v5.1.1"></a>
   <a href="https://zenithw.space/ru/downloads#linux"><img src="assets/linux-v5.1.1.svg" width="120" height="24" alt="ZenithW Linux v5.1.1"></a>
 </p>
@@ -21,7 +21,7 @@
 </p>
 
 <p align="center">
-  <a href="https://zenithw.space/ru/updates#releaseArticle"><img src="assets/tour/readme-18.2/ru.gif" width="800" alt="ZenithW 18.2 · Темы Re:Zero в ZenithW"></a>
+  <a href="https://zenithw.space/ru/updates/v18.2/#releaseArticle"><img src="assets/tour/readme-18.2/ru.gif" width="800" alt="ZenithW 18.2 · Темы Re:Zero в ZenithW"></a>
 </p>
 
 <p align="center">
@@ -36,16 +36,17 @@
 
 [Если ZenithW вам полезен, поставьте звезду на GitHub. Так о проекте узнает больше людей.](https://github.com/boranseasonnew/zenithw)
 
-## Что нового в веб-версии 18.2
+## Что нового в веб-версии 18.3
 
-Субару, Рем и Ехидна появились на экране загрузки. Начните вводить ссылку на главной странице, и пиксельный персонаж пойдёт за курсором.
+Откройте «Создать резюме» в меню инструментов. При смене любого из 15 шаблонов текст и порядок разделов сохраняются.
 
-Откройте Настройки → Оформление → Особые темы и выберите обложку. Чтобы вернуться, выберите обычный цвет.
+- **[Составить резюме](https://zenithw.space/ru/cv)** — Для почты, телефона и ссылок есть отдельные поля. На телефоне переключайтесь между вводом и просмотром. Сохраните PDF формата A4 через окно печати браузера.
+- **[Изменить изображение](https://zenithw.space/ru/image-convert)** — Уберите однотонный фон, настройте допуск цвета и сравните результат с оригиналом. Когда прозрачный PNG будет готов, внизу появится кнопка скачивания.
+- **Пакетная загрузка и меню** — При добавлении строки выделенная ссылка сохраняется. После запуска кнопка скачивания меняется на «Отмена». Убрали диагональные стрелки из меню и ссылок.
 
-- **Загрузки и настройки** — В окне загрузки появилась пиксельная анимация. Исправлен выбор при пакетной загрузке. На телефоне настройки разбиты на категории, а ссылку на вкладку можно скопировать.
-- **Языки и приложения** — С индонезийским на сайте стало 13 языков. Мы обновили инструкции для TikTok и Instagram. В разделе загрузок есть Obtainium и репозиторий ZenithW для Android, а также версия 5.1.1 для Windows и Linux.
+Если сохранить черновик на устройстве, при следующем входе имя будет частично скрыто. Подтвердите заполнение полей. Фото в черновике не хранится.
 
-[▶ Смотреть видео · 0:19](https://zenithw.space/ru/updates#releaseArticle) · [Открыть темы](https://zenithw.space/settings#appearance) · [Темы Re:Zero в ZenithW · 18.2](https://zenithw.space/ru/updates)
+[Создание резюме и обработка изображений · 18.3](https://zenithw.space/ru/updates)
 
 ## Возможности
 

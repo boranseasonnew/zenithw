@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="https://zenithw.space"><img src="assets/web-v18.2.svg" width="116" height="24" alt="ZenithW Web v18.2"></a>
+  <a href="https://zenithw.space"><img src="assets/web-v18.3.svg" width="116" height="24" alt="ZenithW Web v18.3"></a>
   <a href="https://zenithw.space/fr/downloads#windows"><img src="assets/windows-v5.1.1.svg" width="142" height="24" alt="ZenithW Windows v5.1.1"></a>
   <a href="https://zenithw.space/fr/downloads#linux"><img src="assets/linux-v5.1.1.svg" width="120" height="24" alt="ZenithW Linux v5.1.1"></a>
 </p>
@@ -21,7 +21,7 @@
 </p>
 
 <p align="center">
-  <a href="https://zenithw.space/fr/updates#releaseArticle"><img src="assets/tour/readme-18.2/fr.gif" width="800" alt="ZenithW 18.2 · Les thèmes Re:Zero arrivent sur ZenithW"></a>
+  <a href="https://zenithw.space/fr/updates/v18.2/#releaseArticle"><img src="assets/tour/readme-18.2/fr.gif" width="800" alt="ZenithW 18.2 · Les thèmes Re:Zero arrivent sur ZenithW"></a>
 </p>
 
 <p align="center">
@@ -36,16 +36,17 @@ Collez un lien pris en charge, choisissez un format et téléchargez le fichier.
 
 [Si ZenithW vous est utile, pensez à lui donner une étoile sur GitHub. Cela aide davantage de personnes à découvrir le projet.](https://github.com/boranseasonnew/zenithw)
 
-## Nouveautés du Web 18.2
+## Nouveautés du Web 18.3
 
-Subaru, Rem et Echidna accompagnent vos téléchargements. Saisissez un lien sur la page d’accueil et le personnage en pixel art suit votre curseur.
+Ouvrez « Créer un CV » dans les outils. Passez d’un modèle à l’autre parmi les 15 proposés sans perdre vos textes ni l’ordre des rubriques.
 
-Dans Paramètres → Apparence → Thèmes spéciaux, choisissez un portrait. Sélectionnez une couleur classique pour revenir au thème précédent.
+- **[Préparer votre CV](https://zenithw.space/fr/cv)** — Saisissez séparément e-mail, téléphone et liens. Sur mobile, alternez entre édition et aperçu. Enregistrez un PDF A4 via la fenêtre d’impression du navigateur.
+- **[Modifier une image](https://zenithw.space/fr/image-convert)** — Supprimez un fond uni, réglez la tolérance de couleur et comparez avec l’original. Le bouton de téléchargement apparaît en bas dès que le PNG transparent est prêt.
+- **Téléchargements groupés et menus** — Le lien sélectionné reste intact à l’ajout d’une ligne. Le bouton de téléchargement devient « Annuler » au démarrage. Les flèches diagonales ont disparu des menus et des liens.
 
-- **Téléchargements et paramètres** — Le panneau accueille des animations en pixel art. Nous avons corrigé la sélection par lot. Sur mobile, parcourez les catégories et copiez le lien d’un onglet pour y revenir.
-- **Langues et applications** — Avec l’indonésien, le site propose 13 langues. Les guides TikTok et Instagram ont été actualisés. Retrouvez Obtainium et le dépôt ZenithW pour Android ainsi que la version 5.1.1 pour Windows et Linux dans Téléchargements.
+Si vous gardez un brouillon sur cet appareil, votre nom apparaît masqué à votre retour. Confirmez pour remplir les champs. La photo est exclue du brouillon.
 
-[▶ Voir la vidéo · 0:19](https://zenithw.space/fr/updates#releaseArticle) · [Voir les thèmes](https://zenithw.space/settings#appearance) · [Les thèmes Re:Zero arrivent sur ZenithW · 18.2](https://zenithw.space/fr/updates)
+[Création de CV et retouche d’images · 18.3](https://zenithw.space/fr/updates)
 
 ## Fonctionnalités
 

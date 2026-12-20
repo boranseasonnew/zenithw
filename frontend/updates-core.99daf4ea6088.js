@@ -38,8 +38,47 @@ const UPDATE_V17_2 = {
   "outroEn": "Thanks for the feedback. This release also includes related refinements to keep supported-platform names and interface guidance consistent."
 };
 const LATEST_UPDATE = {
-  "ver": "v18.2",
+  "ver": "v18.3",
   "latest": true,
+  "dateTr": "20 Aralık 2026",
+  "dateEn": "December 20, 2026",
+  "cover": null,
+  "titleTr": "CV hazırlama ve görsel düzenleme",
+  "titleEn": "CV builder and image editing",
+  "introTr": [
+    "Araçlar menüsünden CV Hazırla’yı aç. 15 şablon arasında geçiş yaparken yazdıkların ve bölüm sıralaman korunur."
+  ],
+  "introEn": [
+    "Open Create a CV in Tools. Switch between 15 templates without losing your text or section order."
+  ],
+  "sections": [
+    {
+      "hTr": "CV’ni hazırla",
+      "hEn": "Build your CV",
+      "pTr": "E-posta, telefon ve bağlantılarını ayrı alanlara yaz. Telefonda düzenleme ile önizleme arasında geçiş yapabilir, tarayıcının yazdırma penceresinden CV’ni A4 PDF olarak kaydedebilirsin.",
+      "pEn": "Enter your email, phone number and links separately. On mobile, switch between editing and preview. Save an A4 PDF from the browser print dialog.",
+      "tool": "/cv"
+    },
+    {
+      "hTr": "Görseli düzenle",
+      "hEn": "Edit an image",
+      "pTr": "Düz renkli arka planı kaldır, renk toleransını ayarla ve sonucu orijinalle karşılaştır. Şeffaf PNG hazır olduğunda İndir düğmesi alt çubukta görünür.",
+      "pEn": "Remove a solid background, adjust color tolerance and compare the result with the original. Download appears in the bottom bar when the transparent PNG is ready.",
+      "tool": "/image-convert"
+    },
+    {
+      "hTr": "Çoklu indirme ve menüler",
+      "hEn": "Batch downloads and menus",
+      "pTr": "Yeni satır eklerken seçili bağlantı korunur. İşlem başlayınca İndir düğmesi İptal’e dönüşür. Menü ve bağlantılardaki çapraz okları kaldırdık.",
+      "pEn": "Adding a line keeps the selected link. Download changes to Cancel when the batch starts. We removed diagonal arrows from menus and links."
+    }
+  ],
+  "outroTr": "Taslağı bu cihazda saklamayı seçersen dönüşünde adını maskeli görürsün. Onayladığında alanlar dolar. Fotoğrafın taslağa kaydedilmez.",
+  "outroEn": "If you save a draft on this device, your name appears masked when you return. Confirm to fill in the fields. Photos stay out of drafts."
+};
+const UPDATE_V18_2 = {
+  "ver": "v18.2",
+  "latest": false,
   "dateTr": "17 Aralık 2026",
   "dateEn": "December 17, 2026",
   "cover": null,
@@ -852,8 +891,8 @@ sections:[
 outroTr:'Kısacası v14.1, yönetilen bir platformun rahatlığından kendi sunucumuzun kontrolüne geçiş sürümü. Daha fazla görünürlük ve özgürlük kazandık; karşılığında bakım, maliyet ve erişilebilirlik sorumluluğunu da üstlendik.',
 outroEn:'In short, v14.1 moves ZenithW from the convenience of a managed platform to the control of its own server. We gained visibility and freedom while taking on maintenance, cost, and availability responsibilities.'
 };
-const UPDATE_VERSIONS=['v18.2', 'v18.1', 'v18.0', 'v17.4', 'v17.3', 'v17.2', 'v17.1', 'v17.0', 'v16.1', 'v16.0', 'v15.9', 'v15.8', 'v15.7', 'v15.6', 'v15.5', 'v15.4', 'v15.3', 'v15.2', 'v15.1', 'v15.0', 'v14.4', 'v14.3', 'v14.2', 'v14.1', 'v14.0', 'v13.8', 'v13.7', 'v13.6', 'v13.5', 'v13.4', 'v13.3', 'v13.2', 'v13.1', 'v13.0', 'v12.9', 'v12.8', 'v12.7', 'v12.6', 'v12.5', 'v12.4', 'v12.3', 'v12.2', 'v12.1', 'v12.0', 'v11.7', 'v11.6', 'v11.5', 'v11.4', 'v11.3', 'v11.2', 'v11.1', 'v11.0', 'v10.9', 'v10.8', 'v10.7', 'v10.6', 'v10.5', 'v10.4', 'v10.3', 'v10.2', 'v10.1', 'v10.0', 'v9.0', 'v8.1', 'v8.0', 'v7.3', 'v7.2', 'v7.1', 'v7.0', 'v6.1', 'v6.0', 'v5.6', 'v5.5', 'v5.4', 'v5.3', 'v5.2', 'v5.1', 'v5.0', 'v4.0'];
-const CURRENT_RELEASES=[LATEST_UPDATE,UPDATE_V18_1,UPDATE_V18_0,UPDATE_V17_4,UPDATE_V17_3,UPDATE_V17_2,UPDATE_V17_1,UPDATE_V17_0,UPDATE_V16_1,UPDATE_V16_0,UPDATE_V15_9,UPDATE_V15_8,UPDATE_V15_7,UPDATE_V15_6,UPDATE_V15_5,UPDATE_V15_4,UPDATE_V15_3,UPDATE_V15_2,UPDATE_V15_1,UPDATE_V15_0,UPDATE_V14_4,UPDATE_V14_3,UPDATE_V14_2,UPDATE_V14_1];
+const UPDATE_VERSIONS=['v18.3', 'v18.2', 'v18.1', 'v18.0', 'v17.4', 'v17.3', 'v17.2', 'v17.1', 'v17.0', 'v16.1', 'v16.0', 'v15.9', 'v15.8', 'v15.7', 'v15.6', 'v15.5', 'v15.4', 'v15.3', 'v15.2', 'v15.1', 'v15.0', 'v14.4', 'v14.3', 'v14.2', 'v14.1', 'v14.0', 'v13.8', 'v13.7', 'v13.6', 'v13.5', 'v13.4', 'v13.3', 'v13.2', 'v13.1', 'v13.0', 'v12.9', 'v12.8', 'v12.7', 'v12.6', 'v12.5', 'v12.4', 'v12.3', 'v12.2', 'v12.1', 'v12.0', 'v11.7', 'v11.6', 'v11.5', 'v11.4', 'v11.3', 'v11.2', 'v11.1', 'v11.0', 'v10.9', 'v10.8', 'v10.7', 'v10.6', 'v10.5', 'v10.4', 'v10.3', 'v10.2', 'v10.1', 'v10.0', 'v9.0', 'v8.1', 'v8.0', 'v7.3', 'v7.2', 'v7.1', 'v7.0', 'v6.1', 'v6.0', 'v5.6', 'v5.5', 'v5.4', 'v5.3', 'v5.2', 'v5.1', 'v5.0', 'v4.0'];
+const CURRENT_RELEASES=[LATEST_UPDATE,UPDATE_V18_2,UPDATE_V18_1,UPDATE_V18_0,UPDATE_V17_4,UPDATE_V17_3,UPDATE_V17_2,UPDATE_V17_1,UPDATE_V17_0,UPDATE_V16_1,UPDATE_V16_0,UPDATE_V15_9,UPDATE_V15_8,UPDATE_V15_7,UPDATE_V15_6,UPDATE_V15_5,UPDATE_V15_4,UPDATE_V15_3,UPDATE_V15_2,UPDATE_V15_1,UPDATE_V15_0,UPDATE_V14_4,UPDATE_V14_3,UPDATE_V14_2,UPDATE_V14_1];
 let UPDATES=[...CURRENT_RELEASES];
 let archivePromise=null;
 let archiveLoaded=false;
@@ -924,13 +963,13 @@ async function render(){
   if(film){
     film.hidden=!u.themeTr;
     if(film.hidden)film.pause();
-    else document.getElementById('updIntro').insertAdjacentHTML('beforeend',`<p><a href="/settings#appearance">${releaseText(u.themeTr,u.themeEn)}</a> ↗</p>`);
+    else document.getElementById('updIntro').insertAdjacentHTML('beforeend',`<p><a href="/settings#appearance">${releaseText(u.themeTr,u.themeEn)}</a></p>`);
   }
   document.getElementById('updSections').innerHTML=u.sections.map((s,index)=>`
     <section class="upd-section" id="release-section-${index+1}">
-      <h3>${releaseText(s.hTr,s.hEn)}</h3>
+      <h3>${s.tool ? `<a href="${window.ZWLanguage?.path(s.tool) || s.tool}">${releaseText(s.hTr,s.hEn)}</a>` : releaseText(s.hTr,s.hEn)}</h3>
       <p>${releaseText(s.pTr,s.pEn)}</p>
-      ${s.platform ? `<a class="release-download" href="${window.ZWLanguage?.path("/downloads") || "/downloads"}#${s.platform}">${releaseText("İndirmeler","Downloads")} · ${s.hEn} ↗</a>` : ""}
+      ${s.platform ? `<a class="release-download" href="${window.ZWLanguage?.path("/downloads") || "/downloads"}#${s.platform}">${releaseText("İndirmeler","Downloads")} · ${s.hEn}</a>` : ""}
     </section>`).join('');
   document.getElementById('updContents').innerHTML=u.sections.map((s,index)=>`<a href="#release-section-${index+1}"><span aria-hidden="true">${String(index+1).padStart(2,'0')}</span>${releaseText(s.hTr,s.hEn)}</a>`).join('');
 

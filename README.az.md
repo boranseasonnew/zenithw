@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="https://zenithw.space/az/"><img src="assets/web-v18.2.svg" width="116" height="24" alt="ZenithW Web v18.2"></a>
+  <a href="https://zenithw.space/az/"><img src="assets/web-v18.3.svg" width="116" height="24" alt="ZenithW Web v18.3"></a>
   <a href="https://zenithw.space/az/downloads#windows"><img src="assets/windows-v5.1.1.svg" width="142" height="24" alt="ZenithW Windows v5.1.1"></a>
   <a href="https://zenithw.space/az/downloads#linux"><img src="assets/linux-v5.1.1.svg" width="120" height="24" alt="ZenithW Linux v5.1.1"></a>
 </p>
@@ -21,7 +21,7 @@
 </p>
 
 <p align="center">
-  <a href="https://zenithw.space/az/updates#releaseArticle"><img src="assets/tour/readme-18.2/az.gif" width="800" alt="ZenithW 18.2 · ZenithW-də Re:Zero mövzuları"></a>
+  <a href="https://zenithw.space/az/updates/v18.2/#releaseArticle"><img src="assets/tour/readme-18.2/az.gif" width="800" alt="ZenithW 18.2 · ZenithW-də Re:Zero mövzuları"></a>
 </p>
 
 <p align="center">
@@ -36,16 +36,17 @@ Dəstəklənən keçidi yapışdır, formatı seç və faylı yüklə. Mövcud f
 
 [ZenithW işinə yarayırsa, GitHub-da layihəyə ulduz verə bilərsən. Bu, daha çox insanın layihəni kəşf etməsinə kömək edir.](https://github.com/boranseasonnew/zenithw)
 
-## Veb versiyası 18.2-də nə yenidir?
+## Veb versiyası 18.3-də nə yenidir?
 
-Subaru, Rem və Echidna endirmə ekranındadır. Ana səhifədə keçid yazanda piksel personajı kursoru izləyir.
+Alətlər menyusunda CV hazırla seçimini aç. 15 şablon arasında keçid edərkən mətn və bölmələrin sırası qorunur.
 
-Ayarlar → Görünüş → Xüsusi mövzular bölməsində personajın şəklini seç. Geri qayıtmaq üçün adi rəng seç.
+- **[CV-ni hazırla](https://zenithw.space/az/cv)** — E-poçt, telefon və keçidləri ayrı xanalara yaz. Telefonda redaktə ilə önizləmə arasında keçid et. Brauzerin çap pəncərəsindən A4 ölçülü PDF saxla.
+- **[Şəkli redaktə et](https://zenithw.space/az/image-convert)** — Birrəngli fonu sil, rəng həssaslığını tənzimlə və nəticəni orijinalla müqayisə et. Şəffaf PNG hazır olanda endirmə düyməsi aşağı paneldə görünür.
+- **Toplu endirmə və menyular** — Yeni sətir əlavə edəndə seçilmiş keçid qorunur. Endirmə başlayanda düymə Ləğv et olaraq dəyişir. Menyu və keçidlərdən diaqonal oxları götürdük.
 
-- **Endirmələr və ayarlar** — Endirmə panelinə piksel animasiyası əlavə etdik və toplu seçim xətasını düzəltdik. Telefonda ayarları kateqoriya üzrə açıb bölmənin keçidini kopyalaya bilərsən.
-- **Dillər və tətbiqlər** — İndoneziya dili ilə sayt 13 dilə çatdı. TikTok və Instagram təlimatlarını yenilədik. Endirmələrdə Android üçün Obtainium və ZenithW deposu, Windows və Linux üçün 5.1.1 var.
+Qaralamanı cihazda saxlasan, qayıdanda adın qismən gizlədilir. Təsdiqdən sonra xanalar doldurulur. Foto qaralamada saxlanmır.
 
-[▶ Videoya bax · 0:19](https://zenithw.space/az/updates#releaseArticle) · [Mövzuları aç](https://zenithw.space/settings#appearance) · [ZenithW-də Re:Zero mövzuları · 18.2](https://zenithw.space/az/updates)
+[CV hazırlama və şəkil redaktəsi · 18.3](https://zenithw.space/az/updates)
 
 ## İmkanlar
 

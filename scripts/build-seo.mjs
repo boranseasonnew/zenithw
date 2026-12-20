@@ -25,8 +25,8 @@ const walk = directory => readdirSync(directory, { withFileTypes: true }).flatMa
 const routeFor = path => '/' + path.replaceAll('\\', '/').replace(/(^|\/)index\.html$/, '$1').replace(/\.html$/, '');
 const guideRoot = lang => lang === 'tr' ? '/guides' : '/en/guides';
 const guideUrl = (lang, slug) => `${guideRoot(lang)}/${slug}`;
-const linkList = links => `<div class="guide-actions">${links.map(([href, label]) => `<a href="${escape(href)}">${escape(label)} <span aria-hidden="true">↗</span></a>`).join('')}</div>`;
-const cards = lang => `<div class="guide-grid">${guides.map((guide, index) => `<a class="guide-card" href="${guideUrl(lang, guide.slug)}"><span class="guide-index">${String(index + 1).padStart(2, '0')}</span><h2>${escape(guide[lang].heading)}</h2><p>${escape(guide[lang].description)}</p><span class="guide-card-end">${lang === 'tr' ? 'Rehberi oku' : 'Read the guide'} <span aria-hidden="true">↗</span></span></a>`).join('')}</div>`;
+const linkList = links => `<div class="guide-actions">${links.map(([href, label]) => `<a href="${escape(href)}">${escape(label)}</a>`).join('')}</div>`;
+const cards = lang => `<div class="guide-grid">${guides.map((guide, index) => `<a class="guide-card" href="${guideUrl(lang, guide.slug)}"><span class="guide-index">${String(index + 1).padStart(2, '0')}</span><h2>${escape(guide[lang].heading)}</h2><p>${escape(guide[lang].description)}</p><span class="guide-card-end">${lang === 'tr' ? 'Rehberi oku' : 'Read the guide'}</span></a>`).join('')}</div>`;
 
 function guidePage(lang, guide) {
   const hub = !guide;
@@ -62,13 +62,13 @@ function guidePage(lang, guide) {
 <body class="reader-body">
 <a class="guide-skip" href="#main">${lang === 'tr' ? 'İçeriğe geç' : 'Skip to content'}</a>
 <div class="guide-shell">
-<header class="guide-header"><a class="guide-brand" href="/" aria-label="ZenithW"><img src="/zenithw.png" width="28" height="28" alt="">ZenithW</a><nav aria-label="${lang === 'tr' ? 'Sayfa bağlantıları' : 'Page links'}"><a href="${guideRoot(lang)}">${lang === 'tr' ? 'Rehberler' : 'Guides'}</a><a class="guide-open" href="/">${lang === 'tr' ? 'İndiriciyi aç' : 'Open downloader'} <span aria-hidden="true">↗</span></a></nav></header>
+<header class="guide-header"><a class="guide-brand" href="/" aria-label="ZenithW"><img src="/zenithw.png" width="28" height="28" alt="">ZenithW</a><nav aria-label="${lang === 'tr' ? 'Sayfa bağlantıları' : 'Page links'}"><a href="${guideRoot(lang)}">${lang === 'tr' ? 'Rehberler' : 'Guides'}</a><a class="guide-open" href="/">${lang === 'tr' ? 'İndiriciyi aç' : 'Open downloader'}</a></nav></header>
 <main id="main"><nav class="guide-breadcrumb" aria-label="${lang === 'tr' ? 'İçerik yolu' : 'Breadcrumb'}"><a href="/">${lang === 'tr' ? 'Ana sayfa' : 'Home'}</a><span aria-hidden="true">/</span>${hub ? `<span>${lang === 'tr' ? 'Rehberler' : 'Guides'}</span>` : `<a href="${guideRoot(lang)}">${lang === 'tr' ? 'Rehberler' : 'Guides'}</a>`}</nav>
 <header class="guide-hero"><span class="guide-kicker">ZENITHW / ${lang === 'tr' ? 'KULLANIM REHBERLERİ' : 'PRACTICAL GUIDES'}</span><h1>${escape(heading)}</h1><p>${escape(lead)}</p>${hub ? '' : `<p class="guide-byline">${lang === 'tr' ? 'ZenithW ekibi · Güncellendi' : 'ZenithW team · Updated'} <time datetime="${contentLastModified[guideUrl('tr',guide.slug)] || GUIDE_DATE}">${contentLastModified[guideUrl('tr',guide.slug)] || GUIDE_DATE}</time></p>`}${actions}</header>
 ${article}
 ${hub ? `<section class="guide-apps"><h2>${lang === 'tr' ? 'Cihazına uygun devam et.' : 'Continue on your device.'}</h2><p>${lang === 'tr' ? 'Web indiricisi, Android uygulaması ve Windows uygulaması farklı erişim yolları sunar. Kullanılabilir içerik ve formatlar kaynağa bağlıdır.' : 'The web downloader, Android app, and Windows app offer different access paths. Available content and formats depend on the source.'}</p>${linkList([['/', lang === 'tr' ? 'Web indiricisi' : 'Web downloader'], ['/app', 'Android'], ['/pc-app', 'Windows']])}</section>` : `<section class="guide-related"><h2>${lang === 'tr' ? 'Diğer rehberleri keşfet' : 'Explore the other guides'}</h2>${cards(lang)}</section>`}
 </main>
-<footer class="guide-footer"><span>ZenithW · ${lang === 'tr' ? 'Bağımsız ve açık kaynak' : 'Independent and open source'}</span><nav aria-label="${lang === 'tr' ? 'Proje bilgileri' : 'Project information'}"><a href="/about">${lang === 'tr' ? 'Hakkında' : 'About'}</a><a href="/about/privacy">${lang === 'tr' ? 'Gizlilik' : 'Privacy'}</a><a href="/support">${lang === 'tr' ? 'Destek' : 'Support'}</a><a href="https://github.com/boranseasonnew/zenithw" rel="noopener noreferrer">GitHub ↗</a></nav></footer>
+<footer class="guide-footer"><span>ZenithW · ${lang === 'tr' ? 'Bağımsız ve açık kaynak' : 'Independent and open source'}</span><nav aria-label="${lang === 'tr' ? 'Proje bilgileri' : 'Project information'}"><a href="/about">${lang === 'tr' ? 'Hakkında' : 'About'}</a><a href="/about/privacy">${lang === 'tr' ? 'Gizlilik' : 'Privacy'}</a><a href="/support">${lang === 'tr' ? 'Destek' : 'Support'}</a><a href="https://github.com/boranseasonnew/zenithw" rel="noopener noreferrer">GitHub</a></nav></footer>
 </div>
 </body>
 </html>
@@ -114,7 +114,7 @@ for (const file of walk(frontend).filter(file => file.endsWith('.html'))) {
   const path = relative(frontend, file).replaceAll('\\', '/');
   let source = read(path).replace(/href="\/(app|pc-app|convert|remux|support)\.html"/g, 'href="/$1"');
   if (['convert.html', 'remux.html', 'app.html', 'pc-app.html', 'support.html', 'about.html'].includes(path) && !source.includes('class="guide-entry"')) {
-    source = source.replace('</main>', '<nav class="guide-entry" aria-label="Kullanım rehberleri"><a href="/guides">Kullanım rehberleri ↗</a></nav>\n</main>');
+    source = source.replace('</main>', '<nav class="guide-entry" aria-label="Kullanım rehberleri"><a href="/guides">Kullanım rehberleri</a></nav>\n</main>');
     if (!source.includes('href="/guides.css"') && !source.includes('/cache-assets/guides.')) source = source.replace('</head>', '<link rel="stylesheet" href="/guides.css">\n</head>');
   }
   write(path, source);

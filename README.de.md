@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="https://zenithw.space"><img src="assets/web-v18.2.svg" width="116" height="24" alt="ZenithW Web v18.2"></a>
+  <a href="https://zenithw.space"><img src="assets/web-v18.3.svg" width="116" height="24" alt="ZenithW Web v18.3"></a>
   <a href="https://zenithw.space/de/downloads#windows"><img src="assets/windows-v5.1.1.svg" width="142" height="24" alt="ZenithW Windows v5.1.1"></a>
   <a href="https://zenithw.space/de/downloads#linux"><img src="assets/linux-v5.1.1.svg" width="120" height="24" alt="ZenithW Linux v5.1.1"></a>
 </p>
@@ -21,7 +21,7 @@
 </p>
 
 <p align="center">
-  <a href="https://zenithw.space/de/updates#releaseArticle"><img src="assets/tour/readme-18.2/de.gif" width="800" alt="ZenithW 18.2 · Re:Zero-Designs für ZenithW"></a>
+  <a href="https://zenithw.space/de/updates/v18.2/#releaseArticle"><img src="assets/tour/readme-18.2/de.gif" width="800" alt="ZenithW 18.2 · Re:Zero-Designs für ZenithW"></a>
 </p>
 
 <p align="center">
@@ -36,16 +36,17 @@ Unterstützten Link einfügen, Format wählen und Datei herunterladen. Verfügba
 
 [Wenn dir ZenithW hilft, kannst du dem Projekt auf GitHub einen Stern geben. So entdecken es mehr Menschen.](https://github.com/boranseasonnew/zenithw)
 
-## Neu in Web 18.2
+## Neu in Web 18.3
 
-Subaru, Rem und Echidna begleiten dich beim Herunterladen. Wenn du auf der Startseite einen Link eintippst, folgt die Pixelfigur dem Cursor.
+Öffne „Lebenslauf erstellen“ unter „Werkzeuge“. Beim Wechsel zwischen 15 Vorlagen bleiben Texte und Reihenfolge erhalten.
 
-Öffne Einstellungen → Darstellung → Spezielle Designs und wähle ein Charakterbild. Mit einer normalen Akzentfarbe wechselst du zurück.
+- **[Lebenslauf gestalten](https://zenithw.space/de/cv)** — Gib E-Mail, Telefon und Links getrennt ein. Wechsle am Handy zwischen Bearbeitung und Vorschau und speichere ein A4-PDF über den Druckdialog.
+- **[Bild bearbeiten](https://zenithw.space/de/image-convert)** — Entferne einen einfarbigen Hintergrund, passe die Farbtoleranz an und vergleiche das Ergebnis mit dem Original. Sobald die transparente PNG-Datei fertig ist, erscheint unten der Download.
+- **Mehrfachdownloads und Menüs** — Beim Einfügen einer Zeile bleibt der markierte Link erhalten. Nach dem Start wird aus „Herunterladen“ die Option „Abbrechen“. Die diagonalen Pfeile in Menüs und Links entfallen.
 
-- **Downloads und Einstellungen** — Das Downloadfenster zeigt animierte Pixelgrafiken. Die Stapelauswahl wurde korrigiert. Auf dem Handy kannst du Einstellungen nach Kategorien durchsuchen und Tabs direkt verlinken.
-- **Sprache und Apps** — Mit Indonesisch gibt es 13 Sprachen. Die TikTok- und Instagram-Anleitungen wurden aktualisiert. Unter Downloads findest du Obtainium und das ZenithW-Repository für Android sowie Version 5.1.1 für Windows und Linux.
+Bei lokal gespeicherten Entwürfen erscheint dein Name bei der Rückkehr maskiert. Bestätige, um die Felder auszufüllen. Fotos werden im Entwurf nicht gespeichert.
 
-[▶ Video ansehen · 0:19](https://zenithw.space/de/updates#releaseArticle) · [Designs öffnen](https://zenithw.space/settings#appearance) · [Re:Zero-Designs für ZenithW · 18.2](https://zenithw.space/de/updates)
+[Lebenslauf und Bildbearbeitung · 18.3](https://zenithw.space/de/updates)
 
 ## Funktionen
 

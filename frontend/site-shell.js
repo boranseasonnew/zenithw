@@ -36,6 +36,7 @@
   const icon={
     vocal:'<path d="M3 9v6m4-10v14m5-17v20m5-17v14m4-10v6"/>',
     typing:'<rect x="2" y="5" width="20" height="14" rx="3"/><path d="M6 10h2m3 0h2m3 0h2M7 14h10"/>',
+    cv:'<path d="M5 3h10l4 4v14H5zM9 8h3m-3 4h6m-6 4h6"/>',
     imageConvert:'<rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="9" cy="9" r="2"/><path d="m4 18 6-5 3 2 4-5 4 5"/>',
 
     tools:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
@@ -105,7 +106,7 @@
           ${brandLogo}
         </a>
         <a class="bar-btn ${active==='home'?'active':''}" href="/" aria-current="${active==='home'?'page':'false'}">${svg('home')}<span id="bbSave"></span></a>
-        <button class="bar-btn ${['remux','convert','audio-separator','image-convert','typing'].includes(active)?'active':''}" type="button" id="toolsNavButton" popovertarget="siteToolsMenu" aria-controls="siteToolsMenu">${svg('tools')}<span id="bbTools"></span></button>
+        <button class="bar-btn ${['remux','convert','audio-separator','image-convert','cv','typing'].includes(active)?'active':''}" type="button" id="toolsNavButton" popovertarget="siteToolsMenu" aria-controls="siteToolsMenu">${svg('tools')}<span id="bbTools"></span></button>
         <a class="bar-btn ${active==='settings'?'active':''}" href="/settings.html" aria-current="${active==='settings'?'page':'false'}">${svg('settings')}<span id="bbSettings"></span></a>
         <a class="bar-btn ${active==='support'?'active':''}" href="/support.html" aria-current="${active==='support'?'page':'false'}">${svg('support')}<span id="bbSupport"></span></a>
         <a class="bar-btn ${active==='updates'?'active':''}" href="/updates" aria-current="${active==='updates'?'page':'false'}">${svg('updates')}<span id="bbUpdates"></span></a>
@@ -122,7 +123,7 @@
   }
   if(host && host.dataset.mode!=='info'){
     const panel=document.createElement('div');panel.id='siteToolsMenu';panel.className='tools-popover';panel.setAttribute('popover','auto');
-    panel.innerHTML='<nav class="tools-list">'+[['vocal','/audio-separator'],['typing','/typing'],['remux','/remux'],['convert','/convert'],['imageConvert','/image-convert']].map(([key,path])=>'<a data-tool-label="'+key+'" data-tool-path="'+path+'" href="'+path+'"><span></span><b aria-hidden="true">↗</b></a>').join('')+'</nav>';
+    panel.innerHTML='<nav class="tools-list">'+[['vocal','/audio-separator'],['typing','/typing'],['remux','/remux'],['convert','/convert'],['imageConvert','/image-convert'],['cv','/cv']].map(([key,path])=>'<a data-tool-label="'+key+'" data-tool-path="'+path+'" href="'+path+'"><span></span></a>').join('')+'</nav>';
     host.appendChild(panel);
     panel.querySelectorAll('[data-tool-label]').forEach(link=>{
       link.insertAdjacentHTML('afterbegin',svg(link.dataset.toolLabel));
@@ -144,7 +145,7 @@
     Object.entries(map).forEach(([id,key])=>{const el=document.getElementById(id);if(el)el.textContent=compactLabels[lang]?.[key] || copy[key];});
     const toolsPanel=document.getElementById('siteToolsMenu');if(toolsPanel)toolsPanel.setAttribute('aria-label',copy.tools);
     document.querySelectorAll('[data-tool-label]').forEach(link=>{
-      link.querySelector('span').textContent=copy[link.dataset.toolLabel];
+      link.querySelector('span').textContent=link.dataset.toolLabel==='cv' ? (window.ZWLanguage?.translate('cv.title') || 'CV') : copy[link.dataset.toolLabel];
       const path=link.dataset.toolPath;
       link.href=window.ZWLanguage?ZWLanguage.path(path):path;
     });

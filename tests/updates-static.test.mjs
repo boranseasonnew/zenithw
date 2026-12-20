@@ -1,3 +1,4 @@
+import {notes as v183Copy} from '../scripts/v183-release-copy.mjs';
 import {notes as v182Copy} from '../scripts/v182-release-copy.mjs';
 import {notes as v181Copy} from '../scripts/v181-release-copy.mjs';
 import assert from 'node:assert/strict';
@@ -7,6 +8,17 @@ import {notes as v180Copy} from '../scripts/v180-release-copy.mjs';
 import {notes as v174Copy} from '../scripts/v174-release-copy.mjs';
 
 const read = path => readFileSync(new URL(`../frontend/${path}`, import.meta.url), 'utf8');
+
+test('Tool menu and release links omit decorative diagonal arrows', () => {
+  const shell=read('site-shell.js');
+  for(const tool of ['/cv','/image-convert','/audio-separator','/remux','/convert','/typing']){
+    assert.ok(shell.includes("'"+tool+"'"),tool);
+  }
+  for(const path of ['site-shell.js','updates-core.99daf4ea6088.js','audio-tools.css',
+    'updates.html','about.html','support.html','guides.html','audio-separator.html']){
+    assert.doesNotMatch(read(path),/↗|&#8599;|&#x2197;|&nearr;/i,path);
+  }
+});
 
 test('release notes are present in the first HTML without JavaScript', () => {
   const latest = read('updates.html');
@@ -33,25 +45,31 @@ test('restored Turkish content is stored as valid UTF-8 text', () => {
   assert.match(read('credit.html'), /Emeği geçenler ve lisanslar/);
 });
 
-test('web 18.2 is the latest release and preserves v17.2, v17.1 and v17.0 as archives', () => {
+test('web 18.3 is the latest release and preserves archived releases', () => {
   const languages=['tr','en','de','fr','ru','vi','zh','ja','es','az','hi','pt-BR','id'];
   for(const [index,language] of languages.entries()){
     const prefix=language==='tr'?'':language+'/';
     const latest=read(prefix+'updates.html');
-    assert.match(latest,/id="updBadge"[^>]*>v18\.2</);
+    assert.match(latest,/id="updBadge"[^>]*>v18\.3</);
     const previous=read(prefix+'updates/v17.4/index.html');
     for(const value of v180Copy[language]) assert.ok(read(prefix+'updates/v18.0/index.html').includes(value), language+' archive '+value);
     const last=read(prefix+'updates/v18.1/index.html');
     for(const value of v181Copy[language]) assert.ok(last.includes(value),language+' archive '+value);
     assert.ok(!last.includes('zenithw-182.mp4'));
-    assert.match(latest,/<video [^>]*controls playsinline preload="none"[^>]*zenithw-182.mp4"/);
-    for(const value of v182Copy[language]) assert.ok(latest.includes(value),language+' '+value);
+    const v182=read(prefix+'updates/v18.2/index.html');
+    assert.ok(!latest.includes('zenithw-182.mp4'));
+    assert.ok(latest.includes('href="/'+prefix+'cv"'),language+' CV link');
+    assert.ok(latest.includes('href="/'+prefix+'image-convert"'),language+' image link');
+    assert.ok(latest.includes('href="/'+prefix+'updates/v18.2/"'));
+    for(const value of v183Copy[language]) assert.ok(latest.includes(value),language+' '+value);
+    assert.match(v182,/<video [^>]*controls playsinline preload="none"[^>]*zenithw-182.mp4"/);
+    for(const value of v182Copy[language]) assert.ok(v182.includes(value),language+' '+value);
     for(const value of v174Copy[language]) assert.ok(previous.includes(value),language+' '+value);
-    assert.match(latest,/<option value="v18\.2" selected>/);
+    assert.match(latest,/<option value="v18\.3" selected>/);
     assert.match(latest,new RegExp('href="/'+prefix+'updates/v17\\.0/"'));
     assert.match(latest,/updates-core\.[a-f0-9]{12}\.js/);
     assert.match(latest,new RegExp('data-static-language="'+language+'"'));
-    assert.match(latest,/version\.js\?v=18\.2/);
+    assert.match(latest,/version\.js\?v=18\.3/);
     const localizedV170=read(prefix+'updates/v17.0/index.html');
     assert.match(localizedV170,new RegExp('rel="canonical" href="https://zenithw\\.space/'+prefix+'updates/v17\\.0/"'));
     const archived=read(prefix+'updates/v17.1/index.html');
@@ -63,24 +81,24 @@ test('web 18.2 is the latest release and preserves v17.2, v17.1 and v17.0 as arc
     const older=read(prefix+'updates/v16.1/index.html');
     assert.match(older,/id="updBadge"[^>]*>v16\.1</);
     assert.match(older,new RegExp('rel="canonical" href="https://zenithw\\.space/'+prefix+'updates/v16\\.1/"'));
-    assert.match(read(prefix+'index.html'),/version\.js\?v=18\.2-desktop5\.1\.1/);
+    assert.match(read(prefix+'index.html'),/version\.js\?v=18\.3-desktop5\.1\.1/);
   }
   const archivedV170=read('updates/v17.0/index.html');
   assert.match(archivedV170,/id="updBadge"[^>]*>v17\.0</);
   assert.match(archivedV170,/rel="canonical" href="https:\/\/zenithw\.space\/updates\/v17\.0\//);
-  assert.match(read('updates/v17.2/index.html'),/version\.js\?v=18\.2"\s+defer>/);
-  assert.match(read('updates/v17.4/index.html'),/version\.js\?v=18\.2"\s+defer>/);
+  assert.match(read('updates/v17.2/index.html'),/version\.js\?v=18\.3"\s+defer>/);
+  assert.match(read('updates/v17.4/index.html'),/version\.js\?v=18\.3"\s+defer>/);
   assert.match(read('site-language.js'),/updates\/v17\.1\//);
   const sitemap=read('sitemap.xml');
   for(const language of languages){
     const prefix=language==='tr'?'':language+'/';
     assert.ok(sitemap.includes('https://zenithw.space/'+prefix+'updates/v17.1/'),language+' sitemap');
   }
-  assert.match(read('version.js'),/ver: 'v18\.2'/);
-  for(const file of ['README.md','README.tr.md','README.de.md','README.fr.md','README.ru.md','README.vi.md','README.zh.md','README.ja.md','README.az.md','README.hi.md','README.es.md','README.pt-BR.md']){
+  assert.match(read('version.js'),/ver: 'v18\.3'/);
+  for(const file of ['README.md','README.tr.md','README.de.md','README.fr.md','README.ru.md','README.vi.md','README.zh.md','README.ja.md','README.az.md','README.hi.md','README.es.md','README.pt-BR.md','README.id.md']){
     const readme=readFileSync(new URL('../'+file,import.meta.url),'utf8');
-    assert.match(readme,/assets\/web-v18\.2\.svg/,file);
-    assert.match(readme,/18\.2/,file);
+    assert.match(readme,/assets\/web-v18\.3\.svg/,file);
+    assert.match(readme,/18\.3/,file);
   }
   const versionSource=read('version.js');
   const webVersion=/ver:\s*'v([0-9.]+)'/.exec(versionSource)[1];

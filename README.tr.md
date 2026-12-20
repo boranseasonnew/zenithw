@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="https://zenithw.space"><img src="assets/web-v18.2.svg" width="116" height="24" alt="ZenithW Web v18.2"></a>
+  <a href="https://zenithw.space"><img src="assets/web-v18.3.svg" width="116" height="24" alt="ZenithW Web v18.3"></a>
   <a href="https://zenithw.space/downloads#windows"><img src="assets/windows-v5.1.1.svg" width="142" height="24" alt="ZenithW Windows v5.1.1"></a>
   <a href="https://zenithw.space/downloads#linux"><img src="assets/linux-v5.1.1.svg" width="120" height="24" alt="ZenithW Linux v5.1.1"></a>
 </p>
@@ -21,7 +21,7 @@
 </p>
 
 <p align="center">
-  <a href="https://zenithw.space/updates#releaseArticle"><img src="assets/tour/readme-18.2/tr.gif" width="800" alt="ZenithW 18.2 · Re:Zero temaları ZenithW’de"></a>
+  <a href="https://zenithw.space/updates/v18.2/#releaseArticle"><img src="assets/tour/readme-18.2/tr.gif" width="800" alt="ZenithW 18.2 · Re:Zero temaları ZenithW’de"></a>
 </p>
 
 <p align="center">
@@ -36,16 +36,17 @@ Desteklenen bağlantıyı yapıştır, formatı seç ve dosyayı indir. Kullanı
 
 [ZenithW işine yarıyorsa GitHub’da bir yıldız vermeyi düşünebilirsin. Böylece daha fazla kişi projeyi keşfedebilir.](https://github.com/boranseasonnew/zenithw)
 
-## Web 18.2 ile neler değişti?
+## Web 18.3 ile neler değişti?
 
-Subaru, Rem ve Echidna artık indirme ekranında. Ana sayfada bir bağlantı yazmaya başladığında seçtiğin karakter, metin imlecini piksel adımlarla takip ediyor.
+Araçlar menüsünden CV Hazırla’yı aç. 15 şablon arasında geçiş yaparken yazdıkların ve bölüm sıralaman korunur.
 
-Ayarlar → Görünüm → Özel temalar bölümünü aç ve bir karakterin kapağını seç. Üç tema burada ayrı duruyor. Eski görünümüne dönmek için normal renklerden birini seçmen yeterli.
+- **[CV’ni hazırla](https://zenithw.space/cv)** — E-posta, telefon ve bağlantılarını ayrı alanlara yaz. Telefonda düzenleme ile önizleme arasında geçiş yapabilir, tarayıcının yazdırma penceresinden CV’ni A4 PDF olarak kaydedebilirsin.
+- **[Görseli düzenle](https://zenithw.space/image-convert)** — Düz renkli arka planı kaldır, renk toleransını ayarla ve sonucu orijinalle karşılaştır. Şeffaf PNG hazır olduğunda İndir düğmesi alt çubukta görünür.
+- **Çoklu indirme ve menüler** — Yeni satır eklerken seçili bağlantı korunur. İşlem başlayınca İndir düğmesi İptal’e dönüşür. Menü ve bağlantılardaki çapraz okları kaldırdık.
 
-- **İndirme ve ayarlar** — İndirme penceresine hareketli piksel çizimleri ekledik ve toplu indirmede seçim sorununu düzelttik. Telefonda ayarları kategoriye göre gezebilir, bir sekmenin bağlantısını kopyalayıp doğrudan o bölüme dönebilirsin.
-- **Yeni dil ve uygulama bağlantıları** — Endonezce ile birlikte site 13 dilde kullanılabiliyor. TikTok ve Instagram rehberlerini yeniledik. İndirmeler sayfasında Android için Obtainium ve ZenithW deposunu, Windows ve Linux için de 5.1.1 sürümünü bulabilirsin.
+Taslağı bu cihazda saklamayı seçersen dönüşünde adını maskeli görürsün. Onayladığında alanlar dolar. Fotoğrafın taslağa kaydedilmez.
 
-[▶ Videoyu izle · 0:19](https://zenithw.space/updates#releaseArticle) · [Temaları aç](https://zenithw.space/settings#appearance) · [Re:Zero temaları ZenithW’de · 18.2](https://zenithw.space/updates)
+[CV hazırlama ve görsel düzenleme · 18.3](https://zenithw.space/updates)
 
 ## Özellikler
 

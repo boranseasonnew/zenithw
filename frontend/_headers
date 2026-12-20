@@ -42,6 +42,12 @@
 /converter-studio.css
   Cache-Control: public, max-age=3600, must-revalidate
 
+/cv.css
+  Cache-Control: public, max-age=3600, must-revalidate
+
+/cv.js
+  Cache-Control: public, max-age=3600, must-revalidate
+
 /desktop-preview/quick-options.png
   Cache-Control: public, max-age=3600, must-revalidate
 

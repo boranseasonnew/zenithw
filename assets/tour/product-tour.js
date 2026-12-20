@@ -19,7 +19,7 @@
   function localize(language) {
     const [title, action] = labels[language] || labels.en;
     video.setAttribute('aria-label', title);
-    link.textContent = '☆ ' + action + ' ↗';
+    link.textContent = '☆ ' + action;
     const count = Number(link.dataset.stars);
     const age = Date.now() - Number(link.dataset.checked);
     if (Number.isSafeInteger(count) && count >= 0 && age >= 0 && age < 7 * 86400000) {

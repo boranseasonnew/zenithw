@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="https://zenithw.space"><img src="assets/web-v18.2.svg" width="116" height="24" alt="ZenithW Web v18.2"></a>
+  <a href="https://zenithw.space"><img src="assets/web-v18.3.svg" width="116" height="24" alt="ZenithW Web v18.3"></a>
   <a href="https://zenithw.space/vi/downloads#windows"><img src="assets/windows-v5.1.1.svg" width="142" height="24" alt="ZenithW Windows v5.1.1"></a>
   <a href="https://zenithw.space/vi/downloads#linux"><img src="assets/linux-v5.1.1.svg" width="120" height="24" alt="ZenithW Linux v5.1.1"></a>
 </p>
@@ -21,7 +21,7 @@
 </p>
 
 <p align="center">
-  <a href="https://zenithw.space/vi/updates#releaseArticle"><img src="assets/tour/readme-18.2/vi.gif" width="800" alt="ZenithW 18.2 · Chủ đề Re:Zero đến với ZenithW"></a>
+  <a href="https://zenithw.space/vi/updates/v18.2/#releaseArticle"><img src="assets/tour/readme-18.2/vi.gif" width="800" alt="ZenithW 18.2 · Chủ đề Re:Zero đến với ZenithW"></a>
 </p>
 
 <p align="center">
@@ -36,16 +36,17 @@ Dán liên kết được hỗ trợ, chọn định dạng rồi tải tệp. C
 
 [Nếu ZenithW hữu ích với bạn, hãy cân nhắc tặng dự án một sao trên GitHub. Điều này giúp nhiều người biết đến dự án hơn.](https://github.com/boranseasonnew/zenithw)
 
-## Có gì mới trong web 18.2
+## Có gì mới trong web 18.3
 
-Subaru, Rem và Echidna xuất hiện trên màn hình tải xuống. Khi bạn nhập liên kết ở trang chủ, nhân vật pixel sẽ đi theo con trỏ.
+Mở Tạo CV trong Công cụ. Bạn có thể đổi giữa 15 mẫu mà vẫn giữ nội dung và thứ tự các mục.
 
-Mở Cài đặt → Giao diện → Chủ đề đặc biệt và chọn ảnh bìa. Chọn màu thông thường để quay lại.
+- **[Soạn CV](https://zenithw.space/vi/cv)** — Nhập riêng email, số điện thoại và liên kết. Trên điện thoại, chuyển giữa chỉnh sửa và xem trước. Lưu PDF khổ A4 qua hộp thoại in của trình duyệt.
+- **[Chỉnh sửa ảnh](https://zenithw.space/vi/image-convert)** — Xóa nền đơn sắc, điều chỉnh dung sai màu và so sánh với ảnh gốc. Nút tải xuống xuất hiện ở thanh dưới khi ảnh PNG trong suốt đã sẵn sàng.
+- **Tải hàng loạt và menu** — Thêm dòng vẫn giữ liên kết đã chọn. Nút tải chuyển thành Hủy khi bắt đầu. Các mũi tên chéo trong menu và liên kết đã được bỏ.
 
-- **Tải xuống và cài đặt** — Bảng tải xuống có hoạt ảnh pixel và đã sửa lỗi chọn khi tải hàng loạt. Trên điện thoại, bạn có thể xem theo danh mục và sao chép liên kết thẻ.
-- **Ngôn ngữ và ứng dụng** — Với tiếng Indonesia, trang web có 13 ngôn ngữ. Hướng dẫn TikTok và Instagram đã được cập nhật. Trang tải xuống có Obtainium và kho ZenithW cho Android cùng bản 5.1.1 cho Windows và Linux.
+Nếu lưu bản nháp trên thiết bị này, tên của bạn sẽ được che một phần khi quay lại. Xác nhận để điền các trường. Ảnh không được lưu trong bản nháp.
 
-[▶ Xem video · 0:19](https://zenithw.space/vi/updates#releaseArticle) · [Mở chủ đề](https://zenithw.space/settings#appearance) · [Chủ đề Re:Zero đến với ZenithW · 18.2](https://zenithw.space/vi/updates)
+[Tạo CV và chỉnh sửa ảnh · 18.3](https://zenithw.space/vi/updates)
 
 ## Tính năng
 

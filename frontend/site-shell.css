@@ -293,6 +293,6 @@ body.home-page{height:100dvh;min-height:0;overflow:hidden;overscroll-behavior:no
 .tools-list a{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:46px;padding:10px 12px;box-sizing:border-box;color:inherit;text-decoration:none;font:500 13px/1.5 var(--font-sans,system-ui,sans-serif);border-radius:8px}
 .tools-list a:hover{background:var(--chip-hover,#ffffff12)}
 .tools-list a:focus-visible{outline:2px solid var(--accent,#7952e8);outline-offset:-2px}
-.tools-list b{font-weight:400;color:var(--text2,#aaa)}
+
 @media(min-width:901px){.tools-popover{left:100px;bottom:auto;top:100px}}
 @media(max-height:500px){.home-page .services-chip-wrap,.home-page .logo-wrap{display:none}.home-page .page{padding-top:12px;padding-bottom:calc(var(--bar-height,72px) + 8px)}}

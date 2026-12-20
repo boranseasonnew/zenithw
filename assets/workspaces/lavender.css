@@ -112,7 +112,7 @@ body :is(.download-button,.url-go-btn,.convert-primary-btn,.pl-dl-btn):not(:disa
   box-sizing:border-box;display:flex;align-items:center;justify-content:flex-start;
   gap:13px;min-height:47px;border-radius:12px;padding:9px 14px;font:570 14px var(--zw-face);color:var(--text)
 }
-#siteBottomNav .tools-list b{margin-left:auto}
+
 #siteBottomNav :is(.tools-list,.more-item) svg{color:var(--accent)}
 #siteBottomNav .more-popup,#siteBottomNav .more-item[href*="history"]{display:none}
 .zw-brand{display:grid;place-items:center;flex:none;margin:0 13px 0 4px;border-radius:11px}
@@ -643,7 +643,10 @@ body.about-page .about-reading .info-section > .project-grid {
   gap: 8px;
   padding: 4px 6px 2px;
 }
-.home-page .bulk-mode .bulk-input-actions { display: flex }
+.home-page .bulk-mode .bulk-input-actions { display:flex;position:relative;z-index:2;flex:none }
+.home-page .bulk-mode .url-textarea {flex:none;min-height:96px;line-height:1.45;font-size:16px}
+.home-page .bulk-mode .bulk-input-actions button {touch-action:manipulation}
+.home-page .bulk-mode .bulk-input-actions button:disabled {opacity:.5;cursor:default}
 .home-page .bulk-input-actions button {
   min-height: 44px;
   padding: 8px 15px;

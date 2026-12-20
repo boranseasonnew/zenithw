@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="https://zenithw.space"><img src="assets/web-v18.2.svg" width="116" height="24" alt="ZenithW Web v18.2"></a>
+  <a href="https://zenithw.space"><img src="assets/web-v18.3.svg" width="116" height="24" alt="ZenithW Web v18.3"></a>
   <a href="https://zenithw.space/ja/downloads#windows"><img src="assets/windows-v5.1.1.svg" width="142" height="24" alt="ZenithW Windows v5.1.1"></a>
   <a href="https://zenithw.space/ja/downloads#linux"><img src="assets/linux-v5.1.1.svg" width="120" height="24" alt="ZenithW Linux v5.1.1"></a>
 </p>
@@ -21,7 +21,7 @@
 </p>
 
 <p align="center">
-  <a href="https://zenithw.space/ja/updates#releaseArticle"><img src="assets/tour/readme-18.2/ja.gif" width="800" alt="ZenithW 18.2 · ZenithW に Re:Zero テーマが登場"></a>
+  <a href="https://zenithw.space/ja/updates/v18.2/#releaseArticle"><img src="assets/tour/readme-18.2/ja.gif" width="800" alt="ZenithW 18.2 · ZenithW に Re:Zero テーマが登場"></a>
 </p>
 
 <p align="center">
@@ -36,16 +36,17 @@
 
 [ZenithW が役に立ったら、GitHub でスターを付けてみませんか。より多くの人にプロジェクトを知ってもらうきっかけになります。](https://github.com/boranseasonnew/zenithw)
 
-## Web 18.2 の更新内容
+## Web 18.3 の更新内容
 
-ダウンロード画面にスバル、レム、エキドナが登場。ホームでリンクを入力すると、ドット絵のキャラクターがカーソルを追いかけます。
+ツールから「履歴書を作成」を開きます。15種類のテンプレートを切り替えても、文章と項目の順序は保たれます。
 
-設定 → 外観 → 特別テーマで好きな表紙を選んでください。通常の色を選べば元に戻せます。
+- **[履歴書を編集](https://zenithw.space/ja/cv)** — メール、電話番号、リンクを別々に入力できます。スマートフォンでは編集とプレビューを切り替え、ブラウザの印刷画面からA4のPDFを保存できます。
+- **[画像を編集](https://zenithw.space/ja/image-convert)** — 単色の背景を削除し、色の許容範囲を調整して元画像と比較できます。透過PNGができると下部にダウンロードボタンが表示されます。
+- **一括ダウンロードとメニュー** — 改行しても選択したリンクが残ります。開始後はダウンロードボタンがキャンセルに変わります。メニューとリンクの斜め矢印を削除しました。
 
-- **ダウンロードと設定** — ダウンロード画面にドットアニメを追加し、一括選択の不具合を修正。スマホでは設定をカテゴリ別に開き、タブのリンクをコピーできます。
-- **言語とアプリ** — インドネシア語を加え全13言語に対応。TikTok と Instagram のガイドを更新しました。ダウンロードページから Android 用の Obtainium と ZenithW リポジトリ、Windows・Linux 版 5.1.1 を確認できます。
+この端末に下書きを保存すると、次回は氏名の一部が伏せ字で表示されます。確認後に内容を自動入力します。写真は下書きに保存されません。
 
-[▶ 動画を見る · 0:19](https://zenithw.space/ja/updates#releaseArticle) · [テーマを開く](https://zenithw.space/settings#appearance) · [ZenithW に Re:Zero テーマが登場 · 18.2](https://zenithw.space/ja/updates)
+[履歴書の作成と画像編集 · 18.3](https://zenithw.space/ja/updates)
 
 ## 機能
 

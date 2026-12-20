@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="https://zenithw.space/id/"><img src="assets/web-v18.2.svg" width="116" height="24" alt="ZenithW Web v18.2"></a>
+  <a href="https://zenithw.space/id/"><img src="assets/web-v18.3.svg" width="116" height="24" alt="ZenithW Web v18.3"></a>
   <a href="https://zenithw.space/id/downloads#windows"><img src="assets/windows-v5.1.1.svg" width="142" height="24" alt="ZenithW Windows v5.1.1"></a>
   <a href="https://zenithw.space/id/downloads#linux"><img src="assets/linux-v5.1.1.svg" width="120" height="24" alt="ZenithW Linux v5.1.1"></a>
 </p>
@@ -21,7 +21,7 @@
 </p>
 
 <p align="center">
-  <a href="https://zenithw.space/id/updates#releaseArticle"><img src="assets/tour/readme-18.2/id.gif" width="800" alt="ZenithW 18.2 · Tema Re:Zero hadir di ZenithW"></a>
+  <a href="https://zenithw.space/id/updates/v18.2/#releaseArticle"><img src="assets/tour/readme-18.2/id.gif" width="800" alt="ZenithW 18.2 · Tema Re:Zero hadir di ZenithW"></a>
 </p>
 
 <p align="center">
@@ -36,16 +36,17 @@ Tempel tautan dari sumber yang didukung, pilih format, lalu unduh berkas. Format
 
 [Jika ZenithW bermanfaat bagi Anda, beri bintang di GitHub agar lebih banyak orang dapat menemukannya.](https://github.com/boranseasonnew/zenithw)
 
-## Yang baru di ZenithW Web 18.2
+## Yang baru di ZenithW Web 18.3
 
-Subaru, Rem, dan Echidna menemani unduhanmu. Saat kamu mengetik tautan di beranda, karakter piksel mengikuti kursor.
+Buka Buat CV di menu Alat. Beralih di antara 15 templat tanpa kehilangan teks atau urutan bagian.
 
-Buka Pengaturan → Tampilan → Tema spesial dan pilih sampul karakter. Pilih warna biasa untuk kembali.
+- **[Susun CV](https://zenithw.space/id/cv)** — Masukkan email, nomor telepon, dan tautan secara terpisah. Di ponsel, beralih antara edit dan pratinjau. Simpan PDF A4 lewat jendela cetak peramban.
+- **[Edit gambar](https://zenithw.space/id/image-convert)** — Hapus latar satu warna, atur toleransi warna, lalu bandingkan hasil dengan gambar asli. Tombol unduh muncul di bagian bawah saat PNG transparan siap.
+- **Unduhan massal dan menu** — Baris baru mempertahankan tautan yang dipilih. Tombol Unduh berubah menjadi Batal saat proses dimulai. Panah diagonal pada menu dan tautan sudah dihapus.
 
-- **Unduhan dan pengaturan** — Panel unduhan kini memiliki animasi piksel. Kami memperbaiki pilihan unduhan massal. Di ponsel, jelajahi kategori dan salin tautan tab pengaturan.
-- **Bahasa dan aplikasi** — Bahasa Indonesia menjadikan total 13 bahasa. Panduan TikTok dan Instagram diperbarui. Halaman unduhan menyediakan Obtainium dan repositori ZenithW untuk Android serta versi 5.1.1 untuk Windows dan Linux.
+Jika draf disimpan di perangkat ini, sebagian nama Anda disamarkan saat Anda kembali. Konfirmasikan untuk mengisi kolom. Foto tidak disimpan dalam draf.
 
-[▶ Tonton video · 0:19](https://zenithw.space/id/updates#releaseArticle) · [Buka tema](https://zenithw.space/settings#appearance) · [Tema Re:Zero hadir di ZenithW · 18.2](https://zenithw.space/id/updates)
+[Pembuatan CV dan penyuntingan gambar · 18.3](https://zenithw.space/id/updates)
 
 ## Fitur
 

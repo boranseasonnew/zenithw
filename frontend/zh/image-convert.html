@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN" data-static-language="zh" data-localized-route="/image-convert">
 <head>
-<script src="/cache-assets/site-language.e0a9e8d29090.js"></script>
+<script src="/cache-assets/site-language.6da74b55ee09.js"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover">
 <title>图像转换器与尺寸调整工具 | ZenithW</title>
@@ -11,9 +11,9 @@
 <link rel="icon" type="image/png" href="/zenithw.png">
 <link href="/cache-assets/fonts.3a124c10a8b3.css" rel="stylesheet">
 <link rel="stylesheet" href="/cache-assets/style.f261bb48a557.css">
-<link rel="stylesheet" href="/cache-assets/site-shell.8774e697ef53.css">
-<link rel="stylesheet" href="/cache-assets/image-convert.abf63fd08ae6.css">
-<link data-zenith-theme rel="stylesheet" href="/cache-assets/lavender.c76ffd6d8d94.css">
+<link rel="stylesheet" href="/cache-assets/site-shell.4829bc992e06.css">
+<link rel="stylesheet" href="/cache-assets/image-convert.a624920f1c9c.css">
+<link data-zenith-theme rel="stylesheet" href="/cache-assets/lavender.79c7a580e3d2.css">
 <link rel="stylesheet" href="/cache-assets/site-language.f75ac4aeb77b.css">
 <!-- generated SEO metadata -->
 <link rel="canonical" href="https://zenithw.space/zh/image-convert">
@@ -91,6 +91,12 @@
           <aside class="image-modal-files"><div class="image-queue-heading"><h3 data-image-copy="selected" data-l10n="{&quot;text:0&quot;:&quot;Seçilen görseller&quot;}">已选图像</h3><span id="queueCount">0</span></div><div class="image-queue-empty" id="queueEmpty" data-image-copy="queueEmpty" data-l10n="{&quot;text:0&quot;:&quot;Henüz dosya eklenmedi.&quot;}">尚未添加文件。请选择一张或多张图片开始。</div><div class="image-queue" id="imageQueue"></div><label class="image-add-more" data-image-copy="addMore" for="imageFiles" data-l10n="{&quot;text:0&quot;:&quot;＋ Başka görsel ekle&quot;}">+ 添加其他图片</label></aside>
           <div class="image-editor">
             <div class="image-preview-stage"><img id="imagePreview" data-image-copy-alt="图像预览" alt="Görsel önizlemesi" data-l10n="{&quot;alt&quot;:&quot;Görsel önizlemesi&quot;}"><span id="previewDimensions" data-image-copy="preview" data-l10n="{&quot;text:0&quot;:&quot;Önizleme&quot;}">预览</span></div>
+            <div class="image-adjust">
+              <label><input id="cutout" type="checkbox"> <span id="cutoutLabel"></span> · PNG</label>
+              <label id="toleranceBox" hidden><span id="toleranceLabel"></span> <input id="tolerance" type="range" min="0" max="120" value="32"></label>
+              <button type="button" id="compareImage" hidden></button>
+              <button type="button" id="zoomImage">200%</button>
+            </div>
             <div class="image-editor-tools">
               <section class="image-editor-card">
                 <div class="image-editor-title"><span data-image-copy="resizeEyebrow" data-l10n="{&quot;text:0&quot;:&quot;01 / IMAGE RESIZER&quot;}">01 / 调整图片尺寸</span><b data-image-copy="resize" data-l10n="{&quot;text:0&quot;:&quot;Boyutlandır&quot;}">调整尺寸</b></div>
@@ -114,7 +120,7 @@
             </div>
             <div class="image-modal-footer">
               <div class="image-engine-status" id="imageStatus" role="status" aria-live="polite"><span class="status-dot" aria-hidden="true"></span><span data-image-copy="status" data-l10n="{&quot;text:0&quot;:&quot;Görseller yalnızca cihazında işlenir.&quot;}">图像仅在此设备上处理。</span></div>
-              <button class="image-convert-button" id="convertImages" type="button" disabled><span data-image-copy="convert" data-l10n="{&quot;text:0&quot;:&quot;Görselleri dönüştür&quot;}">转换图像</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10M17 7 7 17"/></svg></button>
+              <a id="saveImage" hidden></a><button class="image-convert-button" id="convertImages" type="button" disabled><span data-image-copy="convert" data-l10n="{&quot;text:0&quot;:&quot;Görselleri dönüştür&quot;}">转换图像</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10M17 7 7 17"/></svg></button>
             </div>
           </div>
         </div>
@@ -126,7 +132,7 @@
 </main>
 
 <div id="siteBottomNav" data-active="image-convert"></div>
-<script src="/cache-assets/image-convert.7dbf185070fd.js" defer></script>
-<script src="/site-shell.js?v=18.1-lilac" defer></script>
+<script src="/cache-assets/image-convert.b47589e5e1e5.js" defer></script>
+<script src="/site-shell.js?v=18.3-tools" defer></script>
 </body>
 </html>

@@ -727,9 +727,6 @@ footer{max-width:1240px;margin:auto;padding:24px 36px;border-top:1px solid var(-
   font-size:12px;font-weight:660;text-decoration:none;
   transition:background .16s,border-color .16s,transform .16s;
 }
-.audio-separator-studio-page .zw-engine .engine-info-links a:after {
-  content:'↗';font-size:18px;font-weight:400;line-height:1;color:#9f8fb5;margin-left:auto;
-}
 .audio-separator-studio-page .zw-engine .engine-info-links a.engine-source {
   justify-content:flex-start;border-color:#8265ad;
   background:linear-gradient(110deg,#5c407e,#3d2e53);

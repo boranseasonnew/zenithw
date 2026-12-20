@@ -171,3 +171,43 @@
 .image-file-row.selected{border-color:rgba(255,255,255,.34);background:rgba(255,255,255,.055)}
 .image-file-row:focus-visible{outline:2px solid rgba(255,255,255,.55);outline-offset:2px}
 .image-file-remove:disabled{opacity:.4;cursor:not-allowed}
+
+/* Keep export actions visible while the selection and settings scroll. */
+#imageModal [hidden],#imageModal .masked img {display:none!important}
+#imageModal .image-modal-panel {width:min(1240px,100%);background:var(--surface);border:1px solid var(--border2);border-radius:21px}
+#imageModal .image-modal-head {padding:14px 20px}
+#imageModal .image-modal-head h2 {font:680 20px var(--font);color:var(--text)}
+#imageModal .image-modal-layout {grid-template-columns:216px minmax(0,1fr)}
+#imageModal .image-editor {display:grid;grid-template-columns:minmax(0,1fr) 290px;grid-template-rows:1fr auto;gap:14px}
+#imageModal .image-preview-stage {max-height:none;min-height:320px;overflow:auto;place-items:safe center;background:repeating-conic-gradient(#292830 0 25%,#32313a 0 50%) 50%/26px 26px}
+#imageModal .image-preview-stage :is(img,canvas) {display:block;width:100%;max-width:none;height:100%;object-fit:contain;max-height:54dvh}
+#imageModal .zoomed :is(img,canvas) {width:200%;height:auto;max-height:none}
+#imageModal .image-editor-tools {grid-column:2;grid-row:1/3;display:flex;flex-direction:column;margin:0}
+#imageModal .image-editor-card {background:var(--surface2);padding:15px;border-radius:15px}
+#imageModal .image-editor-title span {display:none}
+#imageModal .image-editor-title b {font-size:16px;color:var(--text)}
+#imageModal :is(.image-file-name,.image-engine-status,.image-queue-heading h3,.image-check,.image-editor-card label,.image-add-more) {font-size:13px;color:var(--text2)}
+#imageModal .image-editor-card small,#imageModal .image-resize-meta {font-size:11px;color:var(--text2)}
+#imageModal .image-file-row.selected {border-color:var(--accent);background:rgba(var(--accent-rgb),.09)}
+#imageModal .image-adjust {display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:14px}
+#imageModal .image-adjust label {display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+#imageModal .image-adjust input {accent-color:var(--accent)}
+#imageModal .image-adjust button {color:var(--text);background:var(--chip-bg);border:1px solid var(--border2);padding:9px 12px;border-radius:10px;cursor:pointer}
+#imageModal .image-modal-footer {display:flex;flex-flow:row wrap;align-items:center;justify-content:flex-end;gap:10px;margin:0;padding:14px 20px;background:var(--surface2)}
+#imageModal .image-engine-status {flex:1;min-width:130px;overflow-wrap:anywhere}
+#imageModal :is(#saveImage,#convertImages) {display:inline-flex;align-items:center;justify-content:center;min-height:44px;width:auto;min-width:142px;padding:0 20px;border-radius:12px;background:var(--btn-bg);color:var(--btn-color);font:680 15px var(--font);text-decoration:none}
+#imageModal :focus-visible {outline:2px solid var(--accent);outline-offset:2px}
+@media(max-width:1000px){
+ #imageModal .image-editor {display:flex;flex-direction:column}
+ #imageModal .image-editor-tools {display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ #imageModal .image-preview-stage {min-height:240px}
+ #imageModal .image-preview-stage :is(img,canvas) {max-height:38dvh}
+}
+@media(max-width:760px){
+ #imageModal .image-modal-layout,#imageModal .image-editor-tools {grid-template-columns:minmax(0,1fr)}
+ #imageModal .image-modal-files {order:2;min-width:0}
+ #imageModal .image-modal-footer {padding:10px 12px}
+ #imageModal .image-modal-head h2 {font-size:16px}
+ #imageModal .image-engine-status {font-size:11px}
+ #imageModal .image-preview-stage {min-height:200px}
+}
