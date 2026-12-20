@@ -50,6 +50,8 @@ await new Promise(resolve => portPicker.listen(0, '127.0.0.1', resolve));
 const port = portPicker.address().port;
 await new Promise(resolve => portPicker.close(resolve));
 const source = 'http://127.0.0.1:' + server.address().port;
+const perfFile=process.env.ZENITH_STUDIO_FIXTURE;
+if(perfFile)await writeFile(join(data,'history.json'),JSON.stringify([{id:'bench',files:[resolve(perfFile)],title:'4K',kind:'video',createdAt:Date.now()}]));
 const launch = () => spawn(executable, [], {
   windowsHide: true,
   env: { ...process.env, ZENITHW_DATA_DIR: data,
@@ -128,8 +130,12 @@ function contrast(first, second) {
 }
 try {
   let { evaluate, request } = await connect();
+  if(perfFile){
+    const {benchmark}=await import('./studio-perf.mjs');
+    await benchmark({evaluate,request,until,pid:app.pid});
+  }else{
   const call = (name, ...args) => evaluate('window.zenith.' + name + '(...' + JSON.stringify(args) + ')');
-  assert.equal((await call('appInfo')).version, '5.1.1');
+  assert.equal((await call('appInfo')).version, '5.1.2');
   assert.equal((await call('settings.get')).theme, 'light');
   await call('settings.save', { theme: 'dark', videoQuality: 720 });
   assert.equal(JSON.parse(await readFile(join(data, 'settings.json'), 'utf8')).videoQuality, 720);
@@ -144,6 +150,30 @@ try {
     field.dispatchEvent(new Event('change', { bubbles: true }));
     return true;
   })()`);
+  await click('#batch');
+  assert.equal(await evaluate("getComputedStyle(document.querySelector('#bulk-kind')).appearance"),'none');
+  await change('#bulk-kind','silent');
+  assert.equal(await read('#bulk-kind'),'silent');
+  await click('#bulk-dialog .close-dialog');
+  await click('#studio-open');
+  await click('#studio [data-mode=image]');
+  await evaluate(`(async()=>{
+    const canvas=document.createElement('canvas');canvas.width=180;canvas.height=120;
+    const ctx=canvas.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,180,120);
+    ctx.fillStyle='#ff0000';ctx.fillRect(40,30,100,60);
+    const dt=new DataTransfer();
+    dt.items.add(new File([await new Promise(resolve=>canvas.toBlob(resolve))],'source.png',{type:'image/png'}));
+    const input=document.getElementById('image-source');input.files=dt.files;input.dispatchEvent(new Event('change'));return true;
+  })()`);
+  await until(()=>evaluate('!document.querySelector("#image-tools").hidden'),'image preview');
+  await click('#image-auto');
+  await until(()=>evaluate('!document.querySelector("#image-auto").disabled'),'background worker');
+  assert.deepEqual(await evaluate(`(()=>{
+   const c=document.querySelector('#image-preview'),ctx=c.getContext('2d');
+   return [ctx.getImageData(1,1,1,1).data[3],ctx.getImageData(c.width/2,c.height/2,1,1).data[3]];
+  })()`),[0,255]);
+  await click('#studio-close');
+  console.log('PASS: native bulk selector and local transparency worker.');
   const openSettings = async () => {
     await click('#workspace-menu-button');
     assert.equal(await evaluate('document.querySelector("#workspace-menu").matches(":popover-open")'), true);
@@ -160,7 +190,7 @@ try {
   const themes = await evaluate('[...document.querySelector("#theme").options].map(option => [option.value,option.textContent])');
   assert.deepEqual(themes.slice(0,4), [['light', 'White'], ['dark', 'Black'], ['neon', 'Purple neon'], ['system', 'System']]);
   assert.equal(themes.length,14);
-  for (const [value, background] of [['light', 'rgb(255, 255, 255)'], ['dark', 'rgb(12, 12, 15)'], ['neon', 'rgb(18, 11, 34)'],['mist','rgb(36, 36, 44)'],['pumpkin','rgb(24, 16, 20)'],['christmas','rgb(8, 27, 26)'],['aurora','rgb(8, 21, 30)'],['ocean','rgb(7, 19, 37)'],['sakura','rgb(33, 22, 35)'],['sunset','rgb(32, 23, 43)'],['witcher','rgb(18, 13, 33)'],['cat','rgb(34, 25, 44)'],['dog','rgb(35, 28, 23)']]) {
+  for (const [value, background] of [['light', 'rgb(250, 247, 255)'], ['dark', 'rgb(23, 22, 27)'], ['neon', 'rgb(18, 11, 34)'],['mist','rgb(36, 36, 44)'],['pumpkin','rgb(24, 16, 20)'],['christmas','rgb(20, 26, 32)'],['aurora','rgb(8, 21, 30)'],['ocean','rgb(7, 19, 37)'],['sakura','rgb(33, 22, 35)'],['sunset','rgb(32, 23, 43)'],['witcher','rgb(18, 13, 33)'],['cat','rgb(34, 25, 44)'],['dog','rgb(35, 28, 23)']]) {
     await change('#theme', value);
     await setting('theme', value);
     await until(() => evaluate(`document.documentElement.dataset.theme === ${JSON.stringify(value)}`), value + ' applied in the renderer');
@@ -178,7 +208,7 @@ try {
   }
   await change('#theme', 'system');
   await setting('theme', 'system');
-  for (const [preference, background] of [['light', 'rgb(255, 255, 255)'], ['dark', 'rgb(12, 12, 15)']]) {
+  for (const [preference, background] of [['light', 'rgb(250, 247, 255)'], ['dark', 'rgb(23, 22, 27)']]) {
     await request('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value: preference }] });
     await until(() => evaluate(`getComputedStyle(document.body).backgroundColor === ${JSON.stringify(background)}`), 'system follows ' + preference);
   }
@@ -200,6 +230,7 @@ try {
   for (const { id, panel } of switches) {
     await tab(panel);
     assert.equal(await evaluate(`document.querySelector('.settings-tabs button[data-tab="${panel}"]').getAttribute('aria-pressed')`), 'true');
+    if(id==='animations')continue; // Covered below using the inverse reducedMotion preference.
     const old = (await call('settings.get'))[id];
     assert.equal(typeof old, 'boolean', id);
     assert.equal(await evaluate(`document.getElementById(${JSON.stringify(id)}).getClientRects().length > 0`), true, id + ' is available in its settings category');
@@ -275,6 +306,11 @@ try {
   await request('Input.dispatchMouseEvent', { type: 'mousePressed', x: 3, y: 3, button: 'left', buttons: 1, clickCount: 1 });
   await request('Input.dispatchMouseEvent', { type: 'mouseReleased', x: 3, y: 3, button: 'left', buttons: 0, clickCount: 1 });
   await until(() => evaluate('!document.querySelector("#settings-dialog").open'), 'backdrop dismisses settings');
+  await openSettings();
+  await tab('general-settings');
+  await click('#advancedMode');
+  await setting('advancedMode',true);
+  await key('Escape','Escape',27);
   await click('[data-quick="subtitles"]');
   await evaluate('document.querySelector("#quick-body [data-key=subtitles]").focus(); true');
   await key(' ', 'Space', 32);
@@ -355,6 +391,37 @@ try {
   assert.equal(history[0].id, queued.id);
   assert.ok((await stat(join(output, completed.files[0]))).size > 1024);
   assert.equal(JSON.parse(await readFile(join(data, 'history.json'), 'utf8'))[0].id, queued.id);
+  await evaluate('openEditor(' + JSON.stringify(queued.id) + ');true');
+  await until(()=>evaluate('document.querySelector("#editor video")?.videoWidth > 0'), 'Studio video preview', 12000);
+  assert.equal(await evaluate('document.querySelector("#editor [data-save]").disabled'),false);
+  await evaluate('window.previousVideo=document.querySelector("#editor video").src;true');
+  assert.match(await evaluate('window.previousVideo'),/zenpreview/);
+  await click('#editor [data-return]');
+  await until(()=>evaluate('!document.querySelector("#editor")'),'Studio closes');
+  assert.equal(await evaluate(`new Promise(resolve=>{
+    const v=document.createElement('video');v.crossOrigin='anonymous';
+    v.onerror=()=>resolve(true);v.onloadeddata=()=>resolve(false);
+    // Force a new request rather than loading an already buffered frame.
+    v.src=window.previousVideo+'?recheck='+Date.now();
+  })`),true,'old preview URL revoked');
+  console.log('PASS: history to Studio preview and cleanup.');
+  await evaluate('save({playlist:false})');
+  await setting('playlist',false);
+  await evaluate('window.smokeEvents=[];true');
+  await click('.modes [data-mode="silent"]');
+  await evaluate(`document.querySelector('#url').value = ${JSON.stringify(source + '/silent.mp4')}; document.querySelector('#url-form').requestSubmit(); true`);
+  await until(()=>evaluate('document.querySelector("#media-dialog").open'),'silent video modal');
+  await click('#after-edit');
+  await click('#download');
+  const silent = await until(()=>evaluate('window.smokeEvents.find(e=>["complete","failed"].includes(e.type))'),'silent output',60000);
+  assert.equal(silent.type,'complete',JSON.stringify(silent));
+  const audio = spawnSync(join(tools,'ffprobe.exe'),['-v','error','-select_streams','a','-show_entries','stream=index','-of','csv=p=0',join(output,silent.files[0])],{windowsHide:true});
+  assert.equal(audio.status,0);
+  assert.equal(audio.stdout.toString().trim(),'');
+  await until(()=>evaluate('document.querySelector("#editor video")?.videoWidth > 0'),'automatic Studio preview',12000);
+  assert.equal(await read('#url'),'');
+  await click('#editor [data-return]');
+  console.log('PASS: silent download, audio removal and automatic Studio preview.');
   await stop(true);
   diagnostics = '';
   app = launch();
@@ -362,9 +429,10 @@ try {
   ({ evaluate, request } = await connect());
   assert.equal((await call('settings.get')).theme, 'neon');
   assert.equal(await evaluate('document.documentElement.dataset.theme'), 'neon');
-  assert.equal((await call('history.get'))[0].id, queued.id);
+  assert.equal((await call('history.get'))[0].id, silent.jobId);
   assert.equal((await call('settings.get')).reducedMotion, false);
   console.log('PASS: WebView2 IPC, v4 settings data, profiles, bundled tools, URL validation, metadata, deduplicated queue, cancellation, media publication, and history.');
+  }
 } finally {
   await stop();
   server.closeAllConnections();

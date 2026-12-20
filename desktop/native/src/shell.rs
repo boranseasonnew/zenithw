@@ -39,6 +39,19 @@ fn err(error: impl std::fmt::Display) -> String {
 fn as_json(value: impl serde::Serialize) -> Result<Value> {
     serde_json::to_value(value).map_err(err)
 }
+// Only the currently selected video can be used as an export source.
+struct EditSource {
+    token: String,
+    path: PathBuf,
+    // Dropping the sender stops the active decoder on close or replacement.
+    waveform: Option<tokio::sync::oneshot::Sender<()>>,
+}
+static EDIT_SOURCE: std::sync::Mutex<Option<EditSource>> = std::sync::Mutex::new(None);
+
+pub(crate) fn preview_path(token: &str) -> Option<PathBuf> {
+    EDIT_SOURCE.lock().ok()?.as_ref().filter(|s| s.token == token).map(|s|s.path.clone())
+}
+
 fn selected(path: Option<FilePath>) -> Result<Option<PathBuf>> {
     path.map(|path| path.into_path().map_err(err)).transpose()
 }
@@ -398,10 +411,51 @@ async fn dispatch(
     let dialog = || engine.app.dialog().file().set_parent(&window);
     let first = args.first().cloned().unwrap_or(Value::Null);
     match channel.as_str() {
+        "studio:source" => {
+            let path = if let Some(id) = first.as_str() {
+                engine.store.lock().unwrap().history.iter().find(|item| item["id"]==id)
+                    .and_then(|item|item["files"][0].as_str()).map(PathBuf::from).ok_or("File not found.")?
+            } else {
+                let Some(path)=selected(dialog().add_filter("Video", &["mp4","mov","mkv","webm","avi"]).blocking_pick_file())?
+                    else {return Ok(Value::Null)};
+                path
+            };
+            if !path.is_absolute() || !path.is_file() || !crate::media::is_media(&path) {
+                return Err("File not found.".into());
+            }
+            let token=Uuid::new_v4().to_string();
+            *EDIT_SOURCE.lock().unwrap()=Some(EditSource {
+                token: token.clone(), path: path.clone(), waveform: None,
+            });
+            Ok(json!({"path":path,"token":token}))
+        }
+        "studio:waveform" => {
+            let token = arg(&args, 0)?;
+            let (stop, cancelled) = tokio::sync::oneshot::channel();
+            let path = {
+                let mut current = EDIT_SOURCE.lock().unwrap();
+                let source = current.as_mut().filter(|s| s.token == token).ok_or("Select a video.")?;
+                source.waveform = Some(stop);
+                source.path.clone()
+            };
+            let peaks = crate::waveform::read(&engine.tools.get("ffmpeg.exe")?, &path, cancelled).await?;
+            Ok(json!(peaks))
+        }
+        "studio:close" => {
+            let mut current=EDIT_SOURCE.lock().unwrap();
+            if current.as_ref().is_some_and(|s| first == s.token) { *current=None; }
+            Ok(Value::Null)
+        }
         "studio:export" => {
             let mode = arg(&args, 0)?;
             let format = arg(&args, 1)?;
-            let (source, profile, image) = if mode == "image" {
+            let (source, profile, image) = if mode == "edit" {
+                if format!="mp4" { return Err("Invalid format.".into()); }
+                let options=args.get(2).ok_or("Missing edit options")?;
+                let input=EDIT_SOURCE.lock().unwrap().as_ref()
+                    .filter(|s|options["token"]==s.token).map(|s|s.path.clone()).ok_or("Select a video.")?;
+                (Some(input),crate::studio::edit_profile(options)?,None)
+            } else if mode == "image" {
                 if !matches!(format, "png" | "jpg" | "webp") {
                     return Err("Invalid image format.".into());
                 }
@@ -769,6 +823,9 @@ async fn dispatch(
 
 pub fn run() {
     let app = tauri::Builder::default()
+        .register_asynchronous_uri_scheme_protocol("zenpreview", |_, request, responder| {
+            tauri::async_runtime::spawn_blocking(move || responder.respond(crate::preview::respond(request)));
+        })
         .plugin(tauri_plugin_dialog::init())
         .plugin(tauri_plugin_opener::init())
         .plugin(tauri_plugin_notification::init())
@@ -824,6 +881,7 @@ pub fn run() {
             }
             if let Some(engine) = window.try_state::<Arc<Engine>>() {
                 if matches!(event, tauri::WindowEvent::CloseRequested { .. }) {
+                    *EDIT_SOURCE.lock().unwrap() = None;
                     engine.shutdown();
                     window.app_handle().exit(0);
                 }

@@ -24,7 +24,16 @@
   new MutationObserver(rename).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
   rename();
   let bitmap, busy = false, generation = 0;
+  const label=(tr,en)=>document.documentElement.lang==='tr'?tr:en;
+  let autoMask,maskEnabled=false, worker, active, restore=false, strokes=[], redo=[], paintFrame;
+  function clearMask(){
+    worker?.terminate();worker=null;
+    cancelAnimationFrame(paintFrame);
+    if(autoMask)autoMask.width=autoMask.height=0;
+    autoMask=null;maskEnabled=false;active=null;strokes=[];redo=[];restore=false;
+  }
   function reset() {
+    clearMask();
     generation++;
     bitmap?.close();
     bitmap = null;
@@ -34,18 +43,40 @@
   function draw(output) {
     const w = $('#image-width').valueAsNumber, h = $('#image-height').valueAsNumber;
     if (!Number.isInteger(w) || !Number.isInteger(h) || Math.min(w,h)<1 || Math.max(w,h)>8192 || w*h>24000000) throw Error(copy()[13]+' · 1–8192 px');
-    const scale = output ? 1 : Math.min(560/w,220/h,1);
+    const scale = output ? 1 : Math.min(720/w,Math.max(140,Math.min(340,innerHeight*.36))/h,4);
     const canvas = output ? document.createElement('canvas') : $('#image-preview');
     canvas.width = Math.max(1,Math.round(w*scale));
     canvas.height = Math.max(1,Math.round(h*scale));
     const ctx = canvas.getContext('2d');
     ctx.scale(canvas.width/w,canvas.height/h);
-    if ($('#studio-format').value==='jpg') { ctx.fillStyle='#fff'; ctx.fillRect(0,0,w,h); }
+    ctx.imageSmoothingQuality='high';
     const fit = $('#image-fit').selectedIndex;
     const ratio = (fit===0?Math.min:Math.max)(w/bitmap.width,h/bitmap.height);
     const dw = fit===2?w:bitmap.width*ratio, dh = fit===2?h:bitmap.height*ratio;
-    ctx.imageSmoothingQuality='high';
-    ctx.drawImage(bitmap,(w-dw)/2,(h-dh)/2,dw,dh);
+    const left=(w-dw)/2,top=(h-dh)/2;
+    if(!output)canvas.mapping={left,top,dw,dh,w,h};
+    ctx.save();
+    ctx.translate(left,top);ctx.scale(dw/bitmap.width,dh/bitmap.height);
+    if(maskEnabled&&autoMask)ctx.drawImage(autoMask,0,0,bitmap.width,bitmap.height);
+    else ctx.fillRect(0,0,bitmap.width,bitmap.height);
+    ctx.lineJoin=ctx.lineCap='round';
+    for(const stroke of strokes){
+      ctx.globalCompositeOperation=stroke.restore?'source-over':'destination-out';
+      ctx.lineWidth=stroke.width;
+      ctx.beginPath();
+      const [first,...rest]=stroke.points;
+      ctx.moveTo(...first);
+      if(!rest.length)ctx.lineTo(first[0]+.001,first[1]);
+      for(const point of rest)ctx.lineTo(...point);
+      ctx.stroke();
+    }
+    ctx.restore();
+    ctx.globalCompositeOperation='source-in';
+    ctx.drawImage(bitmap,left,top,dw,dh);
+    if($('#studio-format').value==='jpg'){
+      ctx.globalCompositeOperation='destination-over';
+      ctx.fillStyle='#fff';ctx.fillRect(0,0,w,h);
+    }
     return canvas;
   }
   function show(mode) {
@@ -55,6 +86,17 @@
       <div class="dialog-heading"><h2 id="studio-title">${l[0]}</h2><button class="icon-button" id="studio-close" aria-label="${esc(t('Kapat','Close'))}">${icon('close')}</button></div>
       <div class="studio-modes">${Object.keys(formats).map((key,i)=>`<button data-mode="${key}" aria-pressed="${key===mode}">${icon(['link','retry','grid'][i])}${['Remux',l[2],l[1]][i]}</button>`).join('')}</div>
       ${image?`<div class="studio-canvas"><canvas hidden id="image-preview"></canvas><button class="soft" id="image-pick">${l[3]}</button><input hidden type="file" id="image-source" accept="image/png,image/jpeg,image/webp,image/avif"></div>
+        <div hidden id="image-tools">
+          <button id="image-auto">${label('Arka planı kaldır','Remove background')}</button>
+          <label>${label('Tolerans','Tolerance')} <input type="range" min="3" max="150" value="42" id="image-tolerance"></label>
+          <button id="image-erase" aria-pressed="true">${label('Silgi','Erase')}</button>
+          <button id="image-restore" aria-pressed="false">${label('Geri boya','Restore')}</button>
+          <label>${label('Fırça','Brush')} <input type="range" min="2" max="96" value="24" id="image-brush"></label>
+          <button id="image-undo">${label('Geri al','Undo')}</button>
+          <button id="image-redo">${label('Yinele','Redo')}</button>
+          <button id="image-reset">${label('Sıfırla','Reset')}</button>
+          <small>${label('Otomatik silme, kenarlara bağlı benzer renkleri temizler. Şeffaflık için PNG veya WebP seç. JPEG beyaz zemin kullanır.','Auto removes similar colors connected to edges. PNG and WebP preserve transparency. JPEG uses white.')}</small>
+        </div>
         <div class="studio-size"><label>${l[4]} <input type="number" min="1" max="8192" id="image-width"></label> ×
         <label>${l[5]} <input type="number" min="1" max="8192" id="image-height"></label>
         <button class="soft" id="square">3000 × 3000</button>
@@ -65,6 +107,7 @@
       <button id="studio-run" class="primary">${image?l[9]:l[3]+' →'}</button></div>
       <output role="status" id="studio-status"></output>`;
     $('#studio-close').onclick=()=>dialog.close();
+    dialog.onkeydown=null;dialog.syncTools=null;
     dialog.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>show(b.dataset.mode));
     const run=$('#studio-run'), status=$('#studio-status');
     if(image){
@@ -72,14 +115,90 @@
       const input=$('#image-source');
       $('#image-pick').onclick=()=>input.click();
       function preview(){
-        if(!bitmap)return;
+        if(!bitmap||busy||worker)return;
         try { draw(false).hidden=false; status.textContent=''; run.disabled=false; }
         catch(e){ status.textContent=e.message; run.disabled=true; }
       }
+      const canvas=$('#image-preview'), auto=$('#image-auto');
+      function syncTools(){
+        $('#image-undo').disabled=!strokes.length&&!maskEnabled;
+        $('#image-redo').disabled=!redo.length&&(!autoMask||maskEnabled);
+        $('#image-erase').setAttribute('aria-pressed',String(!restore));
+        $('#image-restore').setAttribute('aria-pressed',String(restore));
+        auto.disabled=!!worker;
+      }
+      dialog.syncTools=syncTools;
+      function transparent(){
+        if($('#studio-format').value==='jpg')$('#studio-format').value='png';
+      }
+      $('#image-reset').onclick=()=>{clearMask();syncTools();preview();};
+      $('#image-erase').onclick=()=>{restore=false;syncTools();};
+      $('#image-restore').onclick=()=>{restore=true;syncTools();};
+      function moveStroke(from,to){
+        if(busy||active||worker)return;
+        if(!from.length&&autoMask&&((from===strokes&&maskEnabled)||(from===redo&&!maskEnabled))){
+          maskEnabled=!maskEnabled;syncTools();preview();return;
+        }
+        if(!from.length)return;
+        to.push(from.pop());syncTools();preview();
+      }
+      $('#image-undo').onclick=()=>moveStroke(strokes,redo);
+      $('#image-redo').onclick=()=>moveStroke(redo,strokes);
+      dialog.onkeydown=e=>{
+        if(!(e.ctrlKey||e.metaKey)||e.target.type==='number')return;
+        const k=e.key.toLowerCase();
+        if(k==='z'||k==='y'){e.preventDefault();$('#image-'+(k==='y'||e.shiftKey?'redo':'undo')).click();}
+      };
+      const getPoint=e=>{
+        const r=canvas.getBoundingClientRect(),m=canvas.mapping;
+        return [((e.clientX-r.left)/r.width*m.w-m.left)*bitmap.width/m.dw,
+          ((e.clientY-r.top)/r.height*m.h-m.top)*bitmap.height/m.dh];
+      };
+      canvas.onpointerdown=e=>{
+        if(!e.isPrimary||busy||worker||!bitmap||run.disabled||e.button!==0)return;
+        if(!maskEnabled)autoMask=null;
+        const m=canvas.mapping;
+        transparent();canvas.setPointerCapture(e.pointerId);
+        active={restore,width:$('#image-brush').valueAsNumber*bitmap.width*m.w/(canvas.getBoundingClientRect().width*m.dw),points:[getPoint(e)]};
+        strokes.push(active);redo=[];syncTools();preview();
+      };
+      canvas.onpointermove=e=>{
+        if(!active||!canvas.hasPointerCapture(e.pointerId))return;
+        active.points.push(getPoint(e));
+        cancelAnimationFrame(paintFrame);paintFrame=requestAnimationFrame(preview);
+      };
+      canvas.onlostpointercapture=()=>{active=null;};
+      auto.onclick=()=>{
+        if(!bitmap||worker||busy)return;
+        const sample=document.createElement('canvas');
+        const scale=Math.min(1,2048/Math.max(bitmap.width,bitmap.height));
+        const width=sample.width=Math.max(1,Math.round(bitmap.width*scale));
+        const height=sample.height=Math.max(1,Math.round(bitmap.height*scale));
+        const ctx=sample.getContext('2d');
+        ctx.drawImage(bitmap,0,0,width,height);
+        const pixels=ctx.getImageData(0,0,width,height).data;
+        const task=worker=new Worker('image-mask.js');
+        syncTools();run.disabled=true;status.textContent=tr('preparing')+'…';
+        function finish(){
+          task.terminate();worker=null;syncTools();preview();
+        }
+        task.onerror=()=>{if(worker===task){finish();status.textContent=label('Otomatik silme başarısız.','Auto removal failed.');}};
+        task.onmessage=({data})=>{
+          if(worker!==task)return;
+          if(data.removed){
+            ctx.putImageData(new ImageData(data.pixels,width,height),0,0);
+            autoMask=sample;maskEnabled=true;redo=[];transparent();
+          }
+          finish();
+          if(!data.removed)status.textContent=label('Düz bir arka plan bulunamadı. Silgiyi kullanabilirsin.','No uniform background found. Use the eraser.');
+        };
+        task.postMessage({pixels,width,height,tolerance:$('#image-tolerance').valueAsNumber},[pixels.buffer]);
+      };
       input.onchange=async()=>{
         const file=input.files[0];
         if(!file)return;
-        reset();
+        reset();input.value='';
+        $('#image-tools').hidden=true;
         run.disabled=true;
         $('#image-preview').hidden=true;
         const token=generation;
@@ -87,15 +206,20 @@
           const img=await createImageBitmap(file);
           if(token!==generation){img.close();return;}
           bitmap=img;
+          $('#image-tools').hidden=false;syncTools();
           $('#image-width').value=img.width;
           $('#image-height').value=img.height;
           preview();
         }catch(e){status.textContent=e.message;}
       };
       $('#square').onclick=()=>{ $('#image-width').value=$('#image-height').value=3000; preview(); };
-      dialog.oninput=preview;
+      dialog.oninput=e=>{
+        if(e.target.closest('#image-tools')||worker||busy)return;
+        preview();
+      };
     } else dialog.oninput=null;
     run.onclick=async()=>{
+      if(worker||busy)return;
       const format=$('#studio-format').value;
       busy=true;
       dialog.querySelectorAll('input,select,button').forEach(n=>n.disabled=true);
@@ -105,14 +229,16 @@
         let data;
         if(image){
           const mime='image/'+(format==='jpg'?'jpeg':format);
-          const uri=draw(true).toDataURL(mime,0.94);
+          const out=draw(true);
+          const uri=out.toDataURL(mime,0.94);
+          out.width=out.height=0;
           if(!uri.startsWith('data:'+mime+';base64,'))throw Error('Unsupported format');
           data=uri.split(',')[1];
         }
         const path=await api.exportMedia(mode,format,data||'');
         status.textContent=path?tr('saved')+' · '+path:'';
       }catch(e){status.textContent=errorText(e);}
-      finally{busy=false;dialog.querySelectorAll('input,select,button').forEach(n=>n.disabled=false);}
+      finally{busy=false;dialog.querySelectorAll('input,select,button').forEach(n=>n.disabled=false);dialog.syncTools?.();}
     };
   }
   $('#studio-open').onclick=()=>{ show('remux'); dialog.showModal(); };

@@ -1,10 +1,10 @@
-# ZenithW Desktop 5.1.0
+# ZenithW Desktop 5.1.2
 
-[![Windows v5.1.0](../assets/windows-v5.1.0.svg)](https://zenithw.space/downloads#windows) [![Linux v5.1.0](../assets/linux-v5.1.0.svg)](https://github.com/boranseasonnew/zenithw/releases/tag/v5.1.0) [![License](https://img.shields.io/badge/License-AGPL--3.0-555555)](LICENSE)
+5.1.2 geliştirme sürümüdür. [Yayımlanmış sürümler](https://github.com/boranseasonnew/zenithw/releases)
 
 ZenithW’nin yerel medya uygulaması. Windows x64 ve ARM64 ile Linux x64 için paketleme hedefleri bulunur. Video ve ses indirme, playlist seçimi, format/kalite tercihleri ve kalıcı geçmiş tek çalışma alanında toplanır. İndirmeler bilgisayarının bağlantısını kullanır; kaynak sitelerin erişim, oturum ve codec kısıtlamaları geçerlidir.
 
-Web 18.3 ve masaüstü 5.1.1 ayrı yayın sürümleridir.
+Web 18.3 ve masaüstü 5.1.2 ayrı yayın sürümleridir.
 
 [Windows ve Linux yayınları](https://github.com/boranseasonnew/zenithw/releases) · [Ana proje](../README.tr.md) · [Hata bildir](https://github.com/boranseasonnew/zenithw/issues)
 
@@ -21,15 +21,29 @@ Web 18.3 ve masaüstü 5.1.1 ayrı yayın sürümleridir.
 
 Remux uyumlu akışları yeniden kodlamadan taşır; dönüştürme ayrı bir işlemdir. Her site bütün seçenekleri desteklemez. Gömülemeyen kapaklar uygun durumda ayrı dosya olarak saklanır.
 
-## 5.1.0 medya araçları
+## Stüdyo ve indirme
+
+Bağlantıyı ana ekrana gir veya Yapıştır düğmesini kullan. Sessiz mod, indirme tamamlanırken ses akışını yerel olarak kaldırır. Geçmişten Düzenle düğmesiyle ya da Stüdyo → Dosya aç üzerinden tek bir video açabilirsin. İndirme penceresindeki Stüdyo seçeneği yalnızca ilgili videoyu otomatik açar.
+
+Seçili aralığı, kadrajı, hızı ve ses düzeyini ayarla. Ortadaki bir bölümü çıkarmak için iki tutamacı içeri sürükle ve **Seçimi sil** düğmesine bas. Seçim tüm videoya döner ve taralı aralık oynatmada ve dışa aktarmada atlanır. En fazla 32 ayrı aralığı çıkarabilirsin. Ctrl+Z ile düzenlemeyi geri al, Ctrl+Y ile yinele. Başından veya sonundan kırpmak için tutamaçları ayarlayıp doğrudan dışa aktar.
+
+1080p üzerindeki videolarda zaman çizelgesinin kareleri oynattıkça veya ileri geri sardıkça dolar. Ses dalgası isteğe bağlı bir önizlemedir. Ses bulunmazsa, işlem 30 saniyeyi veya ses süresi iki saati aşarsa gösterilmez.
+
+ Kadrajı önizlemede sürükleyebilirsin. Dışa aktar yeni bir MP4 oluşturur. Desteklenen önizleme biçimleri sistemin medya kodeklerine bağlıdır. Gerekirse Medya araçları → Dönüştür ile MP4 oluştur.
+
+## Medya araçları
 
 Ayarlar → Genel → Tema bölümünde on yeni paletin renk örnekleri bulunur. Özel temalar kendi vurgu rengini kullanır. Diğer temalarda mevcut vurgu tercihi korunur. Azaltılmış hareket seçeneği kapak geçişini ve hazırlık animasyonunu kapatır. Witcher, Kedi, Köpek, Christmas ve Pumpkin temalarının özel çizimleri indirme penceresinde ve boş kitaplıkta görünür.
 
-Bağlantı alanının altındaki **Medya araçları** düğmesinden yerel dosyaları işle. Yeni dosya adı seç. Araçlar mevcut dosyanın üzerine yazmaz.
+Üst menüdeki veya Stüdyo içindeki **Medya araçları** düğmesinden yerel dosyaları işle. Yeni dosya adı seç. Araçlar mevcut dosyanın üzerine yazmaz.
 
 - **Remux** video ve ses akışlarını MKV, MP4, MOV veya WebM içine kopyalar. Gömülü altyazılar ve ekler taşınmaz. Hedef kapsayıcı kaynak codec bileşenlerini desteklemiyorsa işlem başarısız olabilir.
 - **Dönüştür** MP4 (H.264 ve AAC), WebM (VP9 ve Opus), MP3, M4A, FLAC ve WAV üretir. İlk video ve ses akışları kullanılır.
 - **Görsel** PNG, JPEG ve WebP olarak tek kare dışa aktarır. Genişlik ve yükseklik 1–8192 piksel, toplam en fazla 24 megapikseldir. 3000 × 3000 düğmesi kare tuvali seçer. Sığdır oranı korur, kırp tuvali doldurur, esnet oranı değiştirir. JPEG boş alanları beyazla doldurur.
+
+### Görsel arka planı
+
+Medya araçları → Görsel üzerinden bir dosya aç. Arka planı kaldır düğmesi kenarlara bağlı benzer renkleri şeffaflaştırır. Toleransı değiştirirsen düğmeye yeniden bas. Karmaşık alanları Silgi ve Geri boya ile düzelt. Ctrl+Z ve Ctrl+Y ile fırça işlemlerini geri al ve yinele. Sıfırla orijinal görsele döner. PNG ve WebP şeffaflığı korur. JPEG şeffaf alanları beyazla doldurur. İşlem yereldir.
 
 ## Kurulum paketleri
 

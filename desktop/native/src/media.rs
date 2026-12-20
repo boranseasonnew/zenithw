@@ -153,6 +153,22 @@ fn base() -> Vec<String> {
         .map(String::from)
         .to_vec()
 }
+pub async fn remove_audio(tools: &Tools, file: &Path, cancel: &Cancel) -> Result<()> {
+    let info = probe(tools, file, cancel).await?;
+    let streams = info["streams"].as_array().ok_or("Missing streams")?;
+    if !streams.iter().any(|s| !cover(s) && s["codec_type"] == "video")
+        || !streams.iter().any(|s| s["codec_type"] == "audio") {
+        return Ok(());
+    }
+    let temp = file.with_file_name(format!(".silent-{}.{}", uuid::Uuid::new_v4(), extension(file)));
+    let mut args = base();
+    args.extend(["-protocol_whitelist","file","-i",file.to_str().ok_or("Invalid path")?,
+        "-map","0:V:0","-map","0:s?","-c","copy","-an",temp.to_str().ok_or("Invalid path")?].map(String::from));
+    let result = ffmpeg(tools, args, cancel).await.and_then(|_| fs::rename(&temp,file).map_err(|e| e.to_string()));
+    if result.is_err() { let _ = fs::remove_file(temp); }
+    result
+}
+
 pub async fn square_cover(tools: &Tools, file: &Path, cancel: &Cancel) -> Result<bool> {
     let ext = extension(file);
     if !["mp3", "m4a", "mp4", "flac", "mkv", "mov"].contains(&ext.as_str()) {
@@ -427,9 +443,10 @@ pub async fn publish(
         return Err("The download folder cannot be inside the temporary work folder.".into());
     }
     let mut inspected = Vec::new();
+    let silent = download.job["silent"] == true;
     let candidates = files(work)?
         .into_iter()
-        .filter(|file| is_media(file) && (s.flag("keepOriginal") || !partial(file)));
+        .filter(|file| is_media(file) && ((!silent && s.flag("keepOriginal")) || !partial(file)));
     let probes = stream::iter(candidates)
         .map(|file| async move {
             let size = fs::metadata(&file)
@@ -468,7 +485,9 @@ pub async fn publish(
         s.flag("playlist") || s.flag("keepOriginal") || (!audio && s.flag("splitChapters"));
     let merged = inspected.iter().any(|(_, _, a, v)| *a && *v);
     inspected.retain(|(_, _, a, v)| {
-        if audio {
+        if silent {
+            *v && !*a
+        } else if audio {
             *a
         } else {
             *v && (multiple || !merged || *a)

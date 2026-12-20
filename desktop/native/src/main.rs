@@ -8,6 +8,8 @@ mod progress;
 mod settings;
 mod shell;
 mod studio;
+mod waveform;
+mod preview;
 
 fn main() {
     shell::run();

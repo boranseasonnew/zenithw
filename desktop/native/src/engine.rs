@@ -562,6 +562,12 @@ impl Engine {
         if job.cancel.cancelled() {
             return Err("Cancelled.".into());
         }
+        if job.download.job["silent"] == true {
+            self.event(job,"progress",json!({"phase":"processing","percent":null,"detail":"Ses kaldırılıyor…"}));
+            for file in media::files(&job.work)?.into_iter().filter(|p| media::is_media(p) && !media::partial(p)) {
+                media::remove_audio(&self.tools, &file, &job.cancel).await?;
+            }
+        }
         let mut cover_warning = false;
         if job.download.settings.flag("embedThumbnail") {
             self.event(job,"progress",json!({"phase":"processing","percent":null,"detail":"Kapak kareye dönüştürülüyor…"}));
@@ -640,7 +646,7 @@ impl Engine {
         } else {
             write_json(
                 &job.work.join("failure.json"),
-                &json!({"version":"5.1.1","code":output.code,"detail":redact_diagnostic(&output.stderr)}),
+                &json!({"version":"5.1.2","code":output.code,"detail":redact_diagnostic(&output.stderr)}),
             )?;
             return Err(if output.stderr.trim().is_empty() {
                 "No verified media file was produced.".into()

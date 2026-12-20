@@ -39,3 +39,27 @@
 @keyframes studio-flash {from{border-color:var(--accent);box-shadow:inset 4px 0 var(--accent)}}
 @keyframes studio-drop {50%{transform:translateY(4px);opacity:.5}}
 @media(max-width:930px){#command-note{display:none}.command-caption>div{gap:12px;flex-wrap:wrap}#job-list:not(.grid-view) .job-cover{width:88px;height:65px}}
+
+/* Keep the native dropdown usable while positioning the disclosure separately. */
+.bulk-select{display:block;position:relative;width:clamp(148px,20vw,220px);margin-top:8px}
+.bulk-select::after{content:"";position:absolute;right:16px;top:calc(50% - 5px);width:7px;height:7px;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:rotate(45deg);pointer-events:none}
+#bulk-kind{appearance:none;display:block;width:100%;margin:0;min-width:0;height:40px;padding:0 38px 0 12px;line-height:normal;background-image:none}
+#bulk-dialog .bulk-controls{flex-flow:row wrap;align-items:end;gap:14px 24px}
+#bulk-dialog .bulk-playlist{min-height:40px}
+@media(forced-colors:active){.bulk-select::after{display:none}#bulk-kind{appearance:auto}}
+#studio:has(#image-source){width:min(800px,96vw);padding:18px 24px}
+#studio .studio-canvas{margin:12px 0;padding:8px;gap:8px}
+#studio:has(#image-source) .studio-modes button{padding:9px}
+#image-preview{touch-action:none;cursor:crosshair;display:block;max-width:100%;height:auto}
+#image-tools{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;margin-bottom:12px}
+#image-tools button{padding:7px 10px;border-radius:8px;border:1px solid var(--line);font-size:13px}
+#image-tools button[aria-pressed=true]{color:var(--accent);border-color:currentColor}
+#image-tools label{display:flex;align-items:center;font-size:13px;gap:6px}
+#image-tools input{width:94px;accent-color:var(--accent)}
+#image-tools small{width:100%;color:var(--muted);line-height:1.4}
+#studio .studio-size{gap:8px}
+#studio .studio-size label{display:flex;align-items:center}
+#studio .studio-size input{width:78px}
+#studio:has(#image-source) .media-bottom{margin-top:8px;padding:10px 0 0}
+#studio:has(#image-source) p{margin:6px 0}
+#studio-status:empty{display:none}

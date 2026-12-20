@@ -74,6 +74,8 @@ backend/DEPLOYMENT.md
 ZenithW-Builds/
 desktop/ui/
 desktop/native/gen/
+/desktop/native/target/
+/desktop/ui-test-target/
 
 
 # Account-specific Microsoft Store package identity

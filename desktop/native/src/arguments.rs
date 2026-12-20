@@ -213,6 +213,7 @@ impl Download {
         let thumbnail = request["thumbnail"].as_str().unwrap_or("");
         let job = json!({
             "id":Uuid::new_v4().to_string(),"url":url(request["url"].as_str().ok_or("A URL is required.")?)?,
+            "silent":request["silent"]==true && request["kind"]!="audio",
             "kind":if request["kind"]=="audio"{"audio"}else{"video"},"trim":trim,
             "title":request["title"].as_str().unwrap_or("Media").chars().take(300).collect::<String>(),
             "thumbnail":if thumbnail.starts_with("https://"){thumbnail.chars().take(2048).collect::<String>()}else{String::new()},
@@ -227,6 +228,7 @@ impl Download {
     }
     pub fn key(&self) -> String {
         let fields = [
+            "silent",
             "kind",
             "format",
             "audioFormat",

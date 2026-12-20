@@ -1555,6 +1555,12 @@ dependencies = [
 ]
 
 [[package]]
+name = "http-range"
+version = "0.1.7"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "094497de5e699d605388519b2b6f00ee17bd079043eb6de017d17e62ebcb701b"
+
+[[package]]
 name = "httparse"
 version = "1.10.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -5552,11 +5558,12 @@ dependencies = [
 
 [[package]]
 name = "zenithw-desktop"
-version = "5.1.1"
+version = "5.1.2"
 dependencies = [
  "base64 0.22.1",
  "dirs 6.0.0",
  "futures-util",
+ "http-range",
  "regex",
  "reqwest 0.12.28",
  "semver",

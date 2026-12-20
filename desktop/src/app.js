@@ -1,7 +1,7 @@
 'use strict';
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const paths={link:'M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l2-2',paste:'M9 5H6v17h14V5h-5M9 3h6v4H9z',arrow:'M5 12h14m-5-5 5 5-5 5',download:'M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5',close:'m6 6 12 12M18 6 6 18',grid:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',list:'M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01',folder:'M3 7V5h6l2 2h10v13H3z',search:'M21 21l-5-5M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0',trim:'M4 3v13a4 4 0 0 0 4 4h13M3 4h13a4 4 0 0 1 4 4v13M8 8h8v8H8z',cookie:'M20 12a4 4 0 0 1-4-4 4 4 0 0 1-4-4c-5 0-9 4-9 9s4 9 9 9 9-4 9-9M8 12h.01M12 17h.01M7 17h.01',settings:'m9 3-.5 3-3 1-2-1.5-2 3L4 11v3l-2.5 2.5 2 3 3-1 2 1 .5 2.5h5l.5-2.5 2-1 3 1 2-3L19 14v-3l2.5-2.5-2-3-2 1.5-3-1L14 3zM15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0',chevron:'m9 5 7 7-7 7'};
+const paths={cut:'M8 8 20 20M8 16 20 4M9 6a3 3 0 1 1-6 0 3 3 0 1 1 6 0M9 18a3 3 0 1 1-6 0 3 3 0 1 1 6 0',clock:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 6v6l4 2',link:'M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l2-2',paste:'M9 5H6v17h14V5h-5M9 3h6v4H9z',arrow:'M5 12h14m-5-5 5 5-5 5',download:'M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5',close:'m6 6 12 12M18 6 6 18',grid:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',list:'M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01',folder:'M3 7V5h6l2 2h10v13H3z',search:'M21 21l-5-5M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0',trim:'M4 3v13a4 4 0 0 0 4 4h13M3 4h13a4 4 0 0 1 4 4v13M8 8h8v8H8z',cookie:'M20 12a4 4 0 0 1-4-4 4 4 0 0 1-4-4c-5 0-9 4-9 9s4 9 9 9 9-4 9-9M8 12h.01M12 17h.01M7 17h.01',settings:'m9 3-.5 3-3 1-2-1.5-2 3L4 11v3l-2.5 2.5 2 3 3-1 2 1 .5 2.5h5l.5-2.5 2-1 3 1 2-3L19 14v-3l2.5-2.5-2-3-2 1.5-3-1L14 3zM15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0',chevron:'m9 5 7 7-7 7'};
 Object.assign(paths,{subtitles:'M3 6h18v12H3zM10 10H7v4h3M17 10h-3v4h3',code:'m8 6-6 6 6 6m8-12 6 6-6 6'});
 Object.assign(paths,{sponsor:'M12 3 3 7v6c0 5 9 9 9 9s9-4 9-9V7zM8 12l3 3 5-6',retry:'M20 7v5h-5M4 17v-5h5M6 7a7 7 0 0 1 12-1l2 3M18 17a7 7 0 0 1-12 1l-2-3'});
 const icon=name=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+(paths[name]||paths.link)+'"/></svg>';
@@ -24,8 +24,10 @@ function syncEditorial(language){
  for(const [key,content] of Object.entries(copy)){
   $('#'+key+'-tab').textContent=content.label;
   $('#'+key+'-intro').textContent=content.intro;
-  if(content.title)$('#'+key+'-heading').textContent=content.title.replace('5.0','5.1.1');
-  if(key==='news')$('#news-intro').textContent=[tr('navQueue'),tr('navHistory'),'Remux','MP4 / WebM / MP3','PNG / JPEG / WebP','3000 × 3000'].join(' · ');
+  if(content.title)$('#'+key+'-heading').textContent=content.title.replace('5.0','5.1.2');
+  if(key==='news')$('#news-intro').textContent=language==='tr'
+   ?'Stüdyo ile videoyu kes, kadrajı ve sesi ayarla. Medya araçları → Görsel bölümünde arka planı otomatik kaldırabilir, silgiyle düzeltebilir ve şeffaf PNG veya WebP kaydedebilirsin.'
+   :language==='en'?'Trim, crop and adjust video in Studio. In Media tools → Image, remove backgrounds, refine with a brush and export transparent PNG or WebP.':[tr('navQueue'),tr('navHistory'),'Studio','Remux','MP4 / WebM / MP3','PNG / JPEG / WebP'].join(' · ');
   const sections=content.sections.map(({title,paragraphs})=>{
    const section=document.createElement('section'), heading=document.createElement('h4');
    heading.textContent=title;section.append(heading);
@@ -69,7 +71,7 @@ $('#playlist-dialog').addEventListener('close',()=>{if(playlistResolver){playlis
 function shortFolder(){return String(settings.downloadFolder||'Zenith').replaceAll('\\','/').split('/').filter(Boolean).slice(-2).join(' / ');}
 const systemMotion=matchMedia('(prefers-reduced-motion: reduce)');
 function animationsEnabled(){
- // Existing installations may have explicitly enabled reduced motion before 5.1.1.
+ // Existing installations may have explicitly enabled reduced motion before 5.1.2.
  return settings.motionChosen ? !settings.reducedMotion : !settings.reducedMotion && !systemMotion.matches;
 }
 function syncMotion(){
@@ -165,13 +167,14 @@ fields.forEach(id=>{
 async function refreshTools(){
  tools=await api.tools();$('#ytdlp-version').textContent=tools.ytDlpVersion||'—';$('#ffmpeg-version').textContent=tools.ffmpegVersion||'—';$('#aria2-version').textContent=tools.aria2Version||'—';
  $('#engine-state').innerHTML='<i></i>'+esc(native?(tools.ytDlp&&tools.ffmpeg?t('Yerel motor hazır','Local engine ready'):t('Motor eksik','Engine missing')):t('Arayüz önizlemesi','Interface preview'));
- $('#status-version').textContent='Zenith 5.1.1';
+ $('#status-version').textContent='Zenith 5.1.2';
  $('#cookie-status').textContent=tools.sessionCookies?t('Yerel cookie dosyası hazır','Local cookie file ready'):tools.cookieCount?tools.cookieCount+' cookie':t('Henüz çerez yok','No cookies yet');
 }
 async function analyze(keepTrim=false){
  selectedPlaylistItems=null;
  requireNative();const url=normalize($('#url').value);$('#url').value=url;const id=++inspectId,button=$('#inspect');button.disabled=true;$('#command-note').textContent=t('Bağlantı hazırlanıyor…','Preparing link…');
  try{const result=await api.inspect(url,String(id));if(id!==inspectId||normalize($('#url').value)!==url)return;
+ if(!keepTrim||url!==mediaUrl){selection=null;$('#after-edit').checked=false;}
  media=result;mediaUrl=url;$('#download-playlist-row').hidden=!result.isPlaylist;$('#download-playlist').checked=!!settings.playlist&&!!result.isPlaylist;kind=$('#quick-kind').value;$('#media-heading').textContent=result.title||t('Medya','Media');$('#uploader').textContent=result.uploader||'';$('#media-duration').textContent=result.duration?time(result.duration):'';$('#thumb').src=/^https:\/\//.test(result.thumbnail||'')?result.thumbnail:'brand.png';$('#media-error').hidden=true;
  if(!keepTrim){$('#trim-enabled').checked=preTrim.enabled;$('#trim-start').value=preTrim.start;$('#trim-end').value=preTrim.end||(result.duration?time(result.duration):'');$('#trim-panel').hidden=!preTrim.enabled;pendingTrim=false;}
  renderFormats();setupTrimSliders();updateTrim();if(!$('#media-dialog').open){$('#media-dialog').showModal();$('.sheet-options').scrollTop=0;$('#quality-grid .selected')?.scrollIntoView({block:'nearest'});}
@@ -192,6 +195,7 @@ function renderFormats(){
  }).join('');
  $$('[data-format]').forEach(n=>n.onclick=()=>{selection=items.find(f=>f.id===n.dataset.format);updateSummary();$$('[data-format]').forEach(x=>{x.classList.toggle('selected',x===n);x.setAttribute('aria-pressed',String(x===n));});});
  updateSummary();
+ $('#after-label').hidden=kind==='audio'||$('#download-playlist').checked;
  $('#kind-video').setAttribute('aria-pressed',String(kind==='video'));
  $('#kind-audio').setAttribute('aria-pressed',String(kind==='audio'));
  $('#kind-video').classList.toggle('selected',kind==='video');$('#kind-audio').classList.toggle('selected',kind==='audio');$('#download-container').hidden=kind==='audio';
@@ -209,10 +213,17 @@ async function start(){
  if(normalize($('#url').value)!==mediaUrl)throw Error(t('Bağlantı değişti. Tekrar hazırla.','Link changed. Prepare it again.'));
  if(settings.promptPlaylist&&$('#download-playlist').checked&&media.isPlaylist&&selectedPlaylistItems===null){starting=true;$('#download').disabled=true;try{const items=await choosePlaylist();if(items===null)return;selectedPlaylistItems=items;}finally{starting=false;$('#download').disabled=false;}}
  const trim=trimValue();starting=true;$('#download').disabled=true;$('#media-error').hidden=true;
- try{const result=await api.start({url:mediaUrl,title:media.title,thumbnail:media.thumbnail,kind,videoQuality:selection?.height||settings.videoQuality,playlist:$('#download-playlist').checked,format:kind==='video'&&!$('#download-playlist').checked?selection?.id:'',formatExt:kind==='video'?selection?.ext:'',audioFormat:kind==='audio'?selection?.id:settings.audioFormat,trim,...(selectedPlaylistItems!==null?{playlistItems:selectedPlaylistItems}:{})});
+ try{const result=await api.start({silent:kind==='video'&&homeMode==='silent',url:mediaUrl,title:media.title,thumbnail:media.thumbnail,kind,videoQuality:selection?.height||settings.videoQuality,playlist:$('#download-playlist').checked,format:kind==='video'&&!$('#download-playlist').checked?selection?.id:'',formatExt:kind==='video'?selection?.ext:'',audioFormat:kind==='audio'?selection?.id:settings.audioFormat,trim,...(selectedPlaylistItems!==null?{playlistItems:selectedPlaylistItems}:{})});
  if(!jobs.has(result.id))jobs.set(result.id,{id:result.id,title:media.title,thumbnail:media.thumbnail,kind,percent:0,createdAt:Date.now(),detail:t('Hazırlanıyor','Preparing')});else Object.assign(jobs.get(result.id),{thumbnail:media.thumbnail,kind});
  const origin=$('#thumb').getBoundingClientRect();
  if(!result.duplicate)Object.assign(jobs.get(result.id),{output:selectedOutput(),duration:trim||media.isPlaylist?null:media.duration});
+ if(!result.duplicate&&kind==='video'&&$('#after-edit').checked&&!$('#download-playlist').checked){
+  const job=jobs.get(result.id);
+  if(!job.done)editOnFinish.add(result.id);
+  else if(!job.failed&&!job.cancelled&&!job.skipped)queueEdit(result.id);
+ }
+ $('#after-edit').checked=false;
+ $('#url').value='';media=null;
  jobs.get(result.id).url=mediaUrl;$('#media-dialog').close();$('#search').value='';switchTab('downloads');persistJobs();
  const row=$$('.job').find(n=>n.dataset.job===result.id);
  if(row)transferArrival(row,origin);
@@ -222,6 +233,7 @@ function persistJobs(){try{sessionStorage.setItem(QUEUE_KEY,JSON.stringify([...j
 function restoreJobs(){try{const saved=JSON.parse(sessionStorage.getItem(QUEUE_KEY)||'[]');if(Array.isArray(saved))saved.slice(-80).forEach(j=>{if(j&&typeof j.id==='string'&&typeof j.title==='string')jobs.set(j.id,{...j,done:true,failed:j.failed||!j.done,detail:!j.done?t('Uygulama kapatıldığında durdu','Stopped when the app closed'):j.detail});});}catch{}}
 function switchTab(value){tab=value;$('#downloads-tab').setAttribute('aria-selected',value==='downloads');$('#history-tab').setAttribute('aria-selected',value==='history');$('#job-list').setAttribute('aria-labelledby',value==='downloads'?'downloads-tab':'history-tab');renderJobs();}
 function renderJobs(){
+ window.updateHome?.(tab,jobs.size);
  $('#queue-count').textContent=[...jobs.values()].filter(j=>!j.done).length;$('#history-count').textContent=history.length;
  const query=$('#search').value.trim().toLocaleLowerCase();
  const items=(tab==='history'?history.map(h=>({...h,done:true,percent:100,detail:h.warning?t('İsteğe bağlı işlem tamamlanamadı','Optional processing incomplete'):t('Kaydedildi','Saved')})):[...jobs.values()].reverse()).filter(j=>j.title?.toLocaleLowerCase().includes(query));
@@ -233,6 +245,7 @@ function renderJobs(){
   let actions=!j.done?action('cancel',j.id,'İptal','close'):'';
   if(j.failed&&j.url)actions+=action('retry',j.id,'Tekrar dene','retry');
   if(history.some(h=>h.id===j.id))actions+=action('open',j.id,'Aç','play')+action('reveal',j.id,'Klasör','folder');
+  if(j.kind!=='audio'&&history.some(h=>h.id===j.id))actions+=action('edit',j.id,settings.language==='tr'?'Düzenle':t('Düzenle','Edit'),'cut');
   if(j.done)actions+=action('remove',j.id,'Kaydı kaldır','close');
   const date=Number(j.createdAt);
   const stamp=Number.isFinite(date)&&date>0&&date<8.64e15?new Intl.DateTimeFormat(settings.language||'tr',{dateStyle:'medium',timeStyle:'short'}).format(date):'';
@@ -240,6 +253,7 @@ function renderJobs(){
  }).join('');
  $$('.job-cover').forEach(img=>img.onerror=()=>{img.onerror=null;img.src='brand.png';});
  $$('[data-cancel]').forEach(n=>n.onclick=guarded(()=>api.cancel(n.dataset.cancel)));
+ $$('[data-edit]').forEach(n=>n.onclick=guarded(()=>openEditor(n.dataset.edit)));
  $$('[data-open]').forEach(n=>n.onclick=guarded(()=>api.history.open(n.dataset.open,false)));
  $$('[data-reveal]').forEach(n=>n.onclick=guarded(()=>api.history.open(n.dataset.reveal,true)));
  $$('[data-remove]').forEach(n=>n.onclick=guarded(async()=>{requireNative();if(await api.history.remove(n.dataset.remove)){jobs.delete(n.dataset.remove);await refreshHistory();persistJobs();}}));
@@ -284,7 +298,7 @@ function renderWelcome(){
 $('#welcome-next').onclick=guarded(async()=>{if(welcomeStep<2){welcomeStep++;if(welcomeStep===2)await refreshTools();renderWelcome();}else{await save({onboardingComplete:true});$('#welcome-dialog').close();$('#url').focus();}});
 $('#welcome-skip').onclick=guarded(async()=>{await save({onboardingComplete:true});$('#welcome-dialog').close();});$('#onboarding-open').onclick=()=>{welcomeStep=0;renderWelcome();$('#welcome-dialog').showModal();};
 $('#url-form').onsubmit=guarded(async e=>{e.preventDefault();await analyze();});$('#url').oninput=()=>{if(native)api.cancelInspect(String(inspectId)).catch(()=>{});inspectId++;$('#inspect').disabled=false;media=null;};
-$('#paste').onclick=guarded(async()=>{if(native)await api.cancelInspect(String(inspectId));$('#url').value=normalize(await navigator.clipboard.readText());$('#url').focus();media=null;inspectId++;});$('#quick-kind').onchange=()=>{kind=$('#quick-kind').value;};
+$('#paste').onclick=guarded(async()=>{if(native)await api.cancelInspect(String(inspectId));$('#url').value=normalize(await navigator.clipboard.readText());$('#url').focus();media=null;inspectId++;if($('#url').value)await analyze();});$('#quick-kind').onchange=()=>{kind=$('#quick-kind').value;};
 $('#trim-quick').onclick=()=>openQuick('trim',$('#trim-quick'));$('#quick-options').onclick=()=>openQuick('format',$('#quick-options'));
 $('#trim-toggle').onclick=()=>{$('#trim-panel').hidden=!$('#trim-panel').hidden;$('#trim-enabled').checked=!$('#trim-panel').hidden;updateTrim();if(!$('#trim-panel').hidden)$('#trim-panel').scrollIntoView({block:'nearest'});};$('#trim-enabled').onchange=updateTrim;$('#trim-start').oninput=updateTrim;$('#trim-end').oninput=updateTrim;
 $('#download-playlist').onchange=()=>{selectedPlaylistItems=null;renderFormats();};
@@ -309,8 +323,9 @@ api.onDownload(async e=>{
   j.phase=e.phase||'preparing';j.percent=e.percent===null?null:Math.max(0,Math.min(99,Number(e.percent)||0));
   j.attempt=e.attempt??j.attempt;j.detail=progressDetail(e);paintProgress(j);
  }else if(['complete','failed','cancelled'].includes(e.type)){
-  Object.assign(j,{done:true,failed:e.type==='failed',cancelled:e.type==='cancelled',percent:e.type==='complete'?100:j.percent,detail:e.detail});
+  Object.assign(j,{done:true,skipped:!!e.skipped,failed:e.type==='failed',cancelled:e.type==='cancelled',percent:e.type==='complete'?100:j.percent,detail:e.detail});
   if(e.type==='complete')await refreshHistory();renderJobs();persistJobs();
+  if(editOnFinish.delete(j.id)&&e.type==='complete'&&!e.skipped)queueEdit(j.id);
  }else if(e.type==='cancelling'){j.detail=t('İptal ediliyor…','Cancelling…');paintProgress(j);}
 });
 api.onCookiesUpdated(guarded(async e=>{toast(e.message);settings=await api.settings.get();syncSettings();await refreshTools();}));api.onEngineUpdated(guarded(async e=>{toast(e.error||t('yt-dlp güncellendi','yt-dlp updated'));await refreshTools();}));
@@ -348,7 +363,7 @@ function renderQuick(){
  else if(quickSection==='trim')html=quickToggle('accurateTrim','Hassas kırpma','Videoyu hazırla, başlangıç ve bitişi sürükleyerek seç.')+'<button id="prepare-trim" class="primary">'+esc(t('Videoyu hazırla','Prepare video'))+'</button>';
  $('#quick-body').innerHTML=html;
  $$('#quick-body [data-key]').forEach(n=>n.onchange=guarded(async()=>{try{await save({[n.dataset.key]:n.type==='checkbox'?n.checked:n.value});renderQuick();}catch(e){renderQuick();throw e;}}));
- if($('#quick-audio'))$('#quick-audio').onchange=e=>{$('#quick-kind').value=e.target.checked?'audio':'video';kind=$('#quick-kind').value;syncQuickIndicators();renderQuick();};
+ if($('#quick-audio'))$('#quick-audio').onchange=e=>{$('#quick-kind').value=e.target.checked?'audio':'video';setHomeMode($('#quick-kind').value);renderQuick();};
  if($('#prepare-trim'))$('#prepare-trim').onclick=guarded(async()=>{preTrim.enabled=true;$('#url-options').hidePopover();await analyze();});localizeUi($('#quick-body'),settings.language);
  if(focused&&$('#url-options').matches(':popover-open')){
   $$('#quick-body input,#quick-body select,#quick-body button').find(n=>(n.dataset.key||n.id)===focused)?.focus({preventScroll:true});
@@ -415,7 +430,7 @@ $('#bulk-submit').onclick=guarded(async()=>{
  button.disabled=true;$('#bulk-links').disabled=true;
  try{
   for(const url of urls){
-   try{const item=await api.start({url,title:new URL(url).hostname,kind:batchKind,playlist,audioFormat:settings.audioFormat,videoQuality:settings.videoQuality});if(item.duplicate)duplicates++;else added++;}
+   try{const item=await api.start({silent:batchKind==='silent',url,title:new URL(url).hostname,kind:batchKind==='audio'?'audio':'video',playlist,audioFormat:settings.audioFormat,videoQuality:settings.videoQuality});if(item.duplicate)duplicates++;else added++;}
    catch(e){failures.push(url+' — '+errorText(e));}
    result.textContent=t('Kuyruğa eklendi','Added to queue')+': '+added+' / '+urls.length;
   }
