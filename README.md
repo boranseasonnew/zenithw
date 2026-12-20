@@ -5,7 +5,8 @@
 <h1 align="center">ZenithW</h1>
 
 <p align="center">
-  ZenithW is an open-source media downloader with tools for audio extraction, conversion and remuxing. No ads, subscription or mandatory account.
+  ZenithW is an open-source video and audio downloader.<br>
+  Remux videos without re-encoding or separate vocals from music. No ads, subscriptions or sign-up required.
 </p>
 
 <p align="center">
@@ -18,10 +19,7 @@
   <a href="https://zenithw.space/en/downloads#android"><img src="https://img.shields.io/badge/Android-v3.1.3-eac994" height="24" alt="Android v3.1.3"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0--only-eac994" alt="AGPL-3.0-only"></a>
   <a href="https://github.com/boranseasonnew/zenithw/releases"><img src="https://img.shields.io/github/v/release/boranseasonnew/zenithw?label=Releases&amp;color=eac994" alt="Releases"></a>
-</p>
-
-<p align="center">
-  <a href="https://zenithw.space/en/updates/v18.2/#releaseArticle"><img src="assets/tour/readme-18.2/en.gif" width="800" alt="ZenithW 18.2 · Re:Zero themes come to ZenithW"></a>
+  <a href="https://github.com/boranseasonnew/zenithw"><img src="https://img.shields.io/github/stars/boranseasonnew/zenithw?label=Stars&amp;logo=github&amp;color=eac994" alt="Star ZenithW on GitHub"></a>
 </p>
 
 <p align="center">
@@ -32,29 +30,28 @@
 
 [English](README.md) · [Türkçe](README.tr.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Русский](README.ru.md) · [Tiếng Việt](README.vi.md) · [简体中文](README.zh.md) · [日本語](README.ja.md) · [Azərbaycanca](README.az.md) · [Español](README.es.md) · [हिन्दी](README.hi.md) · [Português (Brasil)](README.pt-BR.md) · [Bahasa Indonesia](README.id.md)
 
-Paste a supported link, choose a format and download the file. Available formats depend on the source.
+## Download video and audio
 
-[If ZenithW is useful to you, consider giving it a star on GitHub. It helps more people discover the project.](https://github.com/boranseasonnew/zenithw)
+[Open the downloader](https://zenithw.space), paste a supported link and choose a format. Available formats depend on the source. For batch downloads, add one link per line.
 
-## What’s new in web 18.3
+YouTube downloads are disabled on the public web service. Desktop, Android and self-hosted installations use their own connections. Source restrictions still apply.
 
-Open Create a CV in Tools. Switch between 15 templates without losing your text or section order.
+## Media tools
 
-- **[Build your CV](https://zenithw.space/en/cv)** — Enter your email, phone number and links separately. On mobile, switch between editing and preview. Save an A4 PDF from the browser print dialog.
-- **[Edit an image](https://zenithw.space/en/image-convert)** — Remove a solid background, adjust color tolerance and compare the result with the original. Download appears in the bottom bar when the transparent PNG is ready.
-- **Batch downloads and menus** — Adding a line keeps the selected link. Download changes to Cancel when the batch starts. We removed diagonal arrows from menus and links.
+- **[Remux](https://zenithw.space/en/remux)** — Switch between MKV and MP4 without re-encoding compatible streams.
+- **[Audio Separator](https://zenithw.space/en/audio-separator)** — Split a song into vocal and instrumental tracks.
+- **[Convert](https://zenithw.space/en/convert)** — Extract audio from a video or convert audio and video files to another format.
 
-If you save a draft on this device, your name appears masked when you return. Confirm to fill in the fields. Photos stay out of drafts.
+If ZenithW saved you time, [★ star it on GitHub](https://github.com/boranseasonnew/zenithw).
 
-[CV builder and image editing · 18.3](https://zenithw.space/en/updates)
+<details>
+<summary>Preview the Re:Zero themes in ZenithW 18.2</summary>
 
-## Features
+<p align="center">
+  <a href="https://zenithw.space/en/updates/v18.2/#releaseArticle"><img src="assets/tour/readme-18.2/en.gif" width="800" alt="ZenithW 18.2 · Re:Zero themes come to ZenithW"></a>
+</p>
 
-- Download media from supported sources with a simple link-based workflow.
-- Extract and process audio from media.
-- Convert media formats and remux compatible MKV/MP4 streams without re-encoding.
-- Convert and resize images locally in your browser.
-- Separate vocals and instrumentals with the Audio Separator.
+</details>
 
 ## Quick start
 
@@ -85,8 +82,16 @@ Open `http://localhost:8080` in your browser.
 - [Self-hosting and development](docs/SELF_HOSTING.md)
 - [On-device media processing](docs/LOCAL_MEDIA.md)
 - [Service status](https://zenithw.space/status) · [Updates](https://zenithw.space/updates)
+- [Zenith Type](docs/TYPING.md)
 
-YouTube downloads are disabled on the public web service. Desktop, Android and self-hosted installations use their own connections; source restrictions still apply.
+## Bonus local tools
+
+These tools run in your browser.
+
+- **[Image Convert](https://zenithw.space/en/image-convert)** — Resize or convert images, remove a solid background and save a transparent PNG.
+- **[CV Builder](https://zenithw.space/en/cv)** — Choose from 15 templates and export an A4 PDF. Local drafts exclude photos.
+
+[Web 18.3 release notes](https://zenithw.space/en/updates)
 
 ## Responsible use
 

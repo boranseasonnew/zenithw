@@ -5,7 +5,8 @@
 <h1 align="center">ZenithW</h1>
 
 <p align="center">
-  ZenithW 是开源媒体工具，可下载视频与音频、提取声音、转换格式和重新封装。媒体工具无广告、无订阅，也不强制注册账户。
+  ZenithW 是一款开源的视频和音频下载工具。<br>
+  无需重新编码即可更换视频封装格式，也可以分离人声与伴奏。无广告，无需订阅或注册。
 </p>
 
 <p align="center">
@@ -18,10 +19,7 @@
   <a href="https://zenithw.space/zh/downloads#android"><img src="https://img.shields.io/badge/Android-v3.1.3-eac994" height="24" alt="Android v3.1.3"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0--only-eac994" alt="AGPL-3.0-only"></a>
   <a href="https://github.com/boranseasonnew/zenithw/releases"><img src="https://img.shields.io/github/v/release/boranseasonnew/zenithw?label=Releases&amp;color=eac994" alt="Releases"></a>
-</p>
-
-<p align="center">
-  <a href="https://zenithw.space/zh/updates/v18.2/#releaseArticle"><img src="assets/tour/readme-18.2/zh.gif" width="800" alt="ZenithW 18.2 · Re:Zero 主题登陆 ZenithW"></a>
+  <a href="https://github.com/boranseasonnew/zenithw"><img src="https://img.shields.io/github/stars/boranseasonnew/zenithw?label=Stars&amp;logo=github&amp;color=eac994" alt="在 GitHub 上给 ZenithW 点个 Star"></a>
 </p>
 
 <p align="center">
@@ -32,31 +30,28 @@
 
 [English](README.md) · [Türkçe](README.tr.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Русский](README.ru.md) · [Tiếng Việt](README.vi.md) · [简体中文](README.zh.md) · [日本語](README.ja.md) · [Azərbaycanca](README.az.md) · [Español](README.es.md) · [हिन्दी](README.hi.md) · [Português (Brasil)](README.pt-BR.md) · [Bahasa Indonesia](README.id.md)
 
-粘贴支持的链接，选择格式，然后下载文件。可用格式取决于来源。
+## 下载视频和音频
 
-[如果 ZenithW 对你有帮助，欢迎在 GitHub 上给项目点个星，让更多人发现它。](https://github.com/boranseasonnew/zenithw)
+[ZenithW Web](https://zenithw.space/zh/) — 粘贴支持的链接，选择格式，然后下载文件。可用格式取决于来源。批量下载时，每行输入一个链接。
 
-## 网页版 18.3 更新
+公共网页服务已停用 YouTube 下载。Windows、Linux、Android 和自行部署的实例使用各自的网络连接；来源平台的限制仍然适用。
 
-在工具菜单中打开“制作简历”。切换 15 种模板时，文字和栏目顺序都会保留。
+## 媒体工具
 
-- **[编写简历](https://zenithw.space/zh/cv)** — 分别填写邮箱、电话和链接。在手机上可切换编辑和预览，并通过浏览器打印窗口保存为 A4 PDF。
-- **[编辑图片](https://zenithw.space/zh/image-convert)** — 移除纯色背景，调整颜色容差并与原图对比。透明 PNG 生成后，底栏会显示下载按钮。
-- **批量下载与菜单** — 换行时会保留选中的链接。开始下载后，下载按钮变为取消。菜单和链接中的斜箭头已移除。
+- **[Remux](https://zenithw.space/zh/remux)** — 在 MKV 和 MP4 之间切换封装格式，无需重新编码兼容的音视频流。
+- **[音频分离](https://zenithw.space/zh/audio-separator)** — 将歌曲拆分为人声和伴奏两条音轨。
+- **[格式转换](https://zenithw.space/zh/convert)** — 从视频中提取音频，或转换音视频文件格式。
 
-如果在此设备保存草稿，再次访问时姓名会部分隐藏。确认后自动填入内容。草稿不保存照片。
+[★ 在 GitHub 上给 ZenithW 点个 Star](https://github.com/boranseasonnew/zenithw)
 
-[制作简历与编辑图片 · 18.3](https://zenithw.space/zh/updates)
+<details>
+<summary>ZenithW 18.2 · Re:Zero 主题登陆 ZenithW</summary>
 
-## 功能
+<p align="center">
+  <a href="https://zenithw.space/zh/updates/v18.2/#releaseArticle"><img src="assets/tour/readme-18.2/zh.gif" width="800" alt="ZenithW 18.2 · Re:Zero 主题登陆 ZenithW"></a>
+</p>
 
-- 通过简单的链接流程下载受支持来源的媒体。
-- 从媒体中提取并处理音频。
-- 转换媒体格式，并对兼容的 MKV/MP4 流进行无需重新编码的 remux。
-- 直接在浏览器本地转换和调整图片尺寸。
-- 使用 Audio Separator 分离人声与伴奏。
-
-[Zenith Type](https://zenithw.space/typing) 提供土耳其语和英语打字练习、个人主页、经过验证的排行榜、排位对战和私人房间。在线功能需要账户，本地练习则不需要。WPM 排行榜和排位 Elo 每 30 天重置；私人房间 Elo 独立且永久保留。规则、房间设置和部署状态见 [Type 文档](docs/TYPING.md)。
+</details>
 
 ## 快速开始
 
@@ -87,8 +82,14 @@ docker compose up -d --build
 - [自行部署与开发（英语）](docs/SELF_HOSTING.md)
 - [设备本地媒体处理（英语）](docs/LOCAL_MEDIA.md)
 - [服务状态](https://zenithw.space/status) · [更新](https://zenithw.space/zh/updates)
+- [Zenith Type](docs/TYPING.md)
 
-公共网页服务已停用 YouTube 下载。Windows、Linux、Android 和自行部署的实例使用各自的网络连接；来源平台的限制仍然适用。
+## 在浏览器本地运行的附加工具
+
+- **[编辑图片](https://zenithw.space/zh/image-convert)** — 调整图片尺寸、转换格式，或移除纯色背景并保存为透明 PNG。
+- **[编写简历](https://zenithw.space/zh/cv)** — 从 15 种模板中选择一种，将简历导出为 A4 大小的 PDF。本地草稿不保存照片。
+
+[网页版 18.3 更新说明](https://zenithw.space/zh/updates)
 
 ## 负责任地使用
 

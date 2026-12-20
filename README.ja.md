@@ -5,7 +5,8 @@
 <h1 align="center">ZenithW</h1>
 
 <p align="center">
-  ZenithW は、動画・音声のダウンロード、音声抽出、変換、リマックスができるオープンソースのメディアツールです。広告やサブスクリプションはなく、アカウント登録も不要です。
+  ZenithW は動画と音声をダウンロードできるオープンソースのアプリです。<br>
+  再エンコードせずに動画のコンテナを変更したり、歌声と伴奏を分離したりできます。広告はなく、サブスクリプションも会員登録も不要です。
 </p>
 
 <p align="center">
@@ -18,10 +19,7 @@
   <a href="https://zenithw.space/ja/downloads#android"><img src="https://img.shields.io/badge/Android-v3.1.3-eac994" height="24" alt="Android v3.1.3"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0--only-eac994" alt="AGPL-3.0-only"></a>
   <a href="https://github.com/boranseasonnew/zenithw/releases"><img src="https://img.shields.io/github/v/release/boranseasonnew/zenithw?label=Releases&amp;color=eac994" alt="Releases"></a>
-</p>
-
-<p align="center">
-  <a href="https://zenithw.space/ja/updates/v18.2/#releaseArticle"><img src="assets/tour/readme-18.2/ja.gif" width="800" alt="ZenithW 18.2 · ZenithW に Re:Zero テーマが登場"></a>
+  <a href="https://github.com/boranseasonnew/zenithw"><img src="https://img.shields.io/github/stars/boranseasonnew/zenithw?label=Stars&amp;logo=github&amp;color=eac994" alt="GitHub で ZenithW にスターを付ける"></a>
 </p>
 
 <p align="center">
@@ -32,31 +30,28 @@
 
 [English](README.md) · [Türkçe](README.tr.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Русский](README.ru.md) · [Tiếng Việt](README.vi.md) · [简体中文](README.zh.md) · [日本語](README.ja.md) · [Azərbaycanca](README.az.md) · [Español](README.es.md) · [हिन्दी](README.hi.md) · [Português (Brasil)](README.pt-BR.md) · [Bahasa Indonesia](README.id.md)
 
-対応するリンクを貼り付け、形式を選んでダウンロードします。利用できる形式は配信元によって異なります。
+## 動画と音声のダウンロード
 
-[ZenithW が役に立ったら、GitHub でスターを付けてみませんか。より多くの人にプロジェクトを知ってもらうきっかけになります。](https://github.com/boranseasonnew/zenithw)
+[ZenithW Web](https://zenithw.space/ja/) — 対応するリンクを貼り付け、形式を選んでダウンロードします。利用できる形式は配信元によって異なります。一括ダウンロードするには、1 行に 1 件ずつリンクを入力します。
 
-## Web 18.3 の更新内容
+公開 Web サービスでは YouTube のダウンロードを無効にしています。Windows、Linux、Android、セルフホスト版はそれぞれのネットワーク接続を使いますが、配信元の制限は引き続き適用されます。
 
-ツールから「履歴書を作成」を開きます。15種類のテンプレートを切り替えても、文章と項目の順序は保たれます。
+## メディアツール
 
-- **[履歴書を編集](https://zenithw.space/ja/cv)** — メール、電話番号、リンクを別々に入力できます。スマートフォンでは編集とプレビューを切り替え、ブラウザの印刷画面からA4のPDFを保存できます。
-- **[画像を編集](https://zenithw.space/ja/image-convert)** — 単色の背景を削除し、色の許容範囲を調整して元画像と比較できます。透過PNGができると下部にダウンロードボタンが表示されます。
-- **一括ダウンロードとメニュー** — 改行しても選択したリンクが残ります。開始後はダウンロードボタンがキャンセルに変わります。メニューとリンクの斜め矢印を削除しました。
+- **[Remux](https://zenithw.space/ja/remux)** — 対応するトラックを再エンコードせずに MKV と MP4 を相互変換します。
+- **[音声分離](https://zenithw.space/ja/audio-separator)** — 楽曲をボーカルと伴奏のトラックに分けます。
+- **[変換](https://zenithw.space/ja/convert)** — 動画から音声を抽出したり、音声や動画のファイル形式を変更したりできます。
 
-この端末に下書きを保存すると、次回は氏名の一部が伏せ字で表示されます。確認後に内容を自動入力します。写真は下書きに保存されません。
+[★ GitHub で ZenithW にスターを付ける](https://github.com/boranseasonnew/zenithw)
 
-[履歴書の作成と画像編集 · 18.3](https://zenithw.space/ja/updates)
+<details>
+<summary>ZenithW 18.2 · ZenithW に Re:Zero テーマが登場</summary>
 
-## 機能
+<p align="center">
+  <a href="https://zenithw.space/ja/updates/v18.2/#releaseArticle"><img src="assets/tour/readme-18.2/ja.gif" width="800" alt="ZenithW 18.2 · ZenithW に Re:Zero テーマが登場"></a>
+</p>
 
-- 対応ソースからシンプルなリンク操作でメディアをダウンロード。
-- メディアから音声を抽出して処理。
-- 形式を変換し、対応するMKV/MP4ストリームを再エンコードせずにリマックス。
-- 画像をブラウザ内でローカル変換・リサイズ。
-- Audio Separatorでボーカルと伴奏を分離。
-
-[Zenith Type](https://zenithw.space/typing) ではタイピング練習と対戦ができます。ランク戦は最大50,000 Eloに対応し、双方の同意による再戦と、相手ごとの勝敗を確認できる対戦履歴を備えています。オンライン対戦にはアカウントが必要です。ルールと公開状況は[ドキュメント](docs/TYPING.md)を参照してください。 WPMランキングとランク戦Eloは30日ごとにリセットされ、シーズンの残り時間が表示されます。 プライベートルームのホストは試合開始前に設定を変更できます。所有者限定の正しいキー入力支援はプレイ中にも切り替えられます。プライベート対戦にはプロフィールに表示される独立した永続Eloがあり、シーズンでリセットされず、ランキングには影響しません。
+</details>
 
 ## クイックスタート
 
@@ -87,8 +82,14 @@ docker compose up -d --build
 - [セルフホストと開発（英語）](docs/SELF_HOSTING.md)
 - [端末内でのメディア処理（英語）](docs/LOCAL_MEDIA.md)
 - [サービスの状況](https://zenithw.space/status) · [更新情報](https://zenithw.space/updates)
+- [Zenith Type](docs/TYPING.md)
 
-公開 Web サービスでは YouTube のダウンロードを無効にしています。Windows、Linux、Android、セルフホスト版はそれぞれのネットワーク接続を使いますが、配信元の制限は引き続き適用されます。
+## ブラウザ内で動作する追加ツール
+
+- **[画像を編集](https://zenithw.space/ja/image-convert)** — 画像のサイズや形式を変更したり、単色の背景を削除して透過 PNG として保存したりできます。
+- **[履歴書を編集](https://zenithw.space/ja/cv)** — 15 種類のテンプレートから選び、履歴書を A4 サイズの PDF として出力できます。端末の下書きには写真は保存されません。
+
+[Web 18.3 リリースノート](https://zenithw.space/ja/updates)
 
 ## 責任ある利用
 

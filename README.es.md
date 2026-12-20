@@ -5,7 +5,8 @@
 <h1 align="center">ZenithW</h1>
 
 <p align="center">
-  ZenithW es una herramienta de código abierto para descargar vídeo y audio, extraer sonido, convertir archivos y cambiar de contenedor sin recodificar. Sin anuncios, suscripciones ni registro obligatorio.
+  ZenithW es una aplicación de código abierto para descargar vídeo y audio.<br>
+  Cambia de contenedor sin recodificar o separa la voz de la música. Sin anuncios, suscripciones ni registro obligatorio.
 </p>
 
 <p align="center">
@@ -18,10 +19,7 @@
   <a href="https://zenithw.space/es/downloads#android"><img src="https://img.shields.io/badge/Android-v3.1.3-eac994" height="24" alt="Android v3.1.3"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0--only-eac994" alt="AGPL-3.0-only"></a>
   <a href="https://github.com/boranseasonnew/zenithw/releases"><img src="https://img.shields.io/github/v/release/boranseasonnew/zenithw?label=Versiones&amp;color=eac994" alt="Versiones"></a>
-</p>
-
-<p align="center">
-  <a href="https://zenithw.space/es/updates/v18.2/#releaseArticle"><img src="assets/tour/readme-18.2/es.gif" width="800" alt="ZenithW 18.2 · Los temas de Re:Zero llegan a ZenithW"></a>
+  <a href="https://github.com/boranseasonnew/zenithw"><img src="https://img.shields.io/github/stars/boranseasonnew/zenithw?label=Stars&amp;logo=github&amp;color=eac994" alt="Dale una estrella a ZenithW en GitHub"></a>
 </p>
 
 <p align="center">
@@ -32,29 +30,28 @@
 
 [English](README.md) · [Türkçe](README.tr.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Русский](README.ru.md) · [Tiếng Việt](README.vi.md) · [简体中文](README.zh.md) · [日本語](README.ja.md) · [Azərbaycanca](README.az.md) · [Español](README.es.md) · [हिन्दी](README.hi.md) · [Português (Brasil)](README.pt-BR.md) · [Bahasa Indonesia](README.id.md)
 
-Pega un enlace compatible, elige el formato y descarga el archivo. Los formatos disponibles dependen de la fuente.
+## Descargar vídeo y audio
 
-[Si ZenithW te resulta útil, puedes darle una estrella en GitHub. Así ayudas a que más personas descubran el proyecto.](https://github.com/boranseasonnew/zenithw)
+[ZenithW Web](https://zenithw.space/es/) — Pega un enlace compatible, elige el formato y descarga el archivo. Los formatos disponibles dependen de la fuente. Para descargar varios archivos, añade un enlace por línea.
 
-## Novedades de la versión web 18.3
+Las descargas de YouTube están desactivadas en el servicio web público. Las aplicaciones de escritorio y Android y las instalaciones en servidores propios utilizan sus propias conexiones. Se siguen aplicando las restricciones de la fuente.
 
-Abre Crear CV en Herramientas. Cambia entre 15 plantillas sin perder el texto ni el orden de las secciones.
+## Herramientas multimedia
 
-- **[Preparar el CV](https://zenithw.space/es/cv)** — Escribe el correo, el teléfono y los enlaces por separado. En el móvil puedes alternar entre edición y vista previa. Guarda un PDF A4 desde la ventana de impresión del navegador.
-- **[Editar una imagen](https://zenithw.space/es/image-convert)** — Elimina un fondo uniforme, ajusta la tolerancia de color y compara con el original. Cuando el PNG transparente esté listo, verás Descargar en la barra inferior.
-- **Descargas por lotes y menús** — Al añadir una línea se conserva el enlace seleccionado. Descargar cambia a Cancelar al empezar. Quitamos las flechas diagonales de menús y enlaces.
+- **[Remux](https://zenithw.space/es/remux)** — Pasa de MKV a MP4 o viceversa sin recodificar las pistas compatibles.
+- **[Separador de audio](https://zenithw.space/es/audio-separator)** — Separa la voz del acompañamiento instrumental de una canción.
+- **[Convertir](https://zenithw.space/es/convert)** — Extrae el audio de un vídeo o cambia el formato de archivos de audio y vídeo.
 
-Si guardas el borrador en este dispositivo, tu nombre aparecerá parcialmente oculto al volver. Confirma para rellenar los campos. La foto queda fuera del borrador.
+[★ Dale una estrella a ZenithW en GitHub](https://github.com/boranseasonnew/zenithw)
 
-[Creación de CV y edición de imágenes · 18.3](https://zenithw.space/es/updates)
+<details>
+<summary>ZenithW 18.2 · Los temas de Re:Zero llegan a ZenithW</summary>
 
-## Funciones
+<p align="center">
+  <a href="https://zenithw.space/es/updates/v18.2/#releaseArticle"><img src="assets/tour/readme-18.2/es.gif" width="800" alt="ZenithW 18.2 · Los temas de Re:Zero llegan a ZenithW"></a>
+</p>
 
-- Descarga contenido multimedia de fuentes compatibles con solo pegar un enlace.
-- Extrae y procesa el audio de tus archivos.
-- Convierte formatos multimedia y cambia de contenedor los flujos MKV/MP4 compatibles sin volver a codificarlos.
-- Convierte imágenes y cambia su tamaño directamente en el navegador.
-- Separa las voces del acompañamiento instrumental con Audio Separator.
+</details>
 
 ## Inicio rápido
 
@@ -85,8 +82,14 @@ Abre `http://localhost:8080` en el navegador.
 - [Alojamiento en tu propio servidor y desarrollo](docs/SELF_HOSTING.md)
 - [Procesamiento multimedia en el dispositivo](docs/LOCAL_MEDIA.md)
 - [Estado del servicio](https://zenithw.space/status) · [Novedades](https://zenithw.space/es/updates)
+- [Zenith Type](docs/TYPING.md)
 
-Las descargas de YouTube están desactivadas en el servicio web público. Las aplicaciones de escritorio y Android y las instalaciones en servidores propios utilizan sus propias conexiones. Se siguen aplicando las restricciones de la fuente.
+## Herramientas adicionales que funcionan en tu navegador
+
+- **[Editar una imagen](https://zenithw.space/es/image-convert)** — Cambia el tamaño o el formato de una imagen, elimina un fondo de color uniforme y guarda un PNG transparente.
+- **[Preparar el CV](https://zenithw.space/es/cv)** — Elige entre 15 plantillas y exporta tu CV como PDF en tamaño A4. Los borradores locales no incluyen fotos.
+
+[Notas de la versión web 18.3](https://zenithw.space/es/updates)
 
 ## Uso responsable
 

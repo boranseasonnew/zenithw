@@ -5,7 +5,8 @@
 <h1 align="center">ZenithW</h1>
 
 <p align="center">
-  ZenithW video və audio yükləmək, media fayllarından səsi çıxarmaq, formatı və konteyneri dəyişmək üçün açıq mənbəli vasitədir. Reklam yoxdur, abunəlik və hesab tələb olunmur.
+  ZenithW video və audio yükləmək üçün açıq mənbəli tətbiqdir.<br>
+  Videoların konteynerini yenidən kodlamadan dəyiş və vokalı musiqidən ayır. Reklam yoxdur, abunəlik və qeydiyyat tələb olunmur.
 </p>
 
 <p align="center">
@@ -18,10 +19,7 @@
   <a href="https://zenithw.space/az/downloads#android"><img src="https://img.shields.io/badge/Android-v3.1.3-eac994" height="24" alt="Android v3.1.3"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0--only-eac994" alt="AGPL-3.0-only"></a>
   <a href="https://github.com/boranseasonnew/zenithw/releases"><img src="https://img.shields.io/github/v/release/boranseasonnew/zenithw?label=Buraxılışlar&amp;color=eac994" alt="Buraxılışlar"></a>
-</p>
-
-<p align="center">
-  <a href="https://zenithw.space/az/updates/v18.2/#releaseArticle"><img src="assets/tour/readme-18.2/az.gif" width="800" alt="ZenithW 18.2 · ZenithW-də Re:Zero mövzuları"></a>
+  <a href="https://github.com/boranseasonnew/zenithw"><img src="https://img.shields.io/github/stars/boranseasonnew/zenithw?label=Stars&amp;logo=github&amp;color=eac994" alt="GitHub-da ZenithW-yə ulduz ver"></a>
 </p>
 
 <p align="center">
@@ -32,29 +30,28 @@
 
 [English](README.md) · [Türkçe](README.tr.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Русский](README.ru.md) · [Tiếng Việt](README.vi.md) · [简体中文](README.zh.md) · [日本語](README.ja.md) · [Azərbaycanca](README.az.md) · [Español](README.es.md) · [हिन्दी](README.hi.md) · [Português (Brasil)](README.pt-BR.md) · [Bahasa Indonesia](README.id.md)
 
-Dəstəklənən keçidi yapışdır, formatı seç və faylı yüklə. Mövcud formatlar mənbədən asılıdır.
+## Video və audio yüklə
 
-[ZenithW işinə yarayırsa, GitHub-da layihəyə ulduz verə bilərsən. Bu, daha çox insanın layihəni kəşf etməsinə kömək edir.](https://github.com/boranseasonnew/zenithw)
+[ZenithW Web](https://zenithw.space/az/) — Dəstəklənən keçidi yapışdır, formatı seç və faylı yüklə. Mövcud formatlar mənbədən asılıdır. Toplu yükləmə üçün hər sətrə bir keçid əlavə et.
 
-## Veb versiyası 18.3-də nə yenidir?
+İctimai veb xidmətində YouTube-dan yükləmə deaktiv edilib. Masaüstü və Android tətbiqləri, eləcə də öz serverində quraşdırdığın versiya öz bağlantılarından istifadə edir. Mənbənin məhdudiyyətləri qüvvədə qalır.
 
-Alətlər menyusunda CV hazırla seçimini aç. 15 şablon arasında keçid edərkən mətn və bölmələrin sırası qorunur.
+## Media alətləri
 
-- **[CV-ni hazırla](https://zenithw.space/az/cv)** — E-poçt, telefon və keçidləri ayrı xanalara yaz. Telefonda redaktə ilə önizləmə arasında keçid et. Brauzerin çap pəncərəsindən A4 ölçülü PDF saxla.
-- **[Şəkli redaktə et](https://zenithw.space/az/image-convert)** — Birrəngli fonu sil, rəng həssaslığını tənzimlə və nəticəni orijinalla müqayisə et. Şəffaf PNG hazır olanda endirmə düyməsi aşağı paneldə görünür.
-- **Toplu endirmə və menyular** — Yeni sətir əlavə edəndə seçilmiş keçid qorunur. Endirmə başlayanda düymə Ləğv et olaraq dəyişir. Menyu və keçidlərdən diaqonal oxları götürdük.
+- **[Remux](https://zenithw.space/az/remux)** — Uyğun axınları yenidən kodlamadan MKV və MP4 arasında keçid et.
+- **[Səs ayırıcı](https://zenithw.space/az/audio-separator)** — Mahnının vokalını və instrumental hissəsini ayır.
+- **[Çevir](https://zenithw.space/az/convert)** — Videodan səsi çıxar və ya audio və video fayllarının formatını dəyiş.
 
-Qaralamanı cihazda saxlasan, qayıdanda adın qismən gizlədilir. Təsdiqdən sonra xanalar doldurulur. Foto qaralamada saxlanmır.
+[★ GitHub-da ZenithW-yə ulduz ver](https://github.com/boranseasonnew/zenithw)
 
-[CV hazırlama və şəkil redaktəsi · 18.3](https://zenithw.space/az/updates)
+<details>
+<summary>ZenithW 18.2 · ZenithW-də Re:Zero mövzuları</summary>
 
-## İmkanlar
+<p align="center">
+  <a href="https://zenithw.space/az/updates/v18.2/#releaseArticle"><img src="assets/tour/readme-18.2/az.gif" width="800" alt="ZenithW 18.2 · ZenithW-də Re:Zero mövzuları"></a>
+</p>
 
-- Dəstəklənən mənbələrdən keçid vasitəsilə media faylları yüklə.
-- Media fayllarından səsi çıxar və emal et.
-- Media formatlarını çevir və uyğun MKV/MP4 axınlarını yenidən kodlaşdırmadan başqa konteynerə köçür.
-- Şəkillərin formatını və ölçüsünü birbaşa brauzerində dəyiş.
-- Audio Separator ilə vokalı instrumental musiqidən ayır.
+</details>
 
 ## Sürətli başlanğıc
 
@@ -85,8 +82,14 @@ Brauzerində `http://localhost:8080` ünvanını aç.
 - [Öz serverində quraşdırma və proqramlaşdırma](docs/SELF_HOSTING.md)
 - [Cihazda media emalı](docs/LOCAL_MEDIA.md)
 - [Xidmətin vəziyyəti](https://zenithw.space/status) · [Yeniliklər](https://zenithw.space/az/updates)
+- [Zenith Type](docs/TYPING.md)
 
-İctimai veb xidmətində YouTube-dan yükləmə deaktiv edilib. Masaüstü və Android tətbiqləri, eləcə də öz serverində quraşdırdığın versiya öz bağlantılarından istifadə edir. Mənbənin məhdudiyyətləri qüvvədə qalır.
+## Brauzerdə işləyən əlavə alətlər
+
+- **[Şəkli redaktə et](https://zenithw.space/az/image-convert)** — Şəklin ölçüsünü və formatını dəyiş, tək rəngli fonu sil və şəffaf PNG kimi saxla.
+- **[CV-ni hazırla](https://zenithw.space/az/cv)** — 15 şablondan birini seç və CV-ni A4 ölçülü PDF kimi saxla. Şəkillər yerli qaralamalara daxil edilmir.
+
+[Veb versiyası 18.3 üzrə buraxılış qeydləri](https://zenithw.space/az/updates)
 
 ## Məsuliyyətli istifadə
 

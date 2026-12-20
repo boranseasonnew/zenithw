@@ -5,7 +5,8 @@
 <h1 align="center">ZenithW</h1>
 
 <p align="center">
-  ZenithW वीडियो और ऑडियो डाउनलोड करने, मीडिया से आवाज़ निकालने, फ़ॉर्मैट बदलने और दोबारा एन्कोड किए बिना कंटेनर बदलने का ओपन सोर्स टूल है। इसमें विज्ञापन नहीं हैं और न ही सदस्यता लेना या खाता बनाना ज़रूरी है।
+  ZenithW वीडियो और ऑडियो डाउनलोड करने के लिए एक ओपन सोर्स ऐप है।<br>
+  बिना दोबारा एन्कोड किए वीडियो का कंटेनर बदलें या गाने से आवाज़ अलग करें। कोई विज्ञापन नहीं है और सदस्यता लेना या खाता बनाना ज़रूरी नहीं है।
 </p>
 
 <p align="center">
@@ -18,10 +19,7 @@
   <a href="https://zenithw.space/hi/downloads#android"><img src="https://img.shields.io/badge/Android-v3.1.3-eac994" height="24" alt="Android v3.1.3"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0--only-eac994" alt="AGPL-3.0-only"></a>
   <a href="https://github.com/boranseasonnew/zenithw/releases"><img src="https://img.shields.io/github/v/release/boranseasonnew/zenithw?label=रिलीज़&amp;color=eac994" alt="रिलीज़"></a>
-</p>
-
-<p align="center">
-  <a href="https://zenithw.space/hi/updates/v18.2/#releaseArticle"><img src="assets/tour/readme-18.2/hi.gif" width="800" alt="ZenithW 18.2 · ZenithW पर Re:Zero थीम"></a>
+  <a href="https://github.com/boranseasonnew/zenithw"><img src="https://img.shields.io/github/stars/boranseasonnew/zenithw?label=Stars&amp;logo=github&amp;color=eac994" alt="GitHub पर ZenithW को स्टार दें"></a>
 </p>
 
 <p align="center">
@@ -32,29 +30,28 @@
 
 [English](README.md) · [Türkçe](README.tr.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Русский](README.ru.md) · [Tiếng Việt](README.vi.md) · [简体中文](README.zh.md) · [日本語](README.ja.md) · [Azərbaycanca](README.az.md) · [Español](README.es.md) · [हिन्दी](README.hi.md) · [Português (Brasil)](README.pt-BR.md) · [Bahasa Indonesia](README.id.md)
 
-समर्थित लिंक पेस्ट करें, फ़ॉर्मैट चुनें और फ़ाइल डाउनलोड करें। उपलब्ध फ़ॉर्मैट स्रोत पर निर्भर करते हैं।
+## वीडियो और ऑडियो डाउनलोड करें
 
-[अगर ZenithW आपके काम आता है, तो आप इसे GitHub पर स्टार दे सकते हैं। इससे और लोगों को इस प्रोजेक्ट के बारे में पता चलेगा।](https://github.com/boranseasonnew/zenithw)
+[ZenithW Web](https://zenithw.space/hi/) — समर्थित लिंक पेस्ट करें, फ़ॉर्मैट चुनें और फ़ाइल डाउनलोड करें। उपलब्ध फ़ॉर्मैट स्रोत पर निर्भर करते हैं। एक साथ कई फ़ाइलें डाउनलोड करने के लिए हर लाइन में एक लिंक डालें।
 
-## वेब संस्करण 18.3 में नया क्या है?
+सार्वजनिक वेब सेवा पर YouTube से डाउनलोड बंद हैं। डेस्कटॉप और Android ऐप के साथ-साथ अपने सर्वर पर चलाए गए संस्करण भी अपने कनेक्शन इस्तेमाल करते हैं। स्रोत के प्रतिबंध लागू रहते हैं।
 
-टूल्स में सीवी बनाएँ खोलें। 15 टेम्पलेट बदलने पर भी आपका टेक्स्ट और अनुभागों का क्रम बना रहता है।
+## मीडिया टूल
 
-- **[सीवी तैयार करें](https://zenithw.space/hi/cv)** — ईमेल, फ़ोन और लिंक अलग-अलग भरें। मोबाइल पर संपादन और पूर्वावलोकन के बीच जाएँ। ब्राउज़र की प्रिंट विंडो से A4 PDF सहेजें।
-- **[तस्वीर संपादित करें](https://zenithw.space/hi/image-convert)** — एक रंग की पृष्ठभूमि हटाएँ, रंग की सहनशीलता बदलें और मूल तस्वीर से तुलना करें। पारदर्शी PNG तैयार होने पर नीचे डाउनलोड बटन दिखता है।
-- **एक साथ कई डाउनलोड और मेनू** — नई पंक्ति जोड़ने पर चुना हुआ लिंक बना रहता है। डाउनलोड शुरू होते ही बटन रद्द करने का विकल्प देता है। मेनू और लिंक से तिरछे तीर हटा दिए गए हैं।
+- **[Remux](https://zenithw.space/hi/remux)** — संगत ट्रैक को दोबारा एन्कोड किए बिना MKV से MP4 या MP4 से MKV में बदलें।
+- **[ऑडियो सेपरेटर](https://zenithw.space/hi/audio-separator)** — गाने में गायक की आवाज़ और वाद्य संगीत को अलग-अलग ट्रैक में बाँटें।
+- **[कन्वर्ट करें](https://zenithw.space/hi/convert)** — वीडियो से ऑडियो निकालें या ऑडियो और वीडियो फ़ाइलों का फ़ॉर्मैट बदलें।
 
-इस डिवाइस पर ड्राफ़्ट सहेजने पर अगली बार नाम का कुछ हिस्सा छिपा दिखेगा। पुष्टि करने पर जानकारी भर जाएगी। ड्राफ़्ट में फ़ोटो नहीं सहेजी जाती।
+[★ GitHub पर ZenithW को स्टार दें](https://github.com/boranseasonnew/zenithw)
 
-[सीवी बनाना और तस्वीर संपादित करना · 18.3](https://zenithw.space/hi/updates)
+<details>
+<summary>ZenithW 18.2 · ZenithW पर Re:Zero थीम</summary>
 
-## सुविधाएँ
+<p align="center">
+  <a href="https://zenithw.space/hi/updates/v18.2/#releaseArticle"><img src="assets/tour/readme-18.2/hi.gif" width="800" alt="ZenithW 18.2 · ZenithW पर Re:Zero थीम"></a>
+</p>
 
-- समर्थित स्रोत का लिंक पेस्ट करके मीडिया डाउनलोड करें।
-- मीडिया फ़ाइलों से ऑडियो निकालें और उसे प्रोसेस करें।
-- मीडिया फ़ॉर्मैट बदलें और संगत MKV/MP4 स्ट्रीम को दोबारा एन्कोड किए बिना दूसरे कंटेनर में रखें।
-- ब्राउज़र में ही तस्वीरों का फ़ॉर्मैट और आकार बदलें।
-- Audio Separator से गाने में आवाज़ और वाद्य संगीत अलग करें।
+</details>
 
 ## शुरुआत कैसे करें
 
@@ -85,8 +82,14 @@ docker compose up -d --build
 - [अपने सर्वर पर होस्टिंग और डेवलपमेंट](docs/SELF_HOSTING.md)
 - [डिवाइस पर मीडिया प्रोसेसिंग](docs/LOCAL_MEDIA.md)
 - [सेवा की स्थिति](https://zenithw.space/status) · [अपडेट](https://zenithw.space/hi/updates)
+- [Zenith Type](docs/TYPING.md)
 
-सार्वजनिक वेब सेवा पर YouTube से डाउनलोड बंद हैं। डेस्कटॉप और Android ऐप के साथ-साथ अपने सर्वर पर चलाए गए संस्करण भी अपने कनेक्शन इस्तेमाल करते हैं। स्रोत के प्रतिबंध लागू रहते हैं।
+## ब्राउज़र में चलने वाले अतिरिक्त टूल
+
+- **[तस्वीर संपादित करें](https://zenithw.space/hi/image-convert)** — तस्वीर का आकार या फ़ॉर्मैट बदलें, एक रंग वाली पृष्ठभूमि हटाएँ और पारदर्शी PNG के रूप में सेव करें।
+- **[सीवी तैयार करें](https://zenithw.space/hi/cv)** — 15 टेम्पलेट में से एक चुनें और अपना सीवी A4 आकार की PDF में सेव करें। डिवाइस पर सेव किए गए ड्राफ़्ट में फ़ोटो शामिल नहीं होती।
+
+[वेब 18.3 के रिलीज़ नोट्स](https://zenithw.space/hi/updates)
 
 ## ज़िम्मेदारी से इस्तेमाल करें
 

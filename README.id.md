@@ -5,7 +5,8 @@
 <h1 align="center">ZenithW</h1>
 
 <p align="center">
-  ZenithW adalah aplikasi sumber terbuka untuk mengunduh media, mengekstrak audio, mengonversi berkas, dan melakukan remux. Tanpa iklan, langganan, atau kewajiban membuat akun.
+  ZenithW adalah aplikasi sumber terbuka untuk mengunduh video dan audio.<br>
+  Ganti kontainer video tanpa enkode ulang atau pisahkan vokal dari musik. Tanpa iklan, langganan, atau kewajiban mendaftar.
 </p>
 
 <p align="center">
@@ -18,10 +19,7 @@
   <a href="https://zenithw.space/id/downloads#android"><img src="https://img.shields.io/badge/Android-v3.1.3-eac994" height="24" alt="Android v3.1.3"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0--only-eac994" alt="AGPL-3.0-only"></a>
   <a href="https://github.com/boranseasonnew/zenithw/releases"><img src="https://img.shields.io/github/v/release/boranseasonnew/zenithw?label=Releases&amp;color=eac994" alt="Rilis"></a>
-</p>
-
-<p align="center">
-  <a href="https://zenithw.space/id/updates/v18.2/#releaseArticle"><img src="assets/tour/readme-18.2/id.gif" width="800" alt="ZenithW 18.2 · Tema Re:Zero hadir di ZenithW"></a>
+  <a href="https://github.com/boranseasonnew/zenithw"><img src="https://img.shields.io/github/stars/boranseasonnew/zenithw?label=Stars&amp;logo=github&amp;color=eac994" alt="Beri ZenithW bintang di GitHub"></a>
 </p>
 
 <p align="center">
@@ -32,29 +30,28 @@
 
 [English](README.md) · [Türkçe](README.tr.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Русский](README.ru.md) · [Tiếng Việt](README.vi.md) · [简体中文](README.zh.md) · [日本語](README.ja.md) · [Azərbaycanca](README.az.md) · [Español](README.es.md) · [हिन्दी](README.hi.md) · [Português (Brasil)](README.pt-BR.md) · [Bahasa Indonesia](README.id.md)
 
-Tempel tautan dari sumber yang didukung, pilih format, lalu unduh berkas. Format yang tersedia bergantung pada sumbernya.
+## Unduh video dan audio
 
-[Jika ZenithW bermanfaat bagi Anda, beri bintang di GitHub agar lebih banyak orang dapat menemukannya.](https://github.com/boranseasonnew/zenithw)
+[ZenithW Web](https://zenithw.space/id/) — Tempel tautan dari sumber yang didukung, pilih format, lalu unduh berkas. Format yang tersedia bergantung pada sumbernya. Untuk mengunduh sekaligus, masukkan satu tautan per baris.
 
-## Yang baru di ZenithW Web 18.3
+Unduhan dari YouTube dinonaktifkan di layanan web publik. Aplikasi desktop, aplikasi Android, dan instalasi di server sendiri menggunakan koneksi masing-masing. Pembatasan dari sumber tetap berlaku.
 
-Buka Buat CV di menu Alat. Beralih di antara 15 templat tanpa kehilangan teks atau urutan bagian.
+## Alat media
 
-- **[Susun CV](https://zenithw.space/id/cv)** — Masukkan email, nomor telepon, dan tautan secara terpisah. Di ponsel, beralih antara edit dan pratinjau. Simpan PDF A4 lewat jendela cetak peramban.
-- **[Edit gambar](https://zenithw.space/id/image-convert)** — Hapus latar satu warna, atur toleransi warna, lalu bandingkan hasil dengan gambar asli. Tombol unduh muncul di bagian bawah saat PNG transparan siap.
-- **Unduhan massal dan menu** — Baris baru mempertahankan tautan yang dipilih. Tombol Unduh berubah menjadi Batal saat proses dimulai. Panah diagonal pada menu dan tautan sudah dihapus.
+- **[Remux](https://zenithw.space/id/remux)** — Beralih antara MKV dan MP4 tanpa mengodekan ulang trek yang kompatibel.
+- **[Pemisah audio](https://zenithw.space/id/audio-separator)** — Pisahkan vokal dan instrumental dari sebuah lagu.
+- **[Konversi](https://zenithw.space/id/convert)** — Ekstrak audio dari video atau ubah format berkas audio dan video.
 
-Jika draf disimpan di perangkat ini, sebagian nama Anda disamarkan saat Anda kembali. Konfirmasikan untuk mengisi kolom. Foto tidak disimpan dalam draf.
+[★ Beri ZenithW bintang di GitHub](https://github.com/boranseasonnew/zenithw)
 
-[Pembuatan CV dan penyuntingan gambar · 18.3](https://zenithw.space/id/updates)
+<details>
+<summary>ZenithW 18.2 · Tema Re:Zero hadir di ZenithW</summary>
 
-## Fitur
+<p align="center">
+  <a href="https://zenithw.space/id/updates/v18.2/#releaseArticle"><img src="assets/tour/readme-18.2/id.gif" width="800" alt="ZenithW 18.2 · Tema Re:Zero hadir di ZenithW"></a>
+</p>
 
-- Unduh media dengan menempelkan tautan dari sumber yang didukung.
-- Ekstrak dan olah audio dari berkas media.
-- Konversi format media atau lakukan remux pada aliran MKV dan MP4 yang kompatibel tanpa enkode ulang.
-- Konversi dan ubah ukuran gambar langsung di peramban.
-- Pisahkan vokal dari musik pengiring dengan fitur Pemisah Audio.
+</details>
 
 ## Panduan singkat
 
@@ -85,8 +82,14 @@ Buka `http://localhost:8080` di peramban.
 - [Menjalankan server sendiri dan mengembangkan aplikasi](docs/SELF_HOSTING.md)
 - [Pemrosesan media di perangkat](docs/LOCAL_MEDIA.md)
 - [Status layanan](https://zenithw.space/status) · [Pembaruan](https://zenithw.space/id/updates)
+- [Zenith Type](docs/TYPING.md)
 
-Unduhan dari YouTube dinonaktifkan di layanan web publik. Aplikasi desktop, aplikasi Android, dan instalasi di server sendiri menggunakan koneksi masing-masing. Pembatasan dari sumber tetap berlaku.
+## Alat tambahan yang berjalan di peramban
+
+- **[Edit gambar](https://zenithw.space/id/image-convert)** — Ubah ukuran atau format gambar, hapus latar satu warna, dan simpan sebagai PNG transparan.
+- **[Susun CV](https://zenithw.space/id/cv)** — Pilih dari 15 templat dan ekspor CV sebagai PDF ukuran A4. Draf lokal tidak menyertakan foto.
+
+[Catatan rilis web 18.3](https://zenithw.space/id/updates)
 
 ## Penggunaan yang bertanggung jawab
 

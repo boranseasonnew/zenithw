@@ -5,7 +5,8 @@
 <h1 align="center">ZenithW</h1>
 
 <p align="center">
-  ZenithW, video ve ses indirme, ses ayıklama, dönüştürme ve remux için açık kaynaklı bir medya aracıdır. Reklam, abonelik veya zorunlu hesap yok.
+  ZenithW, açık kaynaklı bir video ve ses indiricisidir.<br>
+  Videoları yeniden kodlamadan remux yapabilir, şarkılarda vokali müzikten ayırabilirsin. Reklam yok, abonelik veya kayıt gerekmiyor.
 </p>
 
 <p align="center">
@@ -18,10 +19,7 @@
   <a href="https://zenithw.space/downloads#android"><img src="https://img.shields.io/badge/Android-v3.1.3-eac994" height="24" alt="Android v3.1.3"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0--only-eac994" alt="AGPL-3.0-only"></a>
   <a href="https://github.com/boranseasonnew/zenithw/releases"><img src="https://img.shields.io/github/v/release/boranseasonnew/zenithw?label=Releases&amp;color=eac994" alt="Releases"></a>
-</p>
-
-<p align="center">
-  <a href="https://zenithw.space/updates/v18.2/#releaseArticle"><img src="assets/tour/readme-18.2/tr.gif" width="800" alt="ZenithW 18.2 · Re:Zero temaları ZenithW’de"></a>
+  <a href="https://github.com/boranseasonnew/zenithw"><img src="https://img.shields.io/github/stars/boranseasonnew/zenithw?label=Stars&amp;logo=github&amp;color=eac994" alt="GitHub’da ZenithW’ye yıldız ver"></a>
 </p>
 
 <p align="center">
@@ -32,31 +30,28 @@
 
 [English](README.md) · [Türkçe](README.tr.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Русский](README.ru.md) · [Tiếng Việt](README.vi.md) · [简体中文](README.zh.md) · [日本語](README.ja.md) · [Azərbaycanca](README.az.md) · [Español](README.es.md) · [हिन्दी](README.hi.md) · [Português (Brasil)](README.pt-BR.md) · [Bahasa Indonesia](README.id.md)
 
-Desteklenen bağlantıyı yapıştır, formatı seç ve dosyayı indir. Kullanılabilir formatlar kaynağa bağlıdır.
+## Video ve ses indir
 
-[ZenithW işine yarıyorsa GitHub’da bir yıldız vermeyi düşünebilirsin. Böylece daha fazla kişi projeyi keşfedebilir.](https://github.com/boranseasonnew/zenithw)
+[ZenithW Web](https://zenithw.space/) — Desteklenen bağlantıyı yapıştır, formatı seç ve dosyayı indir. Kullanılabilir formatlar kaynağa bağlıdır. Toplu indirmek için her satıra bir bağlantı ekle.
 
-## Web 18.3 ile neler değişti?
+Genel web servisinde YouTube indirmeleri kapalıdır. Windows, Linux, Android ve kendi sunucundaki kurulumlar kendi bağlantılarını kullanır; kaynak kısıtlamaları yine geçerlidir.
 
-Araçlar menüsünden CV Hazırla’yı aç. 15 şablon arasında geçiş yaparken yazdıkların ve bölüm sıralaman korunur.
+## Medya araçları
 
-- **[CV’ni hazırla](https://zenithw.space/cv)** — E-posta, telefon ve bağlantılarını ayrı alanlara yaz. Telefonda düzenleme ile önizleme arasında geçiş yapabilir, tarayıcının yazdırma penceresinden CV’ni A4 PDF olarak kaydedebilirsin.
-- **[Görseli düzenle](https://zenithw.space/image-convert)** — Düz renkli arka planı kaldır, renk toleransını ayarla ve sonucu orijinalle karşılaştır. Şeffaf PNG hazır olduğunda İndir düğmesi alt çubukta görünür.
-- **Çoklu indirme ve menüler** — Yeni satır eklerken seçili bağlantı korunur. İşlem başlayınca İndir düğmesi İptal’e dönüşür. Menü ve bağlantılardaki çapraz okları kaldırdık.
+- **[Remux](https://zenithw.space/remux)** — Uyumlu ses ve video akışlarını yeniden kodlamadan MKV ile MP4 arasında geçiş yap.
+- **[Ses Ayırıcı](https://zenithw.space/audio-separator)** — Bir şarkının vokalini ve enstrümantal kısmını ayrı dosyalara kaydet.
+- **[Dönüştür](https://zenithw.space/convert)** — Videodan ses çıkar veya ses ve video dosyalarının formatını değiştir.
 
-Taslağı bu cihazda saklamayı seçersen dönüşünde adını maskeli görürsün. Onayladığında alanlar dolar. Fotoğrafın taslağa kaydedilmez.
+[★ GitHub’da ZenithW’ye yıldız ver](https://github.com/boranseasonnew/zenithw)
 
-[CV hazırlama ve görsel düzenleme · 18.3](https://zenithw.space/updates)
+<details>
+<summary>ZenithW 18.2 · Re:Zero temaları ZenithW’de</summary>
 
-## Özellikler
+<p align="center">
+  <a href="https://zenithw.space/updates/v18.2/#releaseArticle"><img src="assets/tour/readme-18.2/tr.gif" width="800" alt="ZenithW 18.2 · Re:Zero temaları ZenithW’de"></a>
+</p>
 
-- Desteklenen kaynaklardan basit bağlantı akışıyla medya indir.
-- Medyalardan ses ayıkla ve sesi işle.
-- Medya biçimlerini dönüştür; uyumlu MKV/MP4 akışlarını yeniden kodlamadan remux et.
-- Görselleri tarayıcında yerel olarak dönüştür ve boyutlandır.
-- Ses Ayırıcı ile vokalleri ve enstrümantalleri ayır.
-
-[Zenith Type](https://zenithw.space/typing), yazma pratiği ve düellolar sunar. Dereceli oyunda 50.000 Elo sınırı, karşılıklı onayla tekrar maç ve ikili galibiyet kayıtlarını içeren maç geçmişi bulunur. Çevrimiçi oyun için hesap gerekir. Kurallar ve yayın durumu için [Zenith Type belgesine](docs/TYPING.md) bak. WPM sıralaması ve dereceli düello Elo’su 30 günde bir yenilenir; sezonun kalan süresi canlı sayaçta gösterilir. Özel oda sahibi maç öncesinde ayarları değiştirebilir; sana özel doğru tuş yardımı oyun sırasında açılıp kapatılabilir. Özel odalarda yalnızca profilde görünen, sezonla sıfırlanmayan ayrı bir Elo vardır; sıralamayı etkilemez.
+</details>
 
 ## Hızlı başlangıç
 
@@ -87,8 +82,14 @@ Tarayıcında `http://localhost:8080` adresini aç.
 - [Kendi sunucunda çalıştırma ve geliştirme — İngilizce](docs/SELF_HOSTING.md)
 - [Cihaz üzerinde medya işleme — İngilizce](docs/LOCAL_MEDIA.md)
 - [Servis durumu](https://zenithw.space/status) · [Güncellemeler](https://zenithw.space/updates)
+- [Zenith Type](docs/TYPING.md)
 
-Genel web servisinde YouTube indirmeleri kapalıdır. Windows, Linux, Android ve kendi sunucundaki kurulumlar kendi bağlantılarını kullanır; kaynak kısıtlamaları yine geçerlidir.
+## Tarayıcıda çalışan ek araçlar
+
+- **[Görseli düzenle](https://zenithw.space/image-convert)** — Görselleri boyutlandır, formatını değiştir veya düz renkli arka planı kaldırıp şeffaf PNG olarak kaydet.
+- **[CV’ni hazırla](https://zenithw.space/cv)** — 15 şablon arasından seçim yap ve CV’ni A4 PDF olarak kaydet. Yerel taslaklara fotoğraf eklenmez.
+
+[Web 18.3 sürüm notları](https://zenithw.space/updates)
 
 ## Sorumlu kullanım
 
