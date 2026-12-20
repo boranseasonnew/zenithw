@@ -20,21 +20,21 @@
   },
   "telegram": "https://t.me/zenithwon",
   "windows": {
-    "version": "5.1.1",
+    "version": "5.1.2",
     "requirements": "Windows 10/11 · x64 and ARM64",
     "storeMinimum": "Windows 10 version 2004 (build 19041)",
-    "release": "https://github.com/boranseasonnew/zenithw/releases/tag/v5.1.1",
+    "release": "https://github.com/boranseasonnew/zenithw/releases/tag/v5.1.2",
     "installer": {
-      "url": "https://github.com/boranseasonnew/zenithw/releases/download/v5.1.1/Zenith-5.1.1-Windows-x64.msi",
-      "name": "Zenith-5.1.1-Windows-x64.msi",
-      "bytes": 148795392
+      "url": "https://github.com/boranseasonnew/zenithw/releases/download/v5.1.2/Zenith-5.1.2-Windows-x64.msi",
+      "name": "Zenith-5.1.2-Windows-x64.msi",
+      "bytes": 148852736
     },
     "installerArm64": {
-      "url": "https://github.com/boranseasonnew/zenithw/releases/download/v5.1.1/Zenith-5.1.1-Windows-arm64-Setup.exe",
-      "name": "Zenith-5.1.1-Windows-arm64-Setup.exe",
-      "bytes": 114761843
+      "url": "https://github.com/boranseasonnew/zenithw/releases/download/v5.1.2/Zenith-5.1.2-Windows-arm64-Setup.exe",
+      "name": "Zenith-5.1.2-Windows-arm64-Setup.exe",
+      "bytes": 114824133
     },
-    "checksums": "https://github.com/boranseasonnew/zenithw/releases/download/v5.1.1/SHA256SUMS.txt",
+    "checksums": "https://github.com/boranseasonnew/zenithw/releases/download/v5.1.2/SHA256SUMS.txt",
     "stores": {
       "microsoft": {
         "status": "available",
@@ -87,11 +87,11 @@
     "communityRepo": "https://boranseasonnew.github.io/zenithw-android/"
   },
   "linux": {
-    "version": "5.1.1",
+    "version": "5.1.2",
     "requirements": "x86_64 · DEB / RPM / Arch",
-    "deb": "https://github.com/boranseasonnew/zenithw/releases/download/v5.1.1/Zenith-5.1.1-Linux-x64.deb",
-    "rpm": "https://github.com/boranseasonnew/zenithw/releases/download/v5.1.1/Zenith-5.1.1-Linux-x64.rpm",
-    "arch": "https://github.com/boranseasonnew/zenithw/releases/download/v5.1.1/zenithw-bin-5.1.1-1-x86_64.pkg.tar.zst",
-    "checksums": "https://github.com/boranseasonnew/zenithw/releases/download/v5.1.1/SHA256SUMS.txt"
+    "deb": "https://github.com/boranseasonnew/zenithw/releases/download/v5.1.2/Zenith-5.1.2-Linux-x64.deb",
+    "rpm": "https://github.com/boranseasonnew/zenithw/releases/download/v5.1.2/Zenith-5.1.2-Linux-x64.rpm",
+    "arch": "https://github.com/boranseasonnew/zenithw/releases/download/v5.1.2/zenithw-bin-5.1.2-1-x86_64.pkg.tar.zst",
+    "checksums": "https://github.com/boranseasonnew/zenithw/releases/download/v5.1.2/SHA256SUMS.txt"
   }
 }
