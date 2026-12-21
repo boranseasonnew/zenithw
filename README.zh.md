@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="frontend/zenithw.png" width="64" height="64" alt="ZenithW 标志">
+  <img src="assets/zenithw-christmas.png" width="64" height="64" alt="ZenithW 标志">
 </p>
 
 <h1 align="center">ZenithW</h1>
