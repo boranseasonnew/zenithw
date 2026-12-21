@@ -62,6 +62,22 @@
     <stop offset=".6" stop-color="#d0c4fa"/>
     <stop offset="1" stop-color="#b7aaf0"/>
     </linearGradient>
+      
+      <linearGradient id="zw-noel-red" x2=".28" y2="1"><stop stop-color="#ff6570"/><stop offset=".23" stop-color="#ee1429"/><stop offset=".62" stop-color="#c6001f"/><stop offset="1" stop-color="#6b0724"/></linearGradient>
+      <linearGradient id="zw-noel-velvet" x1=".8" y1="0" x2=".5" y2="1"><stop stop-color="#ff4654"/><stop offset=".49" stop-color="#e90920"/><stop offset="1" stop-color="#90001a"/></linearGradient>
+      <linearGradient id="zw-noel-fur" x2=".04" y2="1"><stop stop-color="white"/><stop offset=".52" stop-color="#faf8ff"/><stop offset=".83" stop-color="#d8d6ed"/><stop offset="1" stop-color="#aaaacb"/></linearGradient>
+      <radialGradient id="zw-noel-puff" cx=".35" cy=".24" r=".8"><stop stop-color="white"/><stop offset=".6" stop-color="#f6f4ff"/><stop offset="1" stop-color="#b3b4d6"/></radialGradient>
+      <filter id="zw-noel-shade" x="-35%" y="-45%" width="180%" height="210%"><feGaussianBlur in="SourceAlpha" stdDeviation="3"/><feOffset dx="1" dy="4" result="off"/><feFlood flood-color="#180e31" flood-opacity=".43"/><feComposite in2="off" operator="in"/><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      <g id="zw-noel-hat" filter="url(#zw-noel-shade)">
+      <path fill="url(#zw-noel-red)" d="M7 1Q9-26 35-39C55-58 72-61 87-50S115-34 121 8L107 14Q96-6 87-7L87 1Z"/>
+      <path fill="url(#zw-noel-velvet)" d="M31-36C70-79 99-29 113 5C87-31 63-41 31-36"/>
+      <path fill="#860019" d="M23-29Q62-57 96-12Q57-41 23-29"/>
+      <path fill="url(#zw-noel-red)" d="M5-3C5-37 60-47 99-5L95 6Z"/>
+      <path fill="#ff9194" opacity=".55" d="M12-19Q33-44 66-26Q34-38 12-19M44-46Q65-65 86-47Q65-60 44-46"/>
+      <path fill="url(#zw-noel-fur)" d="M-5 2Q-8-7-2-11Q0-17 9-16Q14-20 21-18Q26-21 34-20Q39-22 46-20Q52-22 59-20Q65-21 71-18Q79-19 84-16Q94-17 97-12Q106-10 105-2Q109 4 104 9Q102 15 94 13Q85 13 80 10Q50 5 17 10Q12 13 6 12Q-5 16-5 2"/>
+      <path fill="white" opacity=".72" d="M0-5Q3-16 13-13Q21-19 30-15Q36-20 49-16Q23-15 0-5"/>
+      <circle cx="119" cy="12" r="17" fill="url(#zw-noel-puff)"/>
+      </g>
     </defs>
     <rect rx="48" width="224" height="224" fill="url(#zw-lilac)"/>
     <g transform="translate(30 34)">
@@ -77,12 +93,7 @@
     </g>
     <path d="M-4 4Q0 1 4 4Q1 8 0 8Q-1 8 -4 4Z" fill="#322959"/>
     <path d="M-12 5L-10 5M10 5L12 5" stroke="#e77941" stroke-width="2.25" fill="none"/>
-      <g class="zw-cap zw-santa" stroke="#322959" stroke-width="2.6">
-        <path d="M-18-10Q-5-39 14-28Q23-24 24-15L15-20L15-10Z" fill="#f15259"/>
-        <circle cx="24" cy="-15" r="5" fill="#fff9ed"/>
-        <path d="M-16-10Q0-18 16-10" stroke-width="11"/>
-        <path d="M-16-10Q0-18 16-10" stroke="#fff9ed" stroke-width="6"/>
-      </g>
+      <use class="zw-cap zw-santa" href="#zw-noel-hat" transform="translate(-18 -14) rotate(10) scale(.34)"/>
       <g class="zw-cap zw-witch" fill="#442364" stroke="#322959" stroke-width="2.4">
         <path d="M-14-13Q-3-38 20-30Q9-27 14-12Z"/>
         <path d="M-9-18L12-19" stroke="#f99849" stroke-width="5"/>
@@ -95,12 +106,23 @@
       </g>
     </g>
     </g>
+    <use class="zw-cap zw-santa" href="#zw-noel-hat" transform="translate(125 -14) rotate(21)"/>
     </svg>`;
   if(host){
     if(host.dataset.mode==='info'){
       const infoItems=[['about','/about'],['support','/about/community'],['privacy','/about/privacy'],['terms','/about/terms'],['credits','/about/credit'],['status','/status']];
       host.innerHTML=`<nav class="bottom-bar info-bottom-bar" aria-label="ZenithW bilgi sayfaları">${infoItems.map(([name,href])=>`<a class="bar-btn ${active===name?'active':''}" href="${href}" aria-current="${active===name?'page':'false'}">${svg(name)}<span data-info-label="${name}"></span></a>`).join('')}</nav>`;
     }else{host.innerHTML=`
+      <style>
+        html[data-palette=christmas] .zw-brand svg{overflow:visible}
+        html[data-palette=christmas] body .zenith-mark::after{content:none;background:none}
+        .home-intro .zw-noel-mobile{display:none}
+        @media(max-width:900px) and (min-height:540px){
+          html[data-palette=christmas] .home-intro .zw-noel-mobile{
+            display:grid;width:44px;margin:10px auto 8px
+          }
+        }
+      </style>
       <nav class="bottom-bar" aria-label="ZenithW">
         <a class="zw-brand" href="/" aria-label="ZenithW">
           ${brandLogo}
@@ -120,6 +142,15 @@
         <a class="more-item ${active==='history'?'active':''}" href="/history.html">${svg('history')}<span id="moreItemHistory"></span></a>
         <a class="more-item ${active==='about'?'active':''}" href="/about">${svg('about')}<span id="moreItemAbout"></span></a>
       </div>`;}
+  }
+  // Keep the seasonal artwork with the shared shell, including pages using cached theme CSS.
+  if (active === 'home' && host && host.dataset.mode !== 'info') {
+    const intro = document.querySelector('.home-page .home-intro');
+    if (intro) {
+      // The mobile navigation hides the brand. Give the hero its own SVG paint IDs.
+      const mobileLogo = brandLogo.replaceAll('id="zw-', 'id="mobile-zw-').replaceAll('#zw-', '#mobile-zw-');
+      intro.insertAdjacentHTML('afterbegin', `<span aria-hidden="true" class="zw-brand zw-noel-mobile">${mobileLogo}</span>`);
+    }
   }
   if(host && host.dataset.mode!=='info'){
     const panel=document.createElement('div');panel.id='siteToolsMenu';panel.className='tools-popover';panel.setAttribute('popover','auto');
