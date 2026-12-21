@@ -10,13 +10,13 @@
 </p>
 
 <p align="center">
-  <a href="https://zenithw.space"><img src="assets/web-v18.3.svg" width="116" height="24" alt="ZenithW Web v18.3"></a>
-  <a href="https://zenithw.space/ja/downloads#windows"><img src="assets/windows-v5.1.1.svg" width="142" height="24" alt="ZenithW Windows v5.1.1"></a>
-  <a href="https://zenithw.space/ja/downloads#linux"><img src="assets/linux-v5.1.1.svg" width="120" height="24" alt="ZenithW Linux v5.1.1"></a>
+  <a href="https://zenithw.space"><img src="assets/web.svg" width="116" height="24" alt="ZenithW Web"></a>
+  <a href="https://zenithw.space/ja/downloads#windows"><img src="https://img.shields.io/github/v/release/boranseasonnew/zenithw?label=Windows&amp;labelColor=29252f&amp;color=87cefa" height="24" alt="ZenithW Windows"></a>
+  <a href="https://zenithw.space/ja/downloads#linux"><img src="https://img.shields.io/github/v/release/boranseasonnew/zenithw?label=Linux&amp;labelColor=29252f&amp;color=facc65" height="24" alt="ZenithW Linux"></a>
+  <a href="https://zenithw.space/ja/downloads#android"><img src="https://img.shields.io/github/v/release/boranseasonnew/zenithw-android?label=Android&amp;labelColor=29252f&amp;color=85dfab" height="24" alt="ZenithW Android"></a>
 </p>
 
 <p align="center">
-  <a href="https://zenithw.space/ja/downloads#android"><img src="https://img.shields.io/badge/Android-v3.1.3-eac994" height="24" alt="Android v3.1.3"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0--only-eac994" alt="AGPL-3.0-only"></a>
   <a href="https://github.com/boranseasonnew/zenithw/releases"><img src="https://img.shields.io/github/v/release/boranseasonnew/zenithw?label=Releases&amp;color=eac994" alt="Releases"></a>
   <a href="https://github.com/boranseasonnew/zenithw"><img src="https://img.shields.io/github/stars/boranseasonnew/zenithw?label=Stars&amp;logo=github&amp;color=eac994" alt="GitHub で ZenithW にスターを付ける"></a>
@@ -89,7 +89,7 @@ docker compose up -d --build
 - **[画像を編集](https://zenithw.space/ja/image-convert)** — 画像のサイズや形式を変更したり、単色の背景を削除して透過 PNG として保存したりできます。
 - **[履歴書を編集](https://zenithw.space/ja/cv)** — 15 種類のテンプレートから選び、履歴書を A4 サイズの PDF として出力できます。端末の下書きには写真は保存されません。
 
-[Web 18.3 リリースノート](https://zenithw.space/ja/updates)
+[Web リリースノート](https://zenithw.space/ja/updates)
 
 ## 責任ある利用
 

@@ -10,13 +10,13 @@
 </p>
 
 <p align="center">
-  <a href="https://zenithw.space"><img src="assets/web-v18.3.svg" width="116" height="24" alt="ZenithW Web v18.3"></a>
-  <a href="https://zenithw.space/ru/downloads#windows"><img src="assets/windows-v5.1.1.svg" width="142" height="24" alt="ZenithW Windows v5.1.1"></a>
-  <a href="https://zenithw.space/ru/downloads#linux"><img src="assets/linux-v5.1.1.svg" width="120" height="24" alt="ZenithW Linux v5.1.1"></a>
+  <a href="https://zenithw.space"><img src="assets/web.svg" width="116" height="24" alt="ZenithW Web"></a>
+  <a href="https://zenithw.space/ru/downloads#windows"><img src="https://img.shields.io/github/v/release/boranseasonnew/zenithw?label=Windows&amp;labelColor=29252f&amp;color=87cefa" height="24" alt="ZenithW Windows"></a>
+  <a href="https://zenithw.space/ru/downloads#linux"><img src="https://img.shields.io/github/v/release/boranseasonnew/zenithw?label=Linux&amp;labelColor=29252f&amp;color=facc65" height="24" alt="ZenithW Linux"></a>
+  <a href="https://zenithw.space/ru/downloads#android"><img src="https://img.shields.io/github/v/release/boranseasonnew/zenithw-android?label=Android&amp;labelColor=29252f&amp;color=85dfab" height="24" alt="ZenithW Android"></a>
 </p>
 
 <p align="center">
-  <a href="https://zenithw.space/ru/downloads#android"><img src="https://img.shields.io/badge/Android-v3.1.3-eac994" height="24" alt="Android v3.1.3"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0--only-eac994" alt="AGPL-3.0-only"></a>
   <a href="https://github.com/boranseasonnew/zenithw/releases"><img src="https://img.shields.io/github/v/release/boranseasonnew/zenithw?label=Releases&amp;color=eac994" alt="Releases"></a>
   <a href="https://github.com/boranseasonnew/zenithw"><img src="https://img.shields.io/github/stars/boranseasonnew/zenithw?label=Stars&amp;logo=github&amp;color=eac994" alt="Поставьте звезду ZenithW на GitHub"></a>
@@ -89,7 +89,7 @@ docker compose up -d --build
 - **[Изменить изображение](https://zenithw.space/ru/image-convert)** — Измените размер или формат изображения, удалите однотонный фон и сохраните PNG с прозрачностью.
 - **[Составить резюме](https://zenithw.space/ru/cv)** — Выберите один из 15 шаблонов и сохраните резюме в PDF формата A4. В локальных черновиках фотографии не сохраняются.
 
-[Примечания к веб-версии 18.3](https://zenithw.space/ru/updates)
+[Примечания к веб-версии](https://zenithw.space/ru/updates)
 
 ## Ответственное использование
 

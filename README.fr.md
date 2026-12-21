@@ -10,13 +10,13 @@
 </p>
 
 <p align="center">
-  <a href="https://zenithw.space"><img src="assets/web-v18.3.svg" width="116" height="24" alt="ZenithW Web v18.3"></a>
-  <a href="https://zenithw.space/fr/downloads#windows"><img src="assets/windows-v5.1.1.svg" width="142" height="24" alt="ZenithW Windows v5.1.1"></a>
-  <a href="https://zenithw.space/fr/downloads#linux"><img src="assets/linux-v5.1.1.svg" width="120" height="24" alt="ZenithW Linux v5.1.1"></a>
+  <a href="https://zenithw.space"><img src="assets/web.svg" width="116" height="24" alt="ZenithW Web"></a>
+  <a href="https://zenithw.space/fr/downloads#windows"><img src="https://img.shields.io/github/v/release/boranseasonnew/zenithw?label=Windows&amp;labelColor=29252f&amp;color=87cefa" height="24" alt="ZenithW Windows"></a>
+  <a href="https://zenithw.space/fr/downloads#linux"><img src="https://img.shields.io/github/v/release/boranseasonnew/zenithw?label=Linux&amp;labelColor=29252f&amp;color=facc65" height="24" alt="ZenithW Linux"></a>
+  <a href="https://zenithw.space/fr/downloads#android"><img src="https://img.shields.io/github/v/release/boranseasonnew/zenithw-android?label=Android&amp;labelColor=29252f&amp;color=85dfab" height="24" alt="ZenithW Android"></a>
 </p>
 
 <p align="center">
-  <a href="https://zenithw.space/fr/downloads#android"><img src="https://img.shields.io/badge/Android-v3.1.3-eac994" height="24" alt="Android v3.1.3"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0--only-eac994" alt="AGPL-3.0-only"></a>
   <a href="https://github.com/boranseasonnew/zenithw/releases"><img src="https://img.shields.io/github/v/release/boranseasonnew/zenithw?label=Releases&amp;color=eac994" alt="Releases"></a>
   <a href="https://github.com/boranseasonnew/zenithw"><img src="https://img.shields.io/github/stars/boranseasonnew/zenithw?label=Stars&amp;logo=github&amp;color=eac994" alt="Donnez une étoile à ZenithW sur GitHub"></a>
@@ -89,7 +89,7 @@ Ouvrez `http://localhost:8080` dans votre navigateur .
 - **[Modifier une image](https://zenithw.space/fr/image-convert)** — Redimensionnez ou convertissez une image, supprimez un fond uni et enregistrez un PNG transparent.
 - **[Préparer votre CV](https://zenithw.space/fr/cv)** — Choisissez parmi 15 modèles et exportez votre CV en PDF au format A4. Les brouillons locaux ne contiennent pas de photos.
 
-[Notes de version de ZenithW Web 18.3](https://zenithw.space/fr/updates)
+[Notes de version de ZenithW Web](https://zenithw.space/fr/updates)
 
 ## Utilisation responsable
 

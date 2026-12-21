@@ -10,13 +10,13 @@
 </p>
 
 <p align="center">
-  <a href="https://zenithw.space/hi/"><img src="assets/web-v18.3.svg" width="116" height="24" alt="ZenithW Web v18.3"></a>
-  <a href="https://zenithw.space/hi/downloads#windows"><img src="assets/windows-v5.1.1.svg" width="142" height="24" alt="ZenithW Windows v5.1.1"></a>
-  <a href="https://zenithw.space/hi/downloads#linux"><img src="assets/linux-v5.1.1.svg" width="120" height="24" alt="ZenithW Linux v5.1.1"></a>
+  <a href="https://zenithw.space/hi/"><img src="assets/web.svg" width="116" height="24" alt="ZenithW Web"></a>
+  <a href="https://zenithw.space/hi/downloads#windows"><img src="https://img.shields.io/github/v/release/boranseasonnew/zenithw?label=Windows&amp;labelColor=29252f&amp;color=87cefa" height="24" alt="ZenithW Windows"></a>
+  <a href="https://zenithw.space/hi/downloads#linux"><img src="https://img.shields.io/github/v/release/boranseasonnew/zenithw?label=Linux&amp;labelColor=29252f&amp;color=facc65" height="24" alt="ZenithW Linux"></a>
+  <a href="https://zenithw.space/hi/downloads#android"><img src="https://img.shields.io/github/v/release/boranseasonnew/zenithw-android?label=Android&amp;labelColor=29252f&amp;color=85dfab" height="24" alt="ZenithW Android"></a>
 </p>
 
 <p align="center">
-  <a href="https://zenithw.space/hi/downloads#android"><img src="https://img.shields.io/badge/Android-v3.1.3-eac994" height="24" alt="Android v3.1.3"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0--only-eac994" alt="AGPL-3.0-only"></a>
   <a href="https://github.com/boranseasonnew/zenithw/releases"><img src="https://img.shields.io/github/v/release/boranseasonnew/zenithw?label=रिलीज़&amp;color=eac994" alt="रिलीज़"></a>
   <a href="https://github.com/boranseasonnew/zenithw"><img src="https://img.shields.io/github/stars/boranseasonnew/zenithw?label=Stars&amp;logo=github&amp;color=eac994" alt="GitHub पर ZenithW को स्टार दें"></a>
@@ -89,7 +89,7 @@ docker compose up -d --build
 - **[तस्वीर संपादित करें](https://zenithw.space/hi/image-convert)** — तस्वीर का आकार या फ़ॉर्मैट बदलें, एक रंग वाली पृष्ठभूमि हटाएँ और पारदर्शी PNG के रूप में सेव करें।
 - **[सीवी तैयार करें](https://zenithw.space/hi/cv)** — 15 टेम्पलेट में से एक चुनें और अपना सीवी A4 आकार की PDF में सेव करें। डिवाइस पर सेव किए गए ड्राफ़्ट में फ़ोटो शामिल नहीं होती।
 
-[वेब 18.3 के रिलीज़ नोट्स](https://zenithw.space/hi/updates)
+[वेब के रिलीज़ नोट्स](https://zenithw.space/hi/updates)
 
 ## ज़िम्मेदारी से इस्तेमाल करें
 
