@@ -1,135 +1,69 @@
 # Why Does ZenithW Exist?
 
-*If cobalt.tools already exists, why did I create ZenithW?*
+*About 5 minutes · [Back to the README](README.md)*
 
-Well, well, well... :D
+*If [cobalt](https://cobalt.tools/) already exists, why did I build another downloader?*
 
-First of all, **ZenithW was never created to compete with cobalt.tools.**
+Fair question. I liked cobalt because I could paste a link, get my file and get on with my day. That’s still what I want from a downloader most of the time.
 
-In fact, it's quite the opposite.
+The trouble is, I’m also the guy who wants to pick the audio track, keep the subtitles, change the filename and find out why a perfectly good video won’t open in my editor. Then, the very next morning, I want all those damn options out of my way so I can save one song.
 
-ZenithW was originally inspired by [cobalt.tools](https://cobalt.tools/). I genuinely liked cobalt. It was clean, simple, straightforward, and did its job without unnecessary complications.
+So yeah, I’m responsible for both sides of the design problem. :D
 
-But there was one problem.
+That’s how ZenithW started. I wanted to see how much control I could give myself while keeping that first paste-and-download experience I liked so much.
 
-**It wasn't quite enough for me.**
+## Why is my download at 90% if the video is done?
 
-I wanted more control, more customization, and more features. I wanted something that could go beyond simply pasting a link and downloading a file.
+There’s a [little test in the desktop app](desktop/native/src/progress.rs) that probably explains my approach to ZenithW better than a whole page of feature lists.
 
-And that's basically how ZenithW started.
+The test gives the downloader a ridiculously tiny video. The video stream is 900 bytes and the audio stream is 100 bytes. The video finishes. What should the progress bar say?
 
-## More Features, Same Simplicity
+**90%.** We’ve got the picture. We’re still waiting for the sound.
 
-One thing I always appreciated about cobalt was its simplicity.
+That sounds obvious until you look at what the app actually receives. A site can serve video and audio separately. When [yt-dlp](https://github.com/yt-dlp/yt-dlp) reports that the first stream is finished, it’s telling the truth. If ZenithW takes that as a cue to show you 100%, you get to watch your download finish, start again and somehow finish a second time.
 
-I didn't want to lose that.
+The Rust code keeps track of each stream and adds up the bytes when it knows the sizes. Once both streams arrive, the app switches to a processing stage. [FFmpeg](https://ffmpeg.org/) can then put the picture and sound together in one file.
 
-ZenithW aims to provide more functionality without turning the interface into a confusing mess of buttons, menus, and settings.
+My favorite bit of that test is the check right after the audio finishes. It makes sure the percentage disappears during processing. At that point we know how many bytes arrived, but that tells us very little about how long the merge will take.
 
-**More features shouldn't mean a worse user experience.**
+I’d much rather see “Merging video and audio” than spend a minute staring at 100% wondering if the damn thing froze.
 
-Whether someone just wants to download a video or needs more advanced options, the experience should remain straightforward.
+## Sometimes you can skip the expensive part
 
-We've also expanded beyond a simple website by developing dedicated applications, including tools designed around YouTube and other supported platforms.
+Say you’ve got an MKV file and your editor wants an MP4. You could spend ten minutes fiddling with bitrate settings. Before you do that, check what’s inside the file.
 
-The goal is to give users more freedom over how they download, convert, and manage their media.
+MKV and MP4 are containers. The video inside might already be encoded with H.264 and the audio with AAC. If your editor accepts those tracks in an MP4, [Remux](https://zenithw.space/en/remux) can copy them across. You keep the original picture and sound quality, and your computer gets to skip encoding every frame again.
 
-And there's still plenty of room to improve.
+There’s a catch. If the editor can’t decode the video itself, putting that same video in an MP4 won’t help. That’s when I’d reach for [Convert](https://zenithw.space/en/convert). And if you care about subtitles or chapters, keep the original around until you’ve checked the result. Those extras can get lost along the way.
 
-## What About the Desktop Application?
+This is why I keep two buttons around for what looks like one job. Sometimes the most useful thing I can do for your CPU is leave it the hell alone.
 
-Starting with [ZenithW Desktop 5.0](https://github.com/boranseasonnew/zenithw/releases/tag/v5.0.0), the Windows app runs on **Rust** and uses Microsoft Edge WebView2 for the interface. The 5.0 installer is about 46% smaller than 4.2 because the app no longer bundles Electron.
+## Where does my file go?
 
-Why Rust?
+On the website, pasting a link starts a job on the server. Picking a file from your device gives us another option. For supported jobs, the browser can do the work itself.
 
-I wanted a lighter Windows package and a core that’s easier to maintain. Rust now handles the queue, file operations and media tools. Video downloads and conversions still depend on the source, your connection and your hardware.
+Server processing is the default. If you choose **Only this device**, the job runs in a browser worker. If it fails, it stops there. **Prefer this device** gives you the option to upload the file after a local failure. You get to make that call.
 
-And here's a little confession.
+One detail I like in the [worker code](scripts/local-media-worker.js) is that it opens the file it just made. It counts the tracks, checks their types and compares durations. When it’s copying tracks, it also checks that the codecs stayed the same.
 
-**I'm not going to pretend I'm personally writing every line of code. AI will be doing much of that work.**
+That won’t tell you whether the singer’s lips line up perfectly with the audio. It can catch a missing audio track before you save the file.
 
-I guide the development, make decisions, define the features, and shape what ZenithW should become.
+## Why bother with a desktop app?
 
-I don't believe using AI makes a project less meaningful. What matters is whether the result actually works, whether problems get fixed, and whether the software is useful to people.
+For one thing, I wanted downloads to run over my own connection. The public website has YouTube downloads disabled. The [desktop](desktop/) and [Android](https://github.com/boranseasonnew/zenithw-android) apps connect from your device, so what’s available depends on what the source allows from your connection.
 
-Of course, AI-generated code isn't automatically good code. It still needs testing, review, and improvement.
+I also wanted a smaller Windows installer. For [Desktop 5.0](desktop/releases/5.0.0.md), the Windows app switched from Electron to Rust and Tauri. The interface still uses HTML, CSS and JavaScript, with WebView2 handling the rendering on Windows. Rust manages the queue, files and external tools.
 
-I'm not interested in pretending otherwise.
+That brought the Windows installer down to about **116.5 MB, roughly 46% smaller than 4.2**. I’m pretty happy with that one. Sadly, Rust has yet to do anything about my Wi-Fi.
 
-## Is ZenithW Trying to Make Money?
+## A couple of things I want to be upfront about
 
-**No. That's not why I started this project.**
+AI writes a lot of the code here. I decide what to build, how it should behave and what needs another pass. I’m responsible for what ships. If the download bar lies to you, “the AI did it” would be a pretty lousy reply to your bug report.
 
-ZenithW wasn't created to squeeze money out of users.
+As for money, I started ZenithW because I wanted to use it. Servers cost money, and I’d like to keep support voluntary. I have no interest in selling your data or making you subscribe to unlock the audio track you just spent the last five minutes waiting for.
 
-I don't want to turn basic functionality into a collection of paid subscriptions, artificial limitations, or unnecessary premium tiers.
+And if you prefer cobalt, I get it. I still admire how easy it makes the whole thing feel.
 
-And I definitely don't want to build a business around selling user data.
+If you try ZenithW and something bugs you, [tell me where you got stuck](https://github.com/boranseasonnew/zenithw/issues). Even “I clicked MP4 and got a silent video” gives me somewhere to start.
 
-**Your data is not the product.**
-
-The goal is to build software that respects its users rather than treating them as something to monetize.
-
-If the project eventually needs financial support to cover infrastructure or development costs, I would rather explore transparent, voluntary ways of supporting it.
-
-But making money has never been the reason ZenithW exists.
-
-## Is ZenithW Better Than cobalt?
-
-That's not really for me to decide.
-
-Cobalt does certain things extremely well, and I respect the people behind it.
-
-ZenithW takes a different approach by offering additional features, more control, and dedicated applications.
-
-Some people will prefer cobalt's minimalism.
-
-Others might prefer ZenithW's flexibility.
-
-**And that's completely fine.**
-
-Not every project needs to defeat another project to justify its existence.
-
-Open-source software should be about giving people choices, sharing ideas, and building better tools.
-
-Competition can encourage improvement, but it doesn't have to become a rivalry.
-
-## What Comes Next?
-
-ZenithW will continue to evolve.
-
-That doesn't necessarily mean adding hundreds of features just because we can.
-
-Sometimes improving performance, fixing a frustrating bug, reducing unnecessary steps, or making an existing feature more reliable matters far more than introducing something new.
-
-I want ZenithW to feel like software that was built because someone genuinely wanted to use it.
-
-Not because a marketing department decided the world needed another subscription.
-
-And I know ZenithW isn't perfect.
-
-There will be bugs, questionable design decisions, and features that need to be reconsidered.
-
-That's part of building software.
-
-What matters is acknowledging those problems instead of pretending they don't exist.
-
-## One Last Thing
-
-I didn't create ZenithW because cobalt was bad.
-
-**I created ZenithW because cobalt was good enough to inspire me, but I had my own ideas about what I wanted next.**
-
-That's really all there is to it.
-
-No grand plan to dominate the market. No secret business strategy. No ambition to become the next billion-dollar tech company.
-
-Just a project that started with curiosity and gradually grew into something bigger.
-
-And honestly?
-
-I'm curious to see how far it can go.
-
-**Built out of curiosity. Improved through experimentation. Made for people, not profit.**
-
-*Thanks for giving ZenithW a chance.* ❤️
+Oh, and yes, the little chick in the logo blinks. Give it six seconds. ❤️
