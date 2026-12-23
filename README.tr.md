@@ -101,6 +101,26 @@ Web indirme geçmişi tarayıcında tutulur; sunucudaki hazırlanmış dosyalar 
 
 Hata bildirimleri, çeviriler ve kod katkıları bekliyoruz. [Katkı rehberine](CONTRIBUTING.md) bakabilir veya bir [issue açabilirsin](https://github.com/boranseasonnew/zenithw/issues).
 
+## 💜 ZenithW'yi Destekle
+
+ZenithW; web, Windows, Linux ve Android için geliştirilen, bağımsız ve açık kaynaklı bir proje. Reklam yok, abonelik yok, zorunlu hesap yok. Sadece işe yarayan araçlar.
+
+ZenithW'yi daha hafif ve hızlı hale getirmek için sürekli çalışıyoruz. Web 18.1 [performans testlerimiz](benchmark.md), kontrollü test koşullarında ilk açılışta %37,4 daha az veri aktarımı ve mobilde ilk içeriğin görünme süresinde %24,3 iyileşme gösterdi.
+
+Sponsorluğun bize şu konularda yardımcı oluyor:
+
+- Sunucu ve altyapı maliyetlerini karşılamak.
+- Sürüm testlerine ve gerileme testlerine daha fazla zaman ayırmak.
+- Platformlar ve kullanılan araçlar değiştikçe uyumluluk sorunlarını çözmek.
+- Masaüstü, Android ve kendi sunucunda çalıştırabileceğin sürümleri geliştirmeye devam etmek.
+- ZenithW'yi ücretsiz, bağımsız ve reklamsız tutmak.
+
+Küçük ya da büyük, her katkı değerli. Sponsor olamıyorsan GitHub'da yıldız vermen, hata bildirmen veya çevirilere katkıda bulunman da bize yardımcı oluyor.
+
+[💜 GitHub üzerinden ZenithW'ye sponsor ol](https://github.com/sponsors/boranseasonnew)
+
+Bu projenin bir parçası olduğun için teşekkürler.
+
 ## Teşekkürler
 
 yt-dlp, FFmpeg, Mediabunny ve diğer açık kaynak projelerle geliştirildi. Bu araçların geliştiricilerine ve ZenithW’ye katkı veren herkese teşekkürler.
