@@ -1,5 +1,5 @@
 // shared/lilith-studio.ts
-import { createSeparator, SynchronizedPlayer, safeFilename, inspectAudio, exportAudio } from "/vendor/lilith-engine/index.js?v=658fbf14c76d";
+import { createSeparator, SynchronizedPlayer, safeFilename, inspectAudio, exportAudio } from "/vendor/lilith-engine/index.js?v=28950ca80236";
 
 // shared/audio-preview.mjs
 var yieldToBrowser = () => globalThis.scheduler?.yield ? globalThis.scheduler.yield() : new Promise((resolve) => setTimeout(resolve, 0));

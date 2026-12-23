@@ -2,7 +2,7 @@
   const host=document.getElementById('siteBottomNav');
   const active=host?.dataset.active||'home';
   const labels={
-    tr:{home:'ana sayfa',history:'geçmiş',updates:'güncel',convert:'dönüştür',more:'diğer',remux:'remux',settings:'ayarlar',about:'hakkında',support:'destek ol',privacy:'gizlilik',terms:'koşullar',credits:'emeği geçenler',status:'durum'},
+    tr:{home:'ana sayfa',history:'geçmiş',updates:'güncellemeler',convert:'dönüştür',more:'diğer',remux:'remux',settings:'ayarlar',about:'hakkında',support:'destek',privacy:'gizlilik',terms:'koşullar',credits:'emeği geçenler',status:'durum'},
     en:{home:'home',history:'history',updates:'updates',convert:'convert',more:'more',remux:'remux',settings:'settings',about:'about',support:'support us',privacy:'privacy',terms:'terms',credits:'credits',status:'status'},
     fr:{home:'accueil',history:'historique',updates:'nouveautés',convert:'convertir',more:'plus',remux:'remux',settings:'paramètres',about:'à propos',support:'soutenir',privacy:'confidentialité',terms:'conditions',credits:'crédits',status:'statut'},
     de:{home:'start',history:'verlauf',updates:'updates',convert:'konvertieren',more:'mehr',remux:'remux',settings:'einstellungen',about:'über uns',support:'unterstützen',privacy:'datenschutz',terms:'bedingungen',credits:'danksagungen',status:'status'}
@@ -34,6 +34,8 @@
     return labels[browser]?browser:'tr';
   }
   const icon={
+    guides:'<path d="M4 4h7a3 3 0 0 1 3 3v13H7a3 3 0 0 0-3-3zM14 7a3 3 0 0 1 3-3h3v13h-3a3 3 0 0 0-3 3"/>',
+    downloads:'<path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/>',
     vocal:'<path d="M3 9v6m4-10v14m5-17v20m5-17v14m4-10v6"/>',
     typing:'<rect x="2" y="5" width="20" height="14" rx="3"/><path d="M6 10h2m3 0h2m3 0h2M7 14h10"/>',
     cv:'<path d="M5 3h10l4 4v14H5zM9 8h3m-3 4h6m-6 4h6"/>',
@@ -129,6 +131,8 @@
         </a>
         <a class="bar-btn ${active==='home'?'active':''}" href="/" aria-current="${active==='home'?'page':'false'}">${svg('home')}<span id="bbSave"></span></a>
         <button class="bar-btn ${['remux','convert','audio-separator','image-convert','cv','typing'].includes(active)?'active':''}" type="button" id="toolsNavButton" popovertarget="siteToolsMenu" aria-controls="siteToolsMenu">${svg('tools')}<span id="bbTools"></span></button>
+        <a class="bar-btn zw-resource-nav" href="/guides">${svg('guides')}<span id="bbGuides"></span></a>
+        <a class="bar-btn zw-resource-nav" href="/downloads">${svg('downloads')}<span id="bbDownloads"></span></a>
         <a class="bar-btn ${active==='settings'?'active':''}" href="/settings.html" aria-current="${active==='settings'?'page':'false'}">${svg('settings')}<span id="bbSettings"></span></a>
         <a class="bar-btn ${active==='support'?'active':''}" href="/support.html" aria-current="${active==='support'?'page':'false'}">${svg('support')}<span id="bbSupport"></span></a>
         <a class="bar-btn ${active==='updates'?'active':''}" href="/updates" aria-current="${active==='updates'?'page':'false'}">${svg('updates')}<span id="bbUpdates"></span></a>
@@ -137,6 +141,9 @@
         <button class="bar-btn" type="button" id="moreBtn" aria-controls="morePopup" aria-expanded="false">${svg('more')}<span id="bbMore"></span></button>
       </nav>
       <div class="more-popup" id="morePopup">
+        <a class="more-item" href="/guides">${svg('guides')}<span id="moreGuides"></span></a>
+        <a class="more-item" href="/downloads">${svg('downloads')}<span id="moreDownloads"></span></a>
+        <a class="more-item" href="/about/privacy">${svg('privacy')}<span id="morePrivacy"></span></a>
         <a class="more-item" href="/support.html">${svg('support')}<span id="moreSupport"></span></a>
         <a class="more-item" href="/updates">${svg('updates')}<span id="moreUpdates"></span></a>
         <a class="more-item ${active==='history'?'active':''}" href="/history.html">${svg('history')}<span id="moreItemHistory"></span></a>
@@ -174,9 +181,12 @@
     const map={bbTools:'tools',bbSave:'home',bbRemux:'remux',bbSettings:'settings',bbSupport:'support',bbUpdates:'updates',bbHistoryMobile:'history',bbConvertMobile:'convert',bbAboutMobile:'about',moreItemHistory:'history',moreItemConvert:'convert',moreItemAbout:'about'};
     Object.assign(map,{bbMore:'more',moreSupport:'support',moreUpdates:'updates'});
     Object.entries(map).forEach(([id,key])=>{const el=document.getElementById(id);if(el)el.textContent=compactLabels[lang]?.[key] || copy[key];});
+    for (const [id, key] of Object.entries({bbGuides:'Guides',bbDownloads:'Downloads',moreGuides:'Guides',moreDownloads:'Downloads',morePrivacy:'Privacy',moreSupport:'Support',moreUpdates:'Updates',moreItemAbout:'About'})) {
+      const el=document.getElementById(id);if(el)el.textContent=window.ZWLanguage?.translate(key)||key;
+    }
     const toolsPanel=document.getElementById('siteToolsMenu');if(toolsPanel)toolsPanel.setAttribute('aria-label',copy.tools);
     document.querySelectorAll('[data-tool-label]').forEach(link=>{
-      link.querySelector('span').textContent=link.dataset.toolLabel==='cv' ? (window.ZWLanguage?.translate('cv.title') || 'CV') : copy[link.dataset.toolLabel];
+      link.querySelector('span').textContent=link.dataset.toolLabel==='cv' ? (window.ZWLanguage?.translate('cv.title') || 'CV') : link.dataset.toolLabel==='vocal' ? (window.ZWLanguage?.translate('AI Audio Separator') || 'AI Audio Separator') : copy[link.dataset.toolLabel];
       const path=link.dataset.toolPath;
       link.href=window.ZWLanguage?ZWLanguage.path(path):path;
     });

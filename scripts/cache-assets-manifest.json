@@ -60,8 +60,8 @@
     "sha256": "5312437287015bc787bc4705841b6b2ac00ee1053f7c55d3452050f196803be9"
   },
   "santa-hat.svg": {
-    "url": "/cache-assets/santa-hat.1201d808e8ef.svg",
-    "sha256": "1201d808e8ef56312138d55c5e36c97e610eddb9e996c2b23dffe3f453a0f601"
+    "url": "/cache-assets/santa-hat.0337dd8ba14a.svg",
+    "sha256": "0337dd8ba14a538ca1b61dc6168400f8cb1bca66b8739067c36e91c7b1ecd3e9"
   },
   "broom-flight.png": {
     "url": "/cache-assets/broom-flight.ace6338d0a00.png",
@@ -72,8 +72,8 @@
     "sha256": "406cb1d77da6de5e73bb407971efd8c913bbc376c02cca22e8b058ea1050c4d9"
   },
   "ridge.svg": {
-    "url": "/cache-assets/ridge.797273084f1b.svg",
-    "sha256": "797273084f1b37c4bf23379a8c89b3541b2c399d20e22ddc40f5bb6ff2c99339"
+    "url": "/cache-assets/ridge.6ce4ffc598ba.svg",
+    "sha256": "6ce4ffc598ba114aa0a43c086c6965846493e412aab3d894f20691e65a9fec38"
   },
   "happy.png": {
     "url": "/cache-assets/happy.5a811b791f01.png",
@@ -100,8 +100,8 @@
     "sha256": "332e6f66de84927cdffc60894e4e186ced783f5cb4b3e88200f45b7c1d306810"
   },
   "lavender.css": {
-    "url": "/cache-assets/lavender.79c7a580e3d2.css",
-    "sha256": "79c7a580e3d258c4e2d9fcaf8636f678d700f27175eab025e14e557108563a72"
+    "url": "/cache-assets/lavender.41fbe95677d3.css",
+    "sha256": "41fbe95677d3a4dba16e751004558008c477e2483c4c4e4ca20e0073ec7c7702"
   },
   "alternativeto.svg": {
     "url": "/cache-assets/alternativeto.abac6d0a72e0.svg",
@@ -160,8 +160,8 @@
     "sha256": "f8da11af7c3ca888a6541e33974a4494f05191ecdcbd9d3f6f58d338ea9c39f2"
   },
   "audio-tools.js": {
-    "url": "/cache-assets/audio-tools.6587177f1e1a.js",
-    "sha256": "6587177f1e1a8b8afd91bc092582cb8eba15f07626596329110a241885d98c08"
+    "url": "/cache-assets/audio-tools.21e42126f46f.js",
+    "sha256": "21e42126f46f541ab91b46b026745726513f928d0c5c4137869693d7dc294eb5"
   },
   "audio-tools.css": {
     "url": "/cache-assets/audio-tools.23d9946aeea8.css",
@@ -236,20 +236,20 @@
     "sha256": "3469baaeb858a96935ad0444a0d5fbb94128f369fd33f1980b1f78ff73045f38"
   },
   "brands/windows.svg": {
-    "url": "/cache-assets/windows.8a1145b921a4.svg",
-    "sha256": "8a1145b921a47cfc10f845516e2d12a86f257d61c1c3ec856f0c7bac020d506e"
+    "url": "/cache-assets/windows.98624cf71f83.svg",
+    "sha256": "98624cf71f83f2427ee8146503b35bd0dfb99eafaac249b80115d81eec8b3da2"
   },
   "brands/android.svg": {
     "url": "/cache-assets/android.5f05dae657da.svg",
     "sha256": "5f05dae657da9f31e5d4a09b7976f39881617f6b3e4d4562d9ee16295d250bdb"
   },
   "brands/linux.svg": {
-    "url": "/cache-assets/linux.11337538a6ac.svg",
-    "sha256": "11337538a6acdf0af722195f853b6487ee877df6c48dfbc16e49d73ef95e9080"
+    "url": "/cache-assets/linux.cd503ad510e1.svg",
+    "sha256": "cd503ad510e16ff2869f959cf57b892bb2175a6874ff696b495bd94fd7db9743"
   },
   "brands/github.svg": {
-    "url": "/cache-assets/github.788ecd868a39.svg",
-    "sha256": "788ecd868a399c773fbba916c137f9498159b17aefa8389c034edbffcaecf477"
+    "url": "/cache-assets/github.ccd84c89b105.svg",
+    "sha256": "ccd84c89b1056345608fc3489357f8acc7397e49a3cdc2d418b6c8016911d47b"
   },
   "brands/microsoft-store-icon.svg": {
     "url": "/cache-assets/microsoft-store-icon.9e3cbc5e931f.svg",
@@ -264,8 +264,8 @@
     "sha256": "c080613f17b5c4d2a27345b301f311d55f2d2f78372278d1b2bb60c96ae63ce8"
   },
   "locales/tr.json": {
-    "url": "/cache-assets/tr.dfe25d45e6ec.json",
-    "sha256": "dfe25d45e6ece3c30fee09f706e3b077e647637a86118929f6e2d7500e6a83d8"
+    "url": "/cache-assets/tr.b69530fb9c51.json",
+    "sha256": "b69530fb9c5170885d82d154692ccb31285f97927245ec57aff1febd9e064537"
   },
   "locales/en.json": {
     "url": "/cache-assets/en.48a748d12ecb.json",
@@ -316,8 +316,8 @@
     "sha256": "07087f824dd590a28464c93409f10d023472c22da5b7e9f07a4b3bb64c65e4f3"
   },
   "site-language.js": {
-    "url": "/cache-assets/site-language.6da74b55ee09.js",
-    "sha256": "6da74b55ee09fec5f1d2c3dde1c6dad15a84642157a433536b3e94cbb0db41c3"
+    "url": "/cache-assets/site-language.4564d9440175.js",
+    "sha256": "4564d9440175608b21b9db60ab54476c828de12298b00f001748dffd937e7daa"
   },
   "fonts/GeistMono-Variable.woff2": {
     "url": "/cache-assets/GeistMono-Variable.afaacc4c5fbb.woff2",

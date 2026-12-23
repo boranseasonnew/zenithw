@@ -41,6 +41,7 @@ function guidePage(lang, guide) {
     'tiktok-video-download': 'tiktok.com/@…/video/…',
     'instagram-reels-download': 'instagram.com/reel/…'
   }[guide?.slug];
+  const navigationLinks = `<a href="/">${lang === 'tr' ? 'Ana sayfa' : 'Home'}</a><a href="${guideRoot(lang)}" aria-current="${hub ? 'page' : 'location'}">${lang === 'tr' ? 'Rehberler' : 'Guides'}</a><a href="/downloads">${lang === 'tr' ? 'İndirmeler' : 'Downloads'}</a><a href="/updates">${lang === 'tr' ? 'Güncellemeler' : 'Updates'}</a><a href="/support">${lang === 'tr' ? 'Destek' : 'Support'}</a>`;
   const actions = example
     ? `<p class="guide-byline"><span>Example link</span> <code>${example}</code></p>${linkList([['/', 'Open downloader']])}`
     : '';
@@ -62,7 +63,7 @@ function guidePage(lang, guide) {
 <body class="reader-body">
 <a class="guide-skip" href="#main">${lang === 'tr' ? 'İçeriğe geç' : 'Skip to content'}</a>
 <div class="guide-shell">
-<header class="guide-header"><a class="guide-brand" href="/" aria-label="ZenithW"><img src="/zenithw.png" width="28" height="28" alt="">ZenithW</a><nav aria-label="${lang === 'tr' ? 'Sayfa bağlantıları' : 'Page links'}"><a href="${guideRoot(lang)}">${lang === 'tr' ? 'Rehberler' : 'Guides'}</a><a class="guide-open" href="/">${lang === 'tr' ? 'İndiriciyi aç' : 'Open downloader'}</a></nav></header>
+<header class="guide-header zw-resource-header"><a class="guide-brand" href="/" aria-label="ZenithW"><img src="/zenithw.png" width="28" height="28" alt="">ZenithW</a><nav class="zw-resource-links" aria-label="ZenithW">${navigationLinks}</nav><details class="zw-resource-menu"><summary aria-label="${lang === 'tr' ? 'Menüyü aç' : 'Open navigation'}"><svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></summary><nav aria-label="ZenithW">${navigationLinks}</nav></details></header>
 <main id="main"><nav class="guide-breadcrumb" aria-label="${lang === 'tr' ? 'İçerik yolu' : 'Breadcrumb'}"><a href="/">${lang === 'tr' ? 'Ana sayfa' : 'Home'}</a><span aria-hidden="true">/</span>${hub ? `<span>${lang === 'tr' ? 'Rehberler' : 'Guides'}</span>` : `<a href="${guideRoot(lang)}">${lang === 'tr' ? 'Rehberler' : 'Guides'}</a>`}</nav>
 <header class="guide-hero"><span class="guide-kicker">ZENITHW / ${lang === 'tr' ? 'KULLANIM REHBERLERİ' : 'PRACTICAL GUIDES'}</span><h1>${escape(heading)}</h1><p>${escape(lead)}</p>${hub ? '' : `<p class="guide-byline">${lang === 'tr' ? 'ZenithW ekibi · Güncellendi' : 'ZenithW team · Updated'} <time datetime="${contentLastModified[guideUrl('tr',guide.slug)] || GUIDE_DATE}">${contentLastModified[guideUrl('tr',guide.slug)] || GUIDE_DATE}</time></p>`}${actions}</header>
 ${article}

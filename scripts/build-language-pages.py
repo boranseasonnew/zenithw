@@ -261,7 +261,7 @@ def release_archive(source, lang):
 # Keep the related tools in the first HTML response in the current language.
 def related_tools(source, route, lang):
     links = [('/convert', 'Video and audio converter'), ('/remux', 'Remux'),
-             ('/audio-separator', 'Vocal remover')]
+             ('/audio-separator', 'AI Audio Separator')]
     if route in ('/convert', '/remux'):
         links.append(('/guides/convert-vs-remux', 'Conversion and remuxing explained'))
     anchors = ' '.join(f'<a href="{language_path(path,lang)}">{html.escape(translate(label,lang))}</a>'
@@ -273,12 +273,33 @@ def related_tools(source, route, lang):
     return re.sub(r'(<nav class="guide-entry"[^>]*>.*?)(</nav>)',
                   lambda m:m[1]+'<!-- related tools -->'+anchors+'<!-- end related tools -->'+m[2],source,count=1,flags=re.S)
 
+def project_footer(source, route, lang):
+    if route not in ('/', '/convert', '/remux', '/support', '/audio-separator', '/image-convert', '/cv'):return source
+    links=[('/about','About'),('/about/privacy','Privacy'),('/support','Support'),('/guides','Guides')]
+    anchors=''.join(f'<a href="{path if path=="/about/privacy" else language_path(path,lang)}" data-l10n="{html.escape(json.dumps({"text:0":label},separators=(",",":")),quote=True)}">{html.escape(translate(label,lang))}</a>' for path,label in links)
+    footer='<footer class="zw-project-footer"><nav aria-label="'+html.escape(translate('Project information',lang),quote=True)+'">'+anchors+'</nav></footer>'
+    if route=='/':
+        return re.sub(r'</div>(\s*)</main>',lambda m:footer+'</div>'+m[1]+'</main>',source,count=1)
+    return source.replace('</main>', footer+'</main>', 1)
+
+def guide_date(source, route, lang):
+    if not route.startswith('/guides/'):return source
+    months={'tr':'Ocak Şubat Mart Nisan Mayıs Haziran Temmuz Ağustos Eylül Ekim Kasım Aralık'.split(), 'en':'January February March April May June July August September October November December'.split()}
+    if lang not in months:return source
+    def fmt(m):
+        y,mo,d=map(int,m[2].split('-'))
+        label=f'{d} {months[lang][mo-1]} {y}' if lang=='tr' else f'{months[lang][mo-1]} {d}, {y}'
+        return m[1]+label+'</time>'
+    return re.sub(r'(<time datetime="(\d{4}-\d{2}-\d{2})"[^>]*>)[^<]*</time>',fmt,source)
+
 for route,source in sources.items():
+    source=re.sub(r'<footer class="zw-project-footer">.*?</footer>', '', source, flags=re.S)
     source=re.sub(r'<!-- related tools -->.*?<!-- end related tools -->','',source,flags=re.S)
     for lang in LANGUAGES:
         parser=Translation(source,lang);parser.feed(source);output=metadata(navigation(parser.result(),lang),route,lang)
         if route.startswith('/guides') or route in ('/convert','/remux'):
             output=related_tools(output,route,lang)
+        output=guide_date(project_footer(output,route,lang),route,lang)
         if route=='/':output=home_links(output,lang)
         if route=='/updates':output=release_archive(output,lang)
         filename=('index.html' if route=='/' else route[1:]+'.html')
