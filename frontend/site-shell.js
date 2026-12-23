@@ -118,36 +118,46 @@
       <style>
         html[data-palette=christmas] .zw-brand svg{overflow:visible}
         html[data-palette=christmas] body .zenith-mark::after{content:none;background:none}
-        .home-intro .zw-noel-mobile{display:none}
+        /* The compact shell uses the existing More menu at every width. */
+        #siteBottomNav .zw-compact-nav #moreBtn{display:flex;order:5}
+        #siteBottomNav .zw-compact-nav .bar-btn:has(#bbSettings){order:4}
+        #siteBottomNav #morePopup:not(.open){display:none}
+        #siteBottomNav #morePopup.open{display:flex;flex-direction:column;gap:2px;opacity:1;pointer-events:auto;transform:none!important}
+        #siteBottomNav #morePopup .more-item{display:flex;flex-direction:row;justify-content:flex-start;width:100%;height:auto;min-height:44px;text-align:start;font-size:14px}
+        #siteBottomNav #morePopup .more-item.active{color:var(--accent);background:rgba(var(--accent-rgb),.12)}
+        #siteBottomNav .zw-compact-nav #moreBtn.active{color:var(--accent);background:rgba(var(--accent-rgb),.12)}
+        body.home-page .zw-project-footer a:not([href*="/about/privacy"]){display:none}
+        @media(min-width:901px){
+          #siteBottomNav .bottom-bar.zw-compact-nav,#siteBottomNav .bottom-bar.zw-compact-nav.compact{width:min(700px,calc(100% - 54px))!important}
+          #siteBottomNav .zw-compact-nav .bar-btn{flex:1 1 0!important;white-space:nowrap}
+          #siteBottomNav #morePopup{inset:93px max(27px,calc(50% - 350px)) auto auto!important;margin:0;min-width:0;width:min(270px,calc(100% - 54px));max-height:calc(100dvh - 110px)}
+          #siteBottomNav:has(.zw-compact-nav.compact) #morePopup{top:86px!important}
+          #siteBottomNav:has(.zw-compact-nav) .tools-popover{inset:93px auto auto max(27px,calc(50% - 250px))!important}
+        }
+                .home-intro .zw-noel-mobile{display:none}
         @media(max-width:900px) and (min-height:540px){
           html[data-palette=christmas] .home-intro .zw-noel-mobile{
             display:grid;width:44px;margin:10px auto 8px
           }
         }
       </style>
-      <nav class="bottom-bar" aria-label="ZenithW">
+      <nav class="bottom-bar zw-compact-nav" aria-label="ZenithW">
         <a class="zw-brand" href="/" aria-label="ZenithW">
           ${brandLogo}
         </a>
         <a class="bar-btn ${active==='home'?'active':''}" href="/" aria-current="${active==='home'?'page':'false'}">${svg('home')}<span id="bbSave"></span></a>
         <button class="bar-btn ${['remux','convert','audio-separator','image-convert','cv','typing'].includes(active)?'active':''}" type="button" id="toolsNavButton" popovertarget="siteToolsMenu" aria-controls="siteToolsMenu">${svg('tools')}<span id="bbTools"></span></button>
-        <a class="bar-btn zw-resource-nav" href="/guides">${svg('guides')}<span id="bbGuides"></span></a>
-        <a class="bar-btn zw-resource-nav" href="/downloads">${svg('downloads')}<span id="bbDownloads"></span></a>
+        <a class="bar-btn" href="/downloads">${svg('downloads')}<span id="bbDownloads"></span></a>
         <a class="bar-btn ${active==='settings'?'active':''}" href="/settings.html" aria-current="${active==='settings'?'page':'false'}">${svg('settings')}<span id="bbSettings"></span></a>
-        <a class="bar-btn ${active==='support'?'active':''}" href="/support.html" aria-current="${active==='support'?'page':'false'}">${svg('support')}<span id="bbSupport"></span></a>
-        <a class="bar-btn ${active==='updates'?'active':''}" href="/updates" aria-current="${active==='updates'?'page':'false'}">${svg('updates')}<span id="bbUpdates"></span></a>
-        <a class="bar-btn mobile-extra ${active==='history'?'active':''}" href="/history.html" aria-current="${active==='history'?'page':'false'}">${svg('history')}<span id="bbHistoryMobile"></span></a>
-        <a class="bar-btn mobile-extra ${active==='about'?'active':''}" href="/about" aria-current="${active==='about'?'page':'false'}">${svg('about')}<span id="bbAboutMobile"></span></a>
-        <button class="bar-btn" type="button" id="moreBtn" aria-controls="morePopup" aria-expanded="false">${svg('more')}<span id="bbMore"></span></button>
+        <button class="bar-btn ${['support','updates','history','about'].includes(active)?'active':''}" type="button" id="moreBtn" aria-controls="morePopup" aria-expanded="false">${svg('more')}<span id="bbMore"></span></button>
       </nav>
       <div class="more-popup" id="morePopup">
         <a class="more-item" href="/guides">${svg('guides')}<span id="moreGuides"></span></a>
-        <a class="more-item" href="/downloads">${svg('downloads')}<span id="moreDownloads"></span></a>
+        <a class="more-item ${active==='history'?'active':''}" href="/history.html" aria-current="${active==='history'?'page':'false'}">${svg('history')}<span id="moreItemHistory"></span></a>
+        <a class="more-item ${active==='updates'?'active':''}" href="/updates" aria-current="${active==='updates'?'page':'false'}">${svg('updates')}<span id="moreUpdates"></span></a>
+        <a class="more-item ${active==='support'?'active':''}" href="/support.html" aria-current="${active==='support'?'page':'false'}">${svg('support')}<span id="moreSupport"></span></a>
+        <a class="more-item ${active==='about'?'active':''}" href="/about" aria-current="${active==='about'?'page':'false'}">${svg('about')}<span id="moreItemAbout"></span></a>
         <a class="more-item" href="/about/privacy">${svg('privacy')}<span id="morePrivacy"></span></a>
-        <a class="more-item" href="/support.html">${svg('support')}<span id="moreSupport"></span></a>
-        <a class="more-item" href="/updates">${svg('updates')}<span id="moreUpdates"></span></a>
-        <a class="more-item ${active==='history'?'active':''}" href="/history.html">${svg('history')}<span id="moreItemHistory"></span></a>
-        <a class="more-item ${active==='about'?'active':''}" href="/about">${svg('about')}<span id="moreItemAbout"></span></a>
       </div>`;}
   }
   // Keep the seasonal artwork with the shared shell, including pages using cached theme CSS.
@@ -184,6 +194,7 @@
     for (const [id, key] of Object.entries({bbGuides:'Guides',bbDownloads:'Downloads',moreGuides:'Guides',moreDownloads:'Downloads',morePrivacy:'Privacy',moreSupport:'Support',moreUpdates:'Updates',moreItemAbout:'About'})) {
       const el=document.getElementById(id);if(el)el.textContent=window.ZWLanguage?.translate(key)||key;
     }
+    const historyLabel=document.getElementById('moreItemHistory');if(historyLabel&&copy.history)historyLabel.textContent=copy.history.charAt(0).toLocaleUpperCase(lang)+copy.history.slice(1);
     const toolsPanel=document.getElementById('siteToolsMenu');if(toolsPanel)toolsPanel.setAttribute('aria-label',copy.tools);
     document.querySelectorAll('[data-tool-label]').forEach(link=>{
       link.querySelector('span').textContent=link.dataset.toolLabel==='cv' ? (window.ZWLanguage?.translate('cv.title') || 'CV') : link.dataset.toolLabel==='vocal' ? (window.ZWLanguage?.translate('AI Audio Separator') || 'AI Audio Separator') : copy[link.dataset.toolLabel];
@@ -294,6 +305,11 @@
     const button=document.getElementById('moreBtn'),popup=document.getElementById('morePopup');
     if(!button||!popup)return;
     const willOpen=!popup.classList.contains('open');
+    if(willOpen){
+      const tools=document.getElementById('siteToolsMenu');
+      if(typeof tools?.hidePopover==='function'&&tools.matches(':popover-open'))tools.hidePopover();
+      else if(tools&&!tools.hasAttribute('popover')){tools.hidden=true;document.getElementById('toolsNavButton')?.setAttribute('aria-expanded','false');}
+    }
     popup.classList.toggle('open',willOpen);button.classList.toggle('menu-open',willOpen);button.setAttribute('aria-expanded',String(willOpen));
   }
   document.addEventListener('keydown',event=>{
