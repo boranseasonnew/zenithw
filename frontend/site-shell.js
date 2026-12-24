@@ -119,8 +119,14 @@
         html[data-palette=christmas] .zw-brand svg{overflow:visible}
         html[data-palette=christmas] body .zenith-mark::after{content:none;background:none}
         /* The compact shell uses the existing More menu at every width. */
-        #siteBottomNav .zw-compact-nav #moreBtn{display:flex;order:5}
-        #siteBottomNav .zw-compact-nav .bar-btn:has(#bbSettings){order:4}
+        #siteBottomNav .zw-compact-nav #moreBtn{display:flex;order:6}
+        #siteBottomNav .zw-compact-nav .bar-btn:has(#bbSettings){order:5}
+        #siteBottomNav .zw-compact-nav .bar-btn:has(#bbNavUpdates){display:flex;order:4;flex:1.45 1 0!important}
+        @media(max-width:900px){
+          #siteBottomNav .zw-compact-nav .bar-btn{padding-inline:1px!important;font-size:9px;letter-spacing:0}
+          #siteBottomNav .zw-compact-nav .bar-btn span{letter-spacing:0;white-space:normal;overflow-wrap:anywhere;line-height:1.13}
+          #siteBottomNav .zw-compact-nav .bar-btn:has(#bbNavUpdates){flex:1.5 1 0!important}
+        }
         #siteBottomNav #morePopup:not(.open){display:none}
         #siteBottomNav #morePopup.open{display:flex;flex-direction:column;gap:2px;opacity:1;pointer-events:auto;transform:none!important}
         #siteBottomNav #morePopup .more-item{display:flex;flex-direction:row;justify-content:flex-start;width:100%;height:auto;min-height:44px;text-align:start;font-size:14px}
@@ -128,11 +134,11 @@
         #siteBottomNav .zw-compact-nav #moreBtn.active{color:var(--accent);background:rgba(var(--accent-rgb),.12)}
         body.home-page .zw-project-footer a:not([href*="/about/privacy"]){display:none}
         @media(min-width:901px){
-          #siteBottomNav .bottom-bar.zw-compact-nav,#siteBottomNav .bottom-bar.zw-compact-nav.compact{width:min(700px,calc(100% - 54px))!important}
+          #siteBottomNav .bottom-bar.zw-compact-nav,#siteBottomNav .bottom-bar.zw-compact-nav.compact{width:min(820px,calc(100% - 54px))!important}
           #siteBottomNav .zw-compact-nav .bar-btn{flex:1 1 0!important;white-space:nowrap}
-          #siteBottomNav #morePopup{inset:93px max(27px,calc(50% - 350px)) auto auto!important;margin:0;min-width:0;width:min(270px,calc(100% - 54px));max-height:calc(100dvh - 110px)}
+          #siteBottomNav #morePopup{inset:93px max(27px,calc(50% - 410px)) auto auto!important;margin:0;min-width:0;width:min(270px,calc(100% - 54px));max-height:calc(100dvh - 110px)}
           #siteBottomNav:has(.zw-compact-nav.compact) #morePopup{top:86px!important}
-          #siteBottomNav:has(.zw-compact-nav) .tools-popover{inset:93px auto auto max(27px,calc(50% - 250px))!important}
+          #siteBottomNav:has(.zw-compact-nav) .tools-popover{inset:93px auto auto max(27px,calc(50% - 310px))!important}
         }
                 .home-intro .zw-noel-mobile{display:none}
         @media(max-width:900px) and (min-height:540px){
@@ -148,13 +154,13 @@
         <a class="bar-btn ${active==='home'?'active':''}" href="/" aria-current="${active==='home'?'page':'false'}">${svg('home')}<span id="bbSave"></span></a>
         <button class="bar-btn ${['remux','convert','audio-separator','image-convert','cv','typing'].includes(active)?'active':''}" type="button" id="toolsNavButton" popovertarget="siteToolsMenu" aria-controls="siteToolsMenu">${svg('tools')}<span id="bbTools"></span></button>
         <a class="bar-btn" href="/downloads">${svg('downloads')}<span id="bbDownloads"></span></a>
+        <a class="bar-btn ${active==='updates'?'active':''}" href="/updates" aria-current="${active==='updates'?'page':'false'}">${svg('updates')}<span id="bbNavUpdates"></span></a>
         <a class="bar-btn ${active==='settings'?'active':''}" href="/settings.html" aria-current="${active==='settings'?'page':'false'}">${svg('settings')}<span id="bbSettings"></span></a>
-        <button class="bar-btn ${['support','updates','history','about'].includes(active)?'active':''}" type="button" id="moreBtn" aria-controls="morePopup" aria-expanded="false">${svg('more')}<span id="bbMore"></span></button>
+        <button class="bar-btn ${['support','history','about'].includes(active)?'active':''}" type="button" id="moreBtn" aria-controls="morePopup" aria-expanded="false">${svg('more')}<span id="bbMore"></span></button>
       </nav>
       <div class="more-popup" id="morePopup">
         <a class="more-item" href="/guides">${svg('guides')}<span id="moreGuides"></span></a>
         <a class="more-item ${active==='history'?'active':''}" href="/history.html" aria-current="${active==='history'?'page':'false'}">${svg('history')}<span id="moreItemHistory"></span></a>
-        <a class="more-item ${active==='updates'?'active':''}" href="/updates" aria-current="${active==='updates'?'page':'false'}">${svg('updates')}<span id="moreUpdates"></span></a>
         <a class="more-item ${active==='support'?'active':''}" href="/support.html" aria-current="${active==='support'?'page':'false'}">${svg('support')}<span id="moreSupport"></span></a>
         <a class="more-item ${active==='about'?'active':''}" href="/about" aria-current="${active==='about'?'page':'false'}">${svg('about')}<span id="moreItemAbout"></span></a>
         <a class="more-item" href="/about/privacy">${svg('privacy')}<span id="morePrivacy"></span></a>
@@ -188,10 +194,10 @@
   if(window.ZWLanguage)ZWLanguage.onChange(applyShellLanguage);
   function applyShellLanguage(){
     const lang=currentLang(),copy=window.ZWLanguage?ZWLanguage.copy(labels,lang):(labels[lang]||labels.en);
-    const map={bbTools:'tools',bbSave:'home',bbRemux:'remux',bbSettings:'settings',bbSupport:'support',bbUpdates:'updates',bbHistoryMobile:'history',bbConvertMobile:'convert',bbAboutMobile:'about',moreItemHistory:'history',moreItemConvert:'convert',moreItemAbout:'about'};
-    Object.assign(map,{bbMore:'more',moreSupport:'support',moreUpdates:'updates'});
+    const map={bbTools:'tools',bbSave:'home',bbRemux:'remux',bbSettings:'settings',bbSupport:'support',bbNavUpdates:'updates',bbHistoryMobile:'history',bbConvertMobile:'convert',bbAboutMobile:'about',moreItemHistory:'history',moreItemConvert:'convert',moreItemAbout:'about'};
+    Object.assign(map,{bbMore:'more',moreSupport:'support'});
     Object.entries(map).forEach(([id,key])=>{const el=document.getElementById(id);if(el)el.textContent=compactLabels[lang]?.[key] || copy[key];});
-    for (const [id, key] of Object.entries({bbGuides:'Guides',bbDownloads:'Downloads',moreGuides:'Guides',moreDownloads:'Downloads',morePrivacy:'Privacy',moreSupport:'Support',moreUpdates:'Updates',moreItemAbout:'About'})) {
+    for (const [id, key] of Object.entries({bbGuides:'Guides',bbDownloads:'Downloads',moreGuides:'Guides',moreDownloads:'Downloads',morePrivacy:'Privacy',moreSupport:'Support',moreItemAbout:'About'})) {
       const el=document.getElementById(id);if(el)el.textContent=window.ZWLanguage?.translate(key)||key;
     }
     const historyLabel=document.getElementById('moreItemHistory');if(historyLabel&&copy.history)historyLabel.textContent=copy.history.charAt(0).toLocaleUpperCase(lang)+copy.history.slice(1);
