@@ -30,6 +30,34 @@
 
 [English](README.md) · [Türkçe](README.tr.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Русский](README.ru.md) · [Tiếng Việt](README.vi.md) · [简体中文](README.zh.md) · [日本語](README.ja.md) · [Azərbaycanca](README.az.md) · [Español](README.es.md) · [हिन्दी](README.hi.md) · [Português (Brasil)](README.pt-BR.md) · [Bahasa Indonesia](README.id.md)
 
+## Démarrage rapide
+
+- **[Web](https://zenithw.space)** — Ouvrez le site, collez un lien et choisissez un format. Aucune installation.
+- **[Windows](https://zenithw.space/fr/downloads#windows)** — Téléchargez ou installez via WinGet, ouvrez l’application et collez un lien.
+- **[Linux](https://zenithw.space/fr/downloads#linux)** — Installez le paquet adapté à votre distribution et ouvrez l’application.
+- **[Android](https://zenithw.space/fr/downloads#android)** — Installez l’APK ou utilisez Obtainium ou le dépôt F-Droid.
+
+### Docker
+
+Clonez le dépôt et ouvrez le dossier du projet :
+
+```bash
+git clone https://github.com/boranseasonnew/zenithw.git
+cd zenithw
+cp .env.example .env
+```
+
+Copiez `.env.example` vers `.env`, puis définissez `SECRET_KEY` avec une valeur aléatoire robuste.
+
+```bash
+docker compose up -d --build
+```
+
+Ouvrez `http://localhost:8080` dans votre navigateur .
+
+[Self-hosting guide](docs/SELF_HOSTING.md)
+
+
 ## Télécharger des vidéos et des fichiers audio
 
 [ZenithW Web](https://zenithw.space/fr/) — Collez un lien pris en charge, choisissez un format et téléchargez le fichier. Les formats disponibles dépendent de la source. Pour un téléchargement par lot, ajoutez un lien par ligne.
@@ -52,24 +80,6 @@ Le téléchargement depuis YouTube est désactivé sur le service web public. Le
 </p>
 
 </details>
-
-## Démarrage rapide
-
-Clonez le dépôt et ouvrez le dossier du projet :
-
-```bash
-git clone https://github.com/boranseasonnew/zenithw.git
-cd zenithw
-cp .env.example .env
-```
-
-Copiez `.env.example` vers `.env`, puis définissez `SECRET_KEY` avec une valeur aléatoire robuste.
-
-```bash
-docker compose up -d --build
-```
-
-Ouvrez `http://localhost:8080` dans votre navigateur .
 
 ## Projet
 
@@ -100,6 +110,12 @@ L’historique web reste dans votre navigateur ; les fichiers préparés expiren
 ## Contribuer
 
 Les signalements de bugs, traductions et pull requests sont les bienvenus. Consultez le [guide de contribution](CONTRIBUTING.md) ou ouvrez une [issue](https://github.com/boranseasonnew/zenithw/issues).
+
+## 💜 Soutenir ZenithW
+
+Aidez ZenithW à rester gratuit et indépendant.
+
+[SPONSOR.md (English)](SPONSOR.md) · [GitHub Sponsors](https://github.com/sponsors/boranseasonnew)
 
 ## Merci
 
