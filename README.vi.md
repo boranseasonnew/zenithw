@@ -30,6 +30,34 @@
 
 [English](README.md) · [Türkçe](README.tr.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Русский](README.ru.md) · [Tiếng Việt](README.vi.md) · [简体中文](README.zh.md) · [日本語](README.ja.md) · [Azərbaycanca](README.az.md) · [Español](README.es.md) · [हिन्दी](README.hi.md) · [Português (Brasil)](README.pt-BR.md) · [Bahasa Indonesia](README.id.md)
 
+## Bắt đầu nhanh
+
+- **[Web](https://zenithw.space)** — Mở trang web, dán liên kết và chọn định dạng. Không cần cài đặt.
+- **[Windows](https://zenithw.space/vi/downloads#windows)** — Cài qua WinGet hoặc tải ứng dụng, mở và dán liên kết.
+- **[Linux](https://zenithw.space/vi/downloads#linux)** — Cài gói phù hợp với bản phân phối rồi mở ứng dụng.
+- **[Android](https://zenithw.space/vi/downloads#android)** — Cài APK hoặc dùng Obtainium hay kho F-Droid.
+
+### Docker
+
+Sao chép kho mã nguồn và mở thư mục dự án:
+
+```bash
+git clone https://github.com/boranseasonnew/zenithw.git
+cd zenithw
+cp .env.example .env
+```
+
+Sao chép `.env.example` thành `.env`, sau đó đặt `SECRET_KEY` thành một giá trị ngẫu nhiên mạnh.
+
+```bash
+docker compose up -d --build
+```
+
+Mở `http://localhost:8080` trong trình duyệt.
+
+[Self-hosting guide](docs/SELF_HOSTING.md)
+
+
 ## Tải video và âm thanh
 
 [ZenithW Web](https://zenithw.space/vi/) — Dán liên kết được hỗ trợ, chọn định dạng rồi tải tệp. Các định dạng có sẵn phụ thuộc vào nguồn. Để tải hàng loạt, hãy nhập mỗi liên kết trên một dòng.
@@ -52,24 +80,6 @@ Dịch vụ web công khai không cho tải từ YouTube. Windows, Linux, Androi
 </p>
 
 </details>
-
-## Bắt đầu nhanh
-
-Sao chép kho mã nguồn và mở thư mục dự án:
-
-```bash
-git clone https://github.com/boranseasonnew/zenithw.git
-cd zenithw
-cp .env.example .env
-```
-
-Sao chép `.env.example` thành `.env`, sau đó đặt `SECRET_KEY` thành một giá trị ngẫu nhiên mạnh.
-
-```bash
-docker compose up -d --build
-```
-
-Mở `http://localhost:8080` trong trình duyệt.
 
 ## Dự án
 
@@ -100,6 +110,12 @@ Lịch sử tải trên web được lưu trong trình duyệt; tệp đã chu�
 ## Đóng góp
 
 Chào đón báo lỗi, bản dịch và pull request. Xem [hướng dẫn đóng góp](CONTRIBUTING.md) hoặc mở [issue](https://github.com/boranseasonnew/zenithw/issues).
+
+## 💜 Ủng hộ ZenithW
+
+Giúp ZenithW luôn miễn phí và độc lập.
+
+[SPONSOR.md (English)](SPONSOR.md) · [GitHub Sponsors](https://github.com/sponsors/boranseasonnew)
 
 ## Lời cảm ơn
 
