@@ -30,6 +30,34 @@
 
 [English](README.md) · [Türkçe](README.tr.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Русский](README.ru.md) · [Tiếng Việt](README.vi.md) · [简体中文](README.zh.md) · [日本語](README.ja.md) · [Azərbaycanca](README.az.md) · [Español](README.es.md) · [हिन्दी](README.hi.md) · [Português (Brasil)](README.pt-BR.md) · [Bahasa Indonesia](README.id.md)
 
+## शुरुआत कैसे करें
+
+- **[Web](https://zenithw.space/hi/)** — ब्राउज़र में खोलें, लिंक पेस्ट करें और फ़ॉर्मेट चुनें। इंस्टॉलेशन की ज़रूरत नहीं।
+- **[Windows](https://zenithw.space/hi/downloads#windows)** — डाउनलोड करें या WinGet से इंस्टॉल करें, ऐप खोलें और लिंक पेस्ट करें।
+- **[Linux](https://zenithw.space/hi/downloads#linux)** — अपने वितरण के लिए उपयुक्त पैकेज इंस्टॉल करें और ऐप खोलें।
+- **[Android](https://zenithw.space/hi/downloads#android)** — APK इंस्टॉल करें या Obtainium अथवा F-Droid रिपॉज़िटरी का उपयोग करें।
+
+### Docker
+
+रिपॉज़िटरी को क्लोन करें और प्रोजेक्ट के फ़ोल्डर में जाएँ।
+
+```bash
+git clone https://github.com/boranseasonnew/zenithw.git
+cd zenithw
+cp .env.example .env
+```
+
+`.env.example` को `.env` के रूप में कॉपी करने के बाद `SECRET_KEY` के लिए एक लंबा, सुरक्षित और रैंडम मान सेट करें।
+
+```bash
+docker compose up -d --build
+```
+
+अपने ब्राउज़र में `http://localhost:8080` खोलें।
+
+[सेल्फ-होस्टिंग गाइड](docs/SELF_HOSTING.md)
+
+
 ## वीडियो और ऑडियो डाउनलोड करें
 
 [ZenithW Web](https://zenithw.space/hi/) — समर्थित लिंक पेस्ट करें, फ़ॉर्मैट चुनें और फ़ाइल डाउनलोड करें। उपलब्ध फ़ॉर्मैट स्रोत पर निर्भर करते हैं। एक साथ कई फ़ाइलें डाउनलोड करने के लिए हर लाइन में एक लिंक डालें।
@@ -52,24 +80,6 @@
 </p>
 
 </details>
-
-## शुरुआत कैसे करें
-
-रिपॉज़िटरी को क्लोन करें और प्रोजेक्ट के फ़ोल्डर में जाएँ।
-
-```bash
-git clone https://github.com/boranseasonnew/zenithw.git
-cd zenithw
-cp .env.example .env
-```
-
-`.env.example` को `.env` के रूप में कॉपी करने के बाद `SECRET_KEY` के लिए एक लंबा, सुरक्षित और रैंडम मान सेट करें।
-
-```bash
-docker compose up -d --build
-```
-
-अपने ब्राउज़र में `http://localhost:8080` खोलें।
 
 ## प्रोजेक्ट
 
@@ -100,6 +110,12 @@ docker compose up -d --build
 ## योगदान कैसे दें
 
 बग रिपोर्ट, अनुवाद और पुल रिक्वेस्ट का स्वागत है। [योगदान की गाइड](CONTRIBUTING.md) पढ़ें या [नई समस्या दर्ज करें](https://github.com/boranseasonnew/zenithw/issues)।
+
+## 💜 ZenithW का समर्थन करें
+
+ZenithW को मुफ़्त और स्वतंत्र बनाए रखने में मदद करें।
+
+[SPONSOR.md (English)](SPONSOR.md) · [GitHub Sponsors](https://github.com/sponsors/boranseasonnew)
 
 ## आभार
 
