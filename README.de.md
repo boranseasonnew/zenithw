@@ -30,6 +30,34 @@
 
 [English](README.md) · [Türkçe](README.tr.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Русский](README.ru.md) · [Tiếng Việt](README.vi.md) · [简体中文](README.zh.md) · [日本語](README.ja.md) · [Azərbaycanca](README.az.md) · [Español](README.es.md) · [हिन्दी](README.hi.md) · [Português (Brasil)](README.pt-BR.md) · [Bahasa Indonesia](README.id.md)
 
+## Schnellstart
+
+- **[Web](https://zenithw.space)** — Im Browser öffnen, Link einfügen und Format wählen. Keine Installation nötig.
+- **[Windows](https://zenithw.space/de/downloads#windows)** — Herunterladen oder per WinGet installieren, App öffnen und Link einfügen.
+- **[Linux](https://zenithw.space/de/downloads#linux)** — Passendes Paket für deine Distribution installieren und App öffnen.
+- **[Android](https://zenithw.space/de/downloads#android)** — APK installieren oder Obtainium bzw. das F-Droid-Repository nutzen.
+
+### Docker
+
+Repository klonen und in das Projektverzeichnis wechseln:
+
+```bash
+git clone https://github.com/boranseasonnew/zenithw.git
+cd zenithw
+cp .env.example .env
+```
+
+`.env.example` nach `.env` kopieren und `SECRET_KEY` durch einen starken, zufälligen Wert ersetzen.
+
+```bash
+docker compose up -d --build
+```
+
+Öffne `http://localhost:8080` im Browser.
+
+[Self-hosting guide](docs/SELF_HOSTING.md)
+
+
 ## Video und Audio herunterladen
 
 [ZenithW Web](https://zenithw.space/de/) — Unterstützten Link einfügen, Format wählen und Datei herunterladen. Verfügbare Formate hängen von der Quelle ab. Für mehrere Downloads füge pro Zeile einen Link ein.
@@ -52,24 +80,6 @@ YouTube-Downloads sind im öffentlichen Webdienst deaktiviert. Windows, Linux, A
 </p>
 
 </details>
-
-## Schnellstart
-
-Repository klonen und in das Projektverzeichnis wechseln:
-
-```bash
-git clone https://github.com/boranseasonnew/zenithw.git
-cd zenithw
-cp .env.example .env
-```
-
-`.env.example` nach `.env` kopieren und `SECRET_KEY` durch einen starken, zufälligen Wert ersetzen.
-
-```bash
-docker compose up -d --build
-```
-
-Öffne `http://localhost:8080` im Browser.
 
 ## Projekt
 
@@ -100,6 +110,12 @@ Der Web-Downloadverlauf bleibt im Browser; vorbereitete Dateien auf dem Server l
 ## Mitmachen
 
 Fehlerberichte, Übersetzungen und Pull Requests sind willkommen. Lesen Sie den [Beitragsleitfaden](CONTRIBUTING.md) oder öffnen Sie ein [Issue](https://github.com/boranseasonnew/zenithw/issues).
+
+## 💜 ZenithW unterstützen
+
+Hilf dabei, ZenithW kostenlos und unabhängig zu halten.
+
+[SPONSOR.md (English)](SPONSOR.md) · [GitHub Sponsors](https://github.com/sponsors/boranseasonnew)
 
 ## Danke
 

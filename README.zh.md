@@ -30,6 +30,34 @@
 
 [English](README.md) · [Türkçe](README.tr.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Русский](README.ru.md) · [Tiếng Việt](README.vi.md) · [简体中文](README.zh.md) · [日本語](README.ja.md) · [Azərbaycanca](README.az.md) · [Español](README.es.md) · [हिन्दी](README.hi.md) · [Português (Brasil)](README.pt-BR.md) · [Bahasa Indonesia](README.id.md)
 
+## 快速开始
+
+- **[Web](https://zenithw.space)** — 打开网页，粘贴链接并选择格式，无需安装。
+- **[Windows](https://zenithw.space/zh/downloads#windows)** — 下载或通过 WinGet 安装，打开应用并粘贴链接。
+- **[Linux](https://zenithw.space/zh/downloads#linux)** — 安装适合发行版的软件包并打开应用。
+- **[Android](https://zenithw.space/zh/downloads#android)** — 安装 APK，或使用 Obtainium 或 F-Droid 仓库。
+
+### Docker
+
+克隆仓库并进入项目目录：
+
+```bash
+git clone https://github.com/boranseasonnew/zenithw.git
+cd zenithw
+cp .env.example .env
+```
+
+将 `.env.example` 复制为 `.env`，并将 `SECRET_KEY` 设置为强随机值。
+
+```bash
+docker compose up -d --build
+```
+
+在浏览器中打开 `http://localhost:8080`：
+
+[Self-hosting guide](docs/SELF_HOSTING.md)
+
+
 ## 下载视频和音频
 
 [ZenithW Web](https://zenithw.space/zh/) — 粘贴支持的链接，选择格式，然后下载文件。可用格式取决于来源。批量下载时，每行输入一个链接。
@@ -52,24 +80,6 @@
 </p>
 
 </details>
-
-## 快速开始
-
-克隆仓库并进入项目目录：
-
-```bash
-git clone https://github.com/boranseasonnew/zenithw.git
-cd zenithw
-cp .env.example .env
-```
-
-将 `.env.example` 复制为 `.env`，并将 `SECRET_KEY` 设置为强随机值。
-
-```bash
-docker compose up -d --build
-```
-
-在浏览器中打开 `http://localhost:8080`：
 
 ## 项目
 
@@ -100,6 +110,12 @@ docker compose up -d --build
 ## 参与贡献
 
 欢迎报告问题、提交翻译和拉取请求。请阅读[贡献指南](CONTRIBUTING.md)，或提交 [Issue](https://github.com/boranseasonnew/zenithw/issues)。
+
+## 💜 支持 ZenithW
+
+帮助 ZenithW 保持免费和独立。
+
+[SPONSOR.md (English)](SPONSOR.md) · [GitHub Sponsors](https://github.com/sponsors/boranseasonnew)
 
 ## 致谢
 

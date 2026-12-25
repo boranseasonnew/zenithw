@@ -30,6 +30,34 @@
 
 [English](README.md) · [Türkçe](README.tr.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Русский](README.ru.md) · [Tiếng Việt](README.vi.md) · [简体中文](README.zh.md) · [日本語](README.ja.md) · [Azərbaycanca](README.az.md) · [Español](README.es.md) · [हिन्दी](README.hi.md) · [Português (Brasil)](README.pt-BR.md) · [Bahasa Indonesia](README.id.md)
 
+## Hızlı başlangıç
+
+- **[Web](https://zenithw.space)** — Tarayıcıda aç, bağlantıyı yapıştır ve formatı seç. Kurulum gerekmez.
+- **[Windows](https://zenithw.space/downloads#windows)** — İndir veya WinGet ile kur, uygulamayı aç ve bağlantıyı yapıştır.
+- **[Linux](https://zenithw.space/downloads#linux)** — Dağıtımına uygun paketi indir, kur ve uygulamayı aç.
+- **[Android](https://zenithw.space/downloads#android)** — APK'yı kur veya Obtainium ya da F-Droid deposunu kullan.
+
+### Docker
+
+Depoyu klonla ve proje klasörüne gir:
+
+```bash
+git clone https://github.com/boranseasonnew/zenithw.git
+cd zenithw
+cp .env.example .env
+```
+
+`.env.example` dosyasını `.env` olarak kopyala ve `SECRET_KEY` değerini güçlü, rastgele bir değerle değiştir.
+
+```bash
+docker compose up -d --build
+```
+
+Tarayıcında `http://localhost:8080` adresini aç.
+
+[Self-hosting guide](docs/SELF_HOSTING.md)
+
+
 ## Video ve ses indir
 
 [ZenithW Web](https://zenithw.space/) — Desteklenen bağlantıyı yapıştır, formatı seç ve dosyayı indir. Kullanılabilir formatlar kaynağa bağlıdır. Toplu indirmek için her satıra bir bağlantı ekle.
@@ -52,24 +80,6 @@ Genel web servisinde YouTube indirmeleri kapalıdır. Windows, Linux, Android ve
 </p>
 
 </details>
-
-## Hızlı başlangıç
-
-Depoyu klonla ve proje klasörüne gir:
-
-```bash
-git clone https://github.com/boranseasonnew/zenithw.git
-cd zenithw
-cp .env.example .env
-```
-
-`.env.example` dosyasını `.env` olarak kopyala ve `SECRET_KEY` değerini güçlü, rastgele bir değerle değiştir.
-
-```bash
-docker compose up -d --build
-```
-
-Tarayıcında `http://localhost:8080` adresini aç.
 
 ## Proje
 
@@ -103,23 +113,9 @@ Hata bildirimleri, çeviriler ve kod katkıları bekliyoruz. [Katkı rehberine](
 
 ## 💜 ZenithW'yi Destekle
 
-ZenithW; web, Windows, Linux ve Android için geliştirilen, bağımsız ve açık kaynaklı bir proje. Reklam yok, abonelik yok, zorunlu hesap yok. Sadece işe yarayan araçlar.
+ZenithW'nin ücretsiz ve bağımsız kalmasına destek ol.
 
-ZenithW'yi daha hafif ve hızlı hale getirmek için sürekli çalışıyoruz. Web 18.1 [performans testlerimiz](benchmark.md), kontrollü test koşullarında ilk açılışta %37,4 daha az veri aktarımı ve mobilde ilk içeriğin görünme süresinde %24,3 iyileşme gösterdi.
-
-Sponsorluğun bize şu konularda yardımcı oluyor:
-
-- Sunucu ve altyapı maliyetlerini karşılamak.
-- Sürüm testlerine ve gerileme testlerine daha fazla zaman ayırmak.
-- Platformlar ve kullanılan araçlar değiştikçe uyumluluk sorunlarını çözmek.
-- Masaüstü, Android ve kendi sunucunda çalıştırabileceğin sürümleri geliştirmeye devam etmek.
-- ZenithW'yi ücretsiz, bağımsız ve reklamsız tutmak.
-
-Küçük ya da büyük, her katkı değerli. Sponsor olamıyorsan GitHub'da yıldız vermen, hata bildirmen veya çevirilere katkıda bulunman da bize yardımcı oluyor.
-
-[💜 GitHub üzerinden ZenithW'ye sponsor ol](https://github.com/sponsors/boranseasonnew)
-
-Bu projenin bir parçası olduğun için teşekkürler.
+[SPONSOR.md (English)](SPONSOR.md) · [GitHub Sponsors](https://github.com/sponsors/boranseasonnew)
 
 ## Teşekkürler
 

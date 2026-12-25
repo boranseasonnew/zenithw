@@ -30,6 +30,34 @@
 
 [English](README.md) · [Türkçe](README.tr.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Русский](README.ru.md) · [Tiếng Việt](README.vi.md) · [简体中文](README.zh.md) · [日本語](README.ja.md) · [Azərbaycanca](README.az.md) · [Español](README.es.md) · [हिन्दी](README.hi.md) · [Português (Brasil)](README.pt-BR.md) · [Bahasa Indonesia](README.id.md)
 
+## クイックスタート
+
+- **[Web](https://zenithw.space)** — ブラウザーで開き、リンクを貼り付けて形式を選択します。インストール不要です。
+- **[Windows](https://zenithw.space/ja/downloads#windows)** — ダウンロードまたは WinGet でインストールし、アプリを開いてリンクを貼り付けます。
+- **[Linux](https://zenithw.space/ja/downloads#linux)** — ディストリビューションに合ったパッケージをインストールして起動します。
+- **[Android](https://zenithw.space/ja/downloads#android)** — APK をインストールするか、Obtainium または F-Droid リポジトリを利用します。
+
+### Docker
+
+リポジトリをクローンし、プロジェクトディレクトリに移動します。
+
+```bash
+git clone https://github.com/boranseasonnew/zenithw.git
+cd zenithw
+cp .env.example .env
+```
+
+`.env.example` を `.env` にコピーし、`SECRET_KEY` を強力なランダム値に設定します。
+
+```bash
+docker compose up -d --build
+```
+
+ブラウザで `http://localhost:8080` を開きます：
+
+[Self-hosting guide](docs/SELF_HOSTING.md)
+
+
 ## 動画と音声のダウンロード
 
 [ZenithW Web](https://zenithw.space/ja/) — 対応するリンクを貼り付け、形式を選んでダウンロードします。利用できる形式は配信元によって異なります。一括ダウンロードするには、1 行に 1 件ずつリンクを入力します。
@@ -52,24 +80,6 @@
 </p>
 
 </details>
-
-## クイックスタート
-
-リポジトリをクローンし、プロジェクトディレクトリに移動します。
-
-```bash
-git clone https://github.com/boranseasonnew/zenithw.git
-cd zenithw
-cp .env.example .env
-```
-
-`.env.example` を `.env` にコピーし、`SECRET_KEY` を強力なランダム値に設定します。
-
-```bash
-docker compose up -d --build
-```
-
-ブラウザで `http://localhost:8080` を開きます：
 
 ## プロジェクト
 
@@ -100,6 +110,12 @@ Web 版の履歴はブラウザ内に保存され、サーバー上で準備さ�
 ## 貢献
 
 不具合報告、翻訳、プルリクエストを歓迎します。[貢献ガイド](CONTRIBUTING.md)をご覧いただくか、[Issue](https://github.com/boranseasonnew/zenithw/issues)を作成してください。
+
+## 💜 ZenithW を支援
+
+ZenithW の無料かつ独立した運営を支援してください。
+
+[SPONSOR.md (English)](SPONSOR.md) · [GitHub Sponsors](https://github.com/sponsors/boranseasonnew)
 
 ## 謝辞
 

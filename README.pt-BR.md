@@ -30,6 +30,34 @@
 
 [English](README.md) · [Türkçe](README.tr.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Русский](README.ru.md) · [Tiếng Việt](README.vi.md) · [简体中文](README.zh.md) · [日本語](README.ja.md) · [Azərbaycanca](README.az.md) · [Español](README.es.md) · [हिन्दी](README.hi.md) · [Português (Brasil)](README.pt-BR.md) · [Bahasa Indonesia](README.id.md)
 
+## Início rápido
+
+- **[Web](https://zenithw.space/pt-BR/)** — Abra no navegador, cole um link e escolha o formato. Não precisa instalar.
+- **[Windows](https://zenithw.space/pt-BR/downloads#windows)** — Baixe ou instale pelo WinGet, abra o aplicativo e cole um link.
+- **[Linux](https://zenithw.space/pt-BR/downloads#linux)** — Instale o pacote da sua distribuição e abra o aplicativo.
+- **[Android](https://zenithw.space/pt-BR/downloads#android)** — Instale o APK ou use Obtainium ou o repositório F-Droid.
+
+### Docker
+
+Clone o repositório e entre na pasta do projeto.
+
+```bash
+git clone https://github.com/boranseasonnew/zenithw.git
+cd zenithw
+cp .env.example .env
+```
+
+Depois de copiar `.env.example` para `.env`, defina um valor aleatório e seguro para `SECRET_KEY`.
+
+```bash
+docker compose up -d --build
+```
+
+Abra `http://localhost:8080` no navegador.
+
+[Guia de hospedagem própria](docs/SELF_HOSTING.md)
+
+
 ## Baixar vídeos e áudios
 
 [ZenithW Web](https://zenithw.space/pt-BR/) — Cole um link compatível, escolha o formato e baixe o arquivo. Os formatos disponíveis dependem da fonte. Para baixar em lote, adicione um link por linha.
@@ -52,24 +80,6 @@ Os downloads do YouTube estão desativados no serviço web público. Os aplicati
 </p>
 
 </details>
-
-## Início rápido
-
-Clone o repositório e entre na pasta do projeto.
-
-```bash
-git clone https://github.com/boranseasonnew/zenithw.git
-cd zenithw
-cp .env.example .env
-```
-
-Depois de copiar `.env.example` para `.env`, defina um valor aleatório e seguro para `SECRET_KEY`.
-
-```bash
-docker compose up -d --build
-```
-
-Abra `http://localhost:8080` no navegador.
 
 ## Projeto
 
@@ -100,6 +110,12 @@ O histórico de downloads da versão web fica no navegador. Os arquivos preparad
 ## Como contribuir
 
 Relatos de erros, traduções e pull requests são bem-vindos. Leia o [guia de contribuição](CONTRIBUTING.md) ou [abra uma issue](https://github.com/boranseasonnew/zenithw/issues).
+
+## 💜 Apoie o ZenithW
+
+Ajude a manter o ZenithW gratuito e independente.
+
+[SPONSOR.md (English)](SPONSOR.md) · [GitHub Sponsors](https://github.com/sponsors/boranseasonnew)
 
 ## Agradecimentos
 

@@ -30,6 +30,34 @@
 
 [English](README.md) · [Türkçe](README.tr.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Русский](README.ru.md) · [Tiếng Việt](README.vi.md) · [简体中文](README.zh.md) · [日本語](README.ja.md) · [Azərbaycanca](README.az.md) · [Español](README.es.md) · [हिन्दी](README.hi.md) · [Português (Brasil)](README.pt-BR.md) · [Bahasa Indonesia](README.id.md)
 
+## Panduan singkat
+
+- **[Web](https://zenithw.space/id/)** — Buka di browser, tempel tautan dan pilih format. Tidak perlu instalasi.
+- **[Windows](https://zenithw.space/id/downloads#windows)** — Unduh atau instal melalui WinGet, buka aplikasi dan tempel tautan.
+- **[Linux](https://zenithw.space/id/downloads#linux)** — Instal paket sesuai distribusi Anda dan buka aplikasi.
+- **[Android](https://zenithw.space/id/downloads#android)** — Instal APK atau gunakan Obtainium atau repositori F-Droid.
+
+### Docker
+
+Klon repositori, masuk ke direktori proyek, lalu salin berkas konfigurasi.
+
+```bash
+git clone https://github.com/boranseasonnew/zenithw.git
+cd zenithw
+cp .env.example .env
+```
+
+Di berkas `.env`, isi `SECRET_KEY` dengan nilai acak yang kuat. Kemudian jalankan perintah berikut.
+
+```bash
+docker compose up -d --build
+```
+
+Buka `http://localhost:8080` di peramban.
+
+[Panduan self-hosting](docs/SELF_HOSTING.md)
+
+
 ## Unduh video dan audio
 
 [ZenithW Web](https://zenithw.space/id/) — Tempel tautan dari sumber yang didukung, pilih format, lalu unduh berkas. Format yang tersedia bergantung pada sumbernya. Untuk mengunduh sekaligus, masukkan satu tautan per baris.
@@ -52,24 +80,6 @@ Unduhan dari YouTube dinonaktifkan di layanan web publik. Aplikasi desktop, apli
 </p>
 
 </details>
-
-## Panduan singkat
-
-Klon repositori, masuk ke direktori proyek, lalu salin berkas konfigurasi.
-
-```bash
-git clone https://github.com/boranseasonnew/zenithw.git
-cd zenithw
-cp .env.example .env
-```
-
-Di berkas `.env`, isi `SECRET_KEY` dengan nilai acak yang kuat. Kemudian jalankan perintah berikut.
-
-```bash
-docker compose up -d --build
-```
-
-Buka `http://localhost:8080` di peramban.
 
 ## Proyek
 
@@ -100,6 +110,12 @@ Riwayat unduhan web tersimpan di peramban Anda. Berkas yang disiapkan di server 
 ## Kontribusi
 
 Kami menyambut laporan bug, terjemahan, dan pull request. Baca [panduan kontribusi](CONTRIBUTING.md) atau [laporkan masalah](https://github.com/boranseasonnew/zenithw/issues).
+
+## 💜 Dukung ZenithW
+
+Bantu ZenithW tetap gratis dan independen.
+
+[SPONSOR.md (English)](SPONSOR.md) · [GitHub Sponsors](https://github.com/sponsors/boranseasonnew)
 
 ## Terima kasih
 

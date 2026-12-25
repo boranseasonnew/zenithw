@@ -30,6 +30,34 @@
 
 [English](README.md) · [Türkçe](README.tr.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Русский](README.ru.md) · [Tiếng Việt](README.vi.md) · [简体中文](README.zh.md) · [日本語](README.ja.md) · [Azərbaycanca](README.az.md) · [Español](README.es.md) · [हिन्दी](README.hi.md) · [Português (Brasil)](README.pt-BR.md) · [Bahasa Indonesia](README.id.md)
 
+## Быстрый старт
+
+- **[Web](https://zenithw.space)** — Откройте сайт, вставьте ссылку и выберите формат. Установка не нужна.
+- **[Windows](https://zenithw.space/ru/downloads#windows)** — Скачайте или установите через WinGet, откройте приложение и вставьте ссылку.
+- **[Linux](https://zenithw.space/ru/downloads#linux)** — Установите пакет для своего дистрибутива и откройте приложение.
+- **[Android](https://zenithw.space/ru/downloads#android)** — Установите APK или используйте Obtainium либо репозиторий F-Droid.
+
+### Docker
+
+Клонируйте репозиторий и перейдите в каталог проекта:
+
+```bash
+git clone https://github.com/boranseasonnew/zenithw.git
+cd zenithw
+cp .env.example .env
+```
+
+Скопируйте `.env.example` в `.env` и задайте для `SECRET_KEY` надёжное случайное значение.
+
+```bash
+docker compose up -d --build
+```
+
+Откройте `http://localhost:8080` в браузере.
+
+[Self-hosting guide](docs/SELF_HOSTING.md)
+
+
 ## Скачивание видео и аудио
 
 [ZenithW Web](https://zenithw.space/ru/) — Вставьте поддерживаемую ссылку, выберите формат и скачайте файл. Доступные форматы зависят от источника. Для пакетной загрузки вставляйте по одной ссылке в строку.
@@ -52,24 +80,6 @@
 </p>
 
 </details>
-
-## Быстрый старт
-
-Клонируйте репозиторий и перейдите в каталог проекта:
-
-```bash
-git clone https://github.com/boranseasonnew/zenithw.git
-cd zenithw
-cp .env.example .env
-```
-
-Скопируйте `.env.example` в `.env` и задайте для `SECRET_KEY` надёжное случайное значение.
-
-```bash
-docker compose up -d --build
-```
-
-Откройте `http://localhost:8080` в браузере.
 
 ## Проект
 
@@ -100,6 +110,12 @@ docker compose up -d --build
 ## Участие
 
 Приветствуются сообщения об ошибках, переводы и pull request. Прочитайте [руководство для участников](CONTRIBUTING.md) или создайте [issue](https://github.com/boranseasonnew/zenithw/issues).
+
+## 💜 Поддержать ZenithW
+
+Помогите ZenithW оставаться бесплатным и независимым.
+
+[SPONSOR.md (English)](SPONSOR.md) · [GitHub Sponsors](https://github.com/sponsors/boranseasonnew)
 
 ## Благодарности
 

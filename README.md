@@ -30,6 +30,34 @@
 
 [English](README.md) · [Türkçe](README.tr.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Русский](README.ru.md) · [Tiếng Việt](README.vi.md) · [简体中文](README.zh.md) · [日本語](README.ja.md) · [Azərbaycanca](README.az.md) · [Español](README.es.md) · [हिन्दी](README.hi.md) · [Português (Brasil)](README.pt-BR.md) · [Bahasa Indonesia](README.id.md)
 
+## Quick start
+
+- **[Web](https://zenithw.space)** — Open in your browser, paste a link and choose a format. No installation required.
+- **[Windows](https://zenithw.space/en/downloads#windows)** — Download or install via WinGet, then open the app and paste a link.
+- **[Linux](https://zenithw.space/en/downloads#linux)** — Choose the package for your distribution, install and open the app.
+- **[Android](https://zenithw.space/en/downloads#android)** — Install the APK or use Obtainium or the F-Droid repository, then open the app.
+
+### Docker
+
+Clone the repository and enter the project directory:
+
+```bash
+git clone https://github.com/boranseasonnew/zenithw.git
+cd zenithw
+cp .env.example .env
+```
+
+Copy `.env.example` to `.env`, then set `SECRET_KEY` to a strong random value.
+
+```bash
+docker compose up -d --build
+```
+
+Open `http://localhost:8080` in your browser.
+
+[Self-hosting guide](docs/SELF_HOSTING.md)
+
+
 ## Download video and audio
 
 [Open the downloader](https://zenithw.space), paste a supported link and choose a format. Available formats depend on the source. For batch downloads, add one link per line.
@@ -52,24 +80,6 @@ If ZenithW saved you time, [★ star it on GitHub](https://github.com/boranseaso
 </p>
 
 </details>
-
-## Quick start
-
-Clone the repository and enter the project directory:
-
-```bash
-git clone https://github.com/boranseasonnew/zenithw.git
-cd zenithw
-cp .env.example .env
-```
-
-Copy `.env.example` to `.env`, then set `SECRET_KEY` to a strong random value.
-
-```bash
-docker compose up -d --build
-```
-
-Open `http://localhost:8080` in your browser.
 
 ## Project
 
@@ -105,23 +115,9 @@ Bug reports, translations and pull requests are welcome. Read the [contributing 
 
 ## 💜 Support ZenithW
 
-ZenithW is an independently maintained, open-source project built for the web, Windows, Linux and Android. No ads, subscriptions or mandatory accounts. Just useful tools.
+Help keep ZenithW free and independent.
 
-We're always working to make ZenithW lighter and faster. Our Web 18.1 [benchmarks](benchmark.md) showed 37.4% less data transferred on initial load and a 24.3% improvement in median mobile first contentful paint under controlled test conditions.
-
-Your sponsorship helps us:
-
-- Cover hosting and infrastructure costs.
-- Spend more time on release and regression testing.
-- Fix compatibility issues as upstream platforms and tools evolve.
-- Maintain the desktop, Android and self-hosted editions.
-- Keep ZenithW free, independent and ad-free.
-
-Every contribution, big or small, makes a difference. And if sponsoring isn't an option, a GitHub star, bug report or translation helps too.
-
-[💜 Sponsor ZenithW on GitHub](https://github.com/sponsors/boranseasonnew)
-
-Thanks for being part of this project.
+[SPONSOR.md (English)](SPONSOR.md) · [GitHub Sponsors](https://github.com/sponsors/boranseasonnew)
 
 ## Thanks
 
