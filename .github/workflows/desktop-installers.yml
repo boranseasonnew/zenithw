@@ -2,7 +2,7 @@ name: Desktop installers
 on:
   workflow_dispatch:
   push:
-    branches: ['codex/desktop-5.1.3', 'codex/desktop-513-final']
+    branches: ['codex/mac-513-verified']
     tags: ['v*.*.*']
 permissions:
   contents: read
@@ -12,14 +12,6 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - os: windows-latest
-            target: x86_64-pc-windows-msvc
-            arch: x64
-            bundles: nsis,msi
-          - os: windows-latest
-            target: aarch64-pc-windows-msvc
-            arch: arm64
-            bundles: nsis
           - os: macos-15
             target: aarch64-apple-darwin
             arch: arm64
@@ -28,10 +20,6 @@ jobs:
             target: x86_64-apple-darwin
             arch: x64
             bundles: dmg
-          - os: ubuntu-24.04
-            target: x86_64-unknown-linux-gnu
-            arch: x64
-            bundles: deb,rpm
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
