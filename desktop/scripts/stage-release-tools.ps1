@@ -19,7 +19,7 @@ try {
         $artifact = Join-Path $cache $tool.artifact
         if (-not (Test-Path -LiteralPath $artifact) -or (Get-FileHash -LiteralPath $artifact).Hash -ne $tool.sha256) {
             $partial = "$artifact.partial"
-            & curl.exe --retry 3 --fail --location --silent --show-error --output $partial $tool.url
+            & curl.exe --retry 7 --retry-all-errors --fail --location --silent --show-error --output $partial $tool.url
             if ($LASTEXITCODE -ne 0 -or (Get-FileHash -LiteralPath $partial).Hash -ne $tool.sha256) {
                 if (Test-Path -LiteralPath $partial) { Remove-Item -LiteralPath $partial -Force }
                 throw "Release download or SHA256 verification failed for $($tool.name)."
@@ -62,7 +62,7 @@ try {
         }
         foreach ($url in $tool.notices) {
             $file = Join-Path $stage 'notice.txt'
-            & curl.exe --retry 3 --fail --location --silent --show-error --output $file $url
+            & curl.exe --retry 7 --retry-all-errors --fail --location --silent --show-error --output $file $url
             if ($LASTEXITCODE -ne 0) { throw "Could not obtain the upstream notice: $url" }
             $parts.Add("--- $url ---")
             $parts.Add([IO.File]::ReadAllText($file))

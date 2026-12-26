@@ -1,6 +1,6 @@
 # Notes for Microsoft certification
 
-ZenithW is a free AGPL-3.0-only Windows desktop media utility. No ZenithW account, payment, administrator prompt, kernel driver or NT service is required. It supports Turkish, English, German and Russian. Source and license: https://github.com/boranseasonnew/zenithw . Third-party tools retain their upstream licenses and bundled notices.
+ZenithW is a free AGPL-3.0-only Windows desktop media utility. No ZenithW account, payment, administrator prompt, kernel driver or NT service is required. It supports 12 interface languages including Turkish, English, German and Russian. Source and license: https://github.com/boranseasonnew/zenithw . Third-party tools retain their upstream licenses and bundled notices.
 
 The package requests `runFullTrust` to run yt-dlp, FFmpeg, FFprobe, aria2 and Deno locally, access files selected by the user, and present native file dialogs, tray and notifications. Media downloads use the device's network connection. Media processing runs entirely on the device.
 

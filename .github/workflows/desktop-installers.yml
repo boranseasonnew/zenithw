@@ -2,7 +2,7 @@ name: Desktop installers
 on:
   workflow_dispatch:
   push:
-    branches: ['codex/desktop-5.1.3']
+    branches: ['codex/desktop-5.1.3', 'codex/desktop-513-final']
     tags: ['v*.*.*']
 permissions:
   contents: read
