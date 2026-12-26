@@ -7,7 +7,7 @@ const root=new URL('../',import.meta.url),path=p=>fileURLToPath(new URL(p,root))
 const sdk=path('frontend/vendor/lilith-engine/');
 const worker=readFileSync(sdk+'separation-worker.js','utf8').replaceAll('"./runtime/','"/vendor/lilith-engine/runtime/');
 writeFileSync(path('frontend/audio-separator-worker.js'),worker);
-const workerHash=createHash('sha256').update(worker).digest('hex').slice(0,12),sdkHash=createHash('sha256').update(readFileSync(sdk+'index.js')).digest('hex').slice(0,12);
+const workerHash=createHash('sha256').update(worker).digest('hex').slice(0,12),sdkHash=createHash('sha256').update(readFileSync(sdk+'index.js','utf8').replaceAll('\r\n','\n')).digest('hex').slice(0,12);
 const exportWorker=readFileSync(sdk+'audio-export-worker.js');writeFileSync(path('frontend/audio-export-worker.js'),exportWorker);
 const exportHash=createHash('sha256').update(exportWorker).digest('hex').slice(0,12);
 const source=readFileSync(path('shared/lilith-page.ts'),'utf8').replace('__WORKER_URL__','/audio-separator-worker.js?v='+workerHash).replace('__EXPORT_WORKER_URL__','/audio-export-worker.js?v='+exportHash);

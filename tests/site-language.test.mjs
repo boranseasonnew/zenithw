@@ -81,10 +81,10 @@ test('All release titles, introductions and sections have translations in thirte
 function runtime(saved='ru', {settings=true, browser=['ja-JP'], location, route, links=[]}={}){
   const pending=[], writes=[];
   const select={value:'',setAttribute(){},removeAttribute(){},hasAttribute:()=>false,replaceChildren(){}};
-  const document={readyState:'complete',documentElement:{getAttribute:()=>route},querySelectorAll:selector=>selector==='a[href]'?links:[],getElementById:()=>settings?select:null,
+  const document={body:{},readyState:'complete',documentElement:{getAttribute:()=>route},querySelectorAll:selector=>selector==='a[href]'?links:[],getElementById:()=>settings?select:null,
     createElement:tag=>{assert.equal(tag,'option');return {};},querySelector:()=>null};
   const window={dispatchEvent(){},location};
-  const context=vm.createContext({window,document,navigator:{languages:browser},console:{error(){}},
+  const context=vm.createContext({window,document,MutationObserver:class{constructor(cb){document.onMutation=cb}observe(){}},navigator:{languages:browser},console:{error(){}},
     URLSearchParams,CustomEvent:class{},localStorage:{getItem:()=>saved,setItem:(key,value)=>writes.push([key,value])},
     fetch:url=>new Promise(resolve=>pending.push({url,resolve}))});
   vm.runInContext(read('site-language.js'),context);
@@ -151,4 +151,18 @@ test('Settings offers Indonesian and returns to the equivalent community page',a
   assert.deepEqual(assigned,['/id/about/community']);
   assert.equal(state.api.translate('settings'),'Pengaturan');
   assert.equal(state.api.path('/id/image-convert','es'),'/es/image-convert');
+});
+
+test('dynamic link localization visits only new content',async()=>{
+  const state=runtime('en',{location:{pathname:'/en/'}});
+  state.complete(0);await state.api.ready;
+  const link={nodeType:1,isConnected:true,matches:()=>true,href:'/downloads',
+    getAttribute(){return this.href},setAttribute(_,url){this.href=url}};
+  state.document.querySelectorAll=()=>assert.fail('unnecessary full page scan');
+  state.document.onMutation([{addedNodes:[{nodeType:3},link]}]);
+  assert.equal(link.href,'/en/downloads');
+  link.href='/support';
+  state.document.onMutation([{addedNodes:[{nodeType:1,isConnected:true,matches:()=>false,
+    childElementCount:1,querySelectorAll:()=>[link]}]}]);
+  assert.equal(link.href,'/en/support');
 });

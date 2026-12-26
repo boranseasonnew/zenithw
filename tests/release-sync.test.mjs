@@ -28,6 +28,8 @@ for (const [reason,damage] of Object.entries({
   empty:r=>r.assets[1].size=0, incomplete:r=>r.assets[0].state='starter',
   wrongHost:r=>r.assets[0].browser_download_url='https://example.org/file',
   wrongDigest:r=>r.assets[2].digest='sha256:'+'b'.repeat(64),
+  missingMac:r=>r.assets.splice(5,1),
+  wrongMacDigest:r=>r.assets[6].digest='sha256:'+'a'.repeat(64),
   noChecksums:r=>r.assets.pop(),
 })) test('keeps working desktop links and accepts Android on '+reason,()=>{
   const data=fixture();
@@ -48,7 +50,9 @@ test('only verified download fields change across all locales, even for identica
   assert.deepEqual(errors, []);
   const files = plannedChanges(config, next);
   assert.equal(pages.length, 13);
-  assert.deepEqual([...files.keys()], [...pages, 'shared/site-config.json']);
+  assert.deepEqual([...files.keys()], [...pages, 'frontend/version.js', 'frontend/pc-app.html',
+    ...pages.map(p => p.replace('downloads.html','index.html')), 'frontend/settings.html',
+    'frontend/llms-full.txt', 'shared/pages-cache-assets.mjs', 'shared/site-config.json']);
   for (const path of pages) {
     const html = readFileSync(path, 'utf8');
     const updated = files.get(path);
@@ -56,6 +60,13 @@ test('only verified download fields change across all locales, even for identica
     assert.deepEqual(updated.match(/<link[^>]*>|<script[^>]*>/g), html.match(/<link[^>]*>|<script[^>]*>/g));
     for (const apk of next.android.apks) assert.ok(updated.includes(apk.url));
     assert.ok(updated.includes(next.linux.arch));
+    assert.ok(updated.includes('brew install ffmpeg aria2 deno'));
+    const graph = JSON.parse(updated.match(/<script type="application\/ld\+json">(.*?)<\/script>/)[1])['@graph'];
+    assert.equal(graph.find(item => item['@id']?.endsWith('#macos-app')).softwareVersion, next.windows.version);
+    assert.ok(updated.includes(next.macos.intel));
+    assert.ok(updated.includes(next.macos.silicon));
+    const androidOnly = {...next, android:config.android};
+    assert.ok(updateDownloadPage(updated, next, androidOnly).includes(next.macos.silicon));
   }
 });
 
@@ -63,6 +74,7 @@ test('an Android release cannot change desktop sections or unrelated matching ve
   const { next } = synchronize(config, previewFixture(config).get);
   next.windows = config.windows;
   next.linux = config.linux;
+  next.macos = config.macos;
   const marker = '<!-- ' + config.android.version + ' -->';
   const html = readFileSync(pages[0], 'utf8') + marker;
   const updated = updateDownloadPage(html, config, next);

@@ -7,6 +7,8 @@ ROOT=Path(__file__).resolve().parents[1]
 FRONTEND=ROOT/'frontend'
 CONFIG=json.loads((ROOT/'shared/site-config.json').read_text(encoding='utf-8'))
 ORIGIN=CONFIG['origin']
+PLATFORMS=['windows','linux','android']+(['macos'] if CONFIG.get('macos') else [])
+MAC_COPY=json.loads((ROOT/'shared/macos-preview.json').read_text(encoding='utf-8'))
 SEO_METADATA=json.loads((ROOT/'shared/seo-metadata.json').read_text(encoding='utf-8'))
 LANGUAGES=['tr','en','de','fr','ru','vi','zh','ja','es','az','hi','pt-BR','id']
 CATALOGS={lang:json.loads((FRONTEND/f'locales/{lang}.json').read_text(encoding='utf-8')) for lang in LANGUAGES}
@@ -151,13 +153,13 @@ def metadata(source,route,lang):
         graph.append({'@type':'BreadcrumbList','itemListElement':crumbs})
     if route in ('/', '/downloads'):
         page['relatedLink']=[ORIGIN+'/llms.txt', ORIGIN+'/llms-full.txt']
-        page['mainEntity']=[{'@id':canonical+'#'+p+'-app'} for p in ['windows','linux','android']] if route=='/downloads' else {'@id':canonical+'#app'}
+        page['mainEntity']=[{'@id':canonical+'#'+p+'-app'} for p in PLATFORMS] if route=='/downloads' else {'@id':canonical+'#app'}
         seo_docs='<link rel="alternate" type="text/plain" href="/llms.txt" title="ZenithW documentation">\n'
     else:
         seo_docs=''
     if route=='/downloads':
-        for platform in ['windows','linux','android']:
-            graph.append({'@type':'SoftwareApplication','downloadUrl':canonical+'#'+platform,'releaseNotes':CONFIG['android' if platform=='android' else 'windows']['release'],'license':'https://github.com/boranseasonnew/zenithw'+('-android' if platform=='android' else '')+'/blob/main/LICENSE','@id':canonical+'#'+platform+'-app','name':'ZenithW '+platform.title(),'url':canonical+'#'+platform,'operatingSystem':CONFIG[platform]['requirements'],'softwareVersion':CONFIG[platform]['version'],'applicationCategory':'MultimediaApplication','isAccessibleForFree':True,'offers':{'@type':'Offer','price':'0','priceCurrency':'USD'},'publisher':{'@id':org['@id']}})
+        for platform in PLATFORMS:
+            graph.append({'@type':'SoftwareApplication','downloadUrl':canonical+'#'+platform,'releaseNotes':CONFIG['android' if platform=='android' else 'windows']['release'],'license':'https://github.com/boranseasonnew/zenithw'+('-android' if platform=='android' else '')+'/blob/main/LICENSE','@id':canonical+'#'+platform+'-app','name':'ZenithW '+('macOS Preview' if platform=='macos' else platform.title()),'url':canonical+'#'+platform,'operatingSystem':CONFIG[platform]['requirements'],'softwareVersion':CONFIG[platform]['version'],'applicationCategory':'MultimediaApplication','isAccessibleForFree':True,'offers':{'@type':'Offer','price':'0','priceCurrency':'USD'},'publisher':{'@id':org['@id']}})
     elif route in ['/','/convert','/remux','/audio-separator','/image-convert']:
         app_name = 'ZenithW' if route=='/' else title.split(' | ')[0]
         graph.append({'@type':'WebApplication','@id':canonical+'#app','name':app_name,'description':description,'publisher':{'@id':org['@id']},'inLanguage':HTML_LANG(lang),'url':canonical,'operatingSystem':'Web browser','applicationCategory':'MultimediaApplication','isAccessibleForFree':True,'offers':{'@type':'Offer','price':'0','priceCurrency':'USD'}})
@@ -297,6 +299,8 @@ for route,source in sources.items():
     source=re.sub(r'<!-- related tools -->.*?<!-- end related tools -->','',source,flags=re.S)
     for lang in LANGUAGES:
         parser=Translation(source,lang);parser.feed(source);output=metadata(navigation(parser.result(),lang),route,lang)
+        if route=='/downloads' and CONFIG.get('macos'):
+            output=output.replace(MAC_COPY['tr'],MAC_COPY[lang])
         if route.startswith('/guides') or route in ('/convert','/remux'):
             output=related_tools(output,route,lang)
         output=guide_date(project_footer(output,route,lang),route,lang)

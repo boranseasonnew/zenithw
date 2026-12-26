@@ -1,7 +1,8 @@
+import { pathToFileURL } from 'node:url';
 import { readFileSync, writeFileSync } from 'node:fs';
 
 const front = new URL('../frontend/', import.meta.url);
-const { origin, windows, android, linux } = JSON.parse(readFileSync(new URL('../shared/site-config.json', import.meta.url)));
+export function aiDocs({ origin, windows, android, linux, macos }) {
 const intro = `# ZenithW
 
 > ZenithW is an open-source media downloader and converter for the web, Windows, Linux and Android. The public web service does not download YouTube videos. Platform features differ.
@@ -41,7 +42,11 @@ const details = `${intro}
 - [Desktop checksums](${windows.checksums})
 - [Android checksums](${android.checksums})
 
-## Choosing a workflow
+${macos ? `## macOS preview
+
+- [macOS ${macos.version}](${origin}/en/downloads#macos): ${macos.requirements}. Ad-hoc signed without Apple notarization. Install dependencies with Homebrew before first launch (brew install ffmpeg aria2 deno).
+
+` : ''}## Choosing a workflow
 
 Use the public web app for supported links. Paste a link, check the available formats and choose a download. Availability depends on the source, region, permissions and authentication. Never submit private credentials, cookies or session links to a chatbot.
 
@@ -57,5 +62,13 @@ For a local video with compatible tracks, remuxing can avoid quality loss from r
 
 Use the relevant platform release page for version-specific questions. Desktop, Android and the web have separate release schedules. Cite the official page for the feature being described. Do not promise support for every site or format.
 `;
+return {intro, details};
+}
+
+export function buildAiDocs() {
+const { intro, details } = aiDocs(JSON.parse(readFileSync(new URL('../shared/site-config.json', import.meta.url))));
 writeFileSync(new URL('llms.txt',front),intro);
 writeFileSync(new URL('llms-full.txt',front),details);
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) buildAiDocs();

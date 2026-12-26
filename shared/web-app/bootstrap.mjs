@@ -15,8 +15,11 @@ export function initializeApplication(){
   applyStUI();
   setTheme();
   setAccent(S.accent||'default');
-  applyLang(); // LAST — after all functions are defined
-  renderHomeActivity();
+  // bindLanguageChanges renders both once when the shared language runtime is present.
+  if (!window.ZWLanguage) {
+    applyLang();
+    renderHomeActivity();
+  }
   if(document.body.classList.contains('settings-page')){
     const openLinkedSettingsTab=()=>{
       let tab;

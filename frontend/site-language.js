@@ -57,14 +57,14 @@
     if (route!=='/typing' && !localizedRoutes.has(route)) return value;
     return (language==='tr'?route:'/'+language+(route==='/'?'/':route))+(anchor || suffix);
   }
-  function navigation() {
-    if (!location) return;
-    document.querySelectorAll('a[href]').forEach(link => {
+  function localizeLink(link) {
       const original=link.getAttribute('href');
       if (!original?.startsWith('/') || original.startsWith('//')) return;
       const destination=path(original).replace(/^\/settings\.html(?=[?#]|$)/, '/settings');
       if (destination!==original) link.setAttribute('href',destination);
-    });
+  }
+  function navigation() {
+    if (location) document.querySelectorAll('a[href]').forEach(localizeLink);
   }
   let saved;
   try { saved = localStorage.getItem('zw_lang'); } catch {}
@@ -159,10 +159,14 @@
   document.documentElement.lang=current==='zh'?'zh-CN':current;
   domReady.then(() => {
     if (typeof MutationObserver==='undefined' || !document.body) return;
-    let pending=false;
-    new MutationObserver(() => {
-      if (pending) return;
-      pending=true;queueMicrotask(()=>{pending=false;navigation();});
+    // Progress counters and text changes add no links. Only scan inserted elements.
+    new MutationObserver(records => {
+      if (!location) return;
+      for (const record of records) for (const node of record.addedNodes) {
+        if (node.nodeType !== 1 || !node.isConnected) continue;
+        if (node.matches('a[href]')) localizeLink(node);
+        else if (node.childElementCount) node.querySelectorAll('a[href]').forEach(localizeLink);
+      }
     }).observe(document.body,{childList:true,subtree:true});
   });
 })();
