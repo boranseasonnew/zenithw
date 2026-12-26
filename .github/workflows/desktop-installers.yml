@@ -70,10 +70,14 @@ jobs:
         run: npx --yes "@tauri-apps/cli@2.13.1" build --target ${{ matrix.target }} --bundles ${{ matrix.bundles }} -- --locked
       - if: runner.os == 'macOS'
         run: |
-          app="desktop/native/target/${{ matrix.target }}/release/bundle/macos/Zenith.app"
+          mount="$(mktemp -d)"
+          hdiutil attach -readonly -nobrowse -mountpoint "$mount" desktop/native/target/${{ matrix.target }}/release/bundle/dmg/*.dmg
+          trap 'hdiutil detach "$mount"' EXIT
+          app="$mount/Zenith.app"
           codesign --verify --deep --strict "$app"
           lipo -verify_arch "$(echo '${{ matrix.target }}' | cut -d- -f1 | sed s/aarch64/arm64/)" "$app/Contents/MacOS/zenithw-desktop"
-          test -x "$app/Contents/Resources/bin/yt-dlp"
+          test -f "$app/Contents/Resources/bin/yt-dlp"
+          cmp desktop/resources/bin/yt-dlp "$app/Contents/Resources/bin/yt-dlp"
       - shell: pwsh
         run: |
           $version = (Get-Content desktop/native/tauri.conf.json -Raw | ConvertFrom-Json).version
