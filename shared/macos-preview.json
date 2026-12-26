@@ -1,0 +1,15 @@
+{
+  "tr": "Geçici imzalıdır (ad hoc). Apple noter onayı yoktur. Gatekeeper açılışı engelleyebilir.",
+  "en": "Ad-hoc signed without Apple notarization. Gatekeeper may block launch.",
+  "az": "Müvəqqəti imzalıdır (ad hoc). Apple notarial təsdiqi yoxdur. Gatekeeper açılışa mane ola bilər.",
+  "de": "Ad-hoc signiert, ohne Apple-Notarisierung. Gatekeeper kann den Start blockieren.",
+  "fr": "Signature ad hoc, sans notarisation Apple. Gatekeeper peut bloquer le lancement.",
+  "ru": "Подпись ad hoc без нотариального заверения Apple. Gatekeeper может заблокировать запуск.",
+  "vi": "Ký ad hoc, chưa được Apple công chứng. Gatekeeper có thể chặn khởi chạy.",
+  "zh": "采用临时签名（ad hoc），未经 Apple 公证。Gatekeeper 可能会阻止启动。",
+  "ja": "アドホック署名済みですが、Apple の公証は受けていません。Gatekeeper が起動をブロックする場合があります。",
+  "es": "Firma ad hoc sin certificación de Apple. Gatekeeper puede bloquear el inicio.",
+  "hi": "ऐड हॉक हस्ताक्षर है। Apple से नोटरीकरण नहीं हुआ है। Gatekeeper ऐप को खुलने से रोक सकता है।",
+  "pt-BR": "Assinatura ad hoc sem notarização da Apple. O Gatekeeper pode bloquear a abertura.",
+  "id": "Ditandatangani secara ad hoc tanpa notarisasi Apple. Gatekeeper dapat memblokir aplikasi saat dibuka."
+}

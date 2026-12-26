@@ -1,7 +1,7 @@
 export function fixture(desktop = '6.0.0', android = '3.10.0') {
   const responses = {};
   for (const [repo, version, suffixes] of [
-    ['zenithw', desktop, ['Windows-x64.msi','Windows-x64-Setup.exe','Windows-arm64-Setup.exe','Linux-x64.deb','Linux-x64.rpm']],
+    ['zenithw', desktop, ['Windows-x64.msi','Windows-x64-Setup.exe','Windows-arm64-Setup.exe','Linux-x64.deb','Linux-x64.rpm','macOS-x64.dmg','macOS-arm64.dmg']],
     ['zenithw-android', android, ['stable-arm64-v8a.apk','stable-armeabi-v7a.apk','stable-x86_64.apk']],
   ]) {
     const owner = 'boranseasonnew/' + repo;

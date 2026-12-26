@@ -1,4 +1,5 @@
-import './build-ai-docs.mjs';
+import { buildAiDocs } from './build-ai-docs.mjs';
+buildAiDocs();
 import { writeFileWithRetry as writeFileSync } from '../shared/build-files.mjs';
 import { readFileSync, readdirSync, mkdirSync, existsSync } from 'node:fs';
 import { join, dirname, relative } from 'node:path';
