@@ -17,3 +17,4 @@ frontend/vendor/lilith-engine/audio-export-worker.js -text -diff -whitespace
 
 # Keep third-party copyright and license source files byte-identical.
 frontend/vendor/lilith-engine/licenses/** -text -whitespace
+scripts/cache-assets-retention.json text eol=lf
