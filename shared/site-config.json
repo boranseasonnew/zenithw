@@ -1,14 +1,15 @@
 {
   "origin": "https://zenithw.space",
   "contentLastModified": {
-    "/downloads": "2026-12-17",
-    "/updates": "2026-12-20",
+    "/downloads": "2026-12-26",
+    "/updates": "2026-12-26",
+    "/updates/v18.3/": "2026-12-20",
     "/updates/v18.2/": "2026-12-17",
     "/cv": "2026-12-20",
     "/image-convert": "2026-12-20",
     "/audio-separator": "2026-11-02",
     "/remux": "2026-12-16",
-    "/": "2026-12-20",
+    "/": "2026-12-26",
     "/updates/v16.1/": "2026-10-27",
     "/about/credit": "2026-12-16",
     "/guides": "2026-12-16",

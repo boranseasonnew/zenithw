@@ -311,3 +311,29 @@ test('Android distribution channels keep the independent index separate from the
    assert.ok(html.includes(catalogs[lang]['ZenithW repository']),lang);
  }
 });
+
+test('mobile Linux deep links select the visible panel on load and hash changes', () => {
+ const handlers = {};
+ class Element {
+  setAttribute() {}
+  removeAttribute() {}
+  addEventListener() {}
+  querySelectorAll() { return []; }
+  scrollIntoView() {}
+ }
+ const nodes = Object.fromEntries(['platformTabs','android','linux','windows'].map(id=>[id,Object.assign(new Element(),{id})]));
+ const location = {hash:'#linux'};
+ vm.runInNewContext(read('frontend/downloads.js'), {
+  location, HTMLElement:Element, HTMLDetailsElement:Element,
+  window:{addEventListener:(event,fn)=>{ handlers[event]=fn; }},
+  matchMedia:()=>({matches:true,addEventListener(){}}),
+  document:{getElementById:id=>nodes[id],querySelector:()=>null,querySelectorAll:()=>[]}
+ });
+ assert.equal(nodes.linux.hidden,false);
+ assert.equal(nodes.android.hidden,true);
+ for (const id of ['windows','android','linux']) {
+  location.hash='#'+id;
+  handlers.hashchange();
+  assert.equal(nodes[id].hidden,false);
+ }
+});

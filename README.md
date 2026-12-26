@@ -13,6 +13,7 @@
   <a href="https://zenithw.space"><img src="assets/web.svg" width="116" height="24" alt="ZenithW Web"></a>
   <a href="https://zenithw.space/en/downloads#windows"><img src="https://img.shields.io/github/v/release/boranseasonnew/zenithw?label=Windows&amp;labelColor=29252f&amp;color=87cefa" height="24" alt="ZenithW Windows"></a>
   <a href="https://zenithw.space/en/downloads#linux"><img src="https://img.shields.io/github/v/release/boranseasonnew/zenithw?label=Linux&amp;labelColor=29252f&amp;color=facc65" height="24" alt="ZenithW Linux"></a>
+  <a href="https://zenithw.space/en/downloads#macos"><img src="https://img.shields.io/github/v/release/boranseasonnew/zenithw?label=macOS%20Preview&amp;labelColor=29252f&amp;color=c4b5fd" height="24" alt="ZenithW macOS Preview"></a>
   <a href="https://zenithw.space/en/downloads#android"><img src="https://img.shields.io/github/v/release/boranseasonnew/zenithw-android?label=Android&amp;labelColor=29252f&amp;color=85dfab" height="24" alt="ZenithW Android"></a>
 </p>
 
@@ -23,18 +24,23 @@
 </p>
 
 <p align="center">
-  <a href="https://zenithw.space">ZenithW Web</a> · <a href="https://zenithw.space/en/downloads">Windows / Linux / Android</a> · <a href="https://zenithw.space/en/downloads#windows">WinGet</a> · <a href="https://zenithw.space/en/downloads#linux">Arch Linux</a> · <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22space.zenithw.app.stable%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Fboranseasonnew%2Fzenithw-android%22%2C%22author%22%3A%22boranseasonnew%22%2C%22name%22%3A%22ZenithW%22%7D">Obtainium</a> · <a href="https://boranseasonnew.github.io/zenithw-android/">ZenithW F-Droid repo</a>
+  <a href="https://zenithw.space">ZenithW Web</a> · <a href="https://zenithw.space/en/downloads">Windows / Linux / macOS / Android</a> · <a href="https://zenithw.space/en/downloads#windows">WinGet</a> · <a href="https://zenithw.space/en/downloads#linux">Arch Linux</a> · <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22space.zenithw.app.stable%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Fboranseasonnew%2Fzenithw-android%22%2C%22author%22%3A%22boranseasonnew%22%2C%22name%22%3A%22ZenithW%22%7D">Obtainium</a> · <a href="https://boranseasonnew.github.io/zenithw-android/">ZenithW F-Droid repo</a>
 </p>
 
 <p align="center"><strong><a href="why_zenithw.md">✦ Why ZenithW? Read our story</a></strong></p>
 
 [English](README.md) · [Türkçe](README.tr.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Русский](README.ru.md) · [Tiếng Việt](README.vi.md) · [简体中文](README.zh.md) · [日本語](README.ja.md) · [Azərbaycanca](README.az.md) · [Español](README.es.md) · [हिन्दी](README.hi.md) · [Português (Brasil)](README.pt-BR.md) · [Bahasa Indonesia](README.id.md)
 
+**[Web 18.4 · Lighter pages and Desktop 5.1.3](https://zenithw.space/en/updates)**
+
+The browser no longer scans every link on the page when download progress changes. The site applies your language once at startup. When you save an entire MP4 without visual changes, Studio copies the video stream directly. Adjusting volume processes only the audio. Trimming, cropping or changing speed still re-encodes the video.
+
 ## Quick start
 
 - **[Web](https://zenithw.space)** — Open in your browser, paste a link and choose a format. No installation required.
 - **[Windows](https://zenithw.space/en/downloads#windows)** — Download or install via WinGet, then open the app and paste a link.
 - **[Linux](https://zenithw.space/en/downloads#linux)** — Choose the package for your distribution, install and open the app.
+- **[macOS 12+ · Preview](https://zenithw.space/en/downloads#macos)** — Intel (x64) / Apple Silicon (arm64). Homebrew · `brew install ffmpeg aria2 deno`. Ad-hoc signed without Apple notarization. Gatekeeper may block launch.
 - **[Android](https://zenithw.space/en/downloads#android)** — Install the APK or use Obtainium or the F-Droid repository, then open the app.
 
 ### Docker
@@ -84,7 +90,7 @@ If ZenithW saved you time, [★ star it on GitHub](https://github.com/boranseaso
 ## Project
 
 - [Web interface](frontend/) and [API](backend/)
-- [Windows / Linux app](desktop/) · [Android source](https://github.com/boranseasonnew/zenithw-android)
+- [Windows / Linux / macOS app](desktop/) · [Android source](https://github.com/boranseasonnew/zenithw-android)
 
 ## Documentation
 

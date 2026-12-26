@@ -13,6 +13,7 @@
   <a href="https://zenithw.space/az/"><img src="assets/web.svg" width="116" height="24" alt="ZenithW Web"></a>
   <a href="https://zenithw.space/az/downloads#windows"><img src="https://img.shields.io/github/v/release/boranseasonnew/zenithw?label=Windows&amp;labelColor=29252f&amp;color=87cefa" height="24" alt="ZenithW Windows"></a>
   <a href="https://zenithw.space/az/downloads#linux"><img src="https://img.shields.io/github/v/release/boranseasonnew/zenithw?label=Linux&amp;labelColor=29252f&amp;color=facc65" height="24" alt="ZenithW Linux"></a>
+  <a href="https://zenithw.space/az/downloads#macos"><img src="https://img.shields.io/github/v/release/boranseasonnew/zenithw?label=macOS%20Preview&amp;labelColor=29252f&amp;color=c4b5fd" height="24" alt="ZenithW macOS Preview"></a>
   <a href="https://zenithw.space/az/downloads#android"><img src="https://img.shields.io/github/v/release/boranseasonnew/zenithw-android?label=Android&amp;labelColor=29252f&amp;color=85dfab" height="24" alt="ZenithW Android"></a>
 </p>
 
@@ -23,18 +24,23 @@
 </p>
 
 <p align="center">
-  <a href="https://zenithw.space/az/">ZenithW Web</a> · <a href="https://zenithw.space/az/downloads">Windows / Linux / Android</a> · <a href="https://zenithw.space/az/downloads#windows">WinGet</a> · <a href="https://zenithw.space/az/downloads#linux">Arch Linux</a> · <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22space.zenithw.app.stable%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Fboranseasonnew%2Fzenithw-android%22%2C%22author%22%3A%22boranseasonnew%22%2C%22name%22%3A%22ZenithW%22%7D">Obtainium</a> · <a href="https://boranseasonnew.github.io/zenithw-android/">ZenithW F-Droid repo</a>
+  <a href="https://zenithw.space/az/">ZenithW Web</a> · <a href="https://zenithw.space/az/downloads">Windows / Linux / macOS / Android</a> · <a href="https://zenithw.space/az/downloads#windows">WinGet</a> · <a href="https://zenithw.space/az/downloads#linux">Arch Linux</a> · <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22space.zenithw.app.stable%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Fboranseasonnew%2Fzenithw-android%22%2C%22author%22%3A%22boranseasonnew%22%2C%22name%22%3A%22ZenithW%22%7D">Obtainium</a> · <a href="https://boranseasonnew.github.io/zenithw-android/">ZenithW F-Droid repo</a>
 </p>
 
 <p align="center"><strong><a href="why_zenithw.md">✦ Niyə ZenithW? Hekayəmizi oxu</a></strong></p>
 
 [English](README.md) · [Türkçe](README.tr.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Русский](README.ru.md) · [Tiếng Việt](README.vi.md) · [简体中文](README.zh.md) · [日本語](README.ja.md) · [Azərbaycanca](README.az.md) · [Español](README.es.md) · [हिन्दी](README.hi.md) · [Português (Brasil)](README.pt-BR.md) · [Bahasa Indonesia](README.id.md)
 
+**[Web 18.4 · Daha yüngül səhifələr və Desktop 5.1.3](https://zenithw.space/az/updates)**
+
+Endirmə irəlilədikcə brauzer artıq bütün keçidləri yenidən yoxlamır. Dil açılışda bir dəfə tətbiq olunur. MP4 faylını görüntünü dəyişmədən bütöv saxlayanda Studio video axınını birbaşa köçürür. Səs səviyyəsini dəyişəndə yalnız səs işlənir. Kəsim, kadr və sürət dəyişiklikləri videonu yenidən kodlayır.
+
 ## Sürətli başlanğıc
 
 - **[Web](https://zenithw.space)** — Brauzerdə aç, keçidi yapışdır və formatı seç. Quraşdırma tələb olunmur.
 - **[Windows](https://zenithw.space/az/downloads#windows)** — Endir və ya WinGet ilə quraşdır, tətbiqi aç və keçidi yapışdır.
 - **[Linux](https://zenithw.space/az/downloads#linux)** — Distributivinə uyğun paketi quraşdır və tətbiqi aç.
+- **[macOS 12+ · Preview](https://zenithw.space/az/downloads#macos)** — Intel (x64) / Apple Silicon (arm64). Homebrew · `brew install ffmpeg aria2 deno`. Müvəqqəti imzalıdır (ad hoc). Apple notarial təsdiqi yoxdur. Gatekeeper açılışa mane ola bilər.
 - **[Android](https://zenithw.space/az/downloads#android)** — APK quraşdır və ya Obtainium yaxud F-Droid deposundan istifadə et.
 
 ### Docker
@@ -84,7 +90,7 @@ Brauzerində `http://localhost:8080` ünvanını aç.
 ## Layihə
 
 - [Veb interfeysi](frontend/) və [API](backend/)
-- [Windows / Linux tətbiqi](desktop/) · [Android mənbə kodu](https://github.com/boranseasonnew/zenithw-android)
+- [Windows / Linux / macOS tətbiqi](desktop/) · [Android mənbə kodu](https://github.com/boranseasonnew/zenithw-android)
 
 ## Sənədlər
 

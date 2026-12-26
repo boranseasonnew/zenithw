@@ -196,8 +196,8 @@
     "sha256": "0cc7cf1941a5ac6cd6fbc3c6600dd9ade7ac539c83c52a4de2aaec429ebee8d3"
   },
   "downloads.js": {
-    "url": "/cache-assets/downloads.04d2f8ba0020.js",
-    "sha256": "04d2f8ba00206ef4df4098c13fde0c393b10ec88dee590c2240d983dca799791"
+    "url": "/cache-assets/downloads.dff04813c7ee.js",
+    "sha256": "dff04813c7ee09529ee34f8ce28c8bfbdae2ec12c27a6d4571b0145a4b1e39ee"
   },
   "android-tutorial.js": {
     "url": "/cache-assets/android-tutorial.8ba58aae7e1f.js",
@@ -264,60 +264,60 @@
     "sha256": "c080613f17b5c4d2a27345b301f311d55f2d2f78372278d1b2bb60c96ae63ce8"
   },
   "locales/tr.json": {
-    "url": "/cache-assets/tr.b69530fb9c51.json",
-    "sha256": "b69530fb9c5170885d82d154692ccb31285f97927245ec57aff1febd9e064537"
+    "url": "/cache-assets/tr.9e637f630c86.json",
+    "sha256": "9e637f630c86c0ed4d9f4dc43836ad66639f5dfa0831f4ed68c46e41aff01454"
   },
   "locales/en.json": {
-    "url": "/cache-assets/en.48a748d12ecb.json",
-    "sha256": "48a748d12ecb1988fa1a3b21e3f804d575f5b54fa142dde2ff88217b9e82c975"
+    "url": "/cache-assets/en.70b0452088c1.json",
+    "sha256": "70b0452088c10808e64c75878f6f89afb3c65968c3499c3ec1180991a056c493"
   },
   "locales/fr.json": {
-    "url": "/cache-assets/fr.138ce39d9dbd.json",
-    "sha256": "138ce39d9dbd7fc9dfa2771fd3ad7ad0462a05a36d66443b1245ce7933c3f686"
+    "url": "/cache-assets/fr.91a89ef2ab28.json",
+    "sha256": "91a89ef2ab28c1b69de34cf6d249878868f6482e6642ed9d8bd4bbfb0c69647e"
   },
   "locales/de.json": {
-    "url": "/cache-assets/de.cb0d818067a7.json",
-    "sha256": "cb0d818067a78a319c21163b3050400db3679fb54829ecbd6b7c271ed56d58ac"
+    "url": "/cache-assets/de.602902235f35.json",
+    "sha256": "602902235f354f57f9aa568ddc34f6a393860cea8e9b73411b9c00ae2521a477"
   },
   "locales/ru.json": {
-    "url": "/cache-assets/ru.bd6a0b23e5d8.json",
-    "sha256": "bd6a0b23e5d8461f52f42c1f84f36eccc628771375c324f98b510314ac9c6358"
+    "url": "/cache-assets/ru.a2402af03d1e.json",
+    "sha256": "a2402af03d1e0da2686f3e3b972103bc331fa5103fda52b6d4ef8e221cbd02f6"
   },
   "locales/vi.json": {
-    "url": "/cache-assets/vi.b25a2279abe4.json",
-    "sha256": "b25a2279abe48813dc43d4d5e25ffbbdb08275585cd499675f6e3adfdce35745"
+    "url": "/cache-assets/vi.d3e7e042e926.json",
+    "sha256": "d3e7e042e9266d4cd0481e39ee531a5f151b9aefe4d8f19766096d715ac7be23"
   },
   "locales/zh.json": {
-    "url": "/cache-assets/zh.50e8256acba8.json",
-    "sha256": "50e8256acba8fbd7bb4eb9f0597d48600da0aa2e1e123888de9c57b10cc9d91d"
+    "url": "/cache-assets/zh.4d64007abe8e.json",
+    "sha256": "4d64007abe8ee445db13193a2f603c9e51877021a62c642917a3fe8d93cd80ef"
   },
   "locales/ja.json": {
-    "url": "/cache-assets/ja.67cdf87f3a6e.json",
-    "sha256": "67cdf87f3a6ea73d82092dead7186b2d4aeda560b154658441e28f3c54fb8226"
+    "url": "/cache-assets/ja.22a0346d6f78.json",
+    "sha256": "22a0346d6f78bbdce200bcf6b4c3d770fe1cb02c8394194c778cc0fc74250775"
   },
   "locales/es.json": {
-    "url": "/cache-assets/es.cb898a1ea80e.json",
-    "sha256": "cb898a1ea80e00a53ccc098a2655d2b503b65b0947a75be435f5884d4af23924"
+    "url": "/cache-assets/es.738472442653.json",
+    "sha256": "738472442653774f5ef7257244a16f44191070b031318e865370badf7fd5418d"
   },
   "locales/id.json": {
-    "url": "/cache-assets/id.ad0255ea6b0a.json",
-    "sha256": "ad0255ea6b0a8413b1d96963e04ab024b1f0c6e9c0086a8f73089f42ab5b7316"
+    "url": "/cache-assets/id.4f8652869fd6.json",
+    "sha256": "4f8652869fd69504ac514979b475718b39d43c4016d19efd820ed7f8c319ea13"
   },
   "locales/hi.json": {
-    "url": "/cache-assets/hi.e2c2daee02de.json",
-    "sha256": "e2c2daee02de387d288e78ff55abde2f5aea972c97567d4b06876f9323de9af1"
+    "url": "/cache-assets/hi.409012d30ea4.json",
+    "sha256": "409012d30ea45c7224e493a981bf8de70eeeceb130925a00f4f0b8eeb6098c7b"
   },
   "locales/pt-BR.json": {
-    "url": "/cache-assets/pt-BR.45b42ee6fb55.json",
-    "sha256": "45b42ee6fb55aeb0ec59c22e237ca4bbd38c72472e4a74efd50c9db7fd6dc840"
+    "url": "/cache-assets/pt-BR.298e190b181c.json",
+    "sha256": "298e190b181c4869c6f17a2f689a6e7d0fd80774aeac58f4faf2a68502b0b305"
   },
   "locales/az.json": {
-    "url": "/cache-assets/az.07087f824dd5.json",
-    "sha256": "07087f824dd590a28464c93409f10d023472c22da5b7e9f07a4b3bb64c65e4f3"
+    "url": "/cache-assets/az.445df67f21af.json",
+    "sha256": "445df67f21afb743548fd0b0118f31bc459448c0524c94a64858a45da3ac9169"
   },
   "site-language.js": {
-    "url": "/cache-assets/site-language.39cff0c2154f.js",
-    "sha256": "39cff0c2154fe05ba35a366086641cb18ecd574b25b6f6c723217f20396af6a9"
+    "url": "/cache-assets/site-language.916c0ab7dca2.js",
+    "sha256": "916c0ab7dca21108fd134b7c6db6347574c96bb5b72675de239251b520ed12b4"
   },
   "fonts/GeistMono-Variable.woff2": {
     "url": "/cache-assets/GeistMono-Variable.afaacc4c5fbb.woff2",
@@ -392,8 +392,8 @@
     "sha256": "834ee93b2c57b82f6fcd6cdab7f1b51808af807af045a5bd9f2fb8d0f7f805c4"
   },
   "updates-core.99daf4ea6088.js": {
-    "url": "/cache-assets/updates-core.99558e2771fc.js",
-    "sha256": "99558e2771fcb5339d623be177d101dd8d7a9482ac71348729722e1be624a4fe"
+    "url": "/cache-assets/updates-core.adf61b569aed.js",
+    "sha256": "adf61b569aeda24b970e5d23357cb365df886a430b12df70f71632c514dfd7cd"
   },
   "updates.4afebabda436.css": {
     "url": "/cache-assets/updates.03d06db34115.css",

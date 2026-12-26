@@ -1,3 +1,4 @@
+import {notes as v184Copy} from '../scripts/v184-release-copy.mjs';
 import {notes as v183Copy} from '../scripts/v183-release-copy.mjs';
 import {notes as v182Copy} from '../scripts/v182-release-copy.mjs';
 import {notes as v181Copy} from '../scripts/v181-release-copy.mjs';
@@ -45,12 +46,12 @@ test('restored Turkish content is stored as valid UTF-8 text', () => {
   assert.match(read('credit.html'), /Emeği geçenler ve lisanslar/);
 });
 
-test('web 18.3 is the latest release and preserves archived releases', () => {
+test('web 18.4 is the latest release and preserves archived releases', () => {
   const languages=['tr','en','de','fr','ru','vi','zh','ja','es','az','hi','pt-BR','id'];
   for(const [index,language] of languages.entries()){
     const prefix=language==='tr'?'':language+'/';
     const latest=read(prefix+'updates.html');
-    assert.match(latest,/id="updBadge"[^>]*>v18\.3</);
+    assert.match(latest,/id="updBadge"[^>]*>v18\.4</);
     const previous=read(prefix+'updates/v17.4/index.html');
     for(const value of v180Copy[language]) assert.ok(read(prefix+'updates/v18.0/index.html').includes(value), language+' archive '+value);
     const last=read(prefix+'updates/v18.1/index.html');
@@ -58,18 +59,22 @@ test('web 18.3 is the latest release and preserves archived releases', () => {
     assert.ok(!last.includes('zenithw-182.mp4'));
     const v182=read(prefix+'updates/v18.2/index.html');
     assert.ok(!latest.includes('zenithw-182.mp4'));
-    assert.ok(latest.includes('href="/'+prefix+'cv"'),language+' CV link');
-    assert.ok(latest.includes('href="/'+prefix+'image-convert"'),language+' image link');
+    for(const value of v184Copy[language]) assert.ok(latest.includes(value),language+' '+value);
+    assert.ok(latest.includes('href="/'+prefix+'downloads"'));
+    assert.ok(latest.includes('href="/'+prefix+'updates/v18.3/"'));
+    const v183=read(prefix+'updates/v18.3/index.html');
+    assert.ok(v183.includes('href="/'+prefix+'cv"'),language+' CV link');
+    assert.ok(v183.includes('href="/'+prefix+'image-convert"'),language+' image link');
     assert.ok(latest.includes('href="/'+prefix+'updates/v18.2/"'));
-    for(const value of v183Copy[language]) assert.ok(latest.includes(value),language+' '+value);
+    for(const value of v183Copy[language]) assert.ok(v183.includes(value),language+' '+value);
     assert.match(v182,/<video [^>]*controls playsinline preload="none"[^>]*zenithw-182.mp4"/);
     for(const value of v182Copy[language]) assert.ok(v182.includes(value),language+' '+value);
     for(const value of v174Copy[language]) assert.ok(previous.includes(value),language+' '+value);
-    assert.match(latest,/<option value="v18\.3" selected>/);
+    assert.match(latest,/<option value="v18\.4" selected>/);
     assert.match(latest,new RegExp('href="/'+prefix+'updates/v17\\.0/"'));
     assert.match(latest,/updates-core\.[a-f0-9]{12}\.js/);
     assert.match(latest,new RegExp('data-static-language="'+language+'"'));
-    assert.match(latest,/version\.js\?v=18\.3/);
+    assert.match(latest,/version\.js\?v=18\.4/);
     const localizedV170=read(prefix+'updates/v17.0/index.html');
     assert.match(localizedV170,new RegExp('rel="canonical" href="https://zenithw\\.space/'+prefix+'updates/v17\\.0/"'));
     const archived=read(prefix+'updates/v17.1/index.html');
@@ -82,25 +87,25 @@ test('web 18.3 is the latest release and preserves archived releases', () => {
     assert.match(older,/id="updBadge"[^>]*>v16\.1</);
     assert.match(older,new RegExp('rel="canonical" href="https://zenithw\\.space/'+prefix+'updates/v16\\.1/"'));
     const published = JSON.parse(readFileSync(new URL('../shared/site-config.json',import.meta.url))).windows.version;
-    assert.ok(read(prefix+'index.html').includes('version.js?v=18.3-desktop'+published));
+    assert.ok(read(prefix+'index.html').includes('version.js?v=18.4-desktop'+published));
     assert.ok(read('version.js').includes("desktop: { ver: 'v"+published+"'"));
   }
   const archivedV170=read('updates/v17.0/index.html');
   assert.match(archivedV170,/id="updBadge"[^>]*>v17\.0</);
   assert.match(archivedV170,/rel="canonical" href="https:\/\/zenithw\.space\/updates\/v17\.0\//);
-  assert.match(read('updates/v17.2/index.html'),/version\.js\?v=18\.3"\s+defer>/);
-  assert.match(read('updates/v17.4/index.html'),/version\.js\?v=18\.3"\s+defer>/);
+  assert.match(read('updates/v17.2/index.html'),/version\.js\?v=18\.4"\s+defer>/);
+  assert.match(read('updates/v17.4/index.html'),/version\.js\?v=18\.4"\s+defer>/);
   assert.match(read('site-language.js'),/updates\/v17\.1\//);
   const sitemap=read('sitemap.xml');
   for(const language of languages){
     const prefix=language==='tr'?'':language+'/';
     assert.ok(sitemap.includes('https://zenithw.space/'+prefix+'updates/v17.1/'),language+' sitemap');
   }
-  assert.match(read('version.js'),/ver: 'v18\.3'/);
+  assert.match(read('version.js'),/ver: 'v18\.4'/);
   for(const file of ['README.md','README.tr.md','README.de.md','README.fr.md','README.ru.md','README.vi.md','README.zh.md','README.ja.md','README.az.md','README.hi.md','README.es.md','README.pt-BR.md','README.id.md']){
     const readme=readFileSync(new URL('../'+file,import.meta.url),'utf8');
     assert.match(readme,/assets\/web\.svg/,file);
-    assert.match(readFileSync(new URL('../assets/web.svg',import.meta.url),'utf8'),/Web v18\.3/);
+    assert.match(readFileSync(new URL('../assets/web.svg',import.meta.url),'utf8'),/Web v18\.4/);
   }
   const versionSource=read('version.js');
   const webVersion=/ver:\s*'v([0-9.]+)'/.exec(versionSource)[1];

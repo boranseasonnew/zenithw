@@ -13,6 +13,7 @@
   <a href="https://zenithw.space"><img src="assets/web.svg" width="116" height="24" alt="ZenithW Web"></a>
   <a href="https://zenithw.space/downloads#windows"><img src="https://img.shields.io/github/v/release/boranseasonnew/zenithw?label=Windows&amp;labelColor=29252f&amp;color=87cefa" height="24" alt="ZenithW Windows"></a>
   <a href="https://zenithw.space/downloads#linux"><img src="https://img.shields.io/github/v/release/boranseasonnew/zenithw?label=Linux&amp;labelColor=29252f&amp;color=facc65" height="24" alt="ZenithW Linux"></a>
+  <a href="https://zenithw.space/downloads#macos"><img src="https://img.shields.io/github/v/release/boranseasonnew/zenithw?label=macOS%20Preview&amp;labelColor=29252f&amp;color=c4b5fd" height="24" alt="ZenithW macOS Preview"></a>
   <a href="https://zenithw.space/downloads#android"><img src="https://img.shields.io/github/v/release/boranseasonnew/zenithw-android?label=Android&amp;labelColor=29252f&amp;color=85dfab" height="24" alt="ZenithW Android"></a>
 </p>
 
@@ -23,18 +24,23 @@
 </p>
 
 <p align="center">
-  <a href="https://zenithw.space">ZenithW Web</a> · <a href="https://zenithw.space/downloads">Windows / Linux / Android</a> · <a href="https://zenithw.space/downloads#windows">WinGet</a> · <a href="https://zenithw.space/downloads#linux">Arch Linux</a> · <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22space.zenithw.app.stable%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Fboranseasonnew%2Fzenithw-android%22%2C%22author%22%3A%22boranseasonnew%22%2C%22name%22%3A%22ZenithW%22%7D">Obtainium</a> · <a href="https://boranseasonnew.github.io/zenithw-android/">ZenithW F-Droid repo</a>
+  <a href="https://zenithw.space">ZenithW Web</a> · <a href="https://zenithw.space/downloads">Windows / Linux / macOS / Android</a> · <a href="https://zenithw.space/downloads#windows">WinGet</a> · <a href="https://zenithw.space/downloads#linux">Arch Linux</a> · <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22space.zenithw.app.stable%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Fboranseasonnew%2Fzenithw-android%22%2C%22author%22%3A%22boranseasonnew%22%2C%22name%22%3A%22ZenithW%22%7D">Obtainium</a> · <a href="https://boranseasonnew.github.io/zenithw-android/">ZenithW F-Droid repo</a>
 </p>
 
 <p align="center"><strong><a href="why_zenithw.md">✦ ZenithW neden var? Hikâyemizi oku</a></strong></p>
 
 [English](README.md) · [Türkçe](README.tr.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Русский](README.ru.md) · [Tiếng Việt](README.vi.md) · [简体中文](README.zh.md) · [日本語](README.ja.md) · [Azərbaycanca](README.az.md) · [Español](README.es.md) · [हिन्दी](README.hi.md) · [Português (Brasil)](README.pt-BR.md) · [Bahasa Indonesia](README.id.md)
 
+**[Web 18.4 · Daha hafif sayfalar ve Desktop 5.1.3](https://zenithw.space/updates)**
+
+İndirme ilerlemesi değiştikçe tarayıcı artık sayfadaki bütün bağlantıları yeniden taramıyor. Dil ayarı açılışta bir kez uygulanıyor. MP4 dosyasının tamamını görüntüyü değiştirmeden kaydettiğinde Stüdyo video akışını doğrudan kopyalıyor. Yalnızca ses düzeyini değiştirirsen sadece ses işleniyor. Kesim, kadraj ve hız değişikliklerinde görüntü yeniden kodlanıyor.
+
 ## Hızlı başlangıç
 
 - **[Web](https://zenithw.space)** — Tarayıcıda aç, bağlantıyı yapıştır ve formatı seç. Kurulum gerekmez.
 - **[Windows](https://zenithw.space/downloads#windows)** — İndir veya WinGet ile kur, uygulamayı aç ve bağlantıyı yapıştır.
 - **[Linux](https://zenithw.space/downloads#linux)** — Dağıtımına uygun paketi indir, kur ve uygulamayı aç.
+- **[macOS 12+ · Preview](https://zenithw.space/downloads#macos)** — Intel (x64) / Apple Silicon (arm64). Homebrew · `brew install ffmpeg aria2 deno`. Geçici imzalıdır (ad hoc). Apple noter onayı yoktur. Gatekeeper açılışı engelleyebilir.
 - **[Android](https://zenithw.space/downloads#android)** — APK'yı kur veya Obtainium ya da F-Droid deposunu kullan.
 
 ### Docker
@@ -62,7 +68,7 @@ Tarayıcında `http://localhost:8080` adresini aç.
 
 [ZenithW Web](https://zenithw.space/) — Desteklenen bağlantıyı yapıştır, formatı seç ve dosyayı indir. Kullanılabilir formatlar kaynağa bağlıdır. Toplu indirmek için her satıra bir bağlantı ekle.
 
-Genel web servisinde YouTube indirmeleri kapalıdır. Windows, Linux, Android ve kendi sunucundaki kurulumlar kendi bağlantılarını kullanır; kaynak kısıtlamaları yine geçerlidir.
+Genel web servisinde YouTube indirmeleri kapalıdır. Windows, Linux, macOS, Android ve kendi sunucundaki kurulumlar kendi bağlantılarını kullanır; kaynak kısıtlamaları yine geçerlidir.
 
 ## Medya araçları
 
@@ -84,7 +90,7 @@ Genel web servisinde YouTube indirmeleri kapalıdır. Windows, Linux, Android ve
 ## Proje
 
 - [Web arayüzü](frontend/) ve [API](backend/)
-- [Windows / Linux uygulaması](desktop/) · [Android kaynak kodu](https://github.com/boranseasonnew/zenithw-android)
+- [Windows / Linux / macOS uygulaması](desktop/) · [Android kaynak kodu](https://github.com/boranseasonnew/zenithw-android)
 
 ## Belgeler
 

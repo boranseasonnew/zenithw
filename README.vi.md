@@ -13,6 +13,7 @@
   <a href="https://zenithw.space"><img src="assets/web.svg" width="116" height="24" alt="ZenithW Web"></a>
   <a href="https://zenithw.space/vi/downloads#windows"><img src="https://img.shields.io/github/v/release/boranseasonnew/zenithw?label=Windows&amp;labelColor=29252f&amp;color=87cefa" height="24" alt="ZenithW Windows"></a>
   <a href="https://zenithw.space/vi/downloads#linux"><img src="https://img.shields.io/github/v/release/boranseasonnew/zenithw?label=Linux&amp;labelColor=29252f&amp;color=facc65" height="24" alt="ZenithW Linux"></a>
+  <a href="https://zenithw.space/vi/downloads#macos"><img src="https://img.shields.io/github/v/release/boranseasonnew/zenithw?label=macOS%20Preview&amp;labelColor=29252f&amp;color=c4b5fd" height="24" alt="ZenithW macOS Preview"></a>
   <a href="https://zenithw.space/vi/downloads#android"><img src="https://img.shields.io/github/v/release/boranseasonnew/zenithw-android?label=Android&amp;labelColor=29252f&amp;color=85dfab" height="24" alt="ZenithW Android"></a>
 </p>
 
@@ -23,18 +24,23 @@
 </p>
 
 <p align="center">
-  <a href="https://zenithw.space">ZenithW Web</a> · <a href="https://zenithw.space/vi/downloads">Windows / Linux / Android</a> · <a href="https://zenithw.space/vi/downloads#windows">WinGet</a> · <a href="https://zenithw.space/vi/downloads#linux">Arch Linux</a> · <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22space.zenithw.app.stable%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Fboranseasonnew%2Fzenithw-android%22%2C%22author%22%3A%22boranseasonnew%22%2C%22name%22%3A%22ZenithW%22%7D">Obtainium</a> · <a href="https://boranseasonnew.github.io/zenithw-android/">ZenithW F-Droid repo</a>
+  <a href="https://zenithw.space">ZenithW Web</a> · <a href="https://zenithw.space/vi/downloads">Windows / Linux / macOS / Android</a> · <a href="https://zenithw.space/vi/downloads#windows">WinGet</a> · <a href="https://zenithw.space/vi/downloads#linux">Arch Linux</a> · <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22space.zenithw.app.stable%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Fboranseasonnew%2Fzenithw-android%22%2C%22author%22%3A%22boranseasonnew%22%2C%22name%22%3A%22ZenithW%22%7D">Obtainium</a> · <a href="https://boranseasonnew.github.io/zenithw-android/">ZenithW F-Droid repo</a>
 </p>
 
 <p align="center"><strong><a href="why_zenithw.md">✦ Vì sao có ZenithW? Đọc câu chuyện (tiếng Anh)</a></strong></p>
 
 [English](README.md) · [Türkçe](README.tr.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Русский](README.ru.md) · [Tiếng Việt](README.vi.md) · [简体中文](README.zh.md) · [日本語](README.ja.md) · [Azərbaycanca](README.az.md) · [Español](README.es.md) · [हिन्दी](README.hi.md) · [Português (Brasil)](README.pt-BR.md) · [Bahasa Indonesia](README.id.md)
 
+**[Web 18.4 · Trang nhẹ hơn và Desktop 5.1.3](https://zenithw.space/vi/updates)**
+
+Trình duyệt không còn quét lại mọi liên kết mỗi khi tiến trình tải thay đổi. Ngôn ngữ chỉ được áp dụng một lần khi khởi động. Khi lưu toàn bộ MP4 mà không sửa hình ảnh, Studio sao chép trực tiếp luồng video. Nếu chỉ chỉnh âm lượng, ứng dụng chỉ xử lý âm thanh. Cắt đoạn, cắt khung hình hay đổi tốc độ vẫn cần mã hóa lại video.
+
 ## Bắt đầu nhanh
 
 - **[Web](https://zenithw.space)** — Mở trang web, dán liên kết và chọn định dạng. Không cần cài đặt.
 - **[Windows](https://zenithw.space/vi/downloads#windows)** — Cài qua WinGet hoặc tải ứng dụng, mở và dán liên kết.
 - **[Linux](https://zenithw.space/vi/downloads#linux)** — Cài gói phù hợp với bản phân phối rồi mở ứng dụng.
+- **[macOS 12+ · Preview](https://zenithw.space/vi/downloads#macos)** — Intel (x64) / Apple Silicon (arm64). Homebrew · `brew install ffmpeg aria2 deno`. Ký ad hoc, chưa được Apple công chứng. Gatekeeper có thể chặn khởi chạy.
 - **[Android](https://zenithw.space/vi/downloads#android)** — Cài APK hoặc dùng Obtainium hay kho F-Droid.
 
 ### Docker
@@ -62,7 +68,7 @@ Mở `http://localhost:8080` trong trình duyệt.
 
 [ZenithW Web](https://zenithw.space/vi/) — Dán liên kết được hỗ trợ, chọn định dạng rồi tải tệp. Các định dạng có sẵn phụ thuộc vào nguồn. Để tải hàng loạt, hãy nhập mỗi liên kết trên một dòng.
 
-Dịch vụ web công khai không cho tải từ YouTube. Windows, Linux, Android và bản tự lưu trữ dùng kết nối riêng; các giới hạn của nguồn vẫn áp dụng.
+Dịch vụ web công khai không cho tải từ YouTube. Windows, Linux, macOS, Android và bản tự lưu trữ dùng kết nối riêng; các giới hạn của nguồn vẫn áp dụng.
 
 ## Công cụ đa phương tiện
 
@@ -84,7 +90,7 @@ Dịch vụ web công khai không cho tải từ YouTube. Windows, Linux, Androi
 ## Dự án
 
 - [Giao diện web](frontend/) và [API](backend/)
-- [Ứng dụng Windows / Linux](desktop/) · [Mã nguồn Android](https://github.com/boranseasonnew/zenithw-android)
+- [Ứng dụng Windows / Linux / macOS](desktop/) · [Mã nguồn Android](https://github.com/boranseasonnew/zenithw-android)
 
 ## Tài liệu
 

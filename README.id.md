@@ -13,6 +13,7 @@
   <a href="https://zenithw.space/id/"><img src="assets/web.svg" width="116" height="24" alt="ZenithW Web"></a>
   <a href="https://zenithw.space/id/downloads#windows"><img src="https://img.shields.io/github/v/release/boranseasonnew/zenithw?label=Windows&amp;labelColor=29252f&amp;color=87cefa" height="24" alt="ZenithW Windows"></a>
   <a href="https://zenithw.space/id/downloads#linux"><img src="https://img.shields.io/github/v/release/boranseasonnew/zenithw?label=Linux&amp;labelColor=29252f&amp;color=facc65" height="24" alt="ZenithW Linux"></a>
+  <a href="https://zenithw.space/id/downloads#macos"><img src="https://img.shields.io/github/v/release/boranseasonnew/zenithw?label=macOS%20Preview&amp;labelColor=29252f&amp;color=c4b5fd" height="24" alt="ZenithW macOS Preview"></a>
   <a href="https://zenithw.space/id/downloads#android"><img src="https://img.shields.io/github/v/release/boranseasonnew/zenithw-android?label=Android&amp;labelColor=29252f&amp;color=85dfab" height="24" alt="ZenithW Android"></a>
 </p>
 
@@ -23,18 +24,23 @@
 </p>
 
 <p align="center">
-  <a href="https://zenithw.space/id/">ZenithW Web</a> · <a href="https://zenithw.space/id/downloads">Windows / Linux / Android</a> · <a href="https://zenithw.space/id/downloads#windows">WinGet</a> · <a href="https://zenithw.space/id/downloads#linux">Arch Linux</a> · <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22space.zenithw.app.stable%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Fboranseasonnew%2Fzenithw-android%22%2C%22author%22%3A%22boranseasonnew%22%2C%22name%22%3A%22ZenithW%22%7D">Obtainium</a> · <a href="https://boranseasonnew.github.io/zenithw-android/">ZenithW F-Droid repo</a>
+  <a href="https://zenithw.space/id/">ZenithW Web</a> · <a href="https://zenithw.space/id/downloads">Windows / Linux / macOS / Android</a> · <a href="https://zenithw.space/id/downloads#windows">WinGet</a> · <a href="https://zenithw.space/id/downloads#linux">Arch Linux</a> · <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22space.zenithw.app.stable%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Fboranseasonnew%2Fzenithw-android%22%2C%22author%22%3A%22boranseasonnew%22%2C%22name%22%3A%22ZenithW%22%7D">Obtainium</a> · <a href="https://boranseasonnew.github.io/zenithw-android/">ZenithW F-Droid repo</a>
 </p>
 
 <p align="center"><strong><a href="why_zenithw.md">✦ Mengapa ZenithW? Baca kisah kami</a></strong></p>
 
 [English](README.md) · [Türkçe](README.tr.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Русский](README.ru.md) · [Tiếng Việt](README.vi.md) · [简体中文](README.zh.md) · [日本語](README.ja.md) · [Azərbaycanca](README.az.md) · [Español](README.es.md) · [हिन्दी](README.hi.md) · [Português (Brasil)](README.pt-BR.md) · [Bahasa Indonesia](README.id.md)
 
+**[Web 18.4 · Halaman lebih ringan dan Desktop 5.1.3](https://zenithw.space/id/updates)**
+
+Peramban tidak lagi memindai semua tautan setiap kali progres unduhan berubah. Bahasa diterapkan sekali saat halaman dibuka. Saat menyimpan seluruh MP4 tanpa perubahan visual, Studio langsung menyalin aliran video. Mengatur volume hanya memproses audio. Pemotongan, perubahan bingkai, dan perubahan kecepatan memerlukan pengodean ulang video.
+
 ## Panduan singkat
 
 - **[Web](https://zenithw.space/id/)** — Buka di browser, tempel tautan dan pilih format. Tidak perlu instalasi.
 - **[Windows](https://zenithw.space/id/downloads#windows)** — Unduh atau instal melalui WinGet, buka aplikasi dan tempel tautan.
 - **[Linux](https://zenithw.space/id/downloads#linux)** — Instal paket sesuai distribusi Anda dan buka aplikasi.
+- **[macOS 12+ · Preview](https://zenithw.space/id/downloads#macos)** — Intel (x64) / Apple Silicon (arm64). Homebrew · `brew install ffmpeg aria2 deno`. Ditandatangani secara ad hoc tanpa notarisasi Apple. Gatekeeper dapat memblokir aplikasi saat dibuka.
 - **[Android](https://zenithw.space/id/downloads#android)** — Instal APK atau gunakan Obtainium atau repositori F-Droid.
 
 ### Docker
@@ -84,7 +90,7 @@ Unduhan dari YouTube dinonaktifkan di layanan web publik. Aplikasi desktop, apli
 ## Proyek
 
 - [Antarmuka web](frontend/) dan [API](backend/)
-- [Aplikasi Windows dan Linux](desktop/) · [Kode sumber Android](https://github.com/boranseasonnew/zenithw-android)
+- [Aplikasi Windows, Linux dan macOS](desktop/) · [Kode sumber Android](https://github.com/boranseasonnew/zenithw-android)
 
 ## Dokumentasi
 

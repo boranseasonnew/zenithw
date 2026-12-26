@@ -13,6 +13,7 @@
   <a href="https://zenithw.space"><img src="assets/web.svg" width="116" height="24" alt="ZenithW Web"></a>
   <a href="https://zenithw.space/ja/downloads#windows"><img src="https://img.shields.io/github/v/release/boranseasonnew/zenithw?label=Windows&amp;labelColor=29252f&amp;color=87cefa" height="24" alt="ZenithW Windows"></a>
   <a href="https://zenithw.space/ja/downloads#linux"><img src="https://img.shields.io/github/v/release/boranseasonnew/zenithw?label=Linux&amp;labelColor=29252f&amp;color=facc65" height="24" alt="ZenithW Linux"></a>
+  <a href="https://zenithw.space/ja/downloads#macos"><img src="https://img.shields.io/github/v/release/boranseasonnew/zenithw?label=macOS%20Preview&amp;labelColor=29252f&amp;color=c4b5fd" height="24" alt="ZenithW macOS Preview"></a>
   <a href="https://zenithw.space/ja/downloads#android"><img src="https://img.shields.io/github/v/release/boranseasonnew/zenithw-android?label=Android&amp;labelColor=29252f&amp;color=85dfab" height="24" alt="ZenithW Android"></a>
 </p>
 
@@ -23,18 +24,23 @@
 </p>
 
 <p align="center">
-  <a href="https://zenithw.space">ZenithW Web</a> · <a href="https://zenithw.space/ja/downloads">Windows / Linux / Android</a> · <a href="https://zenithw.space/ja/downloads#windows">WinGet</a> · <a href="https://zenithw.space/ja/downloads#linux">Arch Linux</a> · <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22space.zenithw.app.stable%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Fboranseasonnew%2Fzenithw-android%22%2C%22author%22%3A%22boranseasonnew%22%2C%22name%22%3A%22ZenithW%22%7D">Obtainium</a> · <a href="https://boranseasonnew.github.io/zenithw-android/">ZenithW F-Droid repo</a>
+  <a href="https://zenithw.space">ZenithW Web</a> · <a href="https://zenithw.space/ja/downloads">Windows / Linux / macOS / Android</a> · <a href="https://zenithw.space/ja/downloads#windows">WinGet</a> · <a href="https://zenithw.space/ja/downloads#linux">Arch Linux</a> · <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22space.zenithw.app.stable%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Fboranseasonnew%2Fzenithw-android%22%2C%22author%22%3A%22boranseasonnew%22%2C%22name%22%3A%22ZenithW%22%7D">Obtainium</a> · <a href="https://boranseasonnew.github.io/zenithw-android/">ZenithW F-Droid repo</a>
 </p>
 
 <p align="center"><strong><a href="why_zenithw.md">✦ ZenithW が生まれた理由（英語）</a></strong></p>
 
 [English](README.md) · [Türkçe](README.tr.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Русский](README.ru.md) · [Tiếng Việt](README.vi.md) · [简体中文](README.zh.md) · [日本語](README.ja.md) · [Azərbaycanca](README.az.md) · [Español](README.es.md) · [हिन्दी](README.hi.md) · [Português (Brasil)](README.pt-BR.md) · [Bahasa Indonesia](README.id.md)
 
+**[Web 18.4 · ページの軽量化と Desktop 5.1.3](https://zenithw.space/ja/updates)**
+
+ダウンロードの進捗が変わるたびにすべてのリンクを調べる処理を省きました。起動時の言語設定も一度だけ行います。 映像を変更せずに MP4 全体を保存すると、Studio は映像ストリームを直接コピーします。音量だけを変える場合は音声のみを処理します。トリミング、切り抜き、速度変更には映像の再エンコードが必要です。
+
 ## クイックスタート
 
 - **[Web](https://zenithw.space)** — ブラウザーで開き、リンクを貼り付けて形式を選択します。インストール不要です。
 - **[Windows](https://zenithw.space/ja/downloads#windows)** — ダウンロードまたは WinGet でインストールし、アプリを開いてリンクを貼り付けます。
 - **[Linux](https://zenithw.space/ja/downloads#linux)** — ディストリビューションに合ったパッケージをインストールして起動します。
+- **[macOS 12+ · Preview](https://zenithw.space/ja/downloads#macos)** — Intel (x64) / Apple Silicon (arm64). Homebrew · `brew install ffmpeg aria2 deno`. アドホック署名済みですが、Apple の公証は受けていません。Gatekeeper が起動をブロックする場合があります。
 - **[Android](https://zenithw.space/ja/downloads#android)** — APK をインストールするか、Obtainium または F-Droid リポジトリを利用します。
 
 ### Docker
@@ -62,7 +68,7 @@ docker compose up -d --build
 
 [ZenithW Web](https://zenithw.space/ja/) — 対応するリンクを貼り付け、形式を選んでダウンロードします。利用できる形式は配信元によって異なります。一括ダウンロードするには、1 行に 1 件ずつリンクを入力します。
 
-公開 Web サービスでは YouTube のダウンロードを無効にしています。Windows、Linux、Android、セルフホスト版はそれぞれのネットワーク接続を使いますが、配信元の制限は引き続き適用されます。
+公開 Web サービスでは YouTube のダウンロードを無効にしています。Windows、Linux、macOS、Android、セルフホスト版はそれぞれのネットワーク接続を使いますが、配信元の制限は引き続き適用されます。
 
 ## メディアツール
 
@@ -84,7 +90,7 @@ docker compose up -d --build
 ## プロジェクト
 
 - [Web インターフェース](frontend/) と [API](backend/)
-- [Windows / Linux アプリ](desktop/) · [Android ソースコード](https://github.com/boranseasonnew/zenithw-android)
+- [Windows / Linux / macOS アプリ](desktop/) · [Android ソースコード](https://github.com/boranseasonnew/zenithw-android)
 
 ## ドキュメント
 

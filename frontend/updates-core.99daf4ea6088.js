@@ -38,8 +38,46 @@ const UPDATE_V17_2 = {
   "outroEn": "Thanks for the feedback. This release also includes related refinements to keep supported-platform names and interface guidance consistent."
 };
 const LATEST_UPDATE = {
-  "ver": "v18.3",
+  "ver": "v18.4",
   "latest": true,
+  "dateTr": "26 Aralık 2026",
+  "dateEn": "December 26, 2026",
+  "cover": null,
+  "titleTr": "Daha hafif sayfalar ve Desktop 5.1.3",
+  "titleEn": "Lighter pages and Desktop 5.1.3",
+  "introTr": [
+    "İndirme ilerlemesi değiştikçe tarayıcı artık sayfadaki bütün bağlantıları yeniden taramıyor. Dil ayarı açılışta bir kez uygulanıyor."
+  ],
+  "introEn": [
+    "The browser no longer scans every link on the page when download progress changes. The site applies your language once at startup."
+  ],
+  "sections": [
+    {
+      "hTr": "Stüdyo’da MP4 dışa aktarma",
+      "hEn": "Export MP4 files in Studio",
+      "pTr": "MP4 dosyasının tamamını görüntüyü değiştirmeden kaydettiğinde Stüdyo video akışını doğrudan kopyalıyor. Yalnızca ses düzeyini değiştirirsen sadece ses işleniyor. Kesim, kadraj ve hız değişikliklerinde görüntü yeniden kodlanıyor.",
+      "pEn": "When you save an entire MP4 without visual changes, Studio copies the video stream directly. Adjusting volume processes only the audio. Trimming, cropping or changing speed still re-encodes the video."
+    },
+    {
+      "hTr": "Cihazına uygun paketi seç",
+      "hEn": "Choose your package",
+      "pTr": "Windows ve Linux paketlerinin yanında macOS 12 ve üzeri için Intel ve Apple Silicon önizlemeleri var. İndirme sayfasında kurulum komutunu ve Apple imzasıyla ilgili uyarıyı bulabilirsin.",
+      "pEn": "Alongside Windows and Linux packages, macOS 12 and later gets separate previews for Intel and Apple Silicon. See Downloads for the setup command and Apple notarization warning.",
+      "tool": "/downloads"
+    },
+    {
+      "hTr": "İndirme altyapısı",
+      "hEn": "Download engine",
+      "pTr": "Sunucu kodundaki bağımlılıkları yt-dlp 2026.12.12 ve EJS 0.9.0 sürümlerine güncelledik.",
+      "pEn": "We updated the backend dependencies in the source code to yt-dlp 2026.12.12 and EJS 0.9.0."
+    }
+  ],
+  "outroTr": "Paket bağlantıları, GitHub sürümündeki SHA-256 değerleri doğrulandıktan sonra 13 dilde birlikte güncelleniyor.",
+  "outroEn": "Package links update together in 13 languages once the SHA-256 values in the GitHub release have been verified."
+};
+const UPDATE_V18_3 = {
+  "ver": "v18.3",
+  "latest": false,
   "dateTr": "20 Aralık 2026",
   "dateEn": "December 20, 2026",
   "cover": null,
@@ -891,8 +929,8 @@ sections:[
 outroTr:'Kısacası v14.1, yönetilen bir platformun rahatlığından kendi sunucumuzun kontrolüne geçiş sürümü. Daha fazla görünürlük ve özgürlük kazandık; karşılığında bakım, maliyet ve erişilebilirlik sorumluluğunu da üstlendik.',
 outroEn:'In short, v14.1 moves ZenithW from the convenience of a managed platform to the control of its own server. We gained visibility and freedom while taking on maintenance, cost, and availability responsibilities.'
 };
-const UPDATE_VERSIONS=['v18.3', 'v18.2', 'v18.1', 'v18.0', 'v17.4', 'v17.3', 'v17.2', 'v17.1', 'v17.0', 'v16.1', 'v16.0', 'v15.9', 'v15.8', 'v15.7', 'v15.6', 'v15.5', 'v15.4', 'v15.3', 'v15.2', 'v15.1', 'v15.0', 'v14.4', 'v14.3', 'v14.2', 'v14.1', 'v14.0', 'v13.8', 'v13.7', 'v13.6', 'v13.5', 'v13.4', 'v13.3', 'v13.2', 'v13.1', 'v13.0', 'v12.9', 'v12.8', 'v12.7', 'v12.6', 'v12.5', 'v12.4', 'v12.3', 'v12.2', 'v12.1', 'v12.0', 'v11.7', 'v11.6', 'v11.5', 'v11.4', 'v11.3', 'v11.2', 'v11.1', 'v11.0', 'v10.9', 'v10.8', 'v10.7', 'v10.6', 'v10.5', 'v10.4', 'v10.3', 'v10.2', 'v10.1', 'v10.0', 'v9.0', 'v8.1', 'v8.0', 'v7.3', 'v7.2', 'v7.1', 'v7.0', 'v6.1', 'v6.0', 'v5.6', 'v5.5', 'v5.4', 'v5.3', 'v5.2', 'v5.1', 'v5.0', 'v4.0'];
-const CURRENT_RELEASES=[LATEST_UPDATE,UPDATE_V18_2,UPDATE_V18_1,UPDATE_V18_0,UPDATE_V17_4,UPDATE_V17_3,UPDATE_V17_2,UPDATE_V17_1,UPDATE_V17_0,UPDATE_V16_1,UPDATE_V16_0,UPDATE_V15_9,UPDATE_V15_8,UPDATE_V15_7,UPDATE_V15_6,UPDATE_V15_5,UPDATE_V15_4,UPDATE_V15_3,UPDATE_V15_2,UPDATE_V15_1,UPDATE_V15_0,UPDATE_V14_4,UPDATE_V14_3,UPDATE_V14_2,UPDATE_V14_1];
+const UPDATE_VERSIONS=['v18.4', 'v18.3', 'v18.2', 'v18.1', 'v18.0', 'v17.4', 'v17.3', 'v17.2', 'v17.1', 'v17.0', 'v16.1', 'v16.0', 'v15.9', 'v15.8', 'v15.7', 'v15.6', 'v15.5', 'v15.4', 'v15.3', 'v15.2', 'v15.1', 'v15.0', 'v14.4', 'v14.3', 'v14.2', 'v14.1', 'v14.0', 'v13.8', 'v13.7', 'v13.6', 'v13.5', 'v13.4', 'v13.3', 'v13.2', 'v13.1', 'v13.0', 'v12.9', 'v12.8', 'v12.7', 'v12.6', 'v12.5', 'v12.4', 'v12.3', 'v12.2', 'v12.1', 'v12.0', 'v11.7', 'v11.6', 'v11.5', 'v11.4', 'v11.3', 'v11.2', 'v11.1', 'v11.0', 'v10.9', 'v10.8', 'v10.7', 'v10.6', 'v10.5', 'v10.4', 'v10.3', 'v10.2', 'v10.1', 'v10.0', 'v9.0', 'v8.1', 'v8.0', 'v7.3', 'v7.2', 'v7.1', 'v7.0', 'v6.1', 'v6.0', 'v5.6', 'v5.5', 'v5.4', 'v5.3', 'v5.2', 'v5.1', 'v5.0', 'v4.0'];
+const CURRENT_RELEASES=[LATEST_UPDATE,UPDATE_V18_3,UPDATE_V18_2,UPDATE_V18_1,UPDATE_V18_0,UPDATE_V17_4,UPDATE_V17_3,UPDATE_V17_2,UPDATE_V17_1,UPDATE_V17_0,UPDATE_V16_1,UPDATE_V16_0,UPDATE_V15_9,UPDATE_V15_8,UPDATE_V15_7,UPDATE_V15_6,UPDATE_V15_5,UPDATE_V15_4,UPDATE_V15_3,UPDATE_V15_2,UPDATE_V15_1,UPDATE_V15_0,UPDATE_V14_4,UPDATE_V14_3,UPDATE_V14_2,UPDATE_V14_1];
 let UPDATES=[...CURRENT_RELEASES];
 let archivePromise=null;
 let archiveLoaded=false;

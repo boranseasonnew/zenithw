@@ -31,7 +31,11 @@
   const tabs = [...bar.querySelectorAll('button[data-platform]')].filter(tab => tab instanceof HTMLButtonElement);
   const panels = ['windows','linux','android'].map(id => document.getElementById(id)).filter(panel => panel instanceof HTMLElement);
   const mobile = matchMedia('(max-width:720px)');
-  let selected = location.hash === '#windows' ? 'windows' : 'android';
+  function platformFromHash() {
+    const id = location.hash.slice(1);
+    return id.startsWith('android') ? 'android' : id;
+  }
+  let selected = ['windows','linux'].includes(platformFromHash()) ? platformFromHash() : 'android';
   function render() {
     bar.hidden = !mobile.matches;
     bar.setAttribute('role','tablist');
@@ -81,8 +85,7 @@
     render();
   });
   window.addEventListener('hashchange',() => {
-    if (location.hash.startsWith('#android')) select('android');
-    else if (location.hash === '#windows') select('windows');
+    select(platformFromHash());
     document.getElementById(location.hash.slice(1))?.scrollIntoView({block:'start'});
   });
   document.getElementById('androidTutorialTrigger')?.addEventListener('click',() => {selected='android';});

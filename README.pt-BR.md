@@ -13,6 +13,7 @@
   <a href="https://zenithw.space/pt-BR/"><img src="assets/web.svg" width="116" height="24" alt="ZenithW Web"></a>
   <a href="https://zenithw.space/pt-BR/downloads#windows"><img src="https://img.shields.io/github/v/release/boranseasonnew/zenithw?label=Windows&amp;labelColor=29252f&amp;color=87cefa" height="24" alt="ZenithW Windows"></a>
   <a href="https://zenithw.space/pt-BR/downloads#linux"><img src="https://img.shields.io/github/v/release/boranseasonnew/zenithw?label=Linux&amp;labelColor=29252f&amp;color=facc65" height="24" alt="ZenithW Linux"></a>
+  <a href="https://zenithw.space/pt-BR/downloads#macos"><img src="https://img.shields.io/github/v/release/boranseasonnew/zenithw?label=macOS%20Preview&amp;labelColor=29252f&amp;color=c4b5fd" height="24" alt="ZenithW macOS Preview"></a>
   <a href="https://zenithw.space/pt-BR/downloads#android"><img src="https://img.shields.io/github/v/release/boranseasonnew/zenithw-android?label=Android&amp;labelColor=29252f&amp;color=85dfab" height="24" alt="ZenithW Android"></a>
 </p>
 
@@ -23,18 +24,23 @@
 </p>
 
 <p align="center">
-  <a href="https://zenithw.space/pt-BR/">ZenithW Web</a> · <a href="https://zenithw.space/pt-BR/downloads">Windows / Linux / Android</a> · <a href="https://zenithw.space/pt-BR/downloads#windows">WinGet</a> · <a href="https://zenithw.space/pt-BR/downloads#linux">Arch Linux</a> · <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22space.zenithw.app.stable%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Fboranseasonnew%2Fzenithw-android%22%2C%22author%22%3A%22boranseasonnew%22%2C%22name%22%3A%22ZenithW%22%7D">Obtainium</a> · <a href="https://boranseasonnew.github.io/zenithw-android/">ZenithW F-Droid repo</a>
+  <a href="https://zenithw.space/pt-BR/">ZenithW Web</a> · <a href="https://zenithw.space/pt-BR/downloads">Windows / Linux / macOS / Android</a> · <a href="https://zenithw.space/pt-BR/downloads#windows">WinGet</a> · <a href="https://zenithw.space/pt-BR/downloads#linux">Arch Linux</a> · <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22space.zenithw.app.stable%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Fboranseasonnew%2Fzenithw-android%22%2C%22author%22%3A%22boranseasonnew%22%2C%22name%22%3A%22ZenithW%22%7D">Obtainium</a> · <a href="https://boranseasonnew.github.io/zenithw-android/">ZenithW F-Droid repo</a>
 </p>
 
 <p align="center"><strong><a href="why_zenithw.md">✦ Por que o ZenithW? Conheça nossa história</a></strong></p>
 
 [English](README.md) · [Türkçe](README.tr.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Русский](README.ru.md) · [Tiếng Việt](README.vi.md) · [简体中文](README.zh.md) · [日本語](README.ja.md) · [Azərbaycanca](README.az.md) · [Español](README.es.md) · [हिन्दी](README.hi.md) · [Português (Brasil)](README.pt-BR.md) · [Bahasa Indonesia](README.id.md)
 
+**[Web 18.4 · Páginas mais leves e Desktop 5.1.3](https://zenithw.space/pt-BR/updates)**
+
+O navegador deixou de verificar todos os links a cada avanço do download. O idioma é aplicado uma única vez na inicialização. Ao salvar o MP4 inteiro sem mudanças visuais, o Studio copia o vídeo diretamente. Ajustar o volume só processa o áudio. Cortes, mudanças no enquadramento ou na velocidade exigem nova codificação do vídeo.
+
 ## Início rápido
 
 - **[Web](https://zenithw.space/pt-BR/)** — Abra no navegador, cole um link e escolha o formato. Não precisa instalar.
 - **[Windows](https://zenithw.space/pt-BR/downloads#windows)** — Baixe ou instale pelo WinGet, abra o aplicativo e cole um link.
 - **[Linux](https://zenithw.space/pt-BR/downloads#linux)** — Instale o pacote da sua distribuição e abra o aplicativo.
+- **[macOS 12+ · Preview](https://zenithw.space/pt-BR/downloads#macos)** — Intel (x64) / Apple Silicon (arm64). Homebrew · `brew install ffmpeg aria2 deno`. Assinatura ad hoc sem notarização da Apple. O Gatekeeper pode bloquear a abertura.
 - **[Android](https://zenithw.space/pt-BR/downloads#android)** — Instale o APK ou use Obtainium ou o repositório F-Droid.
 
 ### Docker
@@ -84,7 +90,7 @@ Os downloads do YouTube estão desativados no serviço web público. Os aplicati
 ## Projeto
 
 - [Interface web](frontend/) e [API](backend/)
-- [Aplicativo para Windows e Linux](desktop/) · [Código-fonte do aplicativo Android](https://github.com/boranseasonnew/zenithw-android)
+- [Aplicativo para Windows, Linux e macOS](desktop/) · [Código-fonte do aplicativo Android](https://github.com/boranseasonnew/zenithw-android)
 
 ## Documentação
 
