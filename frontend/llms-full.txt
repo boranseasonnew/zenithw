@@ -28,12 +28,16 @@
 
 ## Current stable downloads
 
-- [Windows 5.1.2](https://github.com/boranseasonnew/zenithw/releases/tag/v5.1.2): Windows 10/11 · x64 and ARM64. Select the installer that matches your processor.
-- [Linux 5.1.2](https://zenithw.space/en/downloads#linux): x86_64 · DEB / RPM / Arch. Select a DEB, RPM or Arch package for your distribution.
+- [Windows 5.1.3](https://github.com/boranseasonnew/zenithw/releases/tag/v5.1.3): Windows 10/11 · x64 and ARM64. Select the installer that matches your processor.
+- [Linux 5.1.3](https://zenithw.space/en/downloads#linux): x86_64 · DEB / RPM / Arch. Select a DEB, RPM or Arch package for your distribution.
 - [Android 3.1.4](https://github.com/boranseasonnew/zenithw-android/releases/tag/v3.1.4): Android 7.0+ (API 24). APK variants include arm64-v8a, armeabi-v7a, x86_64.
 - [Independent Android repository](https://boranseasonnew.github.io/zenithw-android/): original GitHub stable APKs for F-Droid clients. Choose a single architecture. This is a developer-operated repository, separate from the official F-Droid catalog.
-- [Desktop checksums](https://github.com/boranseasonnew/zenithw/releases/download/v5.1.2/SHA256SUMS.txt)
+- [Desktop checksums](https://github.com/boranseasonnew/zenithw/releases/download/v5.1.3/SHA256SUMS.txt)
 - [Android checksums](https://github.com/boranseasonnew/zenithw-android/releases/download/v3.1.4/SHA256SUMS.txt)
+
+## macOS preview
+
+- [macOS 5.1.3](https://zenithw.space/en/downloads#macos): macOS 12+ · Intel / Apple Silicon. Ad-hoc signed without Apple notarization. Install dependencies with Homebrew before first launch (brew install ffmpeg aria2 deno).
 
 ## Choosing a workflow
 
