@@ -132,7 +132,6 @@
         #siteBottomNav #morePopup .more-item{display:flex;flex-direction:row;justify-content:flex-start;width:100%;height:auto;min-height:44px;text-align:start;font-size:14px}
         #siteBottomNav #morePopup .more-item.active{color:var(--accent);background:rgba(var(--accent-rgb),.12)}
         #siteBottomNav .zw-compact-nav #moreBtn.active{color:var(--accent);background:rgba(var(--accent-rgb),.12)}
-        body.home-page .zw-project-footer a:not([href*="/about/privacy"]){display:none}
         @media(min-width:901px){
           #siteBottomNav .bottom-bar.zw-compact-nav,#siteBottomNav .bottom-bar.zw-compact-nav.compact{width:min(820px,calc(100% - 54px))!important}
           #siteBottomNav .zw-compact-nav .bar-btn{flex:1 1 0!important;white-space:nowrap}

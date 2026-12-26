@@ -1091,3 +1091,16 @@ body:is(.convert-page,.remux-page) main .output-controls .format-shortcuts butto
   padding:0 4px;
   line-height:1.25;
 }
+
+/* Reserve more space for the two longer labels in the compact mobile bar. */
+@media (max-width:900px) {
+  #siteBottomNav .bottom-bar.zw-compact-nav .bar-btn:has(#bbDownloads) { flex:1.32 1 0!important; }
+  #siteBottomNav .bottom-bar.zw-compact-nav .bar-btn span { white-space:nowrap;line-height:1.3; }
+}
+
+@media (max-width:350px) {
+  #siteBottomNav .bottom-bar.zw-compact-nav { gap:1px!important;padding-inline:3px!important; }
+  #siteBottomNav .bottom-bar.zw-compact-nav .bar-btn:has(#bbSave) { flex:1.15 1 0!important; }
+  #siteBottomNav .bottom-bar.zw-compact-nav #moreBtn { flex:.72 1 0!important; }
+  #siteBottomNav .bottom-bar.zw-compact-nav .bar-btn:has(#bbNavUpdates) { flex:1.63 1 0!important; }
+}

@@ -276,12 +276,10 @@ def related_tools(source, route, lang):
                   lambda m:m[1]+'<!-- related tools -->'+anchors+'<!-- end related tools -->'+m[2],source,count=1,flags=re.S)
 
 def project_footer(source, route, lang):
-    if route not in ('/', '/convert', '/remux', '/support', '/audio-separator', '/image-convert', '/cv'):return source
+    if route not in ('/convert', '/remux', '/support', '/audio-separator', '/image-convert', '/cv'):return source
     links=[('/about','About'),('/about/privacy','Privacy'),('/support','Support'),('/guides','Guides')]
     anchors=''.join(f'<a href="{path if path=="/about/privacy" else language_path(path,lang)}" data-l10n="{html.escape(json.dumps({"text:0":label},separators=(",",":")),quote=True)}">{html.escape(translate(label,lang))}</a>' for path,label in links)
     footer='<footer class="zw-project-footer"><nav aria-label="'+html.escape(translate('Project information',lang),quote=True)+'">'+anchors+'</nav></footer>'
-    if route=='/':
-        return re.sub(r'</div>(\s*)</main>',lambda m:footer+'</div>'+m[1]+'</main>',source,count=1)
     return source.replace('</main>', footer+'</main>', 1)
 
 def guide_date(source, route, lang):

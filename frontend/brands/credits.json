@@ -1,4 +1,9 @@
 {
+  "apple.svg": {
+    "source": "https://www.apple.com/",
+    "owner": "Apple Inc.",
+    "note": "Global navigation Apple mark. Original SVG path in white, with transparent navigation padding cropped."
+  },
   "youtube.png": {
     "source": "https://brand.youtube/youtube-icon/",
     "owner": "YouTube",

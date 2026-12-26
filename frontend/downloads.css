@@ -144,3 +144,39 @@
 }
 .downloads-shell .downloads-availability { text-align:center; }
 .downloads-shell .downloads-availability p { margin-inline:auto; }
+
+/* Keep all four downloads aligned, then switch to two rows before labels crowd. */
+@media (min-width:721px) {
+  .downloads-shell { max-width:1440px; }
+  .platform-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .platform-grid .linux-platform { grid-column:auto; }
+  .downloads-shell .platform-heading p { min-height:2.9em; }
+}
+@media (min-width:1200px) {
+  .platform-grid { grid-template-columns:repeat(4,minmax(0,1fr));gap:14px; }
+  .downloads-shell .platform-grid .platform { padding:clamp(16px,1.45vw,22px); }
+}
+@media (max-width:720px) {
+  .platform-tabs button { min-width:0;flex-direction:column;padding:8px 1px;gap:6px;font-size:11px; }
+  .platform-tabs button[aria-selected=true] img[src="/brands/apple.svg"] { filter:invert(1); }
+}
+.mac-platform .channel-group { padding:16px 0 20px; }
+.mac-platform .channel-group h3 { margin:0 0 8px;font-size:14px; }
+.mac-platform .channel-group code {
+  display:block;padding:11px 10px;border:1px solid var(--hub-line);border-radius:9px;
+  background:var(--bg,#101214);color:var(--text,#f6f0e4);font-size:12px;line-height:1.45;
+  white-space:normal;user-select:all;
+}
+.mac-platform .channel-group p { font-size:13px;line-height:1.5;color:var(--text2,#b9bbc3); }
+.mac-links { display:flex;flex-wrap:wrap;gap:6px; }
+.mac-links .download-action { flex:auto;margin:0;padding:8px; }
+
+.downloads-hero p a { display:inline-block;padding:5px 2px; }
+.downloads-hero p a:hover { color:var(--accent,#c9b7ff);text-decoration:underline; }
+@media(max-width:370px) { .downloads-shell .downloads-hero > p { font-size:13px; } }
+@media (max-width:370px) {
+  body .downloads-shell .downloads-header { flex-wrap:nowrap;gap:6px;padding-inline:8px; }
+  .downloads-shell .downloads-header .downloads-brand { font-size:16px;gap:5px; }
+  .downloads-shell .downloads-language { min-width:0; }
+  .downloads-shell .downloads-language select { width:min(30vw,100px);max-width:100%; }
+}

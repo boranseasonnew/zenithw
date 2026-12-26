@@ -37,6 +37,8 @@ test('all generated localized pages have self-canonicals, complete reciprocal hr
   assert.ok(html.includes('name="twitter:title"'));
   const graph=JSON.parse(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/.exec(html)[1])['@graph'];
   if(route==='/'){
+   assert.ok(!html.includes('zw-project-footer'),lang+' redundant home footer');
+   assert.ok(read('frontend/site-shell.js').includes('href="/about/privacy"'),lang+' privacy menu');
    const nav=html.match(/<noscript>([\s\S]*?)<\/noscript>/)[1];
    for(const path of [languagePath('/guides',lang),languagePath('/downloads',lang)+'#linux',languagePath('/image-convert',lang)])
     assert.equal(nav.split('href="'+path+'"').length,2,localized+' '+path);
@@ -45,6 +47,9 @@ test('all generated localized pages have self-canonicals, complete reciprocal hr
    assert.match(title,/Linux/);
    if(config.macos){
     assert.match(title,/macOS/);
+    const mac = html.split('id="macos"')[1].split('</section>')[0];
+    assert.ok(mac.includes('/brands/apple.svg') && mac.includes('brew install ffmpeg aria2 deno') && mac.includes('Gatekeeper'));
+    assert.ok(html.includes('aria-controls="macos"'));
     assert.ok(html.includes('href="#macos"') && html.includes('id="macos"'));
     assert.ok(html.includes(config.macos.intel) && html.includes(config.macos.silicon));
    }
@@ -326,7 +331,7 @@ test('mobile Linux deep links select the visible panel on load and hash changes'
   querySelectorAll() { return []; }
   scrollIntoView() {}
  }
- const nodes = Object.fromEntries(['platformTabs','android','linux','windows'].map(id=>[id,Object.assign(new Element(),{id})]));
+ const nodes = Object.fromEntries(['platformTabs','android','linux','macos','windows'].map(id=>[id,Object.assign(new Element(),{id})]));
  const location = {hash:'#linux'};
  vm.runInNewContext(read('frontend/downloads.js'), {
   location, HTMLElement:Element, HTMLDetailsElement:Element,
@@ -336,9 +341,10 @@ test('mobile Linux deep links select the visible panel on load and hash changes'
  });
  assert.equal(nodes.linux.hidden,false);
  assert.equal(nodes.android.hidden,true);
- for (const id of ['windows','android','linux']) {
+ for (const id of ['windows','android','macos','linux']) {
   location.hash='#'+id;
   handlers.hashchange();
   assert.equal(nodes[id].hidden,false);
+  assert.equal(Object.values(nodes).filter(node=>node.hidden===false && node.id!=='platformTabs').length,1);
  }
 });

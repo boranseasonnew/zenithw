@@ -29,13 +29,13 @@
   if (!candidate) return;
   const bar = candidate;
   const tabs = [...bar.querySelectorAll('button[data-platform]')].filter(tab => tab instanceof HTMLButtonElement);
-  const panels = ['windows','linux','android'].map(id => document.getElementById(id)).filter(panel => panel instanceof HTMLElement);
+  const panels = ['windows','linux','macos','android'].map(id => document.getElementById(id)).filter(panel => panel instanceof HTMLElement);
   const mobile = matchMedia('(max-width:720px)');
   function platformFromHash() {
     const id = location.hash.slice(1);
     return id.startsWith('android') ? 'android' : id;
   }
-  let selected = ['windows','linux'].includes(platformFromHash()) ? platformFromHash() : 'android';
+  let selected = ['windows','linux','macos'].includes(platformFromHash()) ? platformFromHash() : 'android';
   function render() {
     bar.hidden = !mobile.matches;
     bar.setAttribute('role','tablist');
@@ -60,7 +60,7 @@
   }
   /** @param {string} id @param {boolean} [updateHash] */
   function select(id, updateHash=false) {
-    if (!['android','windows','linux'].includes(id)) return;
+    if (!['android','windows','linux','macos'].includes(id)) return;
     selected = id;
     if(updateHash) history.replaceState(null,'','#'+id);
     render();

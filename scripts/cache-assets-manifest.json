@@ -100,8 +100,8 @@
     "sha256": "332e6f66de84927cdffc60894e4e186ced783f5cb4b3e88200f45b7c1d306810"
   },
   "lavender.css": {
-    "url": "/cache-assets/lavender.41fbe95677d3.css",
-    "sha256": "41fbe95677d3a4dba16e751004558008c477e2483c4c4e4ca20e0073ec7c7702"
+    "url": "/cache-assets/lavender.8cefce0feeed.css",
+    "sha256": "8cefce0feeedf8410d3874841ced2de07b0ddf4ba20e33f13fe331850e659f2b"
   },
   "alternativeto.svg": {
     "url": "/cache-assets/alternativeto.abac6d0a72e0.svg",
@@ -196,16 +196,16 @@
     "sha256": "0cc7cf1941a5ac6cd6fbc3c6600dd9ade7ac539c83c52a4de2aaec429ebee8d3"
   },
   "downloads.js": {
-    "url": "/cache-assets/downloads.dff04813c7ee.js",
-    "sha256": "dff04813c7ee09529ee34f8ce28c8bfbdae2ec12c27a6d4571b0145a4b1e39ee"
+    "url": "/cache-assets/downloads.d7c8a0cb52be.js",
+    "sha256": "d7c8a0cb52be46b42cf1af5a0d23e1e60b613ac832ecffcfd802a581fd64be7d"
   },
   "android-tutorial.js": {
     "url": "/cache-assets/android-tutorial.8ba58aae7e1f.js",
     "sha256": "8ba58aae7e1f29ae0a4b0f1039a7036855925a2b22b4ed46ba9ea5e8c217d9c3"
   },
   "downloads.css": {
-    "url": "/cache-assets/downloads.91c86cb1b288.css",
-    "sha256": "91c86cb1b2881d4626e2edd5d74a18d683c948ec168a1fbded0aa9edc6a725a8"
+    "url": "/cache-assets/downloads.07b74e5fef7e.css",
+    "sha256": "07b74e5fef7e951be3460b226205c3615b1c6f35456e421c4a07e92445942e61"
   },
   "site-community.css": {
     "url": "/cache-assets/site-community.3f344770a2cb.css",
@@ -260,8 +260,8 @@
     "sha256": "0ed19a44f6a06e4f2ffe42e97b1437a61e95415670b5ae59feb26d00733e9574"
   },
   "brands/credits.json": {
-    "url": "/cache-assets/credits.c080613f17b5.json",
-    "sha256": "c080613f17b5c4d2a27345b301f311d55f2d2f78372278d1b2bb60c96ae63ce8"
+    "url": "/cache-assets/credits.0e155311930a.json",
+    "sha256": "0e155311930a733bca0b54b34eb48e615cab2c56cb8f2be72d3354bf9fda3034"
   },
   "locales/tr.json": {
     "url": "/cache-assets/tr.9e637f630c86.json",

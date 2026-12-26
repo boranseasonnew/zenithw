@@ -1,6 +1,5 @@
 import { createHash } from 'node:crypto';
 import { aiDocs } from './build-ai-docs.mjs';
-import macCopy from '../shared/macos-preview.json' with { type: 'json' };
 import { isDeepStrictEqual } from 'node:util';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
@@ -114,60 +113,30 @@ export const pages = ['', 'az/', 'de/', 'en/', 'es/', 'fr/', 'hi/', 'id/', 'ja/'
 const size = asset => (asset.bytes / 1e6).toFixed(1) + ' MB';
 
 // Patch complete release fields only. Never render templates or regenerate asset hashes.
-export function macDownloads(mac, language = 'tr') {
-  if (!mac) return '';
-  const base = 'https://github.com/boranseasonnew/zenithw/releases/download/v'+mac.version+'/Zenith-'+mac.version+'-macOS-';
-  assert.match(mac.version,semver);
-  assert.equal(mac.intel,base+'x64.dmg');
-  assert.equal(mac.silicon,base+'arm64.dmg');
-  assert.ok(macCopy[language]);
-  return `<section class="downloads-availability" id="macos" aria-labelledby="macos-title"><h2 id="macos-title">macOS 12+ · Preview</h2><p>${macCopy[language]}</p><p>Homebrew · <code>brew install ffmpeg aria2 deno</code></p><div class="primary-download"><a class="download-action" href="${mac.silicon}">Apple Silicon · ARM64 · DMG</a><a class="download-action" href="${mac.intel}">Intel · x64 · DMG</a></div><a class="download-action" href="https://github.com/boranseasonnew/zenithw/releases/tag/v${mac.version}">macOS · Gatekeeper · v${mac.version}</a></section>`;
-}
-
 export function updateDownloadPage(html, before, after) {
   function swap(oldText, newText, count = 1) {
     const parts = html.split(oldText);
     assert.equal(parts.length - 1, count, 'Unexpected download field: ' + oldText);
     html = parts.join(newText);
   }
-  const marker = '<p class="copy-status" id="copy-status"';
-  if (!isDeepStrictEqual(before.macos,after.macos)) {
-    const language = html.match(/<html[^>]* lang="([^"]+)"/)[1].replace('zh-CN','zh');
-    swap(macDownloads(before.macos, language)+marker,macDownloads(after.macos, language)+marker);
-    // Keep the JSON-LD graph in sync with the static language builder.
-    const raw = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1];
-    const schema = JSON.parse(raw);
-    const graph = schema['@graph'];
-    const page = graph.find(item => Array.isArray(item.mainEntity));
-    const linux = graph.find(item => item['@id']?.endsWith('#linux-app'));
-    const url = linux.url.replace(/#linux$/, '#macos');
-    const id = url + '-app';
-    schema['@graph'] = graph.filter(item => item['@id'] !== id);
-    page.mainEntity = page.mainEntity.filter(item => item['@id'] !== id);
-    if (after.macos) {
-      page.mainEntity.push({'@id':id});
-      schema['@graph'].push({...linux, downloadUrl:url, releaseNotes:after.windows.release,
-        '@id':id, name:'ZenithW macOS Preview', url, operatingSystem:after.macos.requirements,
-        softwareVersion:after.macos.version});
-    }
-    swap(raw, JSON.stringify(schema).replaceAll('<','\\u003c'));
-  }
   const href = url => 'href="' + url + '"';
-  for (const os of ['windows', 'linux', 'android']) {
-    const label = v => 'id="' + os + '-title">' + (os === 'linux' ? 'Linux' : os === 'windows' ? 'Windows' : 'Android') + '</h2><p>v' + v + ' ·';
+  const names = { windows:'Windows', linux:'Linux', macos:'macOS', android:'Android' };
+  for (const os of Object.keys(names)) {
+    const label = v => 'id="' + os + '-title">' + names[os] + '</h2><p>v' + v + ' ·';
     const schema = v => '#'+os+'","operatingSystem":"'+before[os].requirements+'","softwareVersion":"'+v+'"';
     swap(label(before[os].version), label(after[os].version));
     swap(schema(before[os].version), schema(after[os].version));
   }
   for (const os of ['windows', 'android']) {
     const a = before[os], b = after[os];
-    const extraMac = os === 'windows' && after.macos && a.release === b.release ? 1 : 0;
-    swap('"releaseNotes":"'+a.release+'"', '"releaseNotes":"'+b.release+'"', os === 'windows' ? 2 + extraMac : 1);
-    swap(href(a.release), href(b.release), os === 'windows' ? 1 + extraMac : 2);
-    swap(href(a.checksums), href(b.checksums), os === 'windows' ? 2 : 1);
+    swap('"releaseNotes":"'+a.release+'"', '"releaseNotes":"'+b.release+'"', os === 'windows' ? 3 : 1);
+    swap(href(a.release), href(b.release), 2);
+    swap(href(a.checksums), href(b.checksums), os === 'windows' ? 3 : 1);
   }
   for (const name of ['installer','installerArm64'])
     swap(href(before.windows[name].url), href(after.windows[name].url));
+  for (const name of ['silicon','intel'])
+    swap(href(before.macos[name]), href(after.macos[name]));
   for (const name of ['deb','rpm','arch'])
     swap(href(before.linux[name]), href(after.linux[name]));
   const command = linux => 'sudo pacman -U ./' + linux.arch.split('/').pop();
