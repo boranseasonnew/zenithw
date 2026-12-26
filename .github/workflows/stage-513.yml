@@ -30,7 +30,14 @@ jobs:
             fi
             test "$(gh run view "$run" --json headSha --jq .headSha)" = "$commit"
             name="Zenith-$os-installers"
+            for i in {1..35}; do
+              count=$(gh api "repos/$GH_REPO/actions/runs/$run/artifacts" --jq ".artifacts | map(select(.name==\"$name\" and .expired==false)) | length")
+              if [[ "$count" == 1 ]]; then break; fi
+              sleep 15
+            done
+            test "$count" = 1
             gh run download "$run" -n "$name" -D "$os"
+            sed -i 's/\r$//' "$os/SHA256SUMS.txt"
             (cd "$os" && sha256sum --check --strict SHA256SUMS.txt)
             case "$os" in
               Windows-x64) files="Zenith-5.1.3-Windows-x64-Setup.exe Zenith-5.1.3-Windows-x64.msi" ;;
