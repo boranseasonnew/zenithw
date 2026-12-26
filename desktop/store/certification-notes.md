@@ -13,6 +13,6 @@ Exit and restart the app: preferences, downloaded files and up to 300 local hist
 Build the submission package with the product identity from Partner Center. Use the Windows App Certification Kit to check a test installation where available. Microsoft runs its own certification on the submitted package.
 
 
-## Version 5.0.0 update
+## Version 5.1.3
 
-Version 5.0.0 runs the desktop application on a Rust host with Microsoft Edge WebView2. The link field, download controls, and interface transitions have been updated. Test the link inspection, format selection, download queue, and history after upgrading from the current Store version. In the Store edition, the application-update action opens Microsoft Store Downloads and updates. The APPX uses the existing Store product identity and package version 5.0.0.0.
+Verify the 5.1.3.0 upgrade, transparent tile artwork and existing download settings. Open a local MP4 in Studio, export the complete clip with a different volume, then trim a section and save to a second new path. Check that the original file remains unchanged. Switch themes and check that the home screen keeps the chosen colors without extra illustrations.

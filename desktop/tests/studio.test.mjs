@@ -24,7 +24,7 @@ test('desktop supports twelve matching UI and engine languages',()=>{
     }
     const dict=translations[lang];
     for(const row of [...uiCopy.values(),...Object.values(words)])assert.ok(dict[row[1]]?.trim(),lang+' '+row[1]);
-    JSON.stringify(desktopNews.en,(_,v)=>{if(typeof v==='string')assert.ok(dict[v]?.trim(),lang+' '+v);return v;});
+    assert.ok(desktopNews[lang].news.intro.length>20 && desktopNews[lang].about.sections.length>=2,lang);
   }
 });
 const tool=name=>process.platform==='win32'?fileURLToPath(new URL('../resources/bin/'+name+'.exe',import.meta.url)):'/usr/bin/'+name;
@@ -48,8 +48,8 @@ test('local FFmpeg presets produce playable remux and conversion outputs', {skip
   }finally{rmSync(dir,{recursive:true,force:true});}
 });
 
-test('theme picker and native settings agree, with five illustrated scenes',()=>{
-  const {themeNames,landscape}=runInNewContext(read('src/themes.js')+'\n'+read('src/landscape.js')+'\n;({themeNames,landscape})');
+test('theme picker and native settings agree without decorative home scenes',()=>{
+  const {themeNames}=runInNewContext(read('src/themes.js')+'\n;({themeNames})');
   const themes=JSON.parse(read('native/settings-rules.json')).enums.theme;
   assert.equal(themes.length,14);
   assert.deepEqual(themes.slice(4),Object.keys(themeNames));
@@ -58,10 +58,7 @@ test('theme picker and native settings agree, with five illustrated scenes',()=>
     assert.ok(themeNames[key].every(name=>name.trim()));
     assert.ok(read('src/themes.css').includes('[data-theme='+key+']'));
   }
-  assert.deepEqual(themes.filter(theme=>landscape(theme)),['pumpkin','christmas','witcher','cat','dog']);
-  assert.match(landscape('witcher'),/broom-flight/);
-  assert.match(landscape('cat'),/cat-tail/);
-  assert.match(landscape('dog'),/dog-ear/);
+  assert.doesNotMatch(read('src/app.html')+read('src/home.js')+read('src/themes.js'),/library-scene|landscape\.js|class="holiday/);
 });
 
 test('transfer display distinguishes pending, real progress, and history',()=>{

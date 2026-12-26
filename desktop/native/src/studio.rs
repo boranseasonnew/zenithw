@@ -14,6 +14,36 @@ pub fn preset(mode: &str, format: &str) -> Result<Vec<String>> {
     serde_json::from_value(profiles[mode][format].clone()).map_err(|_| "Unsupported format.".into())
 }
 
+pub fn profile_for_input(input: &Path, options: &Value) -> Result<Vec<String>> {
+    // Validate every selection first, including gaps outside the allowed range.
+    let encoded = edit_profile(options)?;
+    let full_video = input
+        .extension()
+        .is_some_and(|ext| ext.eq_ignore_ascii_case("mp4"))
+        && options["start"].as_f64() == Some(0.)
+        && options["end"].as_f64() == options["sourceEnd"].as_f64()
+        && options["speed"].as_f64() == Some(1.)
+        && options["ratio"] == "original"
+        && options["cuts"].as_array().is_some_and(Vec::is_empty);
+    if !full_video {
+        return Ok(encoded);
+    }
+    // Never seek or apply a time limit here. The UI rounds duration down to 10 ms.
+    let mut args = vec!["-map", "0:V:0", "-c:v", "copy", "-movflags", "+faststart"]
+        .into_iter()
+        .map(String::from)
+        .collect::<Vec<_>>();
+    match options["volume"].as_f64().unwrap() {
+        0. => args.push("-an".into()),
+        1. => args.extend(["-map", "0:a:0?", "-c:a", "copy"].map(String::from)),
+        gain => {
+            args.extend(["-map", "0:a:0?", "-c:a", "aac", "-af"].map(String::from));
+            args.push(format!("volume={gain}"));
+        }
+    }
+    Ok(args)
+}
+
 pub fn edit_profile(options: &Value) -> Result<Vec<String>> {
     let number = |key: &str, low: f64, high: f64| {
         options[key]
@@ -212,6 +242,39 @@ mod tests {
     use super::*;
 
     #[test]
+    fn full_mp4_only_encodes_changed_streams() {
+        use serde_json::json;
+        let original = json!({"start":0,"end":5,"sourceEnd":5,"speed":1,"volume":1,"x":0,"y":0,"ratio":"original","cuts":[]});
+        let profile = |v: &Value| profile_for_input(Path::new("clip.MP4"), v).unwrap();
+        assert_eq!(
+            profile(&original).iter().filter(|s| *s == "copy").count(),
+            2
+        );
+        for (key, val) in [
+            ("start", json!(1)),
+            ("end", json!(4)),
+            ("speed", json!(2)),
+            ("ratio", json!("4:5")),
+            ("cuts", json!([[1, 2]])),
+        ] {
+            let mut v = original.clone();
+            v[key] = val;
+            assert!(profile(&v).contains(&"libx264".into()));
+        }
+        let mut v = original;
+        v["volume"] = json!(0.5);
+        assert!(profile(&v).contains(&"volume=0.5".into()));
+        assert!(profile(&v).contains(&"copy".into()));
+        v["volume"] = json!(0);
+        assert!(profile(&v).contains(&"-an".into()));
+        assert!(
+            profile_for_input(Path::new("test.webm"), &v)
+                .unwrap()
+                .contains(&"libx264".into())
+        );
+    }
+
+    #[test]
     fn cuts_are_ordered_internal_and_relative_to_input_seek() {
         use serde_json::json;
         let mut options = json!({"start":1,"end":5,"speed":2,"volume":1,"ratio":"original","x":0,"y":0,"cuts":[[1.5,2],[3,3.5]]});
@@ -377,6 +440,21 @@ mod tests {
         .unwrap()
         .success()
         .unwrap();
+        for gain in [0., 0.5, 1.] {
+            let config = serde_json::json!({"start":0,"end":0.3,"sourceEnd":0.3,"speed":1,"volume":gain,"x":0,"y":0,"ratio":"original","cuts":[]});
+            let target = dir.path().join(format!("copy-{gain}.mp4"));
+            export(
+                &tools,
+                Some(&source),
+                &target,
+                "mp4",
+                profile_for_input(&source, &config).unwrap(),
+                None,
+            )
+            .await
+            .unwrap();
+            assert!(target.metadata().unwrap().len() > 0);
+        }
         for (mode, ext) in [("remux", "mkv"), ("convert", "mp4")] {
             let target = dir.path().join(format!("çıktı.{ext}"));
             export(

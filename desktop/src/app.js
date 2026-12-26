@@ -24,22 +24,13 @@ function syncEditorial(language){
  for(const [key,content] of Object.entries(copy)){
   $('#'+key+'-tab').textContent=content.label;
   $('#'+key+'-intro').textContent=content.intro;
-  if(content.title)$('#'+key+'-heading').textContent=content.title.replace('5.0','5.1.2');
-  if(key==='news')$('#news-intro').textContent=language==='tr'
-   ?'Stüdyo ile videoyu kes, kadrajı ve sesi ayarla. Medya araçları → Görsel bölümünde arka planı otomatik kaldırabilir, silgiyle düzeltebilir ve şeffaf PNG veya WebP kaydedebilirsin.'
-   :language==='en'?'Trim, crop and adjust video in Studio. In Media tools → Image, remove backgrounds, refine with a brush and export transparent PNG or WebP.':[tr('navQueue'),tr('navHistory'),'Studio','Remux','MP4 / WebM / MP3','PNG / JPEG / WebP'].join(' · ');
+  if(key==='news')$('#news-heading').textContent='ZenithW Desktop 5.1.3';
   const sections=content.sections.map(({title,paragraphs})=>{
    const section=document.createElement('section'), heading=document.createElement('h4');
    heading.textContent=title;section.append(heading);
    for(const paragraph of paragraphs){const line=document.createElement('p');line.textContent=paragraph;section.append(line);}
    return section;
   });
-  if(key==='news'){
-   const previous=document.createElement('section');
-   const heading=document.createElement('h4'),intro=document.createElement('p');
-   heading.textContent=content.title;intro.textContent=content.intro;
-   previous.append(heading,intro);sections.unshift(previous);
-  }
   $('#'+key+'-sections').replaceChildren(...sections);
  }
 }
@@ -167,7 +158,7 @@ fields.forEach(id=>{
 async function refreshTools(){
  tools=await api.tools();$('#ytdlp-version').textContent=tools.ytDlpVersion||'—';$('#ffmpeg-version').textContent=tools.ffmpegVersion||'—';$('#aria2-version').textContent=tools.aria2Version||'—';
  $('#engine-state').innerHTML='<i></i>'+esc(native?(tools.ytDlp&&tools.ffmpeg?t('Yerel motor hazır','Local engine ready'):t('Motor eksik','Engine missing')):t('Arayüz önizlemesi','Interface preview'));
- $('#status-version').textContent='Zenith 5.1.2';
+ $('#status-version').textContent='Zenith 5.1.3';
  $('#cookie-status').textContent=tools.sessionCookies?t('Yerel cookie dosyası hazır','Local cookie file ready'):tools.cookieCount?tools.cookieCount+' cookie':t('Henüz çerez yok','No cookies yet');
 }
 async function analyze(keepTrim=false){

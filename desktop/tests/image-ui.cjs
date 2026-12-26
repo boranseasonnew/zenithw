@@ -22,7 +22,7 @@ const path=require('node:path');
   page.on('pageerror',err=>console.error(err));
   const defaults=JSON.parse(readFileSync(path.join(__dirname,'../native/defaults.json')));
   await page.addInitScript(settings=>{
-   window.zenith={settings:{get:async()=>settings},scripts:{get:async()=>({})},profiles:{list:async()=>[]},tools:async()=>({}),appInfo:async()=>({version:'5.1.2'}),history:{get:async()=>[]},onDownload(){},onEngineUpdated(){},onCookiesUpdated(){},exportMedia:async(_,format,data)=>{window.output={format,data};return 'test';}};
+   window.zenith={settings:{get:async()=>settings},scripts:{get:async()=>({})},profiles:{list:async()=>[]},tools:async()=>({}),appInfo:async()=>({version:'5.1.3'}),history:{get:async()=>[]},onDownload(){},onEngineUpdated(){},onCookiesUpdated(){},exportMedia:async(_,format,data)=>{window.output={format,data};return 'test';}};
   },{...defaults,language:'tr',onboardingComplete:true,reducedMotion:true});
   await page.goto('http://127.0.0.1:'+server.address().port+'/app.html');
   await page.click('#batch');

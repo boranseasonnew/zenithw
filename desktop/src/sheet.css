@@ -9,8 +9,6 @@
 }
 :root[data-theme=pumpkin] {--horizon:#f37e36}
 :root[data-theme=christmas] {--horizon:#548d9d}
-#library-scene {position:absolute;bottom:0;right:0;width:min(28%,320px);pointer-events:none;mask-image:linear-gradient(90deg,transparent,#000 21%);background:radial-gradient(ellipse at bottom,var(--horizon),transparent 74%)}
-#library-scene .story {display:block;width:100%;height:auto;stroke:none;fill:none;overflow:visible}
 #media-dialog[open] {display:flex;flex-direction:column;width:min(854px,94vw);height:auto;max-height:93vh;overflow:hidden;padding:0;border:1px solid var(--line);border-radius:24px;background:var(--panel);box-shadow:0 32px 110px #05040b80}
 #media-dialog .dialog-heading {padding:13px 20px 13px 25px;border-bottom:1px solid var(--line);margin:0;flex:none}
 #media-dialog .eyebrow {color:var(--text);font-size:11px;font-weight:650;letter-spacing:1.6px;display:flex;align-items:center;gap:10px}
@@ -73,10 +71,6 @@
  #media-dialog .quality span,#media-dialog .quality small {font-size:11px}
 }
  :root:not(.reduced-motion) #media-dialog[open] .poster {animation:unfold .36s ease-out}
- :root:not(.reduced-motion) .broom-flight {animation:soar 6s ease-in-out infinite}
- :root:not(.reduced-motion) .cat-tail {animation:sway 3.8s ease-in-out infinite;transform-origin:176px 148px}
- :root:not(.reduced-motion) .dog-ear {animation:flop 4s ease-in-out infinite;transform-origin:134px 52px}
- :root:not(.reduced-motion) .dog-ear.right {transform-origin:186px 52px;animation-direction:reverse}
  :root:not(.reduced-motion) .blink {animation:blink 5s linear infinite;transform-origin:160px 84px}
  :root:not(.reduced-motion) .snow {animation:snowfall 8s linear infinite}
  :root:not(.reduced-motion) .lantern {animation:glimmer 3s ease-in-out infinite}
@@ -89,7 +83,6 @@
 #media-dialog[open] {height:fit-content;min-height:0}
 #media-dialog .sheet-layout {flex:1 1 auto}
 #media-dialog .media-copy {flex:none}
-#library-scene {overflow:hidden}
 #media-dialog .sheet-options {scrollbar-gutter:stable}
 #media-dialog #quality-grid {scrollbar-color:var(--field-border) transparent}
 #media-dialog .quality:focus-visible {outline-offset:-3px}

@@ -1,6 +1,6 @@
 {
   "productName": "ZenithW Desktop",
-  "version": "5.1.2",
+  "version": "5.1.3",
   "architecture": "x64",
   "price": "Free",
   "categorySuggestion": "Photo & video",
@@ -20,7 +20,7 @@
         "Pumpkin, Christmas, Witcher, kedi ve köpek temaları",
         "Toplu bağlantılar, kuyruk, altyazı, metadata ve playlist"
       ],
-      "releaseNotes": "5.1.2 — Yeni ana ekran, sessiz indirme ve video kırpma, kadraj, hız ve ses ayarlarıyla Stüdyo.",
+      "releaseNotes": "5.1.3 — Stüdyo artık baştan sona aynı kalan MP4 görüntüsünü yeniden kodlamadan kaydediyor. Sesi kısarsan yalnızca ses işleniyor. Tema renkleri korunurken ana ekrandaki ek çizimler kaldırıldı.",
       "keywords": [
         "video",
         "ses",
@@ -40,7 +40,7 @@
         "Pumpkin, Christmas, Witcher, cat and dog themes",
         "Batch links, queues, subtitles, metadata and playlists"
       ],
-      "releaseNotes": "5.1.2 — New home screen, silent downloads and Studio with video trimming, cropping, speed and volume controls.",
+      "releaseNotes": "5.1.3 — Studio now copies the video stream when exporting a full MP4 without visual changes. Adjusting volume processes only the audio. Themes keep their colors without extra home screen illustrations.",
       "keywords": [
         "video",
         "audio",
@@ -60,7 +60,7 @@
         "Pumpkin-, Weihnachts-, Witcher-, Katzen- und Hundethemen",
         "Stapel-Links, Warteschlange, Untertitel, Metadaten und Playlists"
       ],
-      "releaseNotes": "5.1.2 — Neuer Startbildschirm, Downloads ohne Ton und Studio für Videoschnitt, Bildausschnitt, Tempo und Lautstärke.",
+      "releaseNotes": "5.1.3 — Studio kopiert bei unveränderten MP4-Videos die Bildspur. Bei Lautstärkeänderungen wird nur der Ton verarbeitet. Die Startseite behält die Designfarben ohne zusätzliche Bilder.",
       "keywords": [
         "Video",
         "Audio",
@@ -80,7 +80,7 @@
         "Темы Pumpkin, Christmas, Witcher, «Кошка» и «Собака»",
         "Пакетные ссылки, очередь, субтитры, метаданные и плейлисты"
       ],
-      "releaseNotes": "5.1.2 — Новый главный экран, загрузка без звука и Студия для обрезки, кадрирования, настройки скорости и громкости.",
+      "releaseNotes": "5.1.3 — Студия копирует видеопоток целого MP4 без изменений. При изменении громкости обрабатывается только звук. С главного экрана убраны рисунки тем.",
       "keywords": [
         "видео",
         "аудио",
@@ -105,7 +105,7 @@
       ],
       "shortDescription": "Téléchargez et organisez vidéo et audio sur Windows.",
       "description": "ZenithW est un espace de travail gratuit et open source pour télécharger des vidéos et de l’audio depuis les sources prises en charge et organiser vos médias locaux. Personnalisez l’interface avec une fenêtre de téléchargement soignée, un historique plus clair et les thèmes Pumpkin, Christmas, Witcher, chat et chien. Remuxez ou convertissez vos médias. Image Separator sépare les images, les redimensionne aux dimensions souhaitées, y compris 3000×3000, et permet de choisir le format de sortie. Liens groupés, file d’attente, sous-titres, métadonnées et playlists sont pris en charge. Le traitement reste sur votre appareil; aucun compte ni publicité.",
-      "releaseNotes": "5.1.2 — Nouvel accueil, téléchargement sans son et Studio pour le découpage, le recadrage, la vitesse et le volume."
+      "releaseNotes": "5.1.3 — Studio conserve la vidéo des MP4 entiers sans modification. Le réglage du volume ne traite que le son. Les illustrations des thèmes ont été retirées de l’accueil."
     },
     "ja-JP": {
       "features": [
@@ -123,7 +123,7 @@
       ],
       "shortDescription": "Windowsで動画や音声をダウンロードして整理。",
       "description": "ZenithWは、対応ソースから動画や音声をダウンロードし、ローカルメディアを整理する無料のオープンソースワークスペースです。上質なダウンロード画面、見やすい履歴、Pumpkin、Christmas、Witcher、猫、犬のテーマで画面をカスタマイズできます。メディアのリマックスや形式変換に対応。Image Separatorで画像を分離し、3000×3000など希望のサイズに変更して出力形式を選べます。複数リンク、キュー、字幕、メタデータ、プレイリスト選択も利用できます。処理は端末内で行われ、メディアはZenithWサーバーへ送信されません。アカウントや広告は不要です。ダウンロードと使用が許可されたコンテンツのみご利用ください。",
-      "releaseNotes": "5.1.2 — 新しいホーム画面、音声なしのダウンロード、トリミング・切り抜き・速度・音量を調整できるスタジオ。"
+      "releaseNotes": "5.1.3 — スタジオでは編集していないMP4全体の映像を再エンコードせずに保存します。音量変更時は音声のみ処理します。ホームのテーマイラストを削除しました。"
     },
     "vi-VN": {
       "features": [
@@ -141,7 +141,7 @@
       ],
       "shortDescription": "Tải xuống và sắp xếp video, âm thanh trên Windows.",
       "description": "ZenithW là không gian làm việc miễn phí, mã nguồn mở để tải video và âm thanh từ nguồn được hỗ trợ và sắp xếp nội dung trên thiết bị. Cá nhân hóa giao diện với hộp thoại tải xuống cao cấp, lịch sử rõ ràng hơn và các chủ đề Pumpkin, Christmas, Witcher, mèo và chó. Remux hoặc chuyển đổi nội dung sang định dạng khác. Image Separator tách ảnh, đổi kích thước theo yêu cầu, kể cả 3000×3000, và chọn định dạng xuất. Hỗ trợ hàng đợi, nhiều liên kết, phụ đề, siêu dữ liệu và danh sách phát. Tác vụ chạy trên thiết bị; không tải nội dung lên máy chủ ZenithW. Không cần tài khoản hoặc quảng cáo. Chỉ sử dụng nội dung bạn có quyền tải xuống và sử dụng.",
-      "releaseNotes": "5.1.2 — Màn hình chính mới, tải video không tiếng và Studio để cắt video, cắt khung hình, chỉnh tốc độ và âm lượng."
+      "releaseNotes": "5.1.3 — Studio giữ nguyên luồng hình khi xuất toàn bộ MP4 không chỉnh sửa. Thay đổi âm lượng chỉ xử lý âm thanh. Đã bỏ hình minh họa chủ đề trên trang chủ."
     },
     "zh-CN": {
       "features": [
@@ -159,7 +159,7 @@
       ],
       "shortDescription": "在 Windows 上下载并整理视频和音频。",
       "description": "ZenithW 是一款免费开源工作区，可从支持的来源下载视频和音频，并整理本地媒体。使用精致的下载窗口、更清晰的历史记录，以及 Pumpkin、Christmas、Witcher、猫和狗主题个性化界面。可重新封装或转换媒体格式。Image Separator 可分离图片、调整到所需尺寸（包括 3000×3000）并选择输出格式。支持批量链接、队列、字幕、元数据和播放列表选择。处理在本机完成，媒体不会上传到 ZenithW 服务器。无需账户，也没有广告。仅下载和使用你有权处理的内容。",
-      "releaseNotes": "5.1.2 — 全新主页、无声视频下载及支持剪辑、裁剪、调速和音量调节的工作室。"
+      "releaseNotes": "5.1.3 — 工作室导出完整且未修改的 MP4 时直接复制视频流。调整音量时只处理音频。主页已移除主题插图。"
     },
     "es-ES": {
       "features": [
@@ -177,7 +177,7 @@
       ],
       "shortDescription": "Descarga y organiza vídeo y audio en Windows.",
       "description": "ZenithW es un espacio de trabajo gratuito y de código abierto para descargar vídeo y audio de fuentes compatibles y organizar archivos locales. Personaliza la interfaz con una ventana de descarga cuidada, un historial más claro y los temas Pumpkin, Christmas, Witcher, gato y perro. Reempaqueta o convierte archivos a otro formato. Image Separator separa imágenes, las cambia al tamaño que elijas, incluido 3000×3000, y permite seleccionar el formato de salida. Incluye cola, enlaces por lotes, subtítulos, metadatos y opciones de listas de reproducción. El procesamiento se realiza en tu dispositivo; los archivos no se suben a los servidores de ZenithW. Sin cuenta ni anuncios. Usa solo contenido que tengas derecho a descargar y utilizar.",
-      "releaseNotes": "5.1.2 — Nueva pantalla de inicio, descargas sin sonido y Estudio para recortar, encuadrar y ajustar velocidad y volumen."
+      "releaseNotes": "5.1.3 — Studio copia el vídeo al exportar un MP4 completo sin cambios visuales. Al ajustar el volumen solo procesa el audio. Se quitaron las ilustraciones de los temas en Inicio."
     },
     "az-Latn-AZ": {
       "features": [
@@ -195,7 +195,7 @@
       ],
       "shortDescription": "Windows-da video və audio yükləyin və təşkil edin.",
       "description": "ZenithW dəstəklənən mənbələrdən video və audio yükləmək və yerli medianı təşkil etmək üçün pulsuz, açıq mənbəli iş mühitidir. Premium yükləmə pəncərəsi, daha aydın tarixçə və Pumpkin, Christmas, Witcher, pişik və it mövzuları ilə interfeysi fərdiləşdirin. Medianı remux edin və ya başqa formata çevirin. Image Separator şəkilləri ayırır, 3000×3000 daxil istədiyiniz ölçüyə gətirir və çıxış formatını seçməyə imkan verir. Növbə, toplu linklər, altyazılar, metadata və pleylist seçimləri mövcuddur. Emal cihazınızda aparılır; fayllar ZenithW serverlərinə yüklənmir. Hesab və reklam yoxdur. Yalnız endirməyə və istifadəyə hüququnuz olan məzmundan istifadə edin.",
-      "releaseNotes": "5.1.2 — Yeni ana ekran, səssiz yükləmə və videonu kəsmək, kadrı, sürəti və səsi tənzimləmək üçün Studiya."
+      "releaseNotes": "5.1.3 — Studiya dəyişdirilməmiş tam MP4 videonu yenidən kodlamadan saxlayır. Səs səviyyəsi dəyişəndə yalnız səs işlənir. Ana ekrandan mövzu rəsmləri silindi."
     },
     "hi-IN": {
       "features": [
@@ -213,7 +213,7 @@
       ],
       "shortDescription": "Windows पर वीडियो और ऑडियो डाउनलोड और व्यवस्थित करें।",
       "description": "ZenithW समर्थित स्रोतों से वीडियो और ऑडियो डाउनलोड करने और स्थानीय मीडिया व्यवस्थित करने के लिए मुफ़्त, ओपन-सोर्स कार्यक्षेत्र है। प्रीमियम डाउनलोड विंडो, बेहतर इतिहास और Pumpkin, Christmas, Witcher, बिल्ली और कुत्ते की थीम से इंटरफ़ेस को वैयक्तिकृत करें। मीडिया को रीमक्स करें या दूसरे फ़ॉर्मैट में बदलें। Image Separator चित्र अलग करता है, 3000×3000 सहित इच्छित आकार देता है और आउटपुट फ़ॉर्मैट चुनने देता है। कतार, बैच लिंक, उपशीर्षक, मेटाडेटा और प्लेलिस्ट विकल्प उपलब्ध हैं। प्रोसेसिंग आपके डिवाइस पर होती है; मीडिया ZenithW सर्वर पर अपलोड नहीं होता। खाते या विज्ञापन की आवश्यकता नहीं। केवल वही सामग्री उपयोग करें जिसे डाउनलोड और इस्तेमाल करने का अधिकार हो।",
-      "releaseNotes": "5.1.2 — नई होम स्क्रीन, बिना आवाज़ के डाउनलोड और वीडियो ट्रिम, क्रॉप, गति और आवाज़ के लिए स्टूडियो।"
+      "releaseNotes": "5.1.3 — स्टूडियो में बिना बदलाव वाली पूरी MP4 फ़ाइल का वीडियो दोबारा एन्कोड नहीं होता। आवाज़ बदलने पर केवल ऑडियो प्रोसेस होता है। होम स्क्रीन से थीम के अतिरिक्त चित्र हटाए गए हैं।"
     },
     "pt-BR": {
       "features": [
@@ -231,7 +231,7 @@
       ],
       "shortDescription": "Baixe e organize vídeos e áudios no Windows.",
       "description": "ZenithW é um espaço de trabalho gratuito e de código aberto para baixar vídeos e áudios de fontes compatíveis e organizar mídias locais. Personalize a interface com uma janela de download refinada, histórico mais claro e temas Pumpkin, Christmas, Witcher, gato e cachorro. Remuxe ou converta mídias para outro formato. Image Separator separa imagens, redimensiona conforme necessário, inclusive para 3000×3000, e permite escolher o formato de saída. Há fila, links em lote, legendas, metadados e opções de playlists. O processamento acontece no dispositivo; as mídias não são enviadas aos servidores da ZenithW. Sem conta obrigatória ou anúncios. Use somente conteúdo que você tenha direito de baixar e utilizar.",
-      "releaseNotes": "5.1.2 — Nova tela inicial, downloads sem som e Estúdio para cortar, enquadrar e ajustar velocidade e volume."
+      "releaseNotes": "5.1.3 — O Studio copia o vídeo ao exportar um MP4 inteiro sem alterações visuais. Ajustar o volume processa apenas o áudio. As ilustrações dos temas foram removidas da tela inicial."
     }
   }
 }

@@ -314,6 +314,10 @@ fn release_candidate(value: &Value) -> Option<(semver::Version, String, Value)> 
             if cfg!(target_os = "linux") {
                 return ["deb", "rpm"].iter().any(|ext| name == format!("Zenith-{version}-Linux-x64.{ext}"));
             }
+            if cfg!(target_os = "macos") {
+                let arch = if cfg!(target_arch = "aarch64") { "arm64" } else { "x64" };
+                return name == format!("Zenith-{version}-macOS-{arch}.dmg");
+            }
             names.iter().any(|expected| expected == name)
                 || ["x64", "arm64"].iter().any(|arch| name == format!("Zenith-{version}-Windows-{arch}.msi")
                     || name == format!("Zenith-{version}-Windows-{arch}-Setup.exe"))
@@ -454,7 +458,8 @@ async fn dispatch(
                 let options=args.get(2).ok_or("Missing edit options")?;
                 let input=EDIT_SOURCE.lock().unwrap().as_ref()
                     .filter(|s|options["token"]==s.token).map(|s|s.path.clone()).ok_or("Select a video.")?;
-                (Some(input),crate::studio::edit_profile(options)?,None)
+                let profile = crate::studio::profile_for_input(&input,options)?;
+                (Some(input),profile,None)
             } else if mode == "image" {
                 if !matches!(format, "png" | "jpg" | "webp") {
                     return Err("Invalid image format.".into());
@@ -925,7 +930,7 @@ mod tests {
         ));
         let mut release = json!({"tag_name":"v5.0.0","assets":[{"name":"website.zip"}]});
         assert!(release_candidate(&release).is_none());
-        release["assets"][0]["name"] = json!(if cfg!(target_os="linux") {"Zenith-5.0.0-Linux-x64.deb"} else {"Zenith-5.0.0-Windows-Setup.exe"});
+        release["assets"][0]["name"] = json!(if cfg!(target_os="linux") {"Zenith-5.0.0-Linux-x64.deb"} else if cfg!(target_os="macos") { if cfg!(target_arch="aarch64") {"Zenith-5.0.0-macOS-arm64.dmg"} else {"Zenith-5.0.0-macOS-x64.dmg"} } else {"Zenith-5.0.0-Windows-Setup.exe"});
         assert_eq!(release_candidate(&release).unwrap().0.to_string(), "5.0.0");
     }
 }

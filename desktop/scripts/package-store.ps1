@@ -100,7 +100,7 @@ try {
     <Application Id="ZenithW" Executable="Zenith.exe" EntryPoint="Windows.FullTrustApplication">
       <uap:VisualElements DisplayName="ZenithW Desktop" Description="ZenithW Desktop"
                           Square150x150Logo="assets\Square150x150Logo.png"
-                          Square44x44Logo="assets\Square44x44Logo.png" BackgroundColor="#151515">
+                          Square44x44Logo="assets\Square44x44Logo.png" BackgroundColor="transparent">
         <uap:DefaultTile Wide310x150Logo="assets\Wide310x150Logo.png"
                          Square310x310Logo="assets\Square310x310Logo.png" />
       </uap:VisualElements>

@@ -58,16 +58,9 @@ function homeCopy(){
 }
 new MutationObserver(homeCopy).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 homeCopy();
-const hat=$('.brand .hat');
-if(hat){
- const copy=hat.cloneNode(true);
- copy.querySelector('defs').remove();
- $('.home-logo').append(copy);
-}
 const ridges=Array.from({length:15},(_,i)=>{
  const peak=118+Math.sin(i*.6)*14, slope=70+i*4;
  return `<path d="M-5 ${92+i*5} Q55 ${90+i*3} ${peak} ${40+i*5} Q${peak+9} ${34+i*5} 180 ${slope} Q220 ${84+i*5} 235 ${slope+10} Q310 ${136+i*3} 465 158 M535 158 Q700 ${124+i*4} 765 ${slope+4} Q795 ${80+i*6} ${1000-peak} ${30+i*5} Q${1010-peak} ${24+i*5} 1005 ${64+i*6}"/>`;
 }).join('');
 $('.workspace').insertAdjacentHTML('beforebegin','<svg class="ridges" viewBox="0 0 1000 150" preserveAspectRatio="none" aria-hidden="true">'+ridges+'</svg>');
-$('.wordmark').before($('#library-scene'));
 updateHome(tab,jobs.size);

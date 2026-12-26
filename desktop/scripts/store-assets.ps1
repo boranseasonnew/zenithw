@@ -12,9 +12,10 @@ try {
     $canvas=New-Object System.Drawing.Bitmap($width,$height)
     $graphics=[System.Drawing.Graphics]::FromImage($canvas)
     try {
-      $graphics.Clear([System.Drawing.ColorTranslator]::FromHtml('#151515'))
+      $graphics.Clear([System.Drawing.Color]::Transparent)
+      $graphics.PixelOffsetMode=[System.Drawing.Drawing2D.PixelOffsetMode]::Half
       $graphics.InterpolationMode=[System.Drawing.Drawing2D.InterpolationMode]::HighQualityBicubic
-      $edge=[int]([Math]::Min($width,$height)*0.82)
+      $edge=[int]([Math]::Min($width,$height)*0.94)
       $ratio=[Math]::Min($edge/$source.Width,$edge/$source.Height)
       $logoWidth=[int]($source.Width*$ratio); $logoHeight=[int]($source.Height*$ratio)
       $graphics.DrawImage($source,[int](($width-$logoWidth)/2),[int](($height-$logoHeight)/2),$logoWidth,$logoHeight)

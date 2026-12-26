@@ -33,6 +33,18 @@ impl Tools {
                 self.root.join("bin").join(binary)
             };
         }
+        if cfg!(target_os = "macos") {
+            let binary = name.trim_end_matches(".exe");
+            bundled = self.root.join("bin").join(binary);
+            if !bundled.is_file() && binary != "yt-dlp" {
+                // Finder does not inherit the interactive shell PATH.
+                let prefix = if cfg!(target_arch = "aarch64") { "/opt/homebrew" } else { "/usr/local" };
+                bundled = Path::new(prefix).join("bin").join(binary);
+                if !bundled.is_file() {
+                    return Err(format!("Missing {binary}. Install media tools with: brew install ffmpeg aria2 deno"));
+                }
+            }
+        }
         let file = if name == "yt-dlp.exe" {
             let file = self.data.join("engine").join(bundled.file_name().unwrap());
             if !file.exists() {
@@ -574,7 +586,7 @@ mod tests {
             data: temp.path().join("data"),
         };
         fs::create_dir(tools.root.join("bin")).unwrap();
-        for name in ["ffmpeg.exe", "deno.exe", "deno"] {
+        for name in ["ffmpeg.exe", "ffmpeg", "deno.exe", "deno"] {
             fs::write(tools.root.join("bin").join(name), []).unwrap();
         }
         let mut settings = Settings::defaults();
@@ -614,7 +626,7 @@ mod tests {
             root: temp.path().into(),
             data: temp.path().join("data"),
         };
-        let bundle = tools.root.join(if cfg!(target_os="linux") {"bin/yt-dlp"} else {"bin/yt-dlp.exe"});
+        let bundle = tools.root.join(if cfg!(unix) {"bin/yt-dlp"} else {"bin/yt-dlp.exe"});
         fs::create_dir(bundle.parent().unwrap()).unwrap();
         fs::write(&bundle, "bundled").unwrap();
         let installed = tools.get("yt-dlp.exe").unwrap();

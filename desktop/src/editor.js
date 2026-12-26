@@ -266,7 +266,7 @@ window.showEditor=async function(id){
   }catch(e){status.textContent=errorText(e);}
   finally{busy=false;controls.forEach(el=>el.disabled=false);save.disabled=!limit;refresh();}
  }
- save.onclick=()=>publish('edit','mp4',{token:source.token,...snapshot(),...plan()});
+ save.onclick=()=>publish('edit','mp4',{token:source.token,sourceEnd:limit,...snapshot(),...plan()});
  q('[data-frame]').onclick=guarded(()=>{
   const canvas=document.createElement('canvas');
   if(v.readyState<2||v.seeking){status.textContent=label('Kare henüz hazır değil.','Frame is not ready yet.');return;}

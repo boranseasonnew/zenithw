@@ -135,7 +135,7 @@ try {
     await benchmark({evaluate,request,until,pid:app.pid});
   }else{
   const call = (name, ...args) => evaluate('window.zenith.' + name + '(...' + JSON.stringify(args) + ')');
-  assert.equal((await call('appInfo')).version, '5.1.2');
+  assert.equal((await call('appInfo')).version, '5.1.3');
   assert.equal((await call('settings.get')).theme, 'light');
   await call('settings.save', { theme: 'dark', videoQuality: 720 });
   assert.equal(JSON.parse(await readFile(join(data, 'settings.json'), 'utf8')).videoQuality, 720);
