@@ -75,7 +75,7 @@ jobs:
           trap 'hdiutil detach "$mount"' EXIT
           app="$mount/Zenith.app"
           codesign --verify --deep --strict "$app"
-          lipo -verify_arch "$(echo '${{ matrix.target }}' | cut -d- -f1 | sed s/aarch64/arm64/)" "$app/Contents/MacOS/zenithw-desktop"
+          lipo "$app/Contents/MacOS/zenithw-desktop" -verify_arch "$(echo '${{ matrix.target }}' | cut -d- -f1 | sed s/aarch64/arm64/)"
           test -f "$app/Contents/Resources/bin/yt-dlp"
           cmp desktop/resources/bin/yt-dlp "$app/Contents/Resources/bin/yt-dlp"
       - shell: pwsh
