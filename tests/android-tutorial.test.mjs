@@ -56,7 +56,7 @@ test('the redesigned hub retains direct files and progressive mobile controls in
     assert.ok(html.includes('aria-controls="android"'));
     assert.ok(html.includes('aria-controls="windows"'));
     assert.ok(html.includes('href="'+config.windows.installer.url+'"'));
-    assert.ok(html.includes('href="'+config.windows.portable.url+'"'));
+    assert.ok(html.includes('href="'+config.windows.installerArm64.url+'"'));
     assert.ok(html.includes('class="downloads-menu"'));
     assert.ok(html.includes('href="'+config.android.apks[0].url+'"'));
   }

@@ -164,7 +164,11 @@ pub async fn export(
     profile: Vec<String>,
     image: Option<&str>,
 ) -> Result<()> {
-    if target.extension().and_then(|v| v.to_str()) != Some(format) || target.exists() {
+    if !target
+        .extension()
+        .is_some_and(|ext| ext.eq_ignore_ascii_case(format))
+        || target.exists()
+    {
         return Err(format!("Choose a new .{format} file."));
     }
     let temp = target.with_file_name(format!(".zenith-{}.{format}", Uuid::new_v4()));
@@ -376,7 +380,7 @@ mod tests {
             root: dir.path().into(),
             data: dir.path().into(),
         };
-        let target = dir.path().join("test.png");
+        let target = dir.path().join("test.PNG");
         let png = include_bytes!("../../src/brand.png");
         let encoded = STANDARD.encode(png);
         assert!(

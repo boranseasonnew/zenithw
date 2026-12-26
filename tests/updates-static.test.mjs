@@ -81,7 +81,9 @@ test('web 18.3 is the latest release and preserves archived releases', () => {
     const older=read(prefix+'updates/v16.1/index.html');
     assert.match(older,/id="updBadge"[^>]*>v16\.1</);
     assert.match(older,new RegExp('rel="canonical" href="https://zenithw\\.space/'+prefix+'updates/v16\\.1/"'));
-    assert.match(read(prefix+'index.html'),/version\.js\?v=18\.3-desktop5\.1\.1/);
+    const published = JSON.parse(readFileSync(new URL('../shared/site-config.json',import.meta.url))).windows.version;
+    assert.ok(read(prefix+'index.html').includes('version.js?v=18.3-desktop'+published));
+    assert.ok(read('version.js').includes("desktop: { ver: 'v"+published+"'"));
   }
   const archivedV170=read('updates/v17.0/index.html');
   assert.match(archivedV170,/id="updBadge"[^>]*>v17\.0</);
@@ -97,12 +99,12 @@ test('web 18.3 is the latest release and preserves archived releases', () => {
   assert.match(read('version.js'),/ver: 'v18\.3'/);
   for(const file of ['README.md','README.tr.md','README.de.md','README.fr.md','README.ru.md','README.vi.md','README.zh.md','README.ja.md','README.az.md','README.hi.md','README.es.md','README.pt-BR.md','README.id.md']){
     const readme=readFileSync(new URL('../'+file,import.meta.url),'utf8');
-    assert.match(readme,/assets\/web-v18\.3\.svg/,file);
-    assert.match(readme,/18\.3/,file);
+    assert.match(readme,/assets\/web\.svg/,file);
+    assert.match(readFileSync(new URL('../assets/web.svg',import.meta.url),'utf8'),/Web v18\.3/);
   }
   const versionSource=read('version.js');
   const webVersion=/ver:\s*'v([0-9.]+)'/.exec(versionSource)[1];
-  const desktopVersion=/desktop:\s*\{\s*ver:\s*'v([0-9.]+)'/.exec(versionSource)[1];
+  const desktopVersion=JSON.parse(readFileSync(new URL('../desktop/native/tauri.conf.json',import.meta.url))).version;
   const desktopReadme=new URL('../desktop/README.md',import.meta.url);
   if(existsSync(desktopReadme))assert.ok(readFileSync(desktopReadme,'utf8').includes('Web '+webVersion),'desktop/README.md web version');
   const storeReadme=new URL('../desktop/store/README.md',import.meta.url);

@@ -96,6 +96,12 @@ def api_base(value: str) -> str:
     return f"http://{host}:{parsed.port or 80}"
 
 
+class NoMonitorRedirect(urllib.request.HTTPRedirectHandler):
+    """Only contact the validated loopback service or configured heartbeat."""
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+
 def http(url, *, method="GET", payload=None, headers=None, timeout=HTTP_TIMEOUT,
          budget=None, stage="api"):
     if budget is not None:
@@ -107,7 +113,7 @@ def http(url, *, method="GET", payload=None, headers=None, timeout=HTTP_TIMEOUT,
     if data is not None:
         request_headers["Content-Type"] = "application/json"
     req = urllib.request.Request(url, data=data, headers=request_headers, method=method)
-    return urllib.request.urlopen(req, timeout=timeout)
+    return urllib.request.build_opener(NoMonitorRedirect()).open(req, timeout=timeout)
 
 
 def json_call(url, *, method="GET", payload=None, headers=None, timeout=HTTP_TIMEOUT,
@@ -164,6 +170,7 @@ def heartbeat_url(kind):
     url = os.environ.get(name, "")
     parsed = urllib.parse.urlsplit(url)
     if (parsed.scheme != "https" or parsed.hostname != "uptime.betterstack.com"
+            or parsed.username is not None or parsed.password is not None or parsed.port not in (None, 443)
             or not parsed.path.startswith("/api/v1/heartbeat/") or parsed.query or parsed.fragment):
         raise MonitorFailure("configuration", f"{kind}_heartbeat_url_invalid")
     return url

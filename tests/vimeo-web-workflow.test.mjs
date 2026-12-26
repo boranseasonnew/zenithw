@@ -15,7 +15,7 @@ test('Vimeo detection accepts Vimeo hosts and rejects lookalikes',()=>{
 
 test('URL input shows the hint only for Vimeo and hides it for other platforms',()=>{
   const hint={hidden:true,textContent:''};
-  const input={value:'',describedBy:'',setAttribute(name,value){if(name==='aria-describedby')this.describedBy=value;},removeAttribute(name){if(name==='aria-describedby')this.describedBy='';}};
+  const input={value:'',closest:()=>null,describedBy:'',setAttribute(name,value){if(name==='aria-describedby')this.describedBy=value;},removeAttribute(name){if(name==='aria-describedby')this.describedBy='';}};
   const emptyElement={classList:{toggle(){},remove(){},add(){}},innerHTML:'',offsetWidth:0};
   const state={infoController:null,infoSequence:0,videoInfo:{},lastRadarUrl:'',BULK_MODE:false};
   let language='en';
@@ -30,7 +30,7 @@ test('URL input shows the hint only for Vimeo and hides it for other platforms',
     ja:'認証が必要なため、ダウンロードできない Vimeo 動画もあります。',
   };
   const context={
-    ...state,URL,window:{matchMedia:()=>({matches:false})},document:{
+    ...state,tryDribble:()=>false,URL,window:{matchMedia:()=>({matches:false})},document:{
       getElementById:id=>id==='urlInput'?input:id==='vimeoAuthHint'?hint:id==='radarRing'?emptyElement:emptyElement,
       body:{classList:{toggle(){}}},activeElement:null,
     },
@@ -98,7 +98,7 @@ test('metadata flow sends Vimeo and normal platform URLs to the backend',async()
   const state={videoInfo:{},infoController:null,infoSequence:0};
   const element=()=>({innerHTML:'',classList:{remove(){}}});
   const context={
-    videoInfo:{},infoController:null,infoSequence:0,API:'/api',AbortController,URL,console,
+    videoInfo:{},infoController:null,infoSequence:0,BULK_MODE:false,tryDribble:()=>false,playThemeEvent(){},API:'/api',AbortController,URL,console,
     document:{getElementById:id=>id==='urlInput'?input:element()},
     fetch:async(url,options)=>{
       calls.push({url,body:JSON.parse(options.body)});

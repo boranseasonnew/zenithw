@@ -78,6 +78,10 @@ window.showEditor=async function(id){
   q('[data-redo]').disabled=!redo.length;
   q('[data-cut]').disabled=save.disabled||cuts.length>=32||num('start')<.05||num('end')>limit-.05;
   q('.summary').textContent=label('Çıktı','Output')+' · '+(Math.max(0,result.duration)/+field('speed').value).toFixed(2)+' s'+(cuts.length?' · '+cuts.length+' '+label('kesim','cuts'):'');
+  const copy=/\.mp4$/i.test(source.path)&&result.start===0&&result.end===limit&&!result.cuts.length&&field('ratio').value==='original'&&+field('speed').value===1;
+  q('.summary').textContent+=' · '+(copy
+   ?(num('volume')>0&&num('volume')<1?label('Yalnızca ses kodlanacak','Only audio will be encoded'):label('Yeniden kodlama yok','No re-encoding'))
+   :label('Görüntü yeniden kodlanacak','Video will be encoded'));
   q('.gaps').innerHTML=cuts.map(([a,b])=>'<span class="gap" style="left:'+100*a/limit+'%;width:'+100*(b-a)/limit+'%"></span>').join('');
  }
  function remember(){
@@ -167,7 +171,7 @@ window.showEditor=async function(id){
   stopThumbnails();thumb=clip;clip.muted=true;clip.preload='metadata';
   clip.onerror=stopThumbnails;
   let index=0;
-  const next=()=>{if(thumb===clip)clip.currentTime=(index+.5)*limit/10;};
+  const next=()=>{if(thumb!==clip)return;if(busy){thumbTimer=setTimeout(next,250);return;}clip.currentTime=(index+.5)*limit/10;};
   clip.onloadedmetadata=next;
   clip.onseeked=()=>{
    if(thumb!==clip)return;
@@ -199,7 +203,7 @@ window.showEditor=async function(id){
  }
  field('seek').oninput=()=>{v.pause();v.currentTime=num('seek');};
  field('speed').onchange=()=>v.playbackRate=+field('speed').value;
- field('volume').oninput=()=>v.volume=num('volume');
+ field('volume').oninput=()=>{v.volume=num('volume');refresh();};
  q('[data-play]').onclick=guarded(async()=>{
   if(!limit||plan().duration<.049)return;
   if(!v.paused)return v.pause();
@@ -229,7 +233,7 @@ window.showEditor=async function(id){
   if(!v.paused&&v.currentTime>=num('end'))scheduleStop();
  };
  v.onloadedmetadata=()=>{
-  if(!source)return;
+  if(!source||limit)return;
   if(!Number.isFinite(v.duration)||v.duration<.05||v.duration>604800||!v.videoWidth)return v.onerror();
   limit=Math.floor(v.duration*100+1e-7)/100;
   for(const key of ['start','end','from','to','seek'])field(key).max=limit;

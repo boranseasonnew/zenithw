@@ -2,11 +2,15 @@
 
 5.1.3 geliştirme sürümüdür. [Yayımlanmış sürümler](https://github.com/boranseasonnew/zenithw/releases)
 
-ZenithW’nin yerel medya uygulaması. Windows x64 ve ARM64 ile Linux x64 için paketleme hedefleri bulunur. Video ve ses indirme, playlist seçimi, format/kalite tercihleri ve kalıcı geçmiş tek çalışma alanında toplanır. İndirmeler bilgisayarının bağlantısını kullanır; kaynak sitelerin erişim, oturum ve codec kısıtlamaları geçerlidir.
+ZenithW’nin yerel medya uygulaması. Windows x64 ve ARM64, Linux x64 ve macOS Intel ve Apple Silicon için paketleme hedefleri bulunur. Video ve ses indirme, playlist seçimi, format/kalite tercihleri ve kalıcı geçmiş tek çalışma alanında toplanır. İndirmeler bilgisayarının bağlantısını kullanır; kaynak sitelerin erişim, oturum ve codec kısıtlamaları geçerlidir.
 
 Web 18.3 ve masaüstü 5.1.3 ayrı yayın sürümleridir.
 
-[Windows ve Linux yayınları](https://github.com/boranseasonnew/zenithw/releases) · [Ana proje](../README.tr.md) · [Hata bildir](https://github.com/boranseasonnew/zenithw/issues)
+## macOS önizlemesi
+
+Intel için x64, Apple Silicon için arm64 DMG paketini seç. Uygulamayı Applications klasörüne taşı. Medya araçları için Homebrew ile `brew install ffmpeg aria2 deno` çalıştır. Bu sürümde Apple noter onayı yoktur. Gatekeeper açılışı engelleyebilir.
+
+[Windows, Linux ve macOS yayınları](https://github.com/boranseasonnew/zenithw/releases) · [Ana proje](../README.tr.md) · [Hata bildir](https://github.com/boranseasonnew/zenithw/issues)
 
 ## Özellikler
 

@@ -70,7 +70,7 @@ test('AI documents are public and versioned from the same release metadata as th
   const config=JSON.parse(readFileSync('shared/site-config.json'));
   for(const path of ['/llms.txt','/llms-full.txt']){
     assert.ok(STATIC_ASSET_PATHS.has(path));
-    assert.match(readFileSync('frontend'+path,'utf8'),/^# ZenithW\n\n> /);
+    assert.match(readFileSync('frontend'+path,'utf8'),/^# ZenithW\r?\n\r?\n> /);
   }
   const full=readFileSync('frontend/llms-full.txt','utf8');
   for(const p of [config.android,config.windows,config.linux])assert.ok(full.includes(p.version));

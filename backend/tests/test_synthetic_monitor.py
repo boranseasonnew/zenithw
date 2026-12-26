@@ -21,6 +21,12 @@ class Response:
 
 
 class SyntheticMonitorTests(unittest.TestCase):
+    def test_monitor_refuses_redirects(self):
+        handler = monitor.NoMonitorRedirect()
+        for code in (301, 302, 303, 307, 308):
+            self.assertIsNone(handler.redirect_request(None, None, code, "", {}, "https://example.org/"))
+
+
     def test_dash_fixture_relative_segment_paths_exist_and_stay_small(self):
         fixture_dir = Path(__file__).resolve().parents[2] / "frontend" / "monitoring" / "zenithw-synthetic"
         manifest = ET.parse(fixture_dir / "fixture.mpd").getroot()

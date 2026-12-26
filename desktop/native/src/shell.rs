@@ -476,6 +476,7 @@ async fn dispatch(
             let Some(output) = selected(dialog().add_filter("Output", &[format])
                 .set_file_name(format!("{stem}-{mode}.{format}")).blocking_save_file())?
                 else { return Ok(Value::Null) };
+            let output = if output.extension().is_none() { output.with_extension(format) } else { output };
             Box::pin(crate::studio::export(&engine.tools, source.as_deref(), &output, format, profile, image)).await?;
             as_json(output)
         }
