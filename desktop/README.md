@@ -61,7 +61,8 @@ ZenithW’nin Linux paket deposu [Cloudsmith](https://cloudsmith.com/) tarafınd
 | --- | --- | --- |
 | Windows x64 | MSI ve NSIS EXE | WebView2 |
 | Windows ARM64 | NSIS EXE | ARM64 uygulama, x64 medya araçları için emülasyon |
-| Linux x64 | DEB ve RPM | WebKitGTK 4.1, FFmpeg ve aria2. Deno ve yt-dlp birlikte gelir. İsteğe bağlı PowerShell betikleri için /usr/bin/pwsh gerekir. |
+| macOS 12+ | Intel ve Apple Silicon DMG | Önizleme. FFmpeg, aria2 ve Deno gerekir. |
+| Linux x64 | DEB, RPM ve Arch Linux | WebKitGTK 4.1, FFmpeg ve aria2. Deno ve yt-dlp birlikte gelir. İsteğe bağlı PowerShell betikleri için /usr/bin/pwsh gerekir. |
 
 Linux için temiz bir çalışma dizininde `bash desktop/scripts/stage-linux.sh` ve `pwsh -File desktop/scripts/prepare-rust.ps1 -UiOnly` çalıştır. Ardından `desktop/native` içinde `npx --yes @tauri-apps/cli@2.13.1 build --bundles deb,rpm -- --locked` kullan. Windows ve Linux medya araçlarını aynı paketleme klasöründe karıştırma.
 

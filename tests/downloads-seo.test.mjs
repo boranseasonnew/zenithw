@@ -43,6 +43,11 @@ test('all generated localized pages have self-canonicals, complete reciprocal hr
   }
   if(route==='/downloads'){
    assert.match(title,/Linux/);
+   if(config.macos){
+    assert.match(title,/macOS/);
+    assert.ok(html.includes('href="#macos"') && html.includes('id="macos"'));
+    assert.ok(html.includes(config.macos.intel) && html.includes(config.macos.silicon));
+   }
    assert.equal(graph.find(item=>item['@id']===expected+'#linux-app').softwareVersion,config.linux.version);
   }
   assert.equal(graph.find(item=>['WebPage','TechArticle'].includes(item['@type'])).inLanguage,lang==='zh'?'zh-CN':lang);
