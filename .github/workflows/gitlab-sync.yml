@@ -1,0 +1,43 @@
+name: Sync to GitLab
+
+on:
+  push:
+  workflow_dispatch:
+  # Older branches may not contain this workflow yet.
+  schedule:
+    - cron: '27 */6 * * *'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: zenithw-gitlab-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: github.repository == 'boranseasonnew/zenithw'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Fetch branches and tags without running repository code
+        run: |
+          set -euo pipefail
+          git init --bare "$RUNNER_TEMP/source.git"
+          git -C "$RUNNER_TEMP/source.git" fetch --no-tags https://github.com/boranseasonnew/zenithw.git \
+            'refs/heads/*:refs/heads/*' 'refs/tags/*:refs/tags/*'
+
+      - name: Push new refs and fast-forward updates only
+        env:
+          SYNC_KEY: ${{ secrets.ZENITHW_GITLAB_SSH_KEY }}
+        run: |
+          set -euo pipefail
+          umask 077
+          key=$(mktemp)
+          trap 'rm -f "$key"' EXIT
+          printf '%s\n' "${SYNC_KEY:?Missing GitLab SSH key}" > "$key"
+          unset SYNC_KEY
+          echo 'gitlab.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAfuCHKVTjquxvt6CM6tdG4SLp1Btn/nOeHHE5UOzRdf' > "$RUNNER_TEMP/known_hosts"
+          export GIT_SSH_COMMAND="ssh -i $key -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$RUNNER_TEMP/known_hosts -o HostKeyAlgorithms=ssh-ed25519"
+          git -C "$RUNNER_TEMP/source.git" push -o ci.skip git@gitlab.com:boran77sd/zenithw.git \
+            'refs/heads/*:refs/heads/*' 'refs/tags/*:refs/tags/*'
