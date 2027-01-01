@@ -55,7 +55,7 @@ export function mountStudio(root:HTMLElement,overrides:Partial<StudioStrings>={}
   const workspace=el('section',undefined,'audio-workspace');
   const input=el('input');input.type='file';input.accept='audio/*,.wav,.mp3,.flac,.ogg,.m4a,.aac,.webm';input.id='lilith-file';input.className='file-input';
   const browse=el('button',t.browse,'primary');browse.onclick=()=>input.click();
-  input.tabIndex=-1;
+  input.hidden=true;
   input.setAttribute('aria-label',t.browse);
   const drop=el('div',undefined,'drop-area');
   const title=el('h2',t.upload);
@@ -84,9 +84,6 @@ export function mountStudio(root:HTMLElement,overrides:Partial<StudioStrings>={}
   }
   browse.prepend(icon('upload'));
   drop.append(art,title,input,browse,el('p',t.drop,'filename'),el('small',t.formats));
-  drop.addEventListener('click',event=>{
-    if(event.target!==input && !browse.contains(event.target as Node)) browse.click();
-  });
   const track=el('div',undefined,'track-strip');track.hidden=true;const trackIcon=el('span',undefined,'track-icon');trackIcon.append(icon('instrumental'));const trackCopy=el('div'),trackName=el('strong'),trackMeta=el('small'),replace=el('button',t.replaceFile);replace.onclick=()=>input.click();trackCopy.append(trackName,trackMeta);track.append(trackIcon,trackCopy,replace);
   const statusPanel=el('div',undefined,'processing-panel');statusPanel.hidden=true;const status=el('p',t.ready,'status');status.setAttribute('role','status');status.setAttribute('aria-live','polite');
   const progress=el('progress');progress.max=1;progress.hidden=true;progress.setAttribute('aria-label',t.working);

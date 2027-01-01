@@ -302,7 +302,7 @@ body.audio-separator-studio-page main #studio {
     display:flex;align-items:center;justify-content:center;
     gap:14px;min-height:clamp(345px,50vh,535px);
     padding:36px 12px;
-    position:relative;isolation:isolate;cursor:pointer;
+    position:relative;isolation:isolate;cursor:default;
     background:none;border:1px solid transparent;box-shadow:none;
     > h2 {margin:0 0 14px;font:600 clamp(34px,4.5vw,60px)/1.13 "Segoe UI",sans-serif;letter-spacing:-.045em;text-wrap:balance;color:white}
     .primary {display:flex;gap:12px;align-items:center;justify-content:center;min-height:58px;padding:0 30px;background:var(--accent);color:#071914;font-size:17px;font-weight:650;order:0;border:0;border-radius:12px}

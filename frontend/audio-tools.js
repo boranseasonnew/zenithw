@@ -297,7 +297,7 @@ function mountStudio(root2, overrides = {}, options = {}) {
   input.className = "file-input";
   const browse = el("button", t.browse, "primary");
   browse.onclick = () => input.click();
-  input.tabIndex = -1;
+  input.hidden = true;
   input.setAttribute("aria-label", t.browse);
   const drop = el("div", void 0, "drop-area");
   const title = el("h2", t.upload);
@@ -326,9 +326,6 @@ function mountStudio(root2, overrides = {}, options = {}) {
   }
   browse.prepend(icon("upload"));
   drop.append(art, title, input, browse, el("p", t.drop, "filename"), el("small", t.formats));
-  drop.addEventListener("click", (event) => {
-    if (event.target !== input && !browse.contains(event.target)) browse.click();
-  });
   const track = el("div", void 0, "track-strip");
   track.hidden = true;
   const trackIcon = el("span", void 0, "track-icon");

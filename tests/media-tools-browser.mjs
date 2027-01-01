@@ -41,7 +41,21 @@ try{
   return route.continue();
  });
  await page.goto('http://127.0.0.1:8766/en/audio-separator.html');
- await page.locator('#studio input[type=file]').setInputFiles({name:'synthetic.wav',mimeType:'audio/wav',buffer:Buffer.from('synthetic')});
+ const drop=page.locator('#studio .drop-area');
+ const choosers=[];
+ const captureChooser=chooser=>choosers.push(chooser);
+ page.on('filechooser',captureChooser);
+ for(const width of [390,1280]){
+  await page.setViewportSize({width,height:844});
+  await drop.locator('h2').click();
+  await drop.locator('.filename').click();
+  await drop.click({position:{x:10,y:10}});
+  assert.equal(choosers.length,0,'Clicking outside Browse must not open a file picker');
+ }
+ const [chooser]=await Promise.all([page.waitForEvent('filechooser'),drop.getByRole('button').click()]);
+ page.off('filechooser',captureChooser);
+ assert.equal(choosers.length,1);
+ await chooser.setFiles({name:'synthetic.wav',mimeType:'audio/wav',buffer:Buffer.from('synthetic')});
  await page.locator('.stem-card').nth(1).waitFor();
  await page.waitForFunction(()=>!document.querySelector('#studio input[type=file]').disabled);
  assert.equal(await page.evaluate(()=>window.previewPlayers),0,'Do not copy PCM into playback buffers before playback');
