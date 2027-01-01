@@ -101,11 +101,14 @@ test('every generated resource reference resolves and dependency fingerprints ar
       assert.ok(readFileSync(join(root, 'frontend', match[0])).length > 0, page + ': ' + match[0]);
     }
   }
+  const audioRuntimeUrl = read('frontend/audio-separator.html').match(/\/cache-assets\/site-language\.[a-f0-9]{12}\.js/)[0];
+  const audioRuntime = read('frontend' + audioRuntimeUrl);
   const languageRuntimeUrl = manifest['site-language.js'].url;
   for (const page of walk(join(root, 'frontend')).filter(path => path.endsWith('.html'))) {
     const source = readFileSync(page, 'utf8');
     for (const match of source.matchAll(/\/cache-assets\/site-language\.[a-f0-9]{12}\.js/g)) {
-      const expected = source.includes('class="home-logo-image"') ? homeRuntimeUrl : languageRuntimeUrl;
+      const expected = source.includes('class="home-logo-image"') ? homeRuntimeUrl :
+        /(?:audio-separator|media-tools)\.html$/.test(page) ? audioRuntimeUrl : languageRuntimeUrl;
       assert.equal(match[0], expected, page + ': stale language runtime ' + match[0]);
     }
   }
@@ -116,6 +119,11 @@ test('every generated resource reference resolves and dependency fingerprints ar
     const url = homeRuntime.match(new RegExp('/cache-assets/home-' + language + '\\.[a-f0-9]{12}\\.json'))?.[0];
     assert.ok(url, source);
     const full = JSON.parse(read('frontend/' + source));
+    const audioUrl = audioRuntime.match(new RegExp('/cache-assets/audio-' + language + '\\.[a-f0-9]{12}\\.json'))?.[0];
+    assert.ok(audioUrl, language);
+    const audio = JSON.parse(read('frontend' + audioUrl));
+    assert.ok(Object.keys(audio).length > 0 && read('frontend' + audioUrl).length < 50000);
+    for (const [key, value] of Object.entries(audio)) assert.equal(value, full[key], language + ': ' + key);
     const home = JSON.parse(read('frontend' + url));
     assert.ok(Object.keys(home).length > 0 && Object.keys(home).length < Object.keys(full).length);
     for (const [key, value] of Object.entries(home)) assert.equal(value, full[key], source + ': ' + key);
@@ -212,7 +220,7 @@ test('source/dependency changes rotate URLs and retain old hashed copies for cac
   const fixture = mkdtempSync(join(tmpdir(), 'zenithw-cache-test-'));
   try {
     for (const path of ['shared/web-app', 'frontend/site-shell.js', 'assets/workspaces/zenithw.webp', 'shared/build-files.mjs', 'scripts/build-cache-assets.mjs', 'scripts/update_csp.py', 'scripts/cache-assets-manifest.json',
-      'frontend/_headers', 'frontend/index.html', 'frontend/about.html', 'frontend/cache-assets',
+      'frontend/_headers', 'frontend/index.html', 'frontend/audio-separator.html', 'frontend/media-tools.html', 'frontend/about.html', 'frontend/cache-assets',
       ...Object.keys(manifest).map(source => sourceDirectory(source) + source)]) {
       const destination = join(fixture, path);
       mkdirSync(dirname(destination), { recursive: true });

@@ -43,7 +43,8 @@ export const TX={
     remuxTitleTxt:'remux',remuxModalSub:'konteyneri kayıpsız onar',remuxDropTitle:'dosya sürükle veya seç',remuxDropSub:'video ve ses formatları · en fazla 95 MB',remuxSignalLabel:'KAYIPSIZ YOL',remuxSourceDefault:'DOSYA',remuxTargetDefault:'AYNI KONTEYNER',remuxSignalText:'Akışlar yalnızca seçili konteynere yeniden paketlenir; yeniden kodlama yapılmaz.',
     updTitle:'güncellemeler',
     servicesChipTxt:'desteklenen servisler',servicesTitleTxt:'desteklenen platformlar',servicesModalSub:'500+ platform · tek bağlantı',
-    servicesNoteTxt:'bir platformu desteklemek, teknik uyumluluk dışında ilişki anlamına gelmez. tüm sorumluluk kullanıcıdadır.',    clipHintTxt:'panonda bir link var, yapıştırmak ister misin?',
+    servicesNoteTxt:'bir platformu desteklemek, teknik uyumluluk dışında ilişki anlamına gelmez. tüm sorumluluk kullanıcıdadır.',
+    clipHintTxt:'panonda bir link var, yapıştırmak ister misin?',
     ytWarn:'YouTube bağlantıları web sürümünde kapalı. Masaüstü veya mobil uygulamayı deneyin.',
     ytErrTitle:'youtube videosu bulunamadı',ytErrTxt:'youtube bot engelleme aktif olabilir. birkaç dakika bekleyip tekrar deneyin.',
     enterLink:'önce link gir',connErr:'bağlantı hatası',igBusy:'instagram yoğun, 2-3 dk bekle',
@@ -115,7 +116,8 @@ export const TX={
     remuxTitleTxt:'remux',remuxModalSub:'repair the container without re-encoding',remuxDropTitle:'drag & drop or select file',remuxDropSub:'video and audio formats · up to 95 MB',remuxSignalLabel:'LOSSLESS PATH',remuxSourceDefault:'FILE',remuxTargetDefault:'SAME CONTAINER',remuxSignalText:'Streams are only repackaged into the selected container; nothing is re-encoded.',
     updTitle:'updates',
     servicesChipTxt:'supported services',servicesTitleTxt:'supported platforms',servicesModalSub:'500+ platforms · one link',
-    servicesNoteTxt:'supporting a service does not imply affiliation beyond technical compatibility.',    clipHintTxt:'found a link in your clipboard — want to paste it?',
+    servicesNoteTxt:'supporting a service does not imply affiliation beyond technical compatibility.',
+    clipHintTxt:'found a link in your clipboard — want to paste it?',
     ytWarn:'YouTube links are disabled on the web. Try the Desktop or mobile app.',
     ytErrTitle:'youtube video not found',ytErrTxt:"youtube's bot detection may be active. please wait a few minutes and try again.",
     enterLink:'enter a link first',connErr:'connection error',igBusy:'instagram is busy, wait 2-3 min',
@@ -188,7 +190,8 @@ export const TX={
     remuxTitleTxt:'remux',remuxModalSub:'réparez le conteneur sans réencodage',remuxDropTitle:'glissez ou choisissez un fichier',remuxDropSub:'formats vidéo et audio · 95 Mo maximum',remuxSignalLabel:'PARCOURS SANS PERTE',remuxSourceDefault:'FICHIER',remuxTargetDefault:'MÊME CONTENEUR',remuxSignalText:'Les flux sont seulement réemballés dans le conteneur choisi ; rien n’est réencodé.',
     updTitle:'nouveautés',
     servicesChipTxt:'services pris en charge',servicesTitleTxt:'plateformes prises en charge',servicesModalSub:'500+ plateformes · un seul lien',
-    servicesNoteTxt:'la prise en charge d\'une plateforme n\'implique aucune affiliation au-delà de la compatibilité technique.',    clipHintTxt:'un lien a été trouvé dans votre presse-papiers — voulez-vous le coller ?',
+    servicesNoteTxt:'la prise en charge d\'une plateforme n\'implique aucune affiliation au-delà de la compatibilité technique.',
+    clipHintTxt:'un lien a été trouvé dans votre presse-papiers — voulez-vous le coller ?',
     ytWarn:'Les liens YouTube sont désactivés sur le web. Essayez l’application de bureau ou mobile.',
     ytErrTitle:'vidéo youtube introuvable',ytErrTxt:'la détection anti-bot de youtube est peut-être active. réessayez dans quelques minutes.',
     enterLink:'entrez d\'abord un lien',connErr:'erreur de connexion',igBusy:'instagram est occupé, attendez 2-3 min',
@@ -261,7 +264,8 @@ export const TX={
     remuxTitleTxt:'remux',remuxModalSub:'container ohne neu-encoding reparieren',remuxDropTitle:'datei per drag & drop oder auswählen',remuxDropSub:'video- und audioformate · maximal 95 MB',remuxSignalLabel:'VERLUSTFREIER PFAD',remuxSourceDefault:'DATEI',remuxTargetDefault:'GLEICHER CONTAINER',remuxSignalText:'Streams werden nur in den gewählten Container umgepackt; nichts wird neu kodiert.',
     updTitle:'neuigkeiten',
     servicesChipTxt:'unterstützte dienste',servicesTitleTxt:'unterstützte plattformen',servicesModalSub:'500+ plattformen · ein link',
-    servicesNoteTxt:'die unterstützung einer plattform bedeutet keine zusammenarbeit über die technische kompatibilität hinaus.',    clipHintTxt:'ein link wurde in deiner zwischenablage gefunden — möchtest du ihn einfügen?',
+    servicesNoteTxt:'die unterstützung einer plattform bedeutet keine zusammenarbeit über die technische kompatibilität hinaus.',
+    clipHintTxt:'ein link wurde in deiner zwischenablage gefunden — möchtest du ihn einfügen?',
     ytWarn:'YouTube-Links sind im Web deaktiviert. Versuche die Desktop- oder Mobil-App.',
     ytErrTitle:'youtube-video nicht gefunden',ytErrTxt:'youtubes bot-erkennung ist möglicherweise aktiv. bitte warte ein paar minuten und versuche es erneut.',
     enterLink:'zuerst einen link eingeben',connErr:'verbindungsfehler',igBusy:'instagram ist ausgelastet, 2-3 min warten',
@@ -328,7 +332,14 @@ export function applyLang(){
   }
   // All elements with matching IDs
   const ids=Object.keys(TX.tr);
-  ids.forEach(k=>{const el=document.getElementById(k);if(el){if(el.tagName==='INPUT')el.placeholder=t(k);else el.innerHTML=t(k);}});
+  // Translate labels without replacing the button icons or the QR disclosure.
+  const labels={dlBtn:'dlBtnTxt',dlCancel:'dlCancelTxt'};
+  ids.forEach(k=>{
+    const el=k==='qrTitle'?document.querySelector('#qrTitle span'):document.getElementById(labels[k]||k);
+    if(!el)return;
+    if(el.tagName==='INPUT')el.placeholder=t(k);
+    else el.innerHTML=t(k);
+  });
   const vimeoHint=document.getElementById('vimeoAuthHint');
   if(vimeoHint)vimeoHint.textContent=t('vimeoAuthHint');
   // Any input/textarea explicitly tagged for placeholder translation (key may differ from element id)

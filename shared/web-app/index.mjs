@@ -4,7 +4,7 @@ import {API, BLOB_SAVE_LIMIT, MAX_TOOL_FILE_BYTES, MEDIA_JOB_TIMEOUT_MS, NATIVE_
 import {bindClickRipple, bindModalKeyboard, bindModalState, closeOverlay, copyText, escapeHtml, handleOverlay, lockPageScroll, openDonate, openHistory, openOverlay, safeThumbHtml, scrollToTop, syncModalBackground, toast, toggleAccordion, unlockPageScrollIfIdle} from './ui.mjs';
 import {TX, applyLang, bindLanguageChanges, detectLang, setLang, t} from './language.mjs';
 import {DEFAULT_SETTINGS, DOWNLOAD_PROFILES, FILENAME_STYLES, PROFILE_FIELDS, S, activeDownloadProfile, applyAccessibilityPrefs, applyDownloadProfile, applyStUI, buildFilename, cleanSettings, clearZenithLocalData, exportSettings, getPlatformName, importSettings, insertFnfTag, loadSt, openSettings, profileNameKey, renderDownloadProfileUI, resetSettings, saveSt, setAccent, setChoice, setFilenameStyle, setFnfTemplate, setSettingValue, setTheme, showMobileSettingsHome, stChip, stTab, stToggle, syncBrowserThemeColor, updateFnfPreview} from './settings.mjs';
-import {_looksLikeVideoLink, bindClipboardFocus, bindClipboardVisibility, bindMobileUrlEditing, bindMoreMenuDismissal, checkClipboardForLink, clearUrl, dismissClipboardHint, fireRadar, handleYoutubeAppRequired, hideQR, isValidUrl, isVimeo, isYT, onInput, pasteAndFetch, setMode, shouldRouteYoutubeToApps, showQR, showYoutubeAppRequired, showYtErr, toggleBulkMode, toggleMoreMenu, toggleServices, useClipboardHint} from './input.mjs';
+import {bindPhoneTransfer, _looksLikeVideoLink, bindClipboardFocus, bindClipboardVisibility, bindMobileUrlEditing, bindMoreMenuDismissal, checkClipboardForLink, clearUrl, dismissClipboardHint, fireRadar, handleYoutubeAppRequired, hideQR, isValidUrl, isVimeo, isYT, onInput, pasteAndFetch, setMode, shouldRouteYoutubeToApps, showQR, showYoutubeAppRequired, showYtErr, toggleBulkMode, toggleMoreMenu, toggleServices, useClipboardHint} from './input.mjs';
 import {cancelBulkDownloads, fetchBulkVideos} from './bulk.mjs';
 import {PUBLIC_ERROR_TX, clearToolError, publicErrorMessage, renderToolError, showErr, showPublicError} from './errors.mjs';
 import {fetchVideo} from './metadata.mjs';
@@ -49,4 +49,5 @@ bindModalKeyboard();
 bindModalState();
 bindClickRipple();
 initializeApplication();
+bindPhoneTransfer();
 bindLanguageChanges();

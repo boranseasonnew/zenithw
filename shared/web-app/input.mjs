@@ -7,7 +7,7 @@ import {t} from './language.mjs';
 import {fetchVideo} from './metadata.mjs';
 import {openDlModal} from './progress.mjs';
 import {state} from './state.mjs';
-import {closeOverlay, openOverlay} from './ui.mjs';
+import {closeOverlay, openOverlay, toast} from './ui.mjs';
 
 
 // ── MOBILE URL EDITING PERFORMANCE ──
@@ -76,6 +76,7 @@ function addBulkInputActions(textarea){
 export function toggleBulkMode(){
   stopDribble();
   state.BULK_MODE=!state.BULK_MODE;
+  showQR(document.getElementById('urlInput').value.trim());
   const form=document.querySelector('.url-form');
   const toggle=document.getElementById('bulkToggle');
   const goBtn=document.querySelector('.url-go-btn');
@@ -164,6 +165,7 @@ export function onInput(){
   state.infoSequence++;
   const urlInput=document.getElementById('urlInput');
   const v=urlInput.value;
+  if(v.trim())document.getElementById("clipHint")?.classList.remove("show");
   const field=urlInput.closest('.url-field');
   if(field && !state.BULK_MODE){
     if(!v.trim() && field.classList.contains('rz-filled'))playThemeEvent('reset');
@@ -182,7 +184,7 @@ export function onInput(){
   document.getElementById('urlClear').classList.toggle('vis',v.length>0);
   document.getElementById('errorWrap').classList.remove('show');
   document.getElementById('playlistCard').classList.remove('show');
-  hideQR();state.videoInfo={};
+  showQR(v.trim());state.videoInfo={};
   document.getElementById('urlSpinWrap').innerHTML='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="color:var(--text3)"><circle cx="12" cy="12" r="10"/></svg>';
   const trimmed=v.trim();
   if(!state.BULK_MODE&&tryDribble(trimmed))return;
@@ -218,7 +220,7 @@ export async function checkClipboardForLink(){
     const perm=navigator.permissions&&navigator.permissions.query?await navigator.permissions.query({name:'clipboard-read'}).catch(()=>null):null;
     if(perm&&perm.state==='denied')return;
     const tx=await navigator.clipboard.readText();
-    if(!_looksLikeVideoLink(tx))return;
+    if(!_looksLikeVideoLink(tx)||document.getElementById('urlInput').value.trim())return;
     let dismissed=[];try{dismissed=JSON.parse(sessionStorage.getItem('zw_clip_dismissed')||'[]');}catch(e){}
     if(dismissed.includes(tx))return;
     state._clipHintUrl=tx;
@@ -265,9 +267,89 @@ export function showYtErr(){const p=document.getElementById('ytPopup');p.classLi
 
 
 // ── QR ────────────────────────────────────────────────
-// URL'leri üçüncü taraf bir QR servisine göndermemek için otomatik QR üretimi
-// kapalıdır. Yerel bir QR üretici eklendiğinde bu fonksiyon yeniden açılabilir.
-export function showQR(){hideQR();}
+// Only the ZenithW URL is navigable. The fragment is data, never a redirect.
+function phoneLink(value){
+  if(!/^https?:\/\/[^\s\\]+$/i.test(value)||value.length>1500||/[\x00-\x1f\x7f]/.test(value))return '';
+  try{
+    const url=new URL(value);
+    if(url.username||url.password||!url.hostname.includes('.'))return '';
+    const link='https://zenithw.space/#zw='+encodeURIComponent(value);
+    return link.length<=1800?link:'';
+  }catch{return '';}
+}
 
+export function hideQR(){
+  const panel=document.getElementById('qrWrap');
+  if(!panel)return;
+  panel.open=false;
+  panel.classList.remove('show');
+  document.getElementById('qrCanvas').width=0;
+}
 
-export function hideQR(){document.getElementById('qrWrap').classList.remove('show');}
+export function showQR(value){
+  hideQR();
+  if(!state.BULK_MODE&&phoneLink(value))document.getElementById('qrWrap')?.classList.add('show');
+}
+
+export function bindPhoneTransfer(){
+  const input=document.getElementById('urlInput');
+  const panel=document.getElementById('qrWrap');
+  if(!panel||!input||document.body.classList.contains('settings-page'))return;
+
+  const button=document.getElementById('dlPhone');
+  const box=document.getElementById('dlQR');
+  panel.addEventListener('toggle',()=>{
+    if(panel.open)drawCode(panel,document.getElementById('qrCanvas'),input.value.trim());
+  });
+  button?.addEventListener('click',()=>{
+    box.hidden=!box.hidden;
+    button.setAttribute('aria-expanded',String(!box.hidden));
+    if(!box.hidden)drawCode(box,document.getElementById('dlQRCanvas'),state.videoInfo.url);
+  });
+  async function drawCode(host,canvas,value){
+    const link=phoneLink(value);
+    if(!link)return;
+    canvas.width=0;
+    try{
+      const {default:generate}=await import('/vendor/qr-generator.js');
+      if(host===panel?(!panel.open||input.value.trim()!==value):(box.hidden||state.videoInfo.url!==value))return;
+      const qr=generate(0,'M');
+      qr.addData(link);
+      qr.make();
+      const n=qr.getModuleCount(), unit=Math.max(2,Math.ceil(200/(n+8)));
+      canvas.width=canvas.height=(n+8)*unit;
+      const ctx=canvas.getContext('2d');
+      ctx.fillStyle='#fff';
+      ctx.fillRect(0,0,canvas.width,canvas.height);
+      ctx.fillStyle='#111';
+      for(let y=0;y<n;y++)for(let x=0;x<n;x++){
+        if(qr.isDark(y,x))ctx.fillRect((x+4)*unit,(y+4)*unit,unit,unit);
+      }
+    }catch{
+      if(host===panel)panel.open=false;
+      else resetPhonePreview();
+      toast(t('connErr'));
+    }
+  }
+  function receive(){
+    if(!location.hash.startsWith('#zw='))return;
+    const payload=location.hash.slice(4);
+    history.replaceState(history.state,'',location.pathname+location.search);
+    if(state.BULK_MODE||input.value.trim()||payload.length>1800)return;
+    let value;
+    try{value=decodeURIComponent(payload);}catch{return;}
+    if(!phoneLink(value))return;
+    input.value=value;
+    onInput();
+  }
+  window.addEventListener('hashchange',receive);
+  receive();
+}
+
+export function resetPhonePreview(){
+  const button=document.getElementById('dlPhone');
+  if(!button)return;
+  document.getElementById('dlQR').hidden=true;
+  button.setAttribute('aria-expanded','false');
+  button.hidden=!phoneLink(state.videoInfo.url);
+}

@@ -38,8 +38,46 @@ const UPDATE_V17_2 = {
   "outroEn": "Thanks for the feedback. This release also includes related refinements to keep supported-platform names and interface guidance consistent."
 };
 const LATEST_UPDATE = {
-  "ver": "v18.4",
+  "ver": "v18.5",
   "latest": true,
+  "dateTr": "1 Ocak 2027",
+  "dateEn": "January 1, 2027",
+  "cover": null,
+  "titleTr": "Bağlantıyı telefonunda aç",
+  "titleEn": "Open a link on your phone",
+  "introTr": [
+    "Bilgisayarda video bağlantısını yapıştır, “Telefona aktar”ı aç ve kodu tara. TikTok bağlantısı da telefonunda ZenithW’nin giriş kutusuna gelir. İndirmeyi sen başlatırsın. İndirme penceresinde kapak, seçilen kalite ve aktarım ilerlemesi aynı yerde. QR koduna buradan da ulaşabilirsin."
+  ],
+  "introEn": [
+    "Paste a video link on your computer, choose “Send to phone” and scan the code. Even a TikTok link opens in the ZenithW input field on your phone. You decide when to download. The download window keeps the cover, selected quality and progress together. You can also open the QR code there."
+  ],
+  "sections": [
+    {
+      "hTr": "QR kodunda ne var?",
+      "hEn": "What does the QR code contain?",
+      "pTr": "Tarayıcın kodu cihazında üretir. Bağlantı bir QR servisine gönderilmez. Kodu gören herkes bağlantıyı okuyabilir. Özel bağlantıların ekran görüntüsünü paylaşma.",
+      "pEn": "Your browser creates the code locally without sending the link to a QR service. Anyone who sees the code can read the link. Keep screenshots of private links to yourself."
+    },
+    {
+      "hTr": "Ses ayırıcıda daha az veri",
+      "hEn": "Less data for the audio separator",
+      "pTr": "Sayfa artık yalnızca kendi arayüzü ve menüleri için gereken çevirileri indiriyor. İlk ses ayrımında model dosyalarını yine indirmen gerekebilir. Dosya seçici yalnızca dosya seçme düğmesine bastığında açılır.",
+      "pEn": "The page now downloads only the translations needed for its controls and menus. You may still need to download model files the first time you separate audio. The file picker opens only when you press the file selection button.",
+      "tool": "/audio-separator"
+    },
+    {
+      "hTr": "Daha küçük yazı tipleri ve simge",
+      "hEn": "Smaller fonts and site icon",
+      "pTr": "Türkçe ana sayfadaki üç yazı tipi dosyasının toplamı yaklaşık 248 KB’tan 100 KB’a, site simgesi 51 KB’tan 8 KB’a indi.",
+      "pEn": "The three font files on the Turkish home page went from about 248 KB in total to 100 KB. The site icon went from 51 KB to 8 KB."
+    }
+  ],
+  "outroTr": "Bunlar dosya boyutları. Açılış süresi bağlantına ve önbelleğe göre değişir. Bu güncelleme web sürümü içindir.",
+  "outroEn": "These figures measure file sizes. Load time depends on your connection and cache. This update applies to the web version."
+};
+const UPDATE_V18_4 = {
+  "ver": "v18.4",
+  "latest": false,
   "dateTr": "26 Aralık 2026",
   "dateEn": "December 26, 2026",
   "cover": null,
@@ -929,8 +967,8 @@ sections:[
 outroTr:'Kısacası v14.1, yönetilen bir platformun rahatlığından kendi sunucumuzun kontrolüne geçiş sürümü. Daha fazla görünürlük ve özgürlük kazandık; karşılığında bakım, maliyet ve erişilebilirlik sorumluluğunu da üstlendik.',
 outroEn:'In short, v14.1 moves ZenithW from the convenience of a managed platform to the control of its own server. We gained visibility and freedom while taking on maintenance, cost, and availability responsibilities.'
 };
-const UPDATE_VERSIONS=['v18.4', 'v18.3', 'v18.2', 'v18.1', 'v18.0', 'v17.4', 'v17.3', 'v17.2', 'v17.1', 'v17.0', 'v16.1', 'v16.0', 'v15.9', 'v15.8', 'v15.7', 'v15.6', 'v15.5', 'v15.4', 'v15.3', 'v15.2', 'v15.1', 'v15.0', 'v14.4', 'v14.3', 'v14.2', 'v14.1', 'v14.0', 'v13.8', 'v13.7', 'v13.6', 'v13.5', 'v13.4', 'v13.3', 'v13.2', 'v13.1', 'v13.0', 'v12.9', 'v12.8', 'v12.7', 'v12.6', 'v12.5', 'v12.4', 'v12.3', 'v12.2', 'v12.1', 'v12.0', 'v11.7', 'v11.6', 'v11.5', 'v11.4', 'v11.3', 'v11.2', 'v11.1', 'v11.0', 'v10.9', 'v10.8', 'v10.7', 'v10.6', 'v10.5', 'v10.4', 'v10.3', 'v10.2', 'v10.1', 'v10.0', 'v9.0', 'v8.1', 'v8.0', 'v7.3', 'v7.2', 'v7.1', 'v7.0', 'v6.1', 'v6.0', 'v5.6', 'v5.5', 'v5.4', 'v5.3', 'v5.2', 'v5.1', 'v5.0', 'v4.0'];
-const CURRENT_RELEASES=[LATEST_UPDATE,UPDATE_V18_3,UPDATE_V18_2,UPDATE_V18_1,UPDATE_V18_0,UPDATE_V17_4,UPDATE_V17_3,UPDATE_V17_2,UPDATE_V17_1,UPDATE_V17_0,UPDATE_V16_1,UPDATE_V16_0,UPDATE_V15_9,UPDATE_V15_8,UPDATE_V15_7,UPDATE_V15_6,UPDATE_V15_5,UPDATE_V15_4,UPDATE_V15_3,UPDATE_V15_2,UPDATE_V15_1,UPDATE_V15_0,UPDATE_V14_4,UPDATE_V14_3,UPDATE_V14_2,UPDATE_V14_1];
+const UPDATE_VERSIONS=['v18.5', 'v18.4', 'v18.3', 'v18.2', 'v18.1', 'v18.0', 'v17.4', 'v17.3', 'v17.2', 'v17.1', 'v17.0', 'v16.1', 'v16.0', 'v15.9', 'v15.8', 'v15.7', 'v15.6', 'v15.5', 'v15.4', 'v15.3', 'v15.2', 'v15.1', 'v15.0', 'v14.4', 'v14.3', 'v14.2', 'v14.1', 'v14.0', 'v13.8', 'v13.7', 'v13.6', 'v13.5', 'v13.4', 'v13.3', 'v13.2', 'v13.1', 'v13.0', 'v12.9', 'v12.8', 'v12.7', 'v12.6', 'v12.5', 'v12.4', 'v12.3', 'v12.2', 'v12.1', 'v12.0', 'v11.7', 'v11.6', 'v11.5', 'v11.4', 'v11.3', 'v11.2', 'v11.1', 'v11.0', 'v10.9', 'v10.8', 'v10.7', 'v10.6', 'v10.5', 'v10.4', 'v10.3', 'v10.2', 'v10.1', 'v10.0', 'v9.0', 'v8.1', 'v8.0', 'v7.3', 'v7.2', 'v7.1', 'v7.0', 'v6.1', 'v6.0', 'v5.6', 'v5.5', 'v5.4', 'v5.3', 'v5.2', 'v5.1', 'v5.0', 'v4.0'];
+const CURRENT_RELEASES=[LATEST_UPDATE,UPDATE_V18_4,UPDATE_V18_3,UPDATE_V18_2,UPDATE_V18_1,UPDATE_V18_0,UPDATE_V17_4,UPDATE_V17_3,UPDATE_V17_2,UPDATE_V17_1,UPDATE_V17_0,UPDATE_V16_1,UPDATE_V16_0,UPDATE_V15_9,UPDATE_V15_8,UPDATE_V15_7,UPDATE_V15_6,UPDATE_V15_5,UPDATE_V15_4,UPDATE_V15_3,UPDATE_V15_2,UPDATE_V15_1,UPDATE_V15_0,UPDATE_V14_4,UPDATE_V14_3,UPDATE_V14_2,UPDATE_V14_1];
 let UPDATES=[...CURRENT_RELEASES];
 let archivePromise=null;
 let archiveLoaded=false;

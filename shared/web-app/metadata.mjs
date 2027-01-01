@@ -3,7 +3,7 @@ import {playThemeEvent} from './rezero.mjs';
 import {tryDribble} from './dribble.mjs';
 import {API} from './api.mjs';
 import {showPublicError} from './errors.mjs';
-import {handleYoutubeAppRequired, hideQR, isValidUrl, shouldRouteYoutubeToApps, showQR, showYoutubeAppRequired} from './input.mjs';
+import {handleYoutubeAppRequired, isValidUrl, shouldRouteYoutubeToApps, showQR, showYoutubeAppRequired} from './input.mjs';
 import {t} from './language.mjs';
 import {openDlModal} from './progress.mjs';
 import {renderPlaylist} from './queue.mjs';
@@ -29,7 +29,6 @@ export async function fetchVideo(opts){
   document.getElementById('urlSpinWrap').innerHTML='<div class="spinner"></div>';
   document.getElementById('playlistCard').classList.remove('show');
   document.getElementById('errorWrap').classList.remove('show');
-  hideQR();
   try{
     const res=await fetch(API+'/info',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({url}),signal:controller.signal});
     const d=await res.json();
@@ -48,7 +47,7 @@ export async function fetchVideo(opts){
     // Analiz sonucu küçük bir kartta kaybolmak yerine doğrudan karar modalında
     // gösterilir; kullanıcı indirmenin hangi medya için başlayacağını doğrular.
     openDlModal();
-    if(!opts.silent){toast(t('found'),'#3bba64');showQR(url);}
+    if(!opts.silent){showQR(url);}
     return true;
   }catch(e){
     if(e.name!=='AbortError'&&sequence===state.infoSequence&&!opts.silent)showPublicError({error_code:'network_error'},0,url,true);

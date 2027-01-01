@@ -4,7 +4,7 @@
 
 ZenithW’nin yerel medya uygulaması. Windows x64 ve ARM64, Linux x64 ve macOS Intel ve Apple Silicon için paketleme hedefleri bulunur. Video ve ses indirme, playlist seçimi, format/kalite tercihleri ve kalıcı geçmiş tek çalışma alanında toplanır. İndirmeler bilgisayarının bağlantısını kullanır; kaynak sitelerin erişim, oturum ve codec kısıtlamaları geçerlidir.
 
-Web 18.4 ve masaüstü 5.1.3 ayrı yayın sürümleridir.
+Web 18.5 ve masaüstü 5.1.3 ayrı yayın sürümleridir.
 
 ## macOS önizlemesi
 

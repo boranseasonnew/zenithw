@@ -32,7 +32,7 @@ const sources = [
   'updates-core.99daf4ea6088.js', 'updates-archive.07c744021db2.js',
   'updates.4afebabda436.css', 'info.6c44eb6f52e7.css',
   'info-page.412ae0f21fba.js', 'compare.a0575b77ab4c.css',
-  'fonts.css', 'fonts/GeistMono-Variable.woff2',
+  'vendor/qr-generator.js', 'fonts/GeistMono-latin.woff2', 'fonts.css', 'fonts/GeistMono-Variable.woff2',
   'fonts/CormorantGaramond-cyrillic-ext.woff2', 'fonts/CormorantGaramond-cyrillic.woff2',
   'fonts/CormorantGaramond-vietnamese.woff2', 'fonts/CormorantGaramond-latin-ext.woff2',
   'fonts/CormorantGaramond-latin.woff2', 'guides.css',
@@ -132,29 +132,28 @@ if (!check && (process.env.CF_PAGES === '1' || process.argv.includes('--refresh-
 }
 sources.forEach(fingerprint);
 
-// The home page and its dialogs only use static markers and application copy.
-// Keep the shared runtime and full catalogs unchanged for all other routes.
-function homeLanguage() {
-  const html = readFileSync(join(frontend, 'index.html'), 'utf8');
+// Keep route-specific dictionaries independent of the release archive.
+function compactLanguage(name, pages, scriptsForPage) {
+  const html = pages.map(page => readFileSync(join(frontend, page), 'utf8')).join('\n');
   const keys = new Set(['Language']);
   for (const [, encoded] of html.matchAll(/data-l10n="([^"]+)"/g)) {
     const fields = JSON.parse(encoded.replaceAll('&quot;', '"').replaceAll('&#x27;', "'")
       .replaceAll('&lt;', '<').replaceAll('&gt;', '>').replaceAll('&amp;', '&'));
     for (const value of Object.values(fields)) keys.add(value.trim());
   }
-  const scripts = [join(frontend, 'site-shell.js'), ...walk(join(repository, 'shared/web-app'))]
+  const scripts = [join(frontend, 'site-shell.js'), join(frontend, 'site-language.js'), ...scriptsForPage]
     .map(path => readFileSync(path, 'utf8')).join('\n').replace(/\\(['"])/g, '$1');
   let runtime = readFileSync(join(frontend, 'site-language.js'), 'utf8').replaceAll('\r\n', '\n');
   for (const source of sources.filter(name => name.startsWith('locales/'))) {
     const catalog = JSON.parse(readFileSync(join(frontend, source), 'utf8'));
     const entries = Object.entries(catalog).filter(([key, value]) =>
       key !== value && (keys.has(key) || scripts.includes(key)));
-    const asset = publish('home-' + source.slice('locales/'.length), Buffer.from(JSON.stringify(Object.fromEntries(entries))));
+    const asset = publish(name + '-' + source.slice('locales/'.length), Buffer.from(JSON.stringify(Object.fromEntries(entries))));
     runtime = runtime.replaceAll('/' + source, asset.url);
   }
   // On / the saved or browser language can differ from the static Turkish HTML.
   // Leave the wordmark and logo visible while waiting for localized controls.
-  runtime += `
+  if (name === 'home') runtime += `
 if (document.documentElement.dataset.staticLanguage !== window.ZWLanguage.current) {
   const pending = document.createElement('style');
   pending.textContent = '[data-l10n]:not(.zenith-mark span){visibility:hidden}';
@@ -164,7 +163,10 @@ if (document.documentElement.dataset.staticLanguage !== window.ZWLanguage.curren
 `;
   return publish('site-language.js', Buffer.from(runtime)).url;
 }
-const homeRuntime = homeLanguage();
+const homeRuntime = compactLanguage('home', ['index.html'], walk(join(repository, 'shared/web-app')));
+const audioRuntime = compactLanguage('audio', ['audio-separator.html', 'media-tools.html'], [
+  join(frontend, 'audio-tools.js'), join(repository, 'assets/workspaces/media-lab.js')
+]);
 const homeLogo = publish('zenithw.webp', readFileSync(join(repository, 'assets/workspaces/zenithw.webp'))).url;
 
 for (const path of walk(frontend).filter(path => path.endsWith('.html'))) {
@@ -198,6 +200,9 @@ for (const path of walk(frontend).filter(path => path.endsWith('.html'))) {
     text = text.replace(manifest['site-language.js'].url, homeRuntime)
       // Lavender hides the legacy bitmap. Only fetch it if a layout displays it.
       .replace(/(<img class="home-logo-image" src=")[^"]+"(?: loading="lazy")?/, '$1' + homeLogo + '" loading="lazy"');
+  }
+  if (/(?:^|\/)(?:audio-separator|media-tools)\.html$/.test(route)) {
+    text = text.replace(manifest['site-language.js'].url, audioRuntime);
   }
   write(path, text);
 }

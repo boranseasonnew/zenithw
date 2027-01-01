@@ -1,6 +1,6 @@
 // ZenithW progress; built into the existing classic-script entry point.
 import {syncDownloadCompanion} from './rezero.mjs';
-import {isYT} from './input.mjs';
+import {isYT,resetPhonePreview} from './input.mjs';
 import {t} from './language.mjs';
 import {S, activeDownloadProfile, getPlatformName, profileNameKey} from './settings.mjs';
 import {state} from './state.mjs';
@@ -11,10 +11,18 @@ import {formatMediaDuration} from './duration.mjs';
 // ── DL MODAL ─────────────────────────────────────────
 export function openDlModal(){
   if(!state.videoInfo.url)return;
-  const th=document.getElementById('dlThumb');th.innerHTML=safeThumbHtml(state.videoInfo.thumbnail);
+  resetPhonePreview();
+  const names={tiktok:'TikTok',youtube:'YouTube',instagram:'Instagram',twitter:'X',soundcloud:'SoundCloud'};
+  document.getElementById('dlPlatform').textContent=names[getPlatformName(state.videoInfo.url)]||'';
+  const th=document.getElementById('dlThumb');th.innerHTML=safeThumbHtml(state.videoInfo.thumbnail,'');
+  const poster=th.querySelector('img');
+  if(poster){
+    poster.alt='';
+    poster.addEventListener('error',()=>poster.remove(),{once:true});
+  }
   document.getElementById('dlVTitle').textContent=state.videoInfo.title||'video';
   const duration=formatMediaDuration(state.videoInfo.duration);
-  document.getElementById('dlVMeta').textContent=(state.videoInfo.uploader||'')+(duration?' · '+duration:'');
+  document.getElementById('dlVMeta').textContent=[state.videoInfo.uploader,duration].filter(Boolean).join(' · ');
   const durationBadge=document.getElementById('dlDurationBadge');
   if(durationBadge){durationBadge.textContent=duration;durationBadge.hidden=!duration;}
   const progressTitle=document.getElementById('dlProgressTitle');
@@ -98,7 +106,11 @@ function updateTrack(pct){
 
 export function setProgress(pct,label,speed,done,metrics={}){
   pct=Math.max(0,Math.min(100,Math.round(Number(pct)||0)));
-  document.querySelector('.dl-modal-sheet')?.classList.add('progress-active');
+  const sheet=document.querySelector('.dl-modal-sheet');
+  if(sheet&&!sheet.classList.contains('progress-active')){
+    resetPhonePreview();
+    sheet.classList.add('progress-active');
+  }
   document.getElementById('dlProgWrap').classList.add('show');
   updateTrack(pct);
   document.getElementById('dlProgPct').textContent=pct+'%';

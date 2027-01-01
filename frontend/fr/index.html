@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr" data-static-language="fr" data-localized-route="/">
 <head>
-<script src="/cache-assets/site-language.bd623e4bd32b.js"></script>
+<script src="/cache-assets/site-language.39a438f825cc.js"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content">
 <title>Téléchargeur vidéo gratuit : TikTok, Instagram | ZenithW</title>
@@ -12,16 +12,16 @@
 <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
 <link rel="icon" type="image/x-icon" href="/favicon.ico?v=lilac">
 <link rel="apple-touch-icon" href="/zenithw.png">
-<link href="/cache-assets/fonts.3a124c10a8b3.css" rel="stylesheet">
-  <link rel="stylesheet" href="/cache-assets/style.f261bb48a557.css">
+<link href="/cache-assets/fonts.b68c3266817d.css" rel="stylesheet">
+  <link rel="stylesheet" href="/cache-assets/style.4b080a944b13.css">
 <link rel="stylesheet" href="/cache-assets/site-shell.4829bc992e06.css">
 <link rel="stylesheet" href="/media-guidance.css?v=14.4">
 <link rel="stylesheet" href="/cache-assets/desktop-promo.81b63b68e605.css">
-<script src="/version.js?v=18.4-desktop5.1.3" defer></script>
+<script src="/version.js?v=18.5-desktop5.1.3" defer></script>
 <link rel="stylesheet" href="/cache-assets/guides.5ea1c79e3087.css">
 <link rel="stylesheet" href="/cache-assets/audio-tools-link.9f69c6e1e66e.css">
-<link data-zenith-theme rel="stylesheet" href="/cache-assets/lavender.8cefce0feeed.css">
-<link rel="stylesheet" href="/cache-assets/site-language.f75ac4aeb77b.css">
+<link data-zenith-theme rel="stylesheet" href="/cache-assets/lavender.7c39def96060.css">
+<link rel="stylesheet" href="/cache-assets/site-language.a7844535d61e.css">
 <!-- generated SEO metadata -->
 <link rel="alternate" type="text/plain" href="/llms.txt" title="ZenithW documentation">
 <link rel="canonical" href="https://zenithw.space/fr/">
@@ -239,11 +239,11 @@
       </button>
     </div>
     <div class="error-wrap" id="errorWrap" role="alert"><div class="error-icon" id="errIcon">❌</div><div class="error-txt" id="errTxt"></div></div>
-    <div class="qr-wrap" id="qrWrap">
-      <div class="qr-title" id="qrTitle" data-l10n="{&quot;text:0&quot;:&quot;TELEFONA AKTAR&quot;}">ENVOYER SUR TÉLÉPHONE</div>
+    <details class="qr-wrap" id="qrWrap">
+      <summary class="qr-title" id="qrTitle"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 13v4h3v4m-4 0h1m6-8v3m-1 4h3"/></svg><span data-l10n="{&quot;text:0&quot;:&quot;TELEFONA AKTAR&quot;}">ENVOYER SUR TÉLÉPHONE</span></summary>
       <div class="qr-canvas-wrap"><canvas id="qrCanvas" width="120" height="120"></canvas></div>
       <div class="qr-hint" id="qrHint" data-l10n="{&quot;text:0&quot;:&quot;QR kodu telefonunuzla tarayın&quot;}">scannez le code qr avec votre téléphone</div>
-    </div>
+    </details>
   </div>
 </div>
 
@@ -312,15 +312,16 @@
 
 <!-- DL MODAL -->
 <div class="overlay tone-neutral" id="dlOverlay" onclick="handleOverlay(event,'dlOverlay')">
-  <div class="modal-sheet dl-modal-sheet" role="dialog" aria-modal="true" aria-labelledby="dlAnalysisTitle">
+  <div class="modal-sheet dl-modal-sheet" role="dialog" aria-modal="true" aria-labelledby="dlVTitle">
     <div class="handle"></div>
-    <div class="dl-header">
-      <div class="dl-video-info">
         <div class="dl-thumb-wrap">
           <div class="dl-thumb" id="dlThumb">🎬</div>
           <span class="dl-duration-badge" id="dlDurationBadge" hidden></span>
         </div>
-        <div class="dl-video-copy"><div class="dl-vtitle" id="dlVTitle"></div><div class="dl-vmeta" id="dlVMeta"></div></div>
+    <div id="dlQR" hidden><canvas id="dlQRCanvas"></canvas><span data-l10n="{&quot;text:0&quot;:&quot;QR kodu telefonunuzla tarayın&quot;}">scannez le code qr avec votre téléphone</span></div>
+    <div class="dl-header">
+      <div class="dl-video-info">
+        <div class="dl-video-copy"><div class="dl-vtitle" id="dlVTitle"></div><div class="dl-vmeta"><span id="dlPlatform"></span><span id="dlVMeta"></span></div></div>
         <div class="dl-progress-copy" aria-live="polite">
           <h2 id="dlProgressTitle" data-l10n="{&quot;text:0&quot;:&quot;İndirmen hazırlanıyor&quot;}">Préparation du téléchargement</h2>
           <p id="dlProgressMeta"></p>
@@ -339,6 +340,7 @@
         <p id="dlPlanText" data-l10n="{&quot;text:0&quot;:&quot;1080p · H.264 · MP4&quot;}">1080p H.264 MP4</p>
       </section>
       <div class="dl-action-row">
+        <button type="button" id="dlPhone" aria-expanded="false" aria-controls="dlQR"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 13v4h3v4m-4 0h1m6-8v3m-1 4h3"/></svg><span data-l10n="{&quot;text:0&quot;:&quot;TELEFONA AKTAR&quot;}">ENVOYER SUR TÉLÉPHONE</span></button>
         <button class="dl-thumb-action" id="dlThumbAction" type="button" onclick="downloadThumbnail()">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21" stroke-linecap="round" stroke-linejoin="round"/></svg>
           <span id="dlThumbActionTxt" data-l10n="{&quot;text:0&quot;:&quot;kapak görseli&quot;}">image de couverture</span>
@@ -392,9 +394,9 @@
 
 <!-- SAVE MODAL -->
 <div class="overlay tone-neutral" id="saveOverlay" onclick="handleOverlay(event,'saveOverlay')">
-  <div class="save-modal">
+  <div class="save-modal" role="dialog" aria-modal="true" aria-labelledby="saveTitleTxt">
     <div class="handle"></div>
-    <div class="save-title"><span>📥</span><span id="saveTitleTxt" data-l10n="{&quot;text:0&quot;:&quot;nasıl kaydetmek istersin?&quot;}">comment voulez-vous enregistrer ?</span></div>
+    <div class="save-title"><span aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2"><path d="m5 12 4 4L19 6"/></svg></span><span id="saveTitleTxt" data-l10n="{&quot;text:0&quot;:&quot;nasıl kaydetmek istersin?&quot;}">comment voulez-vous enregistrer ?</span></div>
     <p class="save-note" id="saveFilename"></p><p class="save-note" id="saveStatus" role="status" aria-live="polite"></p><div class="save-btns">
       <a class="save-btn" id="saveDownloadLink" download onclick="saveAction('download',event)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 3v13M5 16l7 5 7-5" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="saveDlTxt" data-l10n="{&quot;text:0&quot;:&quot;indir&quot;}">télécharger</span></a>
       <button type="button" class="save-btn" id="saveShareButton" onclick="saveAction('share')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 12v8a2 2 0 002 2h12a2 2 0 002-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg><span id="saveShareTxt" data-l10n="{&quot;text:0&quot;:&quot;paylaş&quot;}">partager</span></button>
@@ -411,7 +413,7 @@
         integrity="sha512-xRBIxEU1o+/TCVhv/EL1y/xAdUVdvVQJSXO0zafimQ/Qm6acv4wlfZxqpoXZLO6pa2dROhAEJAXXdI+FAFgnKA=="
         crossorigin="anonymous" referrerpolicy="no-referrer" defer></script>
 <script src="/runtime-config.js?v=2" defer></script>
-<script src="/cache-assets/app.e0b4a4597ec1.js" defer></script>
-<script src="/site-shell.js?v=18.4-tools" defer></script>
+<script src="/cache-assets/app.fe91908077a7.js" defer></script>
+<script src="/site-shell.js?v=18.5-tools" defer></script>
 </body>
 </html>

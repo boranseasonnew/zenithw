@@ -437,11 +437,14 @@ body:not(.light) .gh-eyes-normal{animation-duration:7s;}
 .pl-queue-status.err{color:#ed4245;}
 
 /* QR */
-.qr-wrap{display:none;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px 16px;animation:fadeUp 0.25s ease;text-align:center;}
-.qr-wrap.show{display:block;}
-.qr-title{font-size:10px;font-weight:700;color:var(--text3);letter-spacing:1.2px;margin-bottom:10px;}
-.qr-canvas-wrap{display:inline-block;background:#fff;padding:8px;border-radius:8px;margin-bottom:8px;}
-.qr-hint{font-size:10px;color:var(--text3);}
+.qr-wrap{display:none;text-align:center;margin:8px auto;max-width:100%}
+.qr-wrap.show{display:block}
+.qr-title{cursor:pointer;font-size:12px;letter-spacing:.04em;color:var(--text2);font-weight:600;padding:10px}
+.qr-title:hover,.qr-title:focus-visible{color:var(--text)}
+.qr-canvas-wrap{margin:4px auto 10px}
+#qrCanvas{display:block;margin:auto;max-width:100%;height:auto;image-rendering:pixelated;border-radius:6px}
+.qr-hint{font-size:13px;color:var(--text2)}
+
 
 /* ERROR */
 .error-wrap{display:none;text-align:center;padding:14px;}
@@ -1389,8 +1392,3 @@ html:not(.zw-reduce-motion) .rezero .save-title>span:first-child{
 html:not(.zw-reduce-motion) .theme-subaru .save-title>span:first-child{background-position:center bottom}
 html:not(.zw-reduce-motion) .theme-echidna .save-title>span:first-child{flex-basis:66px;background:url('/rezero/tea.webp') center bottom/contain no-repeat}
 html:not(.zw-reduce-motion) .theme-rem #saveOverlay.open .save-title>span:first-child{animation:dl-curtsy .9s steps(8);transform-origin:bottom center}
-@media(min-width:520px){
-  html:not(.zw-reduce-motion) .rezero #dlPlanCard::before{
-    content:"";float:right;width:var(--dl-portrait);height:44px;image-rendering:pixelated;background:var(--dl-art)
-  }
-}

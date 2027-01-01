@@ -56,8 +56,8 @@ try{
  await page.keyboard.press('Escape');
  assert.equal(await page.locator('#dlOverlay').getAttribute('aria-hidden'),'true');
  assert.equal(await page.evaluate(()=>document.documentElement.classList.contains('modal-open')),false);
- await page.evaluate(()=>setMode('audio'));
- await page.locator('#urlInput').press('Enter');
+ // A mode change reopens the cached preview. Enter would activate its focused close button.
+ await page.locator('#modeAudio').click();
  await page.waitForFunction(()=>document.querySelector('#dlOverlay').classList.contains('open'));
  assert.equal(await page.locator('.dl-settings-link').getAttribute('href'),'/settings#audio');
  await page.keyboard.press('Escape');
