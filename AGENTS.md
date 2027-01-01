@@ -1,11 +1,9 @@
-# Git commit authorship
+# Git commit authorship and messages
 
-- Keep Boran as the primary author of commits: `boranseason <214559288+boranseasonnew@users.noreply.github.com>`.
-- Every Git commit to which Codex contributes must end with the following trailer, separated from the commit body by a blank line:
-
-  `Co-authored-by: Codex <codex@openai.com>`
-
-- Do not replace the primary author with Codex or rewrite old commits to add this trailer.
+- Use `boranseasonnew <214559288+boranseasonnew@users.noreply.github.com>` as the default author and committer for new commits in this repository.
+- Only when Boran explicitly requests publishing as Codex, use `Codex <codex@openai.com>` for that commit. Keep the default identity unchanged for subsequent commits.
+- In both cases, omit automatic `Co-authored-by` trailers and attribution boilerplate. Write a concise, change-specific subject and a separate body explaining what changed and why. Include relevant user impact or verification when useful.
+- Check the author, committer, subject and body before pushing. Do not rewrite published history to change attribution.
 
 ## Website dependency locks
 
