@@ -257,6 +257,22 @@ function mountStudio(root2, overrides = {}, options = {}) {
     if (cls) node.className = cls;
     return node;
   };
+  const controls = {
+    tr: ["Yak\u0131nla\u015Ft\u0131r", "Tahmini kalan s\xFCre"],
+    en: ["Zoom", "Estimated time left"],
+    de: ["Zoom", "Gesch\xE4tzte Restzeit"],
+    fr: ["Zoom", "Temps restant estim\xE9"],
+    es: ["Ampliar", "Tiempo restante estimado"],
+    pt: ["Ampliar", "Tempo restante estimado"],
+    ru: ["\u041C\u0430\u0441\u0448\u0442\u0430\u0431", "\u041F\u0440\u0438\u043C\u0435\u0440\u043D\u043E \u043E\u0441\u0442\u0430\u043B\u043E\u0441\u044C"],
+    az: ["B\xF6y\xFCt", "T\u0259xmini qalan vaxt"],
+    hi: ["\u091C\u093C\u0942\u092E", "\u0905\u0928\u0941\u092E\u093E\u0928\u093F\u0924 \u0936\u0947\u0937 \u0938\u092E\u092F"],
+    id: ["Perbesar", "Perkiraan waktu tersisa"],
+    zh: ["\u7F29\u653E", "\u9884\u8BA1\u5269\u4F59\u65F6\u95F4"],
+    ja: ["\u62E1\u5927", "\u63A8\u5B9A\u6B8B\u308A\u6642\u9593"],
+    vi: ["Thu ph\xF3ng", "Th\u1EDDi gian c\xF2n l\u1EA1i d\u1EF1 ki\u1EBFn"]
+  };
+  const [zoomLabel, remainingLabel] = controls[t.locale.slice(0, 2)] ?? controls.en;
   const number = (v, digits = 1) => new Intl.NumberFormat(t.locale, { maximumFractionDigits: digits, minimumFractionDigits: digits }).format(v);
   const time = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
   const icon = (kind) => {
@@ -268,14 +284,12 @@ function mountStudio(root2, overrides = {}, options = {}) {
     if (!isSolid) svg.setAttribute("stroke-width", "1.6");
     svg.setAttribute("aria-hidden", "true");
     const p = document.createElementNS(svg.namespaceURI, "path");
-    p.setAttribute("d", { upload: "M12 16V4m-5 5 5-5 5 5M4 16v4h16v-4", download: "M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4", vocals: "M9 5a3 3 0 0 1 6 0v7a3 3 0 0 1-6 0V5Zm-3 6v1a6 6 0 0 0 12 0v-1m-6 7v4m-4 0h8", instrumental: "M9 18V6l11-3v12M9 7l11-3M9 18c0 2-5 4-5 1s5-4 5-1Zm11-3c0 2-5 4-5 1s5-4 5-1Z", shield: "m12 2 8 3v6c0 5-8 11-8 11S4 16 4 11V5l8-3Zm-4 9 3 3 5-6", play: "M8 5v14l11-7z", pause: "M6 19h4V5H6v14zm8-14v14h4V5h-4z", rewind: "M11 18V6l-8.5 6 8.5 6zm.5-6l8.5 6V6l-8.5 6z", forward: "M4 18l8.5-6L4 6v12zm9-12v12l8.5-6L13 6z", repeat: "m17 2 4 4-4 4M3 11V9a3 3 0 0 1 3-3h18M7 22l-4-4 4-4m14-1v2a3 3 0 0 1-3 3H3" }[kind]);
+    p.setAttribute("d", { speaker: "M3 9h4l5-4v14l-5-4H3z M15 8a6 6 0 0 1 0 8 M18 5a10 10 0 0 1 0 14", muted: "M3 9h4l5-4v14l-5-4H3z M16 9l6 6m0-6-6 6", zoom: "M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Zm-2 5 6 6M7 10h6m-3-3v6", upload: "M12 16V4m-5 5 5-5 5 5M4 16v4h16v-4", download: "M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4", vocals: "M9 5a3 3 0 0 1 6 0v7a3 3 0 0 1-6 0V5Zm-3 6v1a6 6 0 0 0 12 0v-1m-6 7v4m-4 0h8", instrumental: "M9 18V6l11-3v12M9 7l11-3M9 18c0 2-5 4-5 1s5-4 5-1Zm11-3c0 2-5 4-5 1s5-4 5-1Z", shield: "m12 2 8 3v6c0 5-8 11-8 11S4 16 4 11V5l8-3Zm-4 9 3 3 5-6", play: "M8 5v14l11-7z", pause: "M6 19h4V5H6v14zm8-14v14h4V5h-4z", rewind: "M11 18V6l-8.5 6 8.5 6zm.5-6l8.5 6V6l-8.5 6z", forward: "M4 18l8.5-6L4 6v12zm9-12v12l8.5-6L13 6z", repeat: "m17 2 4 4-4 4M3 11V9a3 3 0 0 1 3-3h18M7 22l-4-4 4-4m14-1v2a3 3 0 0 1-3 3H3" }[kind]);
     svg.append(p);
     return svg;
   };
   root2.dataset.state = "upload";
-  const workspace = el("section", void 0, "audio-workspace"), top = el("div", void 0, "workspace-top"), heading = el("div");
-  heading.append(el("span", t.local, "local-badge"), el("h2", t.automatic), el("p", t.automaticCopy));
-  top.append(heading);
+  const workspace = el("section", void 0, "audio-workspace");
   const input = el("input");
   input.type = "file";
   input.accept = "audio/*,.wav,.mp3,.flac,.ogg,.m4a,.aac,.webm";
@@ -283,9 +297,38 @@ function mountStudio(root2, overrides = {}, options = {}) {
   input.className = "file-input";
   const browse = el("button", t.browse, "primary");
   browse.onclick = () => input.click();
-  const drop = el("div", void 0, "drop-area"), uploadGlyph = el("span", void 0, "upload-icon"), filename = el("p", t.drop, "filename");
-  uploadGlyph.append(icon("upload"));
-  drop.append(uploadGlyph, el("h3", t.upload), filename, input, browse, el("small", t.formats));
+  input.tabIndex = -1;
+  input.setAttribute("aria-label", t.browse);
+  const drop = el("div", void 0, "drop-area");
+  const title = el("h2", t.upload);
+  const art = el("div", void 0, "signal-art");
+  art.setAttribute("aria-hidden", "true");
+  for (const kind of ["instrumental", "vocals"]) {
+    const ns = "http://www.w3.org/2000/svg";
+    const wave = document.createElementNS(ns, "svg");
+    wave.setAttribute("viewBox", "0 -45 720 330");
+    wave.setAttribute("fill", "none");
+    wave.setAttribute("preserveAspectRatio", "none");
+    const path = document.createElementNS(ns, "path");
+    const curves = [];
+    for (let i = 0; i < 24; i++) {
+      const k = i / 23;
+      const bend = kind === "vocals" ? 22 : -16;
+      curves.push(`M0 120 C65 ${120 + 12 * k} 92 ${62 + 103 * k} 140 ${111 + bend}
+        S210 ${250 - 210 * k} 274 120 S364 ${-12 + 219 * k} 442 125
+        S610 ${70 + 80 * k} 720 120`);
+    }
+    path.setAttribute("d", curves.join(" "));
+    path.setAttribute("stroke", "currentColor");
+    path.setAttribute("stroke-width", "1.3");
+    wave.append(path);
+    art.append(wave);
+  }
+  browse.prepend(icon("upload"));
+  drop.append(art, title, input, browse, el("p", t.drop, "filename"), el("small", t.formats));
+  drop.addEventListener("click", (event) => {
+    if (event.target !== input && !browse.contains(event.target)) browse.click();
+  });
   const track = el("div", void 0, "track-strip");
   track.hidden = true;
   const trackIcon = el("span", void 0, "track-icon");
@@ -308,7 +351,30 @@ function mountStudio(root2, overrides = {}, options = {}) {
   retry.hidden = true;
   const processActions = el("div", void 0, "process-actions");
   processActions.append(cancel, retry);
-  statusPanel.append(status, progress, processActions);
+  const estimate = el("p", void 0, "remaining-time");
+  statusPanel.append(status, progress, estimate, processActions);
+  let sample;
+  const resetEstimate = () => {
+    sample = void 0;
+    estimate.textContent = "";
+  };
+  const updateEstimate = ({ stage, completed, total }, now) => {
+    if (stage !== "inference" || completed === void 0 || !total || completed >= total) {
+      resetEstimate();
+      return;
+    }
+    if (!sample || completed < sample.last || total !== sample.total) {
+      resetEstimate();
+      sample = { start: now, first: completed, last: completed, total };
+      return;
+    }
+    if (completed === sample.last) return;
+    sample.last = completed;
+    const count = completed - sample.first;
+    if (count < 2 || now - sample.start < 500) return;
+    const seconds = Math.ceil((now - sample.start) * (total - completed) / (1e3 * count));
+    estimate.textContent = `${remainingLabel} \u2248 ${time(seconds)}`;
+  };
   const rangePanel = el("section", void 0, "range-panel");
   rangePanel.hidden = true;
   const rangeCopy = el("p"), rangeFields = el("div", void 0, "range-fields"), startLabel = el("label", t.rangeStart), endLabel = el("label", t.rangeEnd), rangeStart = el("input"), rangeEnd = el("input"), rangeAction = el("button", t.rangeAction, "primary");
@@ -325,9 +391,9 @@ function mountStudio(root2, overrides = {}, options = {}) {
   output.hidden = true;
   output.setAttribute("aria-label", t.results);
   const privacy = el("div", void 0, "privacy-note");
-  privacy.append(icon("shield"), el("p", t.privacy));
+  privacy.append(icon("shield"), el("p", t.local));
   const firstRun = el("p", t.firstRun, "device-note");
-  workspace.append(top, drop, track, rangePanel, statusPanel, output, firstRun, privacy);
+  workspace.append(drop, track, rangePanel, statusPanel, output, firstRun, privacy);
   const cacheBar = el("div", void 0, "cache-bar"), storage = el("span", t.storage), clear = el("button", t.cache);
   cacheBar.append(storage, clear);
   const dialog = el("dialog", void 0, "export-dialog");
@@ -361,7 +427,7 @@ function mountStudio(root2, overrides = {}, options = {}) {
     exportController?.abort();
     returnFocus?.focus();
   });
-  root2.replaceChildren(workspace, cacheBar, el("p", t.credits, "credits"), dialog);
+  root2.replaceChildren(workspace, cacheBar, el("p", t.privacy + " " + t.credits, "credits"), dialog);
   const updateStorage = async () => {
     try {
       const sdk = engine ?? await createSeparator();
@@ -373,6 +439,8 @@ function mountStudio(root2, overrides = {}, options = {}) {
   };
   void updateStorage();
   const setBusy = (value) => {
+    resetEstimate();
+    if (value) progress.removeAttribute("value");
     busy = value;
     root2.setAttribute("aria-busy", String(value));
     root2.dataset.state = value ? "processing" : result ? "results" : file ? "selected" : "upload";
@@ -435,7 +503,9 @@ function mountStudio(root2, overrides = {}, options = {}) {
   let lastProgressStage = "";
   const report = (event) => {
     if (destroyed) return;
+    if (event.stage === "preparing-tensors" && sample) return;
     const now = performance.now();
+    updateEstimate(event, now);
     if (event.stage === lastProgressStage && !event.warning && event.progress !== 1 && now - lastProgressPaint < 100) return;
     lastProgressPaint = now;
     lastProgressStage = event.stage;
@@ -443,7 +513,7 @@ function mountStudio(root2, overrides = {}, options = {}) {
       firstRun.textContent = t.cacheWarning;
     }
     const names = { decoding: t.decoding, "model-download": event.cached ? t.cached : t.download, "model-verify": t.verify, "model-ready": t.warm, runtime: t.runtime, "model-load": t.loading, "preparing-tensors": t.tensors, inference: t.inference, reconstructing: t.reconstructing, ready: t.complete, "cpu-fallback": t.fallback };
-    status.textContent = (names[event.stage] ?? t.working) + (event.completed !== void 0 ? ` \xB7 ${event.completed}/${event.total}` : event.loaded !== void 0 && !event.cached ? ` \xB7 ${number(event.loaded / 1e6)} / ${number((event.total ?? 0) / 1e6)} MB` : "");
+    status.textContent = (names[event.stage] ?? t.working) + (event.completed !== void 0 && event.total ? ` \xB7 ${Math.round(100 * event.completed / event.total)}%` : event.loaded !== void 0 && !event.cached ? ` \xB7 ${number(event.loaded / 1e6)} / ${number((event.total ?? 0) / 1e6)} MB` : "");
     if (event.progress !== void 0) progress.value = event.progress;
     else progress.removeAttribute("value");
   };
@@ -464,7 +534,7 @@ function mountStudio(root2, overrides = {}, options = {}) {
         return;
       }
       await showResults(value, controller.signal);
-      status.textContent = t.complete;
+      status.textContent = "";
       retry.hidden = true;
       void updateStorage();
     } catch (error) {
@@ -507,6 +577,7 @@ function mountStudio(root2, overrides = {}, options = {}) {
     trackMeta.textContent = `${number(next.size / 1024 / 1024)} MiB`;
     await clearResults();
     if (next.size > 96 * 1024 * 1024) {
+      root2.dataset.state = "selected";
       status.textContent = t.sizeError;
       return;
     }
@@ -559,8 +630,6 @@ function mountStudio(root2, overrides = {}, options = {}) {
   };
   async function showResults(value, signal) {
     const volumes = { vocals: 1, instrumental: 1 };
-    const userMuted = { vocals: false, instrumental: false };
-    const soloState = { vocals: false, instrumental: false };
     let previewContext;
     const ensurePlayer = () => {
       if (!player) {
@@ -569,40 +638,31 @@ function mountStudio(root2, overrides = {}, options = {}) {
         for (const name of ["vocals", "instrumental"]) {
           player.volume(name, volumes[name]);
         }
-        applyMuteSolo();
       }
       return player;
     };
-    const applyMuteSolo = () => {
-      if (!player) return;
-      const hasSolo = soloState.vocals || soloState.instrumental;
-      for (const s of ["vocals", "instrumental"]) {
-        if (hasSolo) {
-          player.mute(s, !soloState[s] || userMuted[s]);
-        } else {
-          player.mute(s, userMuted[s]);
-        }
-      }
-    };
     result = value;
     output.hidden = false;
-    const heading2 = el("div", void 0, "results-heading");
+    const heading = el("div", void 0, "results-heading");
     const titleGroup = el("div", void 0, "results-title-group");
-    const trackReady = el("h2", file?.name ? `"${file.name}"` : t.results);
-    const metaTag = el("span", t.resultsInfo.replace("{duration}", number(value.vocals.duration, 2)).replace("{backend}", value.metadata.backend.toUpperCase()).replace("{time}", number(value.metadata.totalSeconds ?? value.metadata.inferenceSeconds)), "results-meta-pill");
-    titleGroup.append(trackReady, metaTag);
+    const trackReady = el("h2", file?.name || t.results);
+    trackReady.title = t.resultsInfo.replace("{duration}", number(value.vocals.duration, 2)).replace("{backend}", value.metadata.backend.toUpperCase()).replace("{time}", number(value.metadata.totalSeconds ?? value.metadata.inferenceSeconds));
+    titleGroup.append(trackReady);
     const replaceBtn = el("button", t.replaceFile, "btn-replace");
     replaceBtn.onclick = () => input.click();
-    heading2.append(titleGroup, replaceBtn);
-    output.append(heading2);
+    heading.append(titleGroup, replaceBtn);
+    output.append(heading);
     const updates = [];
     const repeat = createRepeatController();
     let repeatRestarting = false;
     const tick = () => {
       updates.forEach((fn) => fn());
       const isBoth = Boolean(player?.isPlaying("vocals") && player?.isPlaying("instrumental"));
-      both.textContent = isBoth ? t.pauseBoth : t.both;
-      masterPlayBtn.setAttribute("aria-label", isBoth ? t.pauseBoth : t.both);
+      if (masterPlayBtn.classList.contains("is-playing") !== isBoth) {
+        masterPlayBtn.setAttribute("aria-label", isBoth ? t.pauseBoth : t.both);
+        masterPlayBtn.replaceChildren(icon(isBoth ? "pause" : "play"));
+        masterPlayBtn.classList.toggle("is-playing", isBoth);
+      }
       const repeatMode = repeat.observe({
         playing: Boolean(player?.playing),
         vocals: Boolean(player?.isPlaying("vocals")),
@@ -625,14 +685,7 @@ function mountStudio(root2, overrides = {}, options = {}) {
         });
         return;
       }
-      if (player?.playing) {
-        masterPlayBtn.replaceChildren(icon("pause"));
-        masterPlayBtn.classList.add("is-playing");
-        frame = requestAnimationFrame(tick);
-      } else {
-        masterPlayBtn.replaceChildren(icon("play"));
-        masterPlayBtn.classList.remove("is-playing");
-      }
+      if (player?.playing) frame = requestAnimationFrame(tick);
     };
     const playback = async (name) => {
       try {
@@ -672,7 +725,7 @@ function mountStudio(root2, overrides = {}, options = {}) {
         });
         if (!destroyed) {
           download(blob, safeFilename(file?.name) + "_stems.zip");
-          status.textContent = t.complete;
+          status.textContent = "";
         }
       } catch {
         if (!destroyed) status.textContent = exportController.signal.aborted ? t.exportCanceled : t.exportError;
@@ -685,7 +738,13 @@ function mountStudio(root2, overrides = {}, options = {}) {
       }
     };
     const stemsContainer = el("div", void 0, "stems-container");
-    const updateSoloButtons = [];
+    const ruler = el("div", void 0, "timeline");
+    ruler.setAttribute("aria-hidden", "true");
+    const ticks = Array.from({ length: 7 }, () => el("span"));
+    ruler.append(...ticks);
+    let scale = 1;
+    const zoomUpdates = [];
+    stemsContainer.append(ruler);
     for (const name of ["instrumental", "vocals"]) {
       const row = el("article", void 0, "stem-card");
       row.dataset.stem = name;
@@ -705,73 +764,12 @@ function mountStudio(root2, overrides = {}, options = {}) {
         }
       });
       const mixerStrip = el("div", void 0, "stem-mixer-strip");
-      const dialWrap = el("div", void 0, "stem-vol-dial");
-      dialWrap.setAttribute("title", `${t[name]} ${t.volume}`);
-      const gaugeSvg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-      gaugeSvg.setAttribute("viewBox", "0 0 44 44");
-      gaugeSvg.setAttribute("class", "vol-gauge-svg");
-      const arcBg = document.createElementNS(gaugeSvg.namespaceURI, "circle");
-      arcBg.setAttribute("cx", "22");
-      arcBg.setAttribute("cy", "22");
-      arcBg.setAttribute("r", "16");
-      arcBg.setAttribute("class", "vol-arc-bg");
-      const arcProg = document.createElementNS(gaugeSvg.namespaceURI, "circle");
-      arcProg.setAttribute("cx", "22");
-      arcProg.setAttribute("cy", "22");
-      arcProg.setAttribute("r", "16");
-      arcProg.setAttribute("class", "vol-arc-prog");
-      gaugeSvg.append(arcBg, arcProg);
-      const volNum = el("span", "100", "vol-value-text");
       const volumeInput = el("input", void 0, "vol-hidden-range");
-      volumeInput.type = "range";
-      volumeInput.min = "0";
-      volumeInput.max = "1";
-      volumeInput.step = ".01";
+      volumeInput.type = "hidden";
       volumeInput.value = "1";
-      volumeInput.setAttribute("aria-label", `${t[name]} ${t.volume}`);
-      const updateVolGauge = (v) => {
-        const circumference = 100.53;
-        const arcSpan = circumference * 0.75;
-        arcProg.style.strokeDashoffset = String(arcSpan * (1 - v));
-        volNum.textContent = String(Math.round(v * 100));
-      };
-      updateVolGauge(1);
-      volumeInput.oninput = () => {
-        const v = Number(volumeInput.value);
-        volumes[name] = v;
-        player?.volume(name, v);
-        updateVolGauge(v);
-      };
-      dialWrap.append(gaugeSvg, volNum, volumeInput);
-      const msGroup = el("div", void 0, "stem-ms-group");
-      const muteBtn = el("button", "M", "btn-ms btn-mute");
-      muteBtn.setAttribute("title", `${t.mute} (${t[name]})`);
-      muteBtn.setAttribute("aria-pressed", "false");
-      muteBtn.onclick = () => {
-        userMuted[name] = !userMuted[name];
-        muteBtn.setAttribute("aria-pressed", String(userMuted[name]));
-        applyMuteSolo();
-      };
-      const soloBtn = el("button", "S", "btn-ms btn-solo");
-      soloBtn.setAttribute("title", `Solo (${t[name]})`);
-      soloBtn.setAttribute("aria-pressed", "false");
-      soloBtn.onclick = () => {
-        soloState[name] = !soloState[name];
-        soloBtn.setAttribute("aria-pressed", String(soloState[name]));
-        applyMuteSolo();
-        updateSoloButtons.forEach((fn) => fn());
-      };
-      updateSoloButtons.push(() => {
-        soloBtn.setAttribute("aria-pressed", String(soloState[name]));
-      });
-      msGroup.append(muteBtn, soloBtn);
-      mixerStrip.append(dialWrap, msGroup);
-      const centerArea = el("div", void 0, "stem-center-area");
-      const metaRow = el("div", void 0, "stem-meta-row");
       const badge = el("span", t[name], "stem-badge");
-      badge.prepend(icon(name));
-      const clock = el("span", `0:00 / ${time(value[name].duration)}`, "stem-time-badge");
-      metaRow.append(badge, clock);
+      const channel = el("div", void 0, "channel-controls");
+      channel.append(stemPlay, badge);
       await yieldToBrowser();
       signal.throwIfAborted();
       const waveformWrap = el("div", void 0, "waveform-wrap");
@@ -782,27 +780,33 @@ function mountStudio(root2, overrides = {}, options = {}) {
       const peaks = await waveformPeaksAsync(value[name].channels, 1600, signal);
       const zoom = el("button", "1\xD7", "wave-zoom");
       zoom.type = "button";
-      let scale = 1, start = 0;
+      zoom.prepend(icon("zoom"));
+      let start = 0;
       zoom.onclick = () => {
         scale = scale === 4 ? 1 : scale * 2;
-        zoom.textContent = scale + "\xD7";
+        zoomUpdates.forEach((update) => update());
+      };
+      zoomUpdates.push(() => {
+        zoom.replaceChildren(icon("zoom"), scale + "\xD7");
+        zoom.setAttribute("aria-label", `${t.waveform} \xB7 ${zoomLabel} \xB7 ${scale}\xD7`);
         lastPixel = -1;
         draw();
-      };
-      zoom.setAttribute("aria-label", t.waveform + " \xB7 1\xD7 / 2\xD7 / 4\xD7");
-      metaRow.append(zoom);
+      });
+      zoom.setAttribute("aria-label", t.waveform + " \xB7 " + zoomLabel + " \xB7 1\xD7");
+      zoom.title = t.waveform + " \xB7 " + zoomLabel + " (1\xD7 / 2\xD7 / 4\xD7)";
       const ctx = canvas.getContext("2d"), layers = [document.createElement("canvas"), document.createElement("canvas")];
       const isVoc = name === "vocals";
       const palette = getComputedStyle(document.documentElement);
       const color = (name2, fallback) => palette.getPropertyValue(name2).trim() || fallback;
-      const colors = [color("--wave-rest", "#575551"), color(isVoc ? "--wave-voice" : "--wave-music", isVoc ? "#edb579" : "#92c9bd")];
+      const stemColor = color(isVoc ? "--wave-voice" : "--wave-music", isVoc ? "#edb579" : "#92c9bd");
       const cursor = color("--wave-cursor", "#fffaf0");
       for (const [index, layer] of layers.entries()) {
         layer.width = 4800;
         layer.height = 144;
         const c = layer.getContext("2d");
-        c.fillStyle = colors[index];
-        const barW = 2.2, count = peaks.length, step = 4800 / count;
+        c.fillStyle = stemColor;
+        c.globalAlpha = index === 0 ? 0.78 : 1;
+        const barW = 2.95, count = peaks.length, step = 4800 / count;
         for (let i = 0; i < count; i++) {
           const h = Math.max(3, Math.min(1, peaks[i]) * 132);
           const x = i * step, y = 72 - h / 2;
@@ -868,15 +872,32 @@ function mountStudio(root2, overrides = {}, options = {}) {
       level.min = "0";
       level.max = "100";
       level.value = "100";
-      level.setAttribute("aria-label", volumeInput.getAttribute("aria-label"));
-      level.oninput = () => {
-        volumeInput.value = String(Number(level.value) / 100);
-        volumeInput.dispatchEvent(new Event("input"));
+      level.setAttribute("aria-label", `${t[name]} ${t.volume}`);
+      const levelText = el("span", "100%", "level-value");
+      const muteBtn = el("button", void 0, "btn-mute");
+      muteBtn.setAttribute("aria-label", `${t.mute} \xB7 ${t[name]}`);
+      let lastAudible = 100;
+      const setLevel = (percent) => {
+        const muted = percent === 0;
+        if (!muted) lastAudible = percent;
+        volumes[name] = percent / 100;
+        volumeInput.value = String(volumes[name]);
+        level.value = String(percent);
+        levelText.textContent = percent + "%";
+        level.setAttribute("aria-valuetext", levelText.textContent);
+        if (row.dataset.silent !== String(muted)) {
+          row.dataset.silent = String(muted);
+          muteBtn.setAttribute("aria-pressed", String(muted));
+          muteBtn.title = muted ? t.locale.startsWith("tr") ? "Sesi a\xE7" : t.volume : t.mute;
+          muteBtn.replaceChildren(icon(muted ? "muted" : "speaker"));
+        }
+        player?.volume(name, volumes[name]);
       };
-      volumeInput.addEventListener("input", () => {
-        level.value = String(Math.round(Number(volumeInput.value) * 100));
-      });
-      centerArea.append(metaRow, waveformWrap, level);
+      muteBtn.onclick = () => setLevel(volumes[name] === 0 ? lastAudible : 0);
+      level.oninput = () => setLevel(Number(level.value));
+      setLevel(100);
+      mixerStrip.append(muteBtn, level, levelText, volumeInput);
+      channel.append(mixerStrip);
       const actionsArea = el("div", void 0, "stem-actions");
       const save = el("button", void 0, "stem-download-btn");
       save.append(icon("download"));
@@ -889,8 +910,8 @@ function mountStudio(root2, overrides = {}, options = {}) {
         exportStatus.textContent = "";
         dialog.showModal();
       };
-      actionsArea.append(save);
-      row.append(stemPlay, mixerStrip, centerArea, actionsArea);
+      actionsArea.append(save, zoom);
+      row.append(channel, waveformWrap, actionsArea);
       stemsContainer.append(row);
       let lastPixel = -1, lastTime = "";
       const draw = () => {
@@ -901,6 +922,12 @@ function mountStudio(root2, overrides = {}, options = {}) {
           start = Math.min(1 - 1 / scale, Math.floor(fraction * scale) / scale);
         }
         if (previousStart !== start) lastPixel = -1;
+        if (lastPixel === -1 && name === "instrumental") {
+          ticks.forEach((tick2, i) => {
+            const at = (start + i / (6 * scale)) * value[name].duration;
+            tick2.textContent = value[name].duration / scale < 6 ? number(at, 2) + "s" : time(at);
+          });
+        }
         const pixel = Math.min(1198, Math.floor(1200 * (fraction - start) * scale));
         if (pixel !== lastPixel) {
           lastPixel = pixel;
@@ -922,7 +949,6 @@ function mountStudio(root2, overrides = {}, options = {}) {
         const label = `${time(seconds)} / ${time(value[name].duration)}`;
         if (label !== lastTime) {
           lastTime = label;
-          clock.textContent = label;
           seek.setAttribute("aria-valuetext", label);
           masterClock.textContent = label;
         }
@@ -956,9 +982,10 @@ function mountStudio(root2, overrides = {}, options = {}) {
     seekFwdBtn.setAttribute("aria-label", "Forward 5s");
     seekFwdBtn.append(icon("forward"));
     seekFwdBtn.onclick = () => {
-      if (!result || !player) return;
-      const target = Math.min(value.vocals.duration, player.currentTime + 5);
-      player.seek(target).then(() => {
+      if (!result || busy) return;
+      const active = ensurePlayer();
+      const target = Math.min(value.vocals.duration, active.currentTime + 5);
+      active.seek(target).then(() => {
         cancelAnimationFrame(frame);
         tick();
       }).catch(() => {
@@ -973,18 +1000,15 @@ function mountStudio(root2, overrides = {}, options = {}) {
     repeatBtn.onclick = () => {
       repeatBtn.setAttribute("aria-pressed", String(repeat.toggle()));
     };
-    transportLeft.append(masterPlayBtn, seekBackBtn, seekFwdBtn, repeatBtn);
+    transportLeft.append(seekBackBtn, masterPlayBtn, seekFwdBtn);
     const transportCenter = el("div", void 0, "transport-center");
     const masterClock = el("span", `0:00 / ${time(value.vocals.duration)}`, "master-digital-clock");
     transportCenter.append(masterClock);
-    const transportRight = el("div", void 0, "transport-right");
-    const both = el("button", t.both, "btn-both");
-    both.onclick = () => void playback("both");
     const zip = el("button", void 0, "master-download-btn primary");
     zip.append(icon("download"), el("span", t.zip));
     zip.onclick = () => handleZip();
-    transportRight.append(both, zip);
-    transportBar.append(transportLeft, transportCenter, transportRight);
+    heading.append(zip);
+    transportBar.append(transportCenter, transportLeft, repeatBtn);
     output.append(transportBar);
     tick();
   }
@@ -1037,4 +1061,32 @@ var repeatLabels = {
 };
 var audioLocale = document.documentElement.dataset.staticLanguage || document.documentElement.lang?.slice(0, 2) || "en";
 strings.repeat = repeatLabels[audioLocale] ?? ENGLISH.repeat;
+if (audioLocale === "tr") {
+  Object.assign(strings, {
+    upload: "Vokali m\xFCzikten ay\u0131r",
+    browse: "Ses dosyas\u0131 se\xE7",
+    drop: "veya dosyan\u0131 buraya s\xFCr\xFCkle",
+    formats: "Mono veya stereo \xB7 96 MiB \xB7 4 dakikaya kadar",
+    replaceFile: "Yeni dosya",
+    zip: "\u0130kisini indir",
+    local: "Dosyan cihaz\u0131nda kal\u0131r",
+    firstRun: "\u0130lk kullan\u0131mda model indirilir. \u0130\u015Flem bitene kadar sekmeyi a\xE7\u0131k tut.",
+    instrumental: "M\xFCzik",
+    vocals: "Vokal",
+    inference: "Kanallar ayr\u0131l\u0131yor"
+  });
+}
 mountStudio(root, strings, { workerUrl: "/audio-separator-worker.js?v=fb3ef8db479a", exportWorkerUrl: "/audio-export-worker.js?v=8e89dd115571" });
+var guide = document.querySelector(".zw-guide");
+if (guide) {
+  const details = document.createElement("details");
+  details.className = "studio-info";
+  const summary = document.createElement("summary");
+  summary.textContent = audioLocale === "tr" ? "Nas\u0131l \xE7al\u0131\u015F\u0131r?" : guide.querySelector("h2")?.textContent || strings.automatic;
+  details.append(summary);
+  guide.before(details);
+  for (const item of document.querySelectorAll("#studio > .cache-bar,#studio > .credits,main > .engine-info,main > .separator-future,main > .credits")) {
+    details.append(item);
+  }
+  root.append(details);
+}

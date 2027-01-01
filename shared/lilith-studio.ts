@@ -32,24 +32,95 @@ export function mountStudio(root:HTMLElement,overrides:Partial<StudioStrings>={}
   let lastProgressPaint=0;
   const urls=new Set<string>(),timers=new Set<ReturnType<typeof setTimeout>>();
   const el=<K extends keyof HTMLElementTagNameMap>(tag:K,text?:string,cls?:string)=>{const node=document.createElement(tag);if(text)node.textContent=text;if(cls)node.className=cls;return node;};
+  const controls:Record<string,[string,string]>={
+    tr:['Yakınlaştır','Tahmini kalan süre'],
+    en:['Zoom','Estimated time left'],
+    de:['Zoom','Geschätzte Restzeit'],
+    fr:['Zoom','Temps restant estimé'],
+    es:['Ampliar','Tiempo restante estimado'],
+    pt:['Ampliar','Tempo restante estimado'],
+    ru:['Масштаб','Примерно осталось'],
+    az:['Böyüt','Təxmini qalan vaxt'],
+    hi:['ज़ूम','अनुमानित शेष समय'],
+    id:['Perbesar','Perkiraan waktu tersisa'],
+    zh:['缩放','预计剩余时间'],
+    ja:['拡大','推定残り時間'],
+    vi:['Thu phóng','Thời gian còn lại dự kiến']
+  };
+  const [zoomLabel,remainingLabel]=controls[t.locale.slice(0,2)]??controls.en;
   const number=(v:number,digits=1)=>new Intl.NumberFormat(t.locale,{maximumFractionDigits:digits,minimumFractionDigits:digits}).format(v);
   const time=(s:number)=>`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`;
-  const icon=(kind:string)=>{const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 24 24');const isSolid=['play','pause','rewind','forward'].includes(kind);svg.setAttribute('fill',isSolid?'currentColor':'none');svg.setAttribute('stroke',isSolid?'none':'currentColor');if(!isSolid)svg.setAttribute('stroke-width','1.6');svg.setAttribute('aria-hidden','true');const p=document.createElementNS(svg.namespaceURI,'path');p.setAttribute('d',({upload:'M12 16V4m-5 5 5-5 5 5M4 16v4h16v-4',download:'M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4',vocals:'M9 5a3 3 0 0 1 6 0v7a3 3 0 0 1-6 0V5Zm-3 6v1a6 6 0 0 0 12 0v-1m-6 7v4m-4 0h8',instrumental:'M9 18V6l11-3v12M9 7l11-3M9 18c0 2-5 4-5 1s5-4 5-1Zm11-3c0 2-5 4-5 1s5-4 5-1Z',shield:'m12 2 8 3v6c0 5-8 11-8 11S4 16 4 11V5l8-3Zm-4 9 3 3 5-6',play:'M8 5v14l11-7z',pause:'M6 19h4V5H6v14zm8-14v14h4V5h-4z',rewind:'M11 18V6l-8.5 6 8.5 6zm.5-6l8.5 6V6l-8.5 6z',forward:'M4 18l8.5-6L4 6v12zm9-12v12l8.5-6L13 6z',repeat:'m17 2 4 4-4 4M3 11V9a3 3 0 0 1 3-3h18M7 22l-4-4 4-4m14-1v2a3 3 0 0 1-3 3H3'} as Record<string,string>)[kind]);svg.append(p);return svg;};
+  const icon=(kind:string)=>{const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 24 24');const isSolid=['play','pause','rewind','forward'].includes(kind);svg.setAttribute('fill',isSolid?'currentColor':'none');svg.setAttribute('stroke',isSolid?'none':'currentColor');if(!isSolid)svg.setAttribute('stroke-width','1.6');svg.setAttribute('aria-hidden','true');const p=document.createElementNS(svg.namespaceURI,'path');p.setAttribute('d',({speaker:'M3 9h4l5-4v14l-5-4H3z M15 8a6 6 0 0 1 0 8 M18 5a10 10 0 0 1 0 14',muted:'M3 9h4l5-4v14l-5-4H3z M16 9l6 6m0-6-6 6',zoom:'M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Zm-2 5 6 6M7 10h6m-3-3v6',upload:'M12 16V4m-5 5 5-5 5 5M4 16v4h16v-4',download:'M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4',vocals:'M9 5a3 3 0 0 1 6 0v7a3 3 0 0 1-6 0V5Zm-3 6v1a6 6 0 0 0 12 0v-1m-6 7v4m-4 0h8',instrumental:'M9 18V6l11-3v12M9 7l11-3M9 18c0 2-5 4-5 1s5-4 5-1Zm11-3c0 2-5 4-5 1s5-4 5-1Z',shield:'m12 2 8 3v6c0 5-8 11-8 11S4 16 4 11V5l8-3Zm-4 9 3 3 5-6',play:'M8 5v14l11-7z',pause:'M6 19h4V5H6v14zm8-14v14h4V5h-4z',rewind:'M11 18V6l-8.5 6 8.5 6zm.5-6l8.5 6V6l-8.5 6z',forward:'M4 18l8.5-6L4 6v12zm9-12v12l8.5-6L13 6z',repeat:'m17 2 4 4-4 4M3 11V9a3 3 0 0 1 3-3h18M7 22l-4-4 4-4m14-1v2a3 3 0 0 1-3 3H3'} as Record<string,string>)[kind]);svg.append(p);return svg;};
   root.dataset.state='upload';
-  const workspace=el('section',undefined,'audio-workspace'),top=el('div',undefined,'workspace-top'),heading=el('div');heading.append(el('span',t.local,'local-badge'),el('h2',t.automatic),el('p',t.automaticCopy));top.append(heading);
+  const workspace=el('section',undefined,'audio-workspace');
   const input=el('input');input.type='file';input.accept='audio/*,.wav,.mp3,.flac,.ogg,.m4a,.aac,.webm';input.id='lilith-file';input.className='file-input';
   const browse=el('button',t.browse,'primary');browse.onclick=()=>input.click();
-  const drop=el('div',undefined,'drop-area'),uploadGlyph=el('span',undefined,'upload-icon'),filename=el('p',t.drop,'filename');uploadGlyph.append(icon('upload'));drop.append(uploadGlyph,el('h3',t.upload),filename,input,browse,el('small',t.formats));
+  input.tabIndex=-1;
+  input.setAttribute('aria-label',t.browse);
+  const drop=el('div',undefined,'drop-area');
+  const title=el('h2',t.upload);
+  const art=el('div',undefined,'signal-art');
+  art.setAttribute('aria-hidden','true');
+  for(const kind of ['instrumental','vocals']){
+    const ns='http://www.w3.org/2000/svg';
+    const wave=document.createElementNS(ns,'svg');
+    wave.setAttribute('viewBox','0 -45 720 330');
+    wave.setAttribute('fill','none');
+    wave.setAttribute('preserveAspectRatio','none');
+    const path=document.createElementNS(ns,'path');
+    const curves=[];
+    for(let i=0;i<24;i++){
+      const k=i/23;
+      const bend=kind==='vocals'?22:-16;
+      curves.push(`M0 120 C65 ${120+12*k} 92 ${62+103*k} 140 ${111+bend}
+        S210 ${250-210*k} 274 120 S364 ${-12+219*k} 442 125
+        S610 ${70+80*k} 720 120`);
+    }
+    path.setAttribute('d',curves.join(' '));
+    path.setAttribute('stroke','currentColor');
+    path.setAttribute('stroke-width','1.3');
+    wave.append(path);
+    art.append(wave);
+  }
+  browse.prepend(icon('upload'));
+  drop.append(art,title,input,browse,el('p',t.drop,'filename'),el('small',t.formats));
+  drop.addEventListener('click',event=>{
+    if(event.target!==input && !browse.contains(event.target as Node)) browse.click();
+  });
   const track=el('div',undefined,'track-strip');track.hidden=true;const trackIcon=el('span',undefined,'track-icon');trackIcon.append(icon('instrumental'));const trackCopy=el('div'),trackName=el('strong'),trackMeta=el('small'),replace=el('button',t.replaceFile);replace.onclick=()=>input.click();trackCopy.append(trackName,trackMeta);track.append(trackIcon,trackCopy,replace);
   const statusPanel=el('div',undefined,'processing-panel');statusPanel.hidden=true;const status=el('p',t.ready,'status');status.setAttribute('role','status');status.setAttribute('aria-live','polite');
   const progress=el('progress');progress.max=1;progress.hidden=true;progress.setAttribute('aria-label',t.working);
   const cancel=el('button',t.cancel),retry=el('button',t.retry,'primary');cancel.hidden=true;retry.hidden=true;const processActions=el('div',undefined,'process-actions');processActions.append(cancel,retry);
-  statusPanel.append(status,progress,processActions);
+  const estimate=el('p',undefined,'remaining-time');
+  statusPanel.append(status,progress,estimate,processActions);
+  let sample:{start:number;first:number;last:number;total:number}|undefined;
+  const resetEstimate=()=>{
+    sample=undefined;
+    estimate.textContent='';
+  };
+  // Only compare completed inference windows. Model download and setup run at unrelated speeds.
+  const updateEstimate=({stage,completed,total}:ProgressEvent,now:number)=>{
+    if(stage!=='inference'||completed===undefined||!total||completed>=total){
+      resetEstimate();
+      return;
+    }
+    if(!sample||completed<sample.last||total!==sample.total){
+      resetEstimate();
+      sample={start:now,first:completed,last:completed,total};
+      return;
+    }
+    if(completed===sample.last)return;
+    sample.last=completed;
+    const count=completed-sample.first;
+    if(count<2||now-sample.start<500)return;
+    const seconds=Math.ceil((now-sample.start)*(total-completed)/(1000*count));
+    estimate.textContent=`${remainingLabel} ≈ ${time(seconds)}`;
+  };
   const rangePanel=el('section',undefined,'range-panel');rangePanel.hidden=true;const rangeCopy=el('p'),rangeFields=el('div',undefined,'range-fields'),startLabel=el('label',t.rangeStart),endLabel=el('label',t.rangeEnd),rangeStart=el('input'),rangeEnd=el('input'),rangeAction=el('button',t.rangeAction,'primary');
   for(const r of [rangeStart,rangeEnd]){r.type='number';r.step='1';r.min='0';}startLabel.append(rangeStart);endLabel.append(rangeEnd);rangeFields.append(startLabel,endLabel,rangeAction);rangePanel.append(rangeCopy,rangeFields);
   const output=el('section',undefined,'results');output.hidden=true;output.setAttribute('aria-label',t.results);
-  const privacy=el('div',undefined,'privacy-note');privacy.append(icon('shield'),el('p',t.privacy));const firstRun=el('p',t.firstRun,'device-note');
-  workspace.append(top,drop,track,rangePanel,statusPanel,output,firstRun,privacy);
+  const privacy=el('div',undefined,'privacy-note');privacy.append(icon('shield'),el('p',t.local));const firstRun=el('p',t.firstRun,'device-note');
+  workspace.append(drop,track,rangePanel,statusPanel,output,firstRun,privacy);
   const cacheBar=el('div',undefined,'cache-bar'),storage=el('span',t.storage),clear=el('button',t.cache);cacheBar.append(storage,clear);
   const dialog=el('dialog',undefined,'export-dialog');dialog.setAttribute('closedby','any');dialog.setAttribute('aria-labelledby','lilith-export-title');
   const modalHead=el('div',undefined,'modal-heading'),modalTitle=el('h2',t.exportTitle);modalTitle.id='lilith-export-title';const close=el('button','×','dialog-close');close.setAttribute('aria-label',t.close);close.onclick=()=>dialog.close();modalHead.append(modalTitle,close);
@@ -60,9 +131,9 @@ export function mountStudio(root:HTMLElement,overrides:Partial<StudioStrings>={}
   dialog.append(modalHead,exportTarget,modalSub,formatGrid,exportStatus);
   if(!('closedBy' in HTMLDialogElement.prototype))dialog.addEventListener('click',event=>{if(event.target!==dialog)return;const r=dialog.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)dialog.close();});
   dialog.addEventListener('close',()=>{exportController?.abort();returnFocus?.focus();});
-  root.replaceChildren(workspace,cacheBar,el('p',t.credits,'credits'),dialog);
+  root.replaceChildren(workspace,cacheBar,el('p',t.privacy+' '+t.credits,'credits'),dialog);
   const updateStorage=async()=>{try{const sdk=engine??await createSeparator();const info=await sdk.storageInfo();storage.textContent=`${t.storage}: ${number(info.cachedBytes/1e6)} MB`;}catch{storage.textContent=t.storage;}};void updateStorage();
-  const setBusy=(value:boolean)=>{busy=value;root.setAttribute('aria-busy',String(value));root.dataset.state=value?'processing':result?'results':file?'selected':'upload';cancel.hidden=!value;retry.hidden=value;clear.disabled=value;replace.disabled=value;input.disabled=value;browse.disabled=value;rangeAction.disabled=value;progress.hidden=!value;};
+  const setBusy=(value:boolean)=>{resetEstimate();if(value)progress.removeAttribute('value');busy=value;root.setAttribute('aria-busy',String(value));root.dataset.state=value?'processing':result?'results':file?'selected':'upload';cancel.hidden=!value;retry.hidden=value;clear.disabled=value;replace.disabled=value;input.disabled=value;browse.disabled=value;rangeAction.disabled=value;progress.hidden=!value;};
   const clearResults=async()=>{cancelAnimationFrame(frame);await player?.dispose();player=undefined;result?.dispose();result=undefined;output.replaceChildren();output.hidden=true;};
   const download=(blob:Blob,name:string)=>{const url=URL.createObjectURL(blob);urls.add(url);const link=el('a');link.href=url;link.download=name;root.append(link);link.click();link.remove();const timer=setTimeout(()=>{URL.revokeObjectURL(url);urls.delete(url);timers.delete(timer);},60000);timers.add(timer);};
   const encode=async(format:AudioExportFormat)=>{
@@ -72,18 +143,32 @@ export function mountStudio(root:HTMLElement,overrides:Partial<StudioStrings>={}
     finally{exporting=false;formatButtons.forEach(b=>b.disabled=false);}
   };
   let lastProgressStage='';
-  const report=(event:ProgressEvent)=>{if(destroyed)return;const now=performance.now();if(event.stage===lastProgressStage&&!event.warning&&event.progress!==1&&now-lastProgressPaint<100)return;lastProgressPaint=now;lastProgressStage=event.stage;if(event.warning&&/unavailable|quota/.test(event.warning)){firstRun.textContent=t.cacheWarning;}const names:Record<string,string>={decoding:t.decoding,'model-download':event.cached?t.cached:t.download,'model-verify':t.verify,'model-ready':t.warm,runtime:t.runtime,'model-load':t.loading,'preparing-tensors':t.tensors,inference:t.inference,reconstructing:t.reconstructing,ready:t.complete,'cpu-fallback':t.fallback};status.textContent=(names[event.stage]??t.working)+(event.completed!==undefined?` · ${event.completed}/${event.total}`:event.loaded!==undefined&&!event.cached?` · ${number(event.loaded/1e6)} / ${number((event.total??0)/1e6)} MB`:'');if(event.progress!==undefined)progress.value=event.progress;else progress.removeAttribute('value');};
+  const report=(event:ProgressEvent)=>{
+    if(destroyed)return;
+    // The worker prepares tensors between every two inference windows.
+    if(event.stage==='preparing-tensors'&&sample)return;
+    const now=performance.now();
+    updateEstimate(event,now);
+    if(event.stage===lastProgressStage&&!event.warning&&event.progress!==1&&now-lastProgressPaint<100)return;
+    lastProgressPaint=now;
+    lastProgressStage=event.stage;
+    if(event.warning&&/unavailable|quota/.test(event.warning)){firstRun.textContent=t.cacheWarning;}
+    const names:Record<string,string>={decoding:t.decoding,'model-download':event.cached?t.cached:t.download,'model-verify':t.verify,'model-ready':t.warm,runtime:t.runtime,'model-load':t.loading,'preparing-tensors':t.tensors,inference:t.inference,reconstructing:t.reconstructing,ready:t.complete,'cpu-fallback':t.fallback};
+    status.textContent=(names[event.stage]??t.working)+(event.completed!==undefined&&event.total?` · ${Math.round(100*event.completed/event.total)}%`:event.loaded!==undefined&&!event.cached?` · ${number(event.loaded/1e6)} / ${number((event.total??0)/1e6)} MB`:'');
+    if(event.progress!==undefined)progress.value=event.progress;
+    else progress.removeAttribute('value');
+  };
   const messages:Record<string,string>={ABORTED:t.canceled,LIMIT:t.durationError,SIZE:t.sizeError,DURATION:t.durationError,CHANNELS:t.channelError,DECODE:t.decodeError,MODEL:t.modelError,INTEGRITY:t.modelError,RUNTIME:t.runtimeError,WORKER:t.runtimeError,UNSUPPORTED:t.browserError};
   async function process(range?:{start:number;duration:number}){
     if(!file||busy||exporting)return;setBusy(true);statusPanel.hidden=false;rangePanel.hidden=true;controller=new AbortController();const token=++generation;
-    try{await clearResults();if(!engine)engine=await createSeparator({...options,model:'mdx-default',backend:'auto',maxDuration:240,maxFileBytes:96*1024*1024});const value=await engine.separate(file,{signal:controller.signal,onProgress:report,range});if(token!==generation||destroyed){value.dispose();return;}await showResults(value,controller.signal);status.textContent=t.complete;retry.hidden=true;void updateStorage();}
+    try{await clearResults();if(!engine)engine=await createSeparator({...options,model:'mdx-default',backend:'auto',maxDuration:240,maxFileBytes:96*1024*1024});const value=await engine.separate(file,{signal:controller.signal,onProgress:report,range});if(token!==generation||destroyed){value.dispose();return;}await showResults(value,controller.signal);status.textContent='';retry.hidden=true;void updateStorage();}
     catch(error){if(!destroyed){if(controller.signal.aborted){await clearResults();status.textContent=t.canceled;}else{const code=error instanceof Error&&'code' in error?String(error.code):'';status.textContent=range&&code==='UNSUPPORTED'?t.rangeBrowser:messages[code]??t.failed;if(code==='DURATION'&&duration>240)showRange();}}}
     finally{if(!destroyed){setBusy(false);retry.hidden=!!result||!Boolean(rangePanel.hidden);}}
   }
   function showRange(){rangePanel.hidden=false;rangeCopy.textContent=t.longFile.replace('{duration}',time(duration));rangeStart.value='0';rangeEnd.value=String(Math.min(240,Math.floor(duration)));rangeStart.max=String(Math.floor(duration)-1);rangeEnd.max=String(Math.floor(duration));}
   async function updateFile(next:File|undefined){
     if(!next||busy||exporting||destroyed)return;const token=++generation;file=next;statusPanel.hidden=false;status.textContent=t.checking;rangePanel.hidden=true;retry.hidden=true;drop.hidden=true;track.hidden=false;trackName.textContent=next.name;trackMeta.textContent=`${number(next.size/1024/1024)} MiB`;await clearResults();
-    if(next.size>96*1024*1024){status.textContent=t.sizeError;return;}setBusy(true);cancel.hidden=true;
+    if(next.size>96*1024*1024){root.dataset.state='selected';status.textContent=t.sizeError;return;}setBusy(true);cancel.hidden=true;
     try{const info=await inspectAudio(next);if(destroyed||token!==generation)return;duration=info.duration;trackMeta.textContent=`${time(duration)} · ${number(next.size/1024/1024)} MiB`;if((info.channels??2)>2){status.textContent=t.channelError;return;}if(duration>240){status.textContent=t.durationError;showRange();return;}}
     catch{duration=0;/* The SDK decoder remains the authority when metadata is unavailable. */}
     finally{if(!destroyed)setBusy(false);}
@@ -94,8 +179,6 @@ export function mountStudio(root:HTMLElement,overrides:Partial<StudioStrings>={}
   retry.onclick=()=>void updateFile(file);cancel.onclick=()=>{if(exporting)exportController?.abort();else controller?.abort();};
   async function showResults(value:SeparationResult,signal:AbortSignal){
     const volumes:Record<StemName,number>={vocals:1,instrumental:1};
-    const userMuted:Record<StemName,boolean>={vocals:false,instrumental:false};
-    const soloState:Record<StemName,boolean>={vocals:false,instrumental:false};
     // Resume the audio context on the original click, before allocating large PCM buffers.
     // Delaying AudioContext.resume() until after buffer copies can lose transient user activation.
     let previewContext:AudioContext|undefined;
@@ -106,29 +189,19 @@ export function mountStudio(root:HTMLElement,overrides:Partial<StudioStrings>={}
         for(const name of ['vocals','instrumental'] as StemName[]){
           player.volume(name,volumes[name]);
         }
-        applyMuteSolo();
       }
       return player;
-    };
-    const applyMuteSolo=()=>{
-      if(!player)return;
-      const hasSolo=soloState.vocals||soloState.instrumental;
-      for(const s of ['vocals','instrumental'] as StemName[]){
-        if(hasSolo){
-          player.mute(s,!soloState[s]||userMuted[s]);
-        }else{
-          player.mute(s,userMuted[s]);
-        }
-      }
     };
     result=value;
     output.hidden=false;
 
     const heading=el('div',undefined,'results-heading');
     const titleGroup=el('div',undefined,'results-title-group');
-    const trackReady=el('h2',file?.name?`"${file.name}"`:t.results);
-    const metaTag=el('span',t.resultsInfo.replace('{duration}',number(value.vocals.duration,2)).replace('{backend}',value.metadata.backend.toUpperCase()).replace('{time}',number(value.metadata.totalSeconds??value.metadata.inferenceSeconds)),'results-meta-pill');
-    titleGroup.append(trackReady,metaTag);
+    const trackReady=el('h2',file?.name||t.results);
+    trackReady.title=t.resultsInfo.replace('{duration}',number(value.vocals.duration,2))
+      .replace('{backend}',value.metadata.backend.toUpperCase())
+      .replace('{time}',number(value.metadata.totalSeconds??value.metadata.inferenceSeconds));
+    titleGroup.append(trackReady);
     const replaceBtn=el('button',t.replaceFile,'btn-replace');
     replaceBtn.onclick=()=>input.click();
     heading.append(titleGroup,replaceBtn);
@@ -140,8 +213,12 @@ export function mountStudio(root:HTMLElement,overrides:Partial<StudioStrings>={}
     const tick=()=>{
       updates.forEach(fn=>fn());
       const isBoth=Boolean(player?.isPlaying('vocals')&&player?.isPlaying('instrumental'));
-      both.textContent=isBoth?t.pauseBoth:t.both;
-      masterPlayBtn.setAttribute('aria-label',isBoth?t.pauseBoth:t.both);
+
+      if(masterPlayBtn.classList.contains('is-playing')!==isBoth){
+        masterPlayBtn.setAttribute('aria-label',isBoth?t.pauseBoth:t.both);
+        masterPlayBtn.replaceChildren(icon(isBoth?'pause':'play'));
+        masterPlayBtn.classList.toggle('is-playing',isBoth);
+      }
       const repeatMode=repeat.observe({
         playing:Boolean(player?.playing),
         vocals:Boolean(player?.isPlaying('vocals')),
@@ -161,14 +238,7 @@ export function mountStudio(root:HTMLElement,overrides:Partial<StudioStrings>={}
         });
         return;
       }
-      if(player?.playing){
-        masterPlayBtn.replaceChildren(icon('pause'));
-        masterPlayBtn.classList.add('is-playing');
-        frame=requestAnimationFrame(tick);
-      }else{
-        masterPlayBtn.replaceChildren(icon('play'));
-        masterPlayBtn.classList.remove('is-playing');
-      }
+      if(player?.playing)frame=requestAnimationFrame(tick);
     };
     const playback=async(name:StemName|'both')=>{
       try{
@@ -206,7 +276,7 @@ export function mountStudio(root:HTMLElement,overrides:Partial<StudioStrings>={}
         });
         if(!destroyed){
           download(blob,safeFilename(file?.name)+'_stems.zip');
-          status.textContent=t.complete;
+          status.textContent='';
         }
       }catch{
         if(!destroyed)status.textContent=exportController.signal.aborted?t.exportCanceled:t.exportError;
@@ -217,7 +287,13 @@ export function mountStudio(root:HTMLElement,overrides:Partial<StudioStrings>={}
     };
 
     const stemsContainer=el('div',undefined,'stems-container');
-    const updateSoloButtons:(()=>void)[]=[];
+    const ruler=el('div',undefined,'timeline');
+    ruler.setAttribute('aria-hidden','true');
+    const ticks=Array.from({length:7},()=>el('span'));
+    ruler.append(...ticks);
+    let scale=1;
+    const zoomUpdates:Array<()=>void>=[];
+    stemsContainer.append(ruler);
 
     for(const name of ['instrumental','vocals'] as StemName[]){
       const row=el('article',undefined,'stem-card');
@@ -240,66 +316,12 @@ export function mountStudio(root:HTMLElement,overrides:Partial<StudioStrings>={}
       });
 
       const mixerStrip=el('div',undefined,'stem-mixer-strip');
-      const dialWrap=el('div',undefined,'stem-vol-dial');
-      dialWrap.setAttribute('title',`${t[name]} ${t.volume}`);
-      const gaugeSvg=document.createElementNS('http://www.w3.org/2000/svg','svg');
-      gaugeSvg.setAttribute('viewBox','0 0 44 44');
-      gaugeSvg.setAttribute('class','vol-gauge-svg');
-      const arcBg=document.createElementNS(gaugeSvg.namespaceURI,'circle');
-      arcBg.setAttribute('cx','22');arcBg.setAttribute('cy','22');arcBg.setAttribute('r','16');arcBg.setAttribute('class','vol-arc-bg');
-      const arcProg=document.createElementNS(gaugeSvg.namespaceURI,'circle');
-      arcProg.setAttribute('cx','22');arcProg.setAttribute('cy','22');arcProg.setAttribute('r','16');arcProg.setAttribute('class','vol-arc-prog');
-      gaugeSvg.append(arcBg,arcProg);
-      const volNum=el('span','100','vol-value-text');
       const volumeInput=el('input',undefined,'vol-hidden-range');
-      volumeInput.type='range';volumeInput.min='0';volumeInput.max='1';volumeInput.step='.01';volumeInput.value='1';
-      volumeInput.setAttribute('aria-label',`${t[name]} ${t.volume}`);
-      const updateVolGauge=(v:number)=>{
-        const circumference=100.53;
-        const arcSpan=circumference*0.75;
-        arcProg.style.strokeDashoffset=String(arcSpan*(1-v));
-        volNum.textContent=String(Math.round(v*100));
-      };
-      updateVolGauge(1);
-      volumeInput.oninput=()=>{
-        const v=Number(volumeInput.value);
-        volumes[name]=v;
-        player?.volume(name,v);
-        updateVolGauge(v);
-      };
-      dialWrap.append(gaugeSvg,volNum,volumeInput);
-
-      const msGroup=el('div',undefined,'stem-ms-group');
-      const muteBtn=el('button','M','btn-ms btn-mute');
-      muteBtn.setAttribute('title',`${t.mute} (${t[name]})`);
-      muteBtn.setAttribute('aria-pressed','false');
-      muteBtn.onclick=()=>{
-        userMuted[name]=!userMuted[name];
-        muteBtn.setAttribute('aria-pressed',String(userMuted[name]));
-        applyMuteSolo();
-      };
-      const soloBtn=el('button','S','btn-ms btn-solo');
-      soloBtn.setAttribute('title',`Solo (${t[name]})`);
-      soloBtn.setAttribute('aria-pressed','false');
-      soloBtn.onclick=()=>{
-        soloState[name]=!soloState[name];
-        soloBtn.setAttribute('aria-pressed',String(soloState[name]));
-        applyMuteSolo();
-        updateSoloButtons.forEach(fn=>fn());
-      };
-      updateSoloButtons.push(()=>{
-        soloBtn.setAttribute('aria-pressed',String(soloState[name]));
-      });
-      msGroup.append(muteBtn,soloBtn);
-      mixerStrip.append(dialWrap,msGroup);
-
-      const centerArea=el('div',undefined,'stem-center-area');
-      const metaRow=el('div',undefined,'stem-meta-row');
+      volumeInput.type='hidden';
+      volumeInput.value='1';
       const badge=el('span',t[name],'stem-badge');
-      badge.prepend(icon(name));
-      const clock=el('span',`0:00 / ${time(value[name].duration)}`,'stem-time-badge');
-      metaRow.append(badge,clock);
-
+      const channel=el('div',undefined,'channel-controls');
+      channel.append(stemPlay,badge);
       await yieldToBrowser();signal.throwIfAborted();
       const waveformWrap=el('div',undefined,'waveform-wrap');
       const canvas=el('canvas');
@@ -308,26 +330,32 @@ export function mountStudio(root:HTMLElement,overrides:Partial<StudioStrings>={}
       const peaks=await waveformPeaksAsync(value[name].channels,1600,signal);
       const zoom=el('button','1×','wave-zoom');
       zoom.type='button';
-      let scale=1, start=0;
+      zoom.prepend(icon('zoom'));
+      let start=0;
       zoom.onclick=()=>{
         scale=scale===4?1:scale*2;
-        zoom.textContent=scale+'×';
+        zoomUpdates.forEach(update=>update());
+      };
+      zoomUpdates.push(()=>{
+        zoom.replaceChildren(icon('zoom'),scale+'×');
+        zoom.setAttribute('aria-label',`${t.waveform} · ${zoomLabel} · ${scale}×`);
         lastPixel=-1;
         draw();
-      };
-      zoom.setAttribute('aria-label',t.waveform+' · 1× / 2× / 4×');
-      metaRow.append(zoom);
+      });
+      zoom.setAttribute('aria-label',t.waveform+' · '+zoomLabel+' · 1×');
+      zoom.title=t.waveform+' · '+zoomLabel+' (1× / 2× / 4×)';
       const ctx=canvas.getContext('2d')!,layers=[document.createElement('canvas'),document.createElement('canvas')];
       const isVoc=name==='vocals';
       const palette=getComputedStyle(document.documentElement);
       const color=(name:string,fallback:string)=>palette.getPropertyValue(name).trim()||fallback;
-      const colors=[color('--wave-rest','#575551'),color(isVoc?'--wave-voice':'--wave-music',isVoc?'#edb579':'#92c9bd')];
+      const stemColor=color(isVoc?'--wave-voice':'--wave-music',isVoc?'#edb579':'#92c9bd');
       const cursor=color('--wave-cursor','#fffaf0');
       for(const [index,layer] of layers.entries()){
         layer.width=4800;layer.height=144;
         const c=layer.getContext('2d')!;
-        c.fillStyle=colors[index];
-        const barW=2.2,count=peaks.length,step=4800/count;
+        c.fillStyle=stemColor;
+        c.globalAlpha=index === 0 ? 0.78 : 1;
+        const barW=2.95,count=peaks.length,step=4800/count;
         for(let i=0;i<count;i++){
           const h=Math.max(3,Math.min(1,peaks[i])*132);
           const x=i*step,y=72-h/2;
@@ -375,14 +403,32 @@ export function mountStudio(root:HTMLElement,overrides:Partial<StudioStrings>={}
       waveformWrap.append(canvas,seek);
       const level=el('input',undefined,'stem-level');
       level.type='range';level.min='0';level.max='100';level.value='100';
-      level.setAttribute('aria-label',volumeInput.getAttribute('aria-label')!);
-      level.oninput=()=>{
-        volumeInput.value=String(Number(level.value)/100);
-        volumeInput.dispatchEvent(new Event('input'));
+      level.setAttribute('aria-label',`${t[name]} ${t.volume}`);
+      const levelText=el('span','100%','level-value');
+      const muteBtn=el('button',undefined,'btn-mute');
+      muteBtn.setAttribute('aria-label',`${t.mute} · ${t[name]}`);
+      let lastAudible=100;
+      const setLevel=(percent:number)=>{
+        const muted=percent===0;
+        if(!muted)lastAudible=percent;
+        volumes[name]=percent/100;
+        volumeInput.value=String(volumes[name]);
+        level.value=String(percent);
+        levelText.textContent=percent+'%';
+        level.setAttribute('aria-valuetext',levelText.textContent);
+        if(row.dataset.silent!==String(muted)){
+          row.dataset.silent=String(muted);
+          muteBtn.setAttribute('aria-pressed',String(muted));
+          muteBtn.title=muted?(t.locale.startsWith('tr')?'Sesi aç':t.volume):t.mute;
+          muteBtn.replaceChildren(icon(muted?'muted':'speaker'));
+        }
+        player?.volume(name,volumes[name]);
       };
-      volumeInput.addEventListener('input',()=>{level.value=String(Math.round(Number(volumeInput.value)*100));});
-      centerArea.append(metaRow,waveformWrap,level);
-
+      muteBtn.onclick=()=>setLevel(volumes[name]===0?lastAudible:0);
+      level.oninput=()=>setLevel(Number(level.value));
+      setLevel(100);
+      mixerStrip.append(muteBtn,level,levelText,volumeInput);
+      channel.append(mixerStrip);
       const actionsArea=el('div',undefined,'stem-actions');
       const save=el('button',undefined,'stem-download-btn');
       save.append(icon('download'));
@@ -395,9 +441,9 @@ export function mountStudio(root:HTMLElement,overrides:Partial<StudioStrings>={}
         exportStatus.textContent='';
         dialog.showModal();
       };
-      actionsArea.append(save);
+      actionsArea.append(save,zoom);
 
-      row.append(stemPlay,mixerStrip,centerArea,actionsArea);
+      row.append(channel,waveformWrap,actionsArea);
       stemsContainer.append(row);
 
       let lastPixel=-1,lastTime='';
@@ -409,6 +455,12 @@ export function mountStudio(root:HTMLElement,overrides:Partial<StudioStrings>={}
           start=Math.min(1-1/scale,Math.floor(fraction*scale)/scale);
         }
         if(previousStart!==start)lastPixel=-1;
+        if(lastPixel===-1 && name==='instrumental'){
+          ticks.forEach((tick,i)=>{
+            const at=(start+i/(6*scale))*value[name].duration;
+            tick.textContent=value[name].duration/scale<6 ? number(at,2)+'s' : time(at);
+          });
+        }
         const pixel=Math.min(1198,Math.floor(1200*(fraction-start)*scale));
         if(pixel!==lastPixel){
           lastPixel=pixel;
@@ -430,7 +482,7 @@ export function mountStudio(root:HTMLElement,overrides:Partial<StudioStrings>={}
         const label=`${time(seconds)} / ${time(value[name].duration)}`;
         if(label!==lastTime){
           lastTime=label;
-          clock.textContent=label;
+
           seek.setAttribute('aria-valuetext',label);
           masterClock.textContent=label;
         }
@@ -463,9 +515,10 @@ export function mountStudio(root:HTMLElement,overrides:Partial<StudioStrings>={}
     seekFwdBtn.setAttribute('aria-label','Forward 5s');
     seekFwdBtn.append(icon('forward'));
     seekFwdBtn.onclick=()=>{
-      if(!result||!player)return;
-      const target=Math.min(value.vocals.duration,player.currentTime+5);
-      player.seek(target).then(()=>{cancelAnimationFrame(frame);tick();}).catch(()=>{});
+      if(!result||busy)return;
+      const active=ensurePlayer();
+      const target=Math.min(value.vocals.duration,active.currentTime+5);
+      active.seek(target).then(()=>{cancelAnimationFrame(frame);tick();}).catch(()=>{});
     };
     const repeatBtn=el('button',undefined,'transport-sub-btn repeat-btn');
     repeatBtn.type='button';
@@ -476,21 +529,18 @@ export function mountStudio(root:HTMLElement,overrides:Partial<StudioStrings>={}
     repeatBtn.onclick=()=>{
       repeatBtn.setAttribute('aria-pressed',String(repeat.toggle()));
     };
-    transportLeft.append(masterPlayBtn,seekBackBtn,seekFwdBtn,repeatBtn);
+    transportLeft.append(seekBackBtn,masterPlayBtn,seekFwdBtn);
 
     const transportCenter=el('div',undefined,'transport-center');
     const masterClock=el('span',`0:00 / ${time(value.vocals.duration)}`,'master-digital-clock');
     transportCenter.append(masterClock);
 
-    const transportRight=el('div',undefined,'transport-right');
-    const both=el('button',t.both,'btn-both');
-    both.onclick=()=>void playback('both');
     const zip=el('button',undefined,'master-download-btn primary');
     zip.append(icon('download'),el('span',t.zip));
     zip.onclick=()=>handleZip();
-    transportRight.append(both,zip);
+    heading.append(zip);
 
-    transportBar.append(transportLeft,transportCenter,transportRight);
+    transportBar.append(transportCenter,transportLeft,repeatBtn);
     output.append(transportBar);
     tick();
   }
