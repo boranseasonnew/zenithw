@@ -1,0 +1,64 @@
+name: Expand 5.1.0 release notes
+on:
+  push:
+    branches: [codex/stage-510-installers]
+    paths: [.github/workflows/stage-510.yml]
+permissions:
+  actions: read
+  contents: write
+jobs:
+  stage:
+    if: github.repository == 'boranseasonnew/zenithw' && github.actor == 'boranseasonnew'
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: boranseasonnew/zenithw
+        run: |
+          set -eu
+          gh api repos/$GH_REPO/releases/482843709 | jq -e '.draft == false and .tag_name=="v5.1.0"'
+          cat > notes.md <<'EOF'
+          ## ZenithW Desktop 5.1.0
+          
+          This update brings ZenithW to Linux, adds native Windows ARM64 setup, and gives the desktop app a fresh look from the moment you paste a link to the moment you open the finished file.
+          
+          ### A clearer download experience
+          
+          The redesigned download dialog brings the media preview and format choices together. Check the item you’re about to save, pick the quality you want, and follow the download as it moves through the queue. The updated Downloads view makes it easier to tell when a file is still transferring and when ZenithW is finishing the media processing.
+          
+          History has a refreshed layout too. When you return to an earlier download, the new visual hierarchy makes titles and file details easier to scan.
+          
+          ### Ten new looks, including five illustrated themes
+          
+          **Mist** pairs a soft charcoal background with a subtle lavender gradient. **Aurora**, **Ocean**, **Sakura**, and **Sunset** offer four more palettes for everyday use.
+          
+          Five special themes carry their illustrations into the download dialog and library.
+          
+          - **Pumpkin** brings a warm orange glow to a dark Halloween scene.
+          - **Christmas** pairs evergreen tones with festive red details and a little Santa hat.
+          - **Witcher** features a witch gliding on a broom against a violet sky.
+          - **Cat** combines a plum background with soft peach highlights and a feline companion.
+          - **Dog** uses warm browns and golden accents for a cozy companion theme.
+          
+          ### Remux, Convert, and Image Separator
+          
+          Use **Remux** when your player needs a different container and the existing audio and video streams are compatible. Moving those streams into a new container avoids re-encoding. Choose **Convert** when the media itself needs to be re-encoded for playback on another device.
+          
+          **Image Separator** lets you set custom dimensions and choose the output format. For example, you can prepare a 3000 × 3000 cover image without leaving ZenithW.
+          
+          ### Available in 12 languages
+          
+          The desktop interface supports Turkish, English, German, Russian, French, Japanese, Vietnamese, Simplified Chinese, Spanish, Azerbaijani, Hindi, and Brazilian Portuguese.
+          
+          ### Choose your installer
+          
+          | Platform | File |
+          | --- | --- |
+          | Windows x64 | MSI or x64 Setup.exe |
+          | Windows on ARM | ARM64 Setup.exe |
+          | Debian and Ubuntu x86_64 | DEB |
+          | Fedora x86_64 | RPM |
+          
+          On Linux, install GTK 3, WebKitGTK 4.1, FFmpeg, and aria2 through your distribution’s package manager. For download verification, compare the SHA-256 digest of your installer with the matching entry in **SHA256SUMS.txt**.
+          EOF
+          gh release edit v5.1.0 --notes-file notes.md
